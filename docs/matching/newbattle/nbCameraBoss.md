@@ -588,3 +588,25 @@ across providers for the calls and camera field writes that consume it.
 It is a reconstruction aid, not evidence of original source spelling.
 No constraint is added to the info pointer or the return value. The
 corresponding unbound camera control matches 787 words at the same size.
+
+## nbCameraBoss_Sp_DOUTYO_Set (newbattle/nbCameraBoss, 0x4D8)
+
+The DOUTYO setup scans the 32 formations, then builds four XYZ Bezier
+points with the existing VU0 camera operations. The two actual XYZ
+scratch records for the enemy position and uniform scale are initialized
+only in their first three lanes. The native quadword loads still carry W
+through the VU; the XYZ reductions and the four published XYZ points do
+not interpret that lane as a C scalar. The aligned scratch union preserves
+the raw transfer and the native stack locations without inventing W data.
+
+The four scan accumulators share ordinary positive-zero initialization.
+A trial empty float constraint was byte-neutral and is not retained. The
+player-height scalar is reused for enemy standoff distance only after the
+last height use, and the radius scalar switches from the party scan to the
+framing radius and then to the party sphere radius.
+
+The scale has genuine bare-address VU reads after its Z, X and Y stores.
+Its local volatile qualification preserves that source order: removing it
+alone leaves 304 of 310 retail words at the same 1,240-byte extent, with no
+changes outside the function. All 310 words match with the qualification.
+No numeric opcode, empty asm or generic memory barrier was added.
