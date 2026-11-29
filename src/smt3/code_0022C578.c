@@ -233,14 +233,21 @@ typedef struct
     /* 0x25 */ u8 unk_25[0x31];
 } cmpLocalStock_t;
 
-/* The stock work the cursor helpers take: two 0x56-byte rows at the top and a
- * pair of 0x103C-byte records at 0xC0, both selected by the same index. */
+/* The complete stock panel passed through cmpStockSeqInfo_t. The two
+ * physical cursor blocks begin at +0xAC and +0x10E8; the second ends at
+ * +0x2124, exactly where the independent draw phase lives. */
 typedef struct
 {
-    /* 0x0000 */ cmpLocalStock_t stock[2];
-    /* 0x00AC */ u8 unk_00AC[0x14];
-    /* 0x00C0 */ cmpStockInfo_t info[2];
-} cmpStockWork_t;
+    cmpLocalStock_t stock[2];
+    union {
+        cmpCursorFullWork_t cursor[2];
+        u8 bytes[0x2078];
+    } list;
+    s8 drawPhase;
+    u8 reserved[3];
+} cmpStockPanelWork_t;
+
+SIZE_CHECK(cmpStockPanelWorkSize, cmpStockPanelWork_t, 0x2128);
 
 
 typedef struct
@@ -286,10 +293,7 @@ typedef struct
     /* 0x412E */ s16 itemCursor;
     /* 0x4130 */ u8 itemScroll;
     /* 0x4131 */ u8 unk_4131[0x2053];
-    /* 0x6184 */ cmpLocalStock_t stock[2];
-    /* 0x6230 */ u8 unk_6230[0x2078];
-    /* 0x82A8 */ u8 drawPhase;
-    /* 0x82A9 */ u8 unk_82A9[3];
+    /* 0x6184 */ cmpStockPanelWork_t stockPanel;
     /* 0x82AC */ cmpLocalStock_t drawStock;
     /* 0x8302 */ u8 unk_8302;
     /* 0x8303 */ s8 unk_8303;
@@ -803,8 +807,8 @@ void dds3ClearStockTable(void)
 
 void cmpInitLocalStock(void)
 {
-    campWork->stock[0].count = 3;
-    cmpBuildStockNameList(&campWork->stock[0]);
+    campWork->stockPanel.stock[0].count = 3;
+    cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
     cmpInitStockCursorPos();
 }
 
@@ -914,7 +918,7 @@ extern s32 camp_update_Process(void);
 extern void *cmpStartProcessPanelEff(s32 parent);
 
 #ifdef NON_MATCHING
-extern void *cmpStartProcessStock(cmpLocalStock_t *stock, s32 value);
+extern void *cmpStartProcessStock(cmpStockPanelWork_t *stock, s32 value);
 #endif
 
 void cmpProcessStart(void)
@@ -923,7 +927,7 @@ void cmpProcessStart(void)
     dds3StartProcess(cmpCalcProcName, 0x3F2, 1, 0, cmpCalcSequence, NULL, NULL);
     dds3StartProcess(campDrawProcName, 0x2B07, 1, 0, camp_draw_Process, NULL, NULL);
     dds3StartProcess(campUpdateProcName, 0x520B, 1, 0, camp_update_Process, camp_update_Shutdown, NULL);
-    cmpStartProcessStock(&campWork->stock[0], 0);
+    cmpStartProcessStock(&campWork->stockPanel, 0);
     cmpInitLocalStock();
     cmpInitDrawList();
     cmpStartProcessPanelEff(0);
@@ -968,14 +972,14 @@ u8 cmpGetLoadState(void)
 }
 
 extern s32 cmpFindFreeStockSlot(s32 index, s32 room);
-extern s32 cmpStockHasRoom(cmpStockWork_t *work, s8 index);
+extern s32 cmpStockHasRoom(cmpStockPanelWork_t *work, s8 index);
 
 /* Target-specific reconstruction aids retain genuine index/result phases and
  * the selected-row offset; these do not establish original source spelling. */
 s32 cmpSetStockRemoveEff(u8 *work)
 {
     FAKEMATCH_ASM_REG(s32, index, "$17") = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
-    s32 raw = cmpStockHasRoom((cmpStockWork_t *)work, 0);
+    s32 raw = cmpStockHasRoom((cmpStockPanelWork_t *)work, 0);
     FAKEMATCH_ASM_REG(s32, room, "$18");
     s32 arg;
     s32 slot;
@@ -1004,14 +1008,14 @@ extern s32 cmpFindFreeStockSlot(s32 index, s32 room);
 /* Target-specific reconstruction aids preserve real operand scheduling;
  * the register bindings and phase constraints are not original source spelling. */
 /* Called above its definition, where ee-gcc assumed int. */
-s32 cmpStockHasRoom(cmpStockWork_t *work, s8 index);
+s32 cmpStockHasRoom(cmpStockPanelWork_t *work, s8 index);
 
 extern void cmpSetCursorSlot(s8 index, s8 state, u8 param, cmpCursorSlot_t *slot);
 
 void cmpSetIniStockRecoverEff(u8 *work)
 {
     FAKEMATCH_ASM_REG(s32, index, "$17") = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
-    s32 raw = cmpStockHasRoom((cmpStockWork_t *)work, 0);
+    s32 raw = cmpStockHasRoom((cmpStockPanelWork_t *)work, 0);
     FAKEMATCH_ASM_REG(s32, room, "$18");
     FAKEMATCH_ASM_REG(s32, arg, "$4");
     s32 slot;
@@ -1044,11 +1048,11 @@ extern s32 cmpAddQuePanelEff(s32 x, s32 y, s32 z, u16 width, u16 height, u8 step
                              u8 delay, s32 color0, s32 color1, u8 kind);
 extern s32 cmpSetPanelEffParam(s32 index, s32 value);
 
-void cmpSetStockRecoverEff(s8 effect, u16 skill, cmpLocalStock_t *stock)
+void cmpSetStockRecoverEff(s8 effect, u16 skill, cmpStockPanelWork_t *stock)
 {
     s32 count = cmpStockEffIsActive((u8 *)stock);
-    s32 index = cmpGetStockInfoIndex(stock, 1, 1);
-    s32 room = cmpStockHasRoom((cmpStockWork_t *)stock, 1);
+    s32 index = cmpGetStockInfoIndex(stock->stock, 1, 1);
+    s32 room = cmpStockHasRoom(stock, 1);
     s8 slot = 0;
     s32 position;
     s32 i;
@@ -1064,11 +1068,9 @@ void cmpSetStockRecoverEff(s8 effect, u16 skill, cmpLocalStock_t *stock)
         s32 panel;
 
         if (cmpChkSkillBad(skill) & 0x800) {
-            cmpStockWork_t *work = (cmpStockWork_t *)stock;
-            u8 *base = (u8 *)work;
-            s32 offset = (u8 *)&work->info[room != 0 ? 0 : 1].rows[0].slot - base;
-            cmpCursorSlot_t *cursor = (cmpCursorSlot_t *)(base + offset +
-                slot * sizeof(work->info[0].rows[0]));
+            s32 offset = (room != 0 ? 0 : (s32)sizeof(cmpCursorFullWork_t))
+                + (s32)slot * (s32)sizeof(stock->list.cursor[0].slots[0]);
+            cmpCursorSlot_t *cursor = (cmpCursorSlot_t *)((u8 *)stock + 0xE8 + offset);
 
             cmpSetCursorSlot(0, 3, 0x10, cursor);
             panel = cmpAddQuePanelEff(0xE20, y * 8, 0xFFFFFF, 0x118, 0x15,
@@ -1140,14 +1142,14 @@ s32 cmpDestroyItem(s8 all)
 
 datUnitWork_t *cmpGetSelectSrcStock(void)
 {
-    s32 index = cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    s32 index = cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
 
     return (datUnitWork_t *)((u8 *)DDS3_GBWK + 0xA54) + index;
 }
 
 s8 cmpGetSelectedStockIndex(void)
 {
-    return cmpGetStockInfoIndex(&campWork->stock[0], 1, 0);
+    return cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 1, 0);
 }
 
 datUnitWork_t *cmpGetSelectDstStock(void)
@@ -1486,9 +1488,9 @@ extern s32 cmpStartItemMsg(u16 item, s32 errorFlags);
 extern s32 cmpUseItemTokusyu(u16 item, saddr_t target, saddr_t user);
 extern void cmpRecover(u16 skill, datUnitWork_t *stock, datUnitWork_t *target);
 #ifdef NON_MATCHING
-extern void cmpSetStockRecoverEff(s8 effect, u16 skill, cmpLocalStock_t *stock);
+extern void cmpSetStockRecoverEff(s8 effect, u16 skill, cmpStockPanelWork_t *stock);
 #else
-extern void cmpSetStockRecoverEff(s32 effect, s32 skill, cmpLocalStock_t *stock);
+extern void cmpSetStockRecoverEff(s32 effect, s32 skill, cmpStockPanelWork_t *stock);
 #endif
 extern void p2sdPlaySE(s32 id, s32 volume, s32 pan);
 
@@ -1520,7 +1522,7 @@ s32 cmpUseItem(void)
     if (effect == 0 && skill != 0) {
         cmpRecover(skill, stock, target);
     }
-    cmpSetStockRecoverEff(effect, skill, campWork->stock);
+    cmpSetStockRecoverEff(effect, skill, &campWork->stockPanel);
     campWork->unk_8303 = 1;
     return cmpDestroyItem(0) != 0;
 }
@@ -1528,7 +1530,7 @@ s32 cmpUseItem(void)
 u16 cmpGetSelectSkillID(void)
 {
     datUnitWork_t *unit =
-        &DDS3_GBWK->party[cmpGetStockInfoIndex(campWork->stock, 0, 0)].unit;
+        &DDS3_GBWK->party[cmpGetStockInfoIndex(campWork->stockPanel.stock, 0, 0)].unit;
 
     return unit->skill[campWork->itemCursor + campWork->itemScroll];
 }
@@ -1568,13 +1570,13 @@ s32 cmpUseSkill(void)
     if (effect == 0) {
         cmpRecover(skill, user, target);
     }
-    cmpSetStockRecoverEff(effect, skill, campWork->stock);
+    cmpSetStockRecoverEff(effect, skill, &campWork->stockPanel);
     return cmpGetSkillEntry(skill, user) != 0;
 }
 
 s32 cmpChkDoNotUseSkill(u16 skill)
 {
-    s32 index = cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    s32 index = cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
     u8 use;
     u32 normalSkill;
 
@@ -1655,10 +1657,10 @@ extern void datClearCommMemory(datUnitWork_t *work);
 
 void cmpApplyStockRecover(void)
 {
-    s32 index = cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    s32 index = cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
 
     cmpSetStockFlag((datUnitWork_t *)((u8 *)DDS3_GBWK + 0xA54) + index);
-    cmpRemoveStockSlot(cmpGetStockInfoIndex(&campWork->stock[0], 0, 1));
+    cmpRemoveStockSlot(cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 1));
     cmpCompactStockList(index);
     datClearCommMemory((datUnitWork_t *)((u8 *)DDS3_GBWK + 0xA54) + index);
     datAllClearCommMemory();
@@ -1672,7 +1674,7 @@ extern void datAllClearCommMemory(void);
 
 void cmpApplyStockRemove(void)
 {
-    s8 index = cmpGetStockInfoIndex(campWork->stock, 0, 0);
+    s8 index = cmpGetStockInfoIndex(campWork->stockPanel.stock, 0, 0);
 
     if (index < 0) {
         return;
@@ -1686,7 +1688,7 @@ extern s32 func_0022E168(u16 devilId);
 
 void cmpRemoveStockDevilEntry(void)
 {
-    s8 index = cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    s8 index = cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
 
     if (index < 0) {
         return;
@@ -1756,9 +1758,9 @@ void cmpInitStockCursorPos(void)
 {
     s32 rows;
 
-    rows = campWork->stock[0].PartyCnt + (u8)campWork->stock[0].StockCnt;
-    cmpInitCursorRange(campWork->unk_6230, (u8)rows, (u8)rows, 0);
-    rows = campWork->stock[1].PartyCnt + (u8)campWork->stock[1].StockCnt;
+    rows = campWork->stockPanel.stock[0].PartyCnt + (u8)campWork->stockPanel.stock[0].StockCnt;
+    cmpInitCursorRange(campWork->stockPanel.list.bytes, (u8)rows, (u8)rows, 0);
+    rows = campWork->stockPanel.stock[1].PartyCnt + (u8)campWork->stockPanel.stock[1].StockCnt;
     cmpInitCursorRange((u8 *)campWork + 0x726C, (u8)rows, (u8)rows, 0);
 }
 
@@ -1772,22 +1774,22 @@ void cmpReCalcStockCursorPos(s8 index)
     if (index == 0 || index == 2) {
         s32 count;
         {
-            s32 partyCount = campWork->stock[0].PartyCnt;
-            FAKEMATCH_ASM_REG(s32, stockCount, "$4") = (u8)campWork->stock[0].StockCnt;
+            s32 partyCount = campWork->stockPanel.stock[0].PartyCnt;
+            FAKEMATCH_ASM_REG(s32, stockCount, "$4") = (u8)campWork->stockPanel.stock[0].StockCnt;
             stockCount = partyCount + stockCount;
             count = stockCount & 0xFF;
         }
-        cmpChangeCursorListNums(count, &campWork->unk_6230[0]);
+        cmpChangeCursorListNums(count, &campWork->stockPanel.list.bytes[0]);
     }
     if (index == 1 || index == 2) {
         s32 count;
         {
-            s32 partyCount = campWork->stock[1].PartyCnt;
-            FAKEMATCH_ASM_REG(s32, stockCount, "$4") = (u8)campWork->stock[1].StockCnt;
+            s32 partyCount = campWork->stockPanel.stock[1].PartyCnt;
+            FAKEMATCH_ASM_REG(s32, stockCount, "$4") = (u8)campWork->stockPanel.stock[1].StockCnt;
             stockCount = partyCount + stockCount;
             count = stockCount & 0xFF;
         }
-        cmpChangeCursorListNums(count, &campWork->unk_6230[0x103C]);
+        cmpChangeCursorListNums(count, &campWork->stockPanel.list.bytes[0x103C]);
     }
 }
 
@@ -1848,8 +1850,8 @@ void cmpCalcRoot(void)
 
 void cmpSetSkillTSL(u16 skill)
 {
-    campWork->stock[1].count = 0x8F;
-    cmpBuildStockNameList(&campWork->stock[1]);
+    campWork->stockPanel.stock[1].count = 0x8F;
+    cmpBuildStockNameList(&campWork->stockPanel.stock[1]);
     cmpReCalcStockCursorPos(1);
 }
 
@@ -1858,8 +1860,8 @@ void cmpSetItemTSL(u16 itemId)
     u16 skill = DAT_ITEM_SKILL(itemId);
 
     if (itemId == 0x3A) {
-        campWork->stock[1].count = 0x8B;
-        cmpBuildStockNameList(&campWork->stock[1]);
+        campWork->stockPanel.stock[1].count = 0x8B;
+        cmpBuildStockNameList(&campWork->stockPanel.stock[1]);
         cmpReCalcStockCursorPos(1);
         return;
     }
@@ -1876,7 +1878,7 @@ const char campDrawProcName[16] = "camp_draw";
 const char campUpdateProcName[16] = "camp_update";
 void cmpCalcSkill(void)
 {
-    u32 index = (u8)cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    u32 index = (u8)cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
     datUnitWork_t *unit;
     s32 cursor;
     s32 oldCount;
@@ -1952,19 +1954,19 @@ void cmpCalcSkill(void)
         return;
     }
     /* Preserve the current list selection across the rebuild. */
-    cursor = ((cmpStockWork_t *)&campWork->stock[0])->info[0].unk_0E;
-    oldCount = campWork->stock[0].PartyCnt + (s8)campWork->stock[0].StockCnt;
-    selected = campWork->stock[0].ListIdx[
-        cursor + ((cmpStockWork_t *)&campWork->stock[0])->info[0].unk_10];
-    campWork->stock[0].count = 0xF;
-    cmpBuildStockNameList(&campWork->stock[0]);
+    cursor = campWork->stockPanel.list.cursor[0].cursor.unk_22;
+    oldCount = campWork->stockPanel.stock[0].PartyCnt + (s8)campWork->stockPanel.stock[0].StockCnt;
+    selected = campWork->stockPanel.stock[0].ListIdx[
+        cursor + (u8)campWork->stockPanel.list.cursor[0].cursor.unk_24];
+    campWork->stockPanel.stock[0].count = 0xF;
+    cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
     cmpReCalcStockCursorPos(0);
-    newCount = campWork->stock[0].PartyCnt;
-    newCount += (s8)campWork->stock[0].StockCnt;
+    newCount = campWork->stockPanel.stock[0].PartyCnt;
+    newCount += (s8)campWork->stockPanel.stock[0].StockCnt;
     if (newCount != oldCount) {
         for (i = 0; i < newCount; i++) {
-            if (campWork->stock[0].ListIdx[i] == selected) {
-                ((cmpStockWork_t *)&campWork->stock[0])->info[0].unk_10 = i;
+            if (campWork->stockPanel.stock[0].ListIdx[i] == selected) {
+                campWork->stockPanel.list.cursor[0].cursor.unk_24 = (s8)i;
                 break;
             }
         }
@@ -2111,8 +2113,8 @@ s32 cmpCalcItem(void)
     if (campWork->unk_0001 == 9) {
         cmpSetItemTSL(cmpGetSelectItemID());
     } else {
-        campWork->stock[0].count = 0xF;
-        cmpBuildStockNameList(&campWork->stock[0]);
+        campWork->stockPanel.stock[0].count = 0xF;
+        cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
         cmpReCalcStockCursorPos(0);
     }
     return 0;
@@ -2126,24 +2128,24 @@ s32 cmpSetPartyDSL(void)
         if (cmpStartStockMsg(0) == 0) {
             return 0;
         }
-        campWork->stock[0].count = 0xA;
-        cmpBuildStockNameList(&campWork->stock[0]);
+        campWork->stockPanel.stock[0].count = 0xA;
+        cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
         cmpReCalcStockCursorPos(2);
         break;
     case 1:
         if (camp_H_cmpLocalStock_t__ctor() == 0) {
             return 0;
         }
-        campWork->stock[0].count = 0x19;
-        cmpBuildStockNameList(&campWork->stock[0]);
+        campWork->stockPanel.stock[0].count = 0x19;
+        cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
         cmpReCalcStockCursorPos(2);
         break;
     case 2:
         if (cmpStartStockMsg(1) == 0) {
             return 0;
         }
-        campWork->stock[0].count = 0x8B;
-        cmpBuildStockNameList(&campWork->stock[0]);
+        campWork->stockPanel.stock[0].count = 0x8B;
+        cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
         cmpReCalcStockCursorPos(2);
         break;
     }
@@ -2164,8 +2166,8 @@ s32 cmpCalcStockControl(void)
         {
             return 0;
         }
-        campWork->stock[0].count = 0xA;
-        cmpBuildStockNameList(&campWork->stock[0]);
+        campWork->stockPanel.stock[0].count = 0xA;
+        cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
         cmpReCalcStockCursorPos(2);
         cmpInitDrawList();
         break;
@@ -2179,7 +2181,7 @@ s32 cmpCalcStockControl(void)
     case 2:
         break;
     }
-    cmpMoveStockCursor(0, 0, (u8 *)&campWork->stock[0]);
+    cmpMoveStockCursor(0, 0, (u8 *)&campWork->stockPanel.stock[0]);
     return 1;
 }
 
@@ -2192,7 +2194,7 @@ extern void fclSetMessageInvalid(s8 mode);
 
 s32 cmpCalcParty(void)
 {
-    s32 selectedIndex = cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    s32 selectedIndex = cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
     s8 status;
     s8 phase;
 
@@ -2398,10 +2400,10 @@ s32 cmpCalcSequence(void)
         break;
     case 14:
         if (campWork->unk_0004 == 1 && (s8)campWork->stockMessagePhase == 1) {
-            s8 index = cmpGetStockInfoIndex(campWork->stock, 0, 0);
+            s8 index = cmpGetStockInfoIndex(campWork->stockPanel.stock, 0, 0);
             datUnitWork_t *unit = (datUnitWork_t *)((u8 *)DDS3_GBWK + 0xA54) + index;
 
-            cmpSetIniStockRecoverEff((u8 *)campWork->stock);
+            cmpSetIniStockRecoverEff((u8 *)&campWork->stockPanel);
             fclSetMessageVar_20743088(0, EE_ADDR_S(text2[unit->id]));
             fclSetMessageInvalid(1);
             if ((unit->badstatus & 0x800) != 0) {
@@ -2843,20 +2845,20 @@ void campSkillTargetIsSelf(u16 skillId, s8 value)
 {
     if (cmpGetSkillTargetArea(skillId) == 1)
     {
-        campWork->drawPhase = value;
+        campWork->stockPanel.drawPhase = value;
     }
     else
     {
-        campWork->drawPhase = 4;
+        campWork->stockPanel.drawPhase = 4;
     }
 }
 
 void campDrawStockRow(s8 mode)
 {
-    u8 stockIndex = (u8)cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    u8 stockIndex = (u8)cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
 
     if (mode == 0) {
-        campWork->drawPhase = 1;
+        campWork->stockPanel.drawPhase = 1;
         switch (campWork->previousPhase) {
         case 3:
             switch (campWork->page[1].cursor.unk_22 + (u8)campWork->page[1].cursor.unk_24) {
@@ -2888,7 +2890,7 @@ void campDrawStockRow(s8 mode)
             campDrawText(6, 0);
             break;
         case 3:
-            campWork->drawPhase = 3;
+            campWork->stockPanel.drawPhase = 3;
             break;
         }
     }
@@ -2897,7 +2899,7 @@ void campDrawStockRow(s8 mode)
 void campDrawSetPhase(void)
 {
     campDrawText(1, 0);
-    campWork->drawPhase = 2;
+    campWork->stockPanel.drawPhase = 2;
 }
 
 void campDrawStockCursor(void)
@@ -2916,7 +2918,7 @@ void campDrawStockCursor(void)
         campDrawText(9, 0);
         break;
     }
-    campWork->drawPhase = 0;
+    campWork->stockPanel.drawPhase = 0;
 }
 
 
@@ -3120,18 +3122,18 @@ void cmpUpdateRoot(void)
         campWork->unk_0004 = 1;
         switch (campWork->unk_0001) {
         case 5:
-            campWork->drawPhase = 1;
-            campWork->stock[0].count = 0xCF;
+            campWork->stockPanel.drawPhase = 1;
+            campWork->stockPanel.stock[0].count = 0xCF;
             break;
         case 4:
             cmpInitSelectCursor((s8)DDS3_GBWK->heartscnt);
             campWork->dhProcess = cmpStartProcessDH(NULL);
             /* fall through */
         default:
-            campWork->stock[0].count = 0xF;
+            campWork->stockPanel.stock[0].count = 0xF;
             break;
         }
-        cmpBuildStockNameList(&campWork->stock[0]);
+        cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
         cmpReCalcStockCursorPos(2);
         break;
     case 2:
@@ -3231,7 +3233,7 @@ void campUpdateStockSelect(s8 mode)
     }
     switch (button) {
     case 1: {
-        s8 index = cmpGetStockInfoIndex(campWork->stock, mode, 0);
+        s8 index = cmpGetStockInfoIndex(campWork->stockPanel.stock, mode, 0);
 
         if (campWork->previousPhase == 3) {
             s32 selection = campWork->page[1].cursor.unk_22 +
@@ -3258,7 +3260,7 @@ void campUpdateStockSelect(s8 mode)
         }
         if (campWork->previousPhase == 2) {
             datUnitWork_t *unit = &DDS3_GBWK->unitwork[
-                cmpGetStockInfoIndex(campWork->stock, 0, 0)];
+                cmpGetStockInfoIndex(campWork->stockPanel.stock, 0, 0)];
 
             if ((unit->badstatus & 0x20) != 0 || unit->skillcnt == 0) {
                 invalid = 1;
@@ -3279,19 +3281,19 @@ void campUpdateStockSelect(s8 mode)
     case 2:
         campWork->unk_0001 = campWork->previousPhase;
         campWork->unk_0004 = 2;
-        cmpResetCursorInfo((cmpCursorInfo_t *)&campWork->unk_6230[mode * 0x103C]);
+        cmpResetCursorInfo((cmpCursorInfo_t *)&campWork->stockPanel.list.bytes[mode * 0x103C]);
         cmpDisableInfoWindow();
         break;
     case 0x10:
-        cmpMoveStockCursor(mode, -1, (u8 *)campWork->stock);
+        cmpMoveStockCursor(mode, -1, (u8 *)campWork->stockPanel.stock);
         break;
     case 0x20:
-        cmpMoveStockCursor(mode, 1, (u8 *)campWork->stock);
+        cmpMoveStockCursor(mode, 1, (u8 *)campWork->stockPanel.stock);
         break;
     }
-    cursor = (cmpCursorInfo_t *)&campWork->unk_6230[mode * 0x103C];
+    cursor = (cmpCursorInfo_t *)&campWork->stockPanel.list.bytes[mode * 0x103C];
     cmpMoveCursor2(cursor, 0);
-    cursor = (cmpCursorInfo_t *)&campWork->unk_6230[mode * 0x103C];
+    cursor = (cmpCursorInfo_t *)&campWork->stockPanel.list.bytes[mode * 0x103C];
     cmpPlayCursorSE((u16)cmpDisablePadBitStop((cmpPadStopWork_t *)cursor, button, 0x30));
 }
 #else
@@ -3372,7 +3374,7 @@ extern s32 cmpChkDoNotUseSkillView(u16 skill) FAKEMATCH_ASM_NAME("cmpChkDoNotUse
 void cmpUpdateSkillSelect(void)
 {
     u16 button = cmpGetPressedButton(0x33);
-    u8 index = cmpGetStockInfoIndex(campWork->stock, 0, 0);
+    u8 index = cmpGetStockInfoIndex(campWork->stockPanel.stock, 0, 0);
     u16 skill = DDS3_GBWK->party[index].unit.skill[campWork->itemCursor + campWork->itemScroll];
 
     if (fclChkMessage() != 0) {
@@ -3416,7 +3418,7 @@ extern void cmpMoveStockCursor(s8 index, s8 direction, u8 *stock);
 void cmpUpdateProcessStatus(void)
 {
     u16 button = cmpGetPressedButton(0x33);
-    u8 index = cmpGetStockInfoIndex(&campWork->stock[0], 0, 0);
+    u8 index = cmpGetStockInfoIndex(&campWork->stockPanel.stock[0], 0, 0);
 
     if ((s8)campWork->statusPhase != 0 && (s8)campWork->statusPhase < 3) {
         campWork->statusPhase += SDF_FRAME_DUE();
@@ -3434,7 +3436,7 @@ void cmpUpdateProcessStatus(void)
     case 2:
         if ((s8)campWork->statusPhase == 3) {
             if (cmpLoadStatusModel() == 0) {
-                campWork->drawPhase = 1;
+                campWork->stockPanel.drawPhase = 1;
                 cmpSetStatusWindowHidden();
                 campWork->unk_0004 = button;
                 campWork->statusPhase = 0;
@@ -3450,24 +3452,24 @@ void cmpUpdateProcessStatus(void)
         break;
     case 0x10:
         if ((s8)campWork->statusPhase == 0) {
-            cmpMoveStockCursor(0, -1, (u8 *)&campWork->stock[0]);
+            cmpMoveStockCursor(0, -1, (u8 *)&campWork->stockPanel.stock[0]);
         }
         break;
     case 0x20:
         if ((s8)campWork->statusPhase == 0) {
-            cmpMoveStockCursor(0, 1, (u8 *)&campWork->stock[0]);
+            cmpMoveStockCursor(0, 1, (u8 *)&campWork->stockPanel.stock[0]);
         }
         break;
     }
-    cmpMoveCursor2((cmpCursorInfo_t *)campWork->unk_6230, 0);
-    cmpPlayCursorSE((u16)cmpDisablePadBitStop((cmpPadStopWork_t *)campWork->unk_6230, button, 0x30));
+    cmpMoveCursor2((cmpCursorInfo_t *)campWork->stockPanel.list.bytes, 0);
+    cmpPlayCursorSE((u16)cmpDisablePadBitStop((cmpPadStopWork_t *)campWork->stockPanel.list.bytes, button, 0x30));
 }
 
 void cmpRemoveStockDevil(void)
 {
     cmpRemoveStockDevilEntry();
-    campWork->stock[0].count = 0x8B;
-    cmpBuildStockNameList(&campWork->stock[0]);
+    campWork->stockPanel.stock[0].count = 0x8B;
+    cmpBuildStockNameList(&campWork->stockPanel.stock[0]);
     cmpInitDrawList();
     cmpReCalcStockCursorPos(2);
 }
@@ -3481,7 +3483,7 @@ void campWaitSelMessage(void)
 {
     if (campWork->stockMessagePhase > 0) {
         if (campWork->stockMessagePhase == 1 &&
-            cmpSetStockRemoveEff((u8 *)campWork->stock) == 0) {
+            cmpSetStockRemoveEff((u8 *)&campWork->stockPanel) == 0) {
             cmpRemoveStockDevil();
             campWork->stockMessagePhase = 3;
         }
@@ -3750,10 +3752,10 @@ typedef struct
     /* 0x14 */ void *allocation;
     /* 0x18 */ s8 unk_18;
     /* 0x19 */ u8 unk_19[3];
-    /* 0x1C */ cmpLocalStock_t *stock;
+    /* 0x1C */ cmpStockPanelWork_t *stock;
 } cmpStockSeqInfo_t;
 
-void *cmpAllocStockProcess(cmpLocalStock_t *pNameList, s32 pParent)
+void *cmpAllocStockProcess(cmpStockPanelWork_t *pNameList, s32 pParent)
 {
     void *chunk = sdfMemAllocDirect(0x20);
     cmpStockSeqInfo_t *info = sdfMemLock(chunk);
@@ -3762,8 +3764,8 @@ void *cmpAllocStockProcess(cmpLocalStock_t *pNameList, s32 pParent)
     cmpInitSeqInfo(info, pParent);
     info->unk_18 = 0;
     info->stock = pNameList;
-    pNameList->count = 0xF;
-    cmpBuildStockNameList(pNameList);
+    pNameList->stock[0].count = 0xF;
+    cmpBuildStockNameList(pNameList->stock);
     return info;
 }
 
@@ -3779,7 +3781,7 @@ extern s32 camp_calc_stock_Process(s32 id);
 extern s32 camp_draw_stock_Process(s32 id);
 extern s32 camp_update_stock_Process(dds3ProcessID_t *id);
 
-void *cmpStartProcessStock(cmpLocalStock_t *stock, s32 value)
+void *cmpStartProcessStock(cmpStockPanelWork_t *stock, s32 value)
 {
     void *proc;
 
@@ -3843,22 +3845,18 @@ s32 camp_calc_stock_Process(s32 id)
     return 0;
 }
 
-#ifdef NON_MATCHING
-extern void campDrawStockSlots(s8 *indices, s8 active, s8 *flags, cmpLocalStock_t *stock);
-#else
-extern void campDrawStockSlots(s8 *indices, s32 active, s8 *flags, cmpLocalStock_t *stock);
-#endif
+extern void campDrawStockSlots(s8 *indices, s32 active, s8 *flags, cmpStockPanelWork_t *stock);
 
-void campDrawStockPanel(cmpLocalStock_t *stock, s32 mode)
+void campDrawStockPanel(cmpStockPanelWork_t *stock, s32 mode)
 {
     s8 indices[3];
     s8 flags[3];
-    s8 state = *((s8 *)stock + 0x2124);
+    s8 state = stock->drawPhase;
 
     switch (state - 1) {
     case 0:
-        indices[0] = cmpGetStockInfoIndex(stock, 0, 1);
-        indices[1] = cmpGetStockInfoIndex(stock, 0, 1);
+        indices[0] = cmpGetStockInfoIndex(stock->stock, 0, 1);
+        indices[1] = cmpGetStockInfoIndex(stock->stock, 0, 1);
         indices[2] = -1;
         flags[0] = 0;
         flags[1] = 0;
@@ -3866,23 +3864,23 @@ void campDrawStockPanel(cmpLocalStock_t *stock, s32 mode)
         break;
     case 1:
         indices[0] = -1;
-        indices[1] = cmpGetStockInfoIndex(stock, 0, 1);
+        indices[1] = cmpGetStockInfoIndex(stock->stock, 0, 1);
         indices[2] = -1;
         flags[0] = 0;
         flags[1] = 0;
         flags[2] = 0;
         break;
     case 2:
-        indices[0] = cmpGetStockInfoIndex(stock, 1, 1);
-        indices[1] = cmpGetStockInfoIndex(stock, 1, 1);
-        indices[2] = cmpGetStockInfoIndex(stock, 0, 1);
+        indices[0] = cmpGetStockInfoIndex(stock->stock, 1, 1);
+        indices[1] = cmpGetStockInfoIndex(stock->stock, 1, 1);
+        indices[2] = cmpGetStockInfoIndex(stock->stock, 0, 1);
         flags[0] = 1;
         flags[1] = 1;
         flags[2] = 0;
         break;
     case 4:
-        indices[0] = cmpGetStockInfoIndex(stock, 1, 1);
-        indices[1] = cmpGetStockInfoIndex(stock, 1, 1);
+        indices[0] = cmpGetStockInfoIndex(stock->stock, 1, 1);
+        indices[1] = cmpGetStockInfoIndex(stock->stock, 1, 1);
         indices[2] = -1;
         flags[0] = 1;
         flags[1] = 1;
@@ -3913,7 +3911,7 @@ s32 camp_draw_stock_Process(s32 id)
         return -1;
     }
     if ((window->flags & 2) != 0) {
-        campDrawStockPanel(EE_ADDR_AS(cmpLocalStock_t *, window->unk_1C), 0);
+        campDrawStockPanel(EE_ADDR_AS(cmpStockPanelWork_t *, window->unk_1C), 0);
     }
     return 0;
 }
@@ -5759,7 +5757,7 @@ void campDrawSkillPanel(void)
     cmpSetSkillListRows(0x14);
     campDrawText(0, 0);
     cmpSetSkillListRows(-1);
-    campWork->drawPhase = 0;
+    campWork->stockPanel.drawPhase = 0;
 }
 
 void cmbSetBirthPanel(datUnitWork_t *panel)
@@ -7152,7 +7150,7 @@ INCLUDE_ASM(const s32, "code_0022C578", cmpCalcItemEntry);
 void campDrawInfoPanel(void)
 {
     campDrawText(4, 0);
-    campWork->drawPhase = 0;
+    campWork->stockPanel.drawPhase = 0;
 }
 
 /* This exact-type view withholds the new same-unit body from the dispatcher.
@@ -7175,10 +7173,10 @@ void campDrawSeq3(s8 phase)
         campDrawTextView(3, 0);
         /* fall through */
     case 3:
-        campWork->drawPhase = 0;
+        campWork->stockPanel.drawPhase = 0;
         break;
     case 2:
-        campWork->drawPhase = 2;
+        campWork->stockPanel.drawPhase = 2;
         break;
     }
 }
@@ -9224,13 +9222,14 @@ s32 campDrawStockLabel2(s32 incomingX, s32 y, s32 z, s8 slot, s8 localSlot,
 }
 
 
-s32 cmpStockHasRoom(cmpStockWork_t *work, s8 index)
+s32 cmpStockHasRoom(cmpStockPanelWork_t *work, s8 index)
 {
     s32 ofs = index * 0x103C + 0xC0;
-    cmpStockInfo_t *info = (cmpStockInfo_t *)((u8 *)work + ofs);
+    const u8 *cursorBias = (const u8 *)work + ofs;
     s32 limit = work->stock[index].PartyCnt;
-
-    return info->unk_0E + info->unk_10 < limit;
+    s16 cursor = *(const s16 *)(cursorBias + 0xE);
+    u8 scroll = cursorBias[0x10];
+    return cursor + scroll < limit;
 }
 
 s32 campDrawStockIcon(s8 a, s8 b, s8 *rows, s8 *cols, s8 force)
@@ -9250,7 +9249,7 @@ s32 campDrawStockIcon(s8 a, s8 b, s8 *rows, s8 *cols, s8 force)
 /* Draw the fixed background first. The cursor pass reads the current work
  * root at each callback boundary, not a snapshot from the background. */
 void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
-                       s8 force, cmpStockWork_t *stock, s32 unused_ot)
+                       s8 force, cmpStockPanelWork_t *stock, s32 unused_ot)
 {
     s32 colors[4];
     /* Keep the actual sprite order in its call-preserved slot for the
@@ -9263,7 +9262,7 @@ void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
     s32 color;
     /* Retail preserves the stock address biased to +0xAC between phases.
      * The first cursor slot is a further +0x3C into the complete object. */
-    u8 *stockBase = (u8 *)stock + 0xAC;
+    u8 *stockBase = (u8 *)&stock->list.cursor[0];
 
     for (row = 0; row < 4; row++) {
         s32 rowY = rowUnits << 6;
@@ -9336,12 +9335,12 @@ void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
 extern s32 campDrawStockLabel2(s32 x, s32 y, s32 z, s8 slot, s8 localSlot,
                                cmpCursorSlot_t *cursor, s32 mode, s32 alpha);
 
-void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, void *work)
+void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpStockPanelWork_t *work, s32 unused_ot)
 {
     s32 i = 0;
     s32 rowY;
     s32 visibleRow;
-    u8 *cursorBase = (u8 *)work + 0x10E8;
+    u8 *cursorBase = (u8 *)&work->list.cursor[1];
 
     if (DDS3_GBWK->maxstock > 0) {
         s32 drawOrder = 0x47;
@@ -9518,7 +9517,7 @@ s32 campCheckStockFree(s32 x, s32 y, s8 index, s8 room, s8 known, s32 f, s8 g)
 }
 
 
-s32 campCheckStockRoom(s8 index, s8 listIndex, s8 *pRoom, u8 *pFlag, cmpStockWork_t *work, s8 skip)
+s32 campCheckStockRoom(s8 index, s8 listIndex, s8 *pRoom, u8 *pFlag, cmpStockPanelWork_t *work, s8 skip)
 {
     s32 ofs = index * 0x103C + 0xD0;
     FAKEMATCH_ASM_REG(u8 *, phase, "$8") = (u8 *)work;
@@ -9534,10 +9533,10 @@ s32 campCheckStockRoom(s8 index, s8 listIndex, s8 *pRoom, u8 *pFlag, cmpStockWor
      * Both pointers are kept at the native +0x10 row position. */
     FAKEMATCH_ASM_LIVE_PAIR(phase, ofs);
     p = phase + ofs;
-    flag = ((cmpStockInfo_t *)(p - 0x10))->highlightFlag;
+    flag = ((cmpCursorFullWork_t *)(p - 0x24))->phase;
     q = p;
     FAKEMATCH_ASM_LIVE_PAIR(q, flag);
-    ret = ((cmpStockInfo_t *)(q - 0x10))->highlightValue;
+    ret = ((cmpCursorFullWork_t *)(q - 0x24))->cursor.unk_30;
     *pFlag = flag;
 
     if (skip == 0) {
@@ -9548,60 +9547,102 @@ s32 campCheckStockRoom(s8 index, s8 listIndex, s8 *pRoom, u8 *pFlag, cmpStockWor
     return ret;
 }
 
-/* NON_MATCHING. Behaviour checked against retail: 3 PCSX2 call vectors give the same return and memory,
- * menu main savestate, covering only the paths those calls took.
- * (sdfport bc29478, tools/funcvec, tests/funcvec.sh). */
-#ifdef NON_MATCHING
-void campDrawStockSlots(s8 *indices, s8 active, s8 *flags,
-                        cmpLocalStock_t *stock)
+/* Target-specific register homes retain real row and unit values.
+ * See docs/matching/camp/campDrawStockSlots.md for the paired checks. */
+void campDrawStockSlots(s8 *indices, s32 active, s8 *flags,
+                        cmpStockPanelWork_t *stock)
 {
-    s8 activeMode = active;
-    s8 rows[2];
+    /* The unitwork member starts at +0xA54 of the complete work object. */
+    enum { UNITWORK_OFFSET = 0xA54 };
+    s8 activeMode = (s8)active;
     s8 cols[2];
+    /* The two row outputs advance separately across the slot callbacks. */
+    FAKEMATCH_ASM_REG(s8 *, columnCursor, "$20");
+    s8 rows[2];
     s32 colors[4];
     s32 color;
+    s8 forceHighlight;
+    s8 room;
+    u8 flag;
     s8 i = 0;
+    s8 *selected = indices + 1;
+    s8 *flagCursor;
+
+    s8 emptySlot = -1;
+
+    FAKEMATCH_ASM_REG(s8 *, rowOut, "$19") = rows;
 
     color = cmpCursorBlinkColor(0x100);
     colors[0] = color;
     colors[1] = color;
     colors[2] = color;
+    /* Set up the actual output and flag cursors on either side of the
+     * fourth color store. The flag itself is read at the room call. */
+    columnCursor = cols;
     colors[3] = color;
+    flagCursor = flags + 1;
 
     do {
-        s8 index = indices[i + 1];
+        /* Signed selector consumed by the empty test and stock lookup. */
+        FAKEMATCH_ASM_REG(s32, index, "$3") = *selected;
 
-        if (index >= 0) {
-            s8 unitIndex = DDS3_GBWK->stock[index];
-            datUnitWork_t *unit = &DDS3_GBWK->unitwork[unitIndex];
+        if (index < 0) {
+            goto empty;
+        }
+        {
+            dds3GlobalWork_t *global = DDS3_GBWK;
+            /* Keep the signed index, the byte address in the complete
+             * work object and the final record in their EE homes until
+             * the two live eligibility loads. */
+            FAKEMATCH_ASM_REG(s32, resolved, "$7");
+            FAKEMATCH_ASM_REG(u8 *, unitBase, "$4");
+            FAKEMATCH_ASM_REG(datUnitWork_t *, unit, "$3");
+
+            resolved = global->stock[index];
+            unitBase = (u8 *)global + resolved * (s32)sizeof(*unit);
+            unit = (datUnitWork_t *)(unitBase + UNITWORK_OFFSET);
 
             if (unit->badstatus & 0x800) {
-                indices[i + 1] = -1;
+                *selected = emptySlot;
             }
             if ((unit->flag & 1) == 0) {
-                indices[i + 1] = -1;
+                *selected = emptySlot;
             }
         }
 
-        index = indices[i + 1];
-        if (index < 0) {
-            rows[i] = 0;
-            cols[i] = -1;
+        if (*selected < 0) {
+empty:
+            *rowOut = 0;
+            *columnCursor = emptySlot;
         } else if (activeMode == 1) {
-            s32 room = cmpStockHasRoom((cmpStockWork_t *)stock, flags[i + 1]);
+            s32 room = cmpStockHasRoom(stock, *flagCursor);
 
-            rows[i] = room;
-            cols[i] = cmpFindFreeStockSlot(indices[i + 1], (s8)room);
+            *rowOut = room;
+            *columnCursor = cmpFindFreeStockSlot(*selected, (s8)room);
         } else {
-            rows[i] = 0;
-            cols[i] = -1;
+            *rowOut = 0;
+            *columnCursor = emptySlot;
         }
-        i = (s8)(i + 1);
+        {
+            /* Use v1 for the actual next ordinal; the following byte
+             * conversion feeds the counted-loop test, after all calls. */
+            FAKEMATCH_ASM_REG(s32, nextRow, "$3") = i + 1;
+            i = (s8)nextRow;
+        }
+        ++columnCursor;
+        ++rowOut;
+        ++flagCursor;
+        ++selected;
     } while (i < 2);
 
+    if (activeMode != 4 && activeMode != 0) {
+        forceHighlight = 0;
+    } else {
+        forceHighlight = 1;
+    }
     campDrawStockRow1(0, 0, 0, rows, cols,
-                      (activeMode == 0 || activeMode == 4), (cmpStockWork_t *)stock, 0x47);
-    campDrawStockRow2(0, 0, 0, rows, cols, activeMode == 0, stock);
+                      forceHighlight, stock, 0x47);
+    campDrawStockRow2(0, 0, 0, rows, cols, activeMode == 0, stock, 0x47);
 
     fclDrawSpriteRes(0, 0, 0, colors, 0, 1,
                      D_00345D88, fclSpriteTable, 0x47);
@@ -9621,59 +9662,66 @@ void campDrawStockSlots(s8 *indices, s8 active, s8 *flags,
                      D_00345D88, fclSpriteTable, 0x47);
 
     if (activeMode == 1) {
-        s8 room;
-        u8 flag;
         s32 result = campCheckStockRoom(flags[0], indices[0], &room, &flag,
-                                         (cmpStockWork_t *)stock, 0);
+                                         stock, 0);
 
-        campCheckStockFree(0, 0, indices[0], room, 0, 0x100 - result, (s8)flag);
+        campCheckStockFree(0, 0, indices[0], room, 0, (s32)(0x100u - (u32)result), (s8)flag);
     } else {
         s8 slot = 0;
+        s8 *roomOut = &room;
+        u8 *flagOut = &flag;
+        FAKEMATCH_ASM_REG(s32, opacityFull, "$16") = 0x100; /* Maximum opacity reused across the four slot callbacks. */
 
         do {
-            s8 room;
-            u8 flag;
-            s32 result = campCheckStockRoom(flags[0], slot, &room, &flag,
-                                             (cmpStockWork_t *)stock, 1);
+            s32 result = campCheckStockRoom(flags[0], slot, roomOut, flagOut,
+                                             stock, 1);
 
-            campCheckStockFree(0, 0, slot, 1, 1, 0x100 - result, (s8)flag);
+            campCheckStockFree(0, 0, slot, 1, 1, (s32)((u32)opacityFull - (u32)result), (s8)flag);
             slot = (s8)(slot + 1);
         } while (slot < 4);
-    }
 
-    if (activeMode == 0) {
-        s8 partyCount = campWork->drawStock.PartyCnt;
-        s8 stockCount = campWork->drawStock.StockCnt;
-        s8 index = partyCount;
+        if (activeMode == 0) {
+            campWork_t *latestRoot = campWork;
+            /* Retain the latest root during each scan, including the
+             * callback-sensitive refresh before the next count reads. */
+            FAKEMATCH_ASM_REG(campWork_t *, drawRoot, "$5") = latestRoot;
+            s8 partyCount = drawRoot->drawStock.PartyCnt;
+            s8 stockCount = drawRoot->drawStock.StockCnt;
+            u32 opacity;
 
-        if ((s32)index < (s32)partyCount + stockCount) {
+            i = partyCount;
+
+            if ((s32)i >= (s32)partyCount + stockCount) {
+                return;
+            }
+            opacity = 0x100;
             do {
-                s8 currentPartyCount = (u8)campWork->drawStock.PartyCnt;
-                s8 stockIndex = campWork->drawStock.StockIdx[index];
+                u8 currentPartyCount = (u8)drawRoot->drawStock.PartyCnt;
+                /* Keep the signed stock index in a3 while forming the unit address. */
+                FAKEMATCH_ASM_REG(s32, stockIndex, "$7") = drawRoot->drawStock.StockIdx[i];
                 datUnitWork_t *unit = &DDS3_GBWK->unitwork[stockIndex];
-                s8 localIndex = (s8)(index - currentPartyCount);
+                s8 localIndex = (s8)(i - currentPartyCount);
                 u32 unitFlags = unit->flag;
 
-                if ((unitFlags & 0x10) == 0 && (unitFlags & 2) == 0) {
-                    s8 room;
-                    u8 flag;
-                    s32 result = campCheckStockRoom(flags[0], localIndex,
-                                                     &room, &flag,
-                                                     (cmpStockWork_t *)stock, 1);
+                if ((unitFlags & 0x10) == 0) {
+                    if ((unitFlags & 2) == 0) {
+                        s32 result = campCheckStockRoom(flags[0], localIndex,
+                                                         roomOut, flagOut,
+                                                         stock, 1);
 
-                    campCheckStockFree(0, 0, localIndex, 0, 1,
-                                       0x100 - result, (s8)flag);
+                        campCheckStockFree(0, 0, localIndex, 0, 1,
+                                           (s32)(opacity - (u32)result), (s8)flag);
+                        latestRoot = campWork;
+                    }
                 }
-                index = (s8)(index + 1);
-                partyCount = campWork->drawStock.PartyCnt;
-                stockCount = campWork->drawStock.StockCnt;
-            } while ((s32)index < (s32)partyCount + stockCount);
+                i = (s8)(i + 1);
+                drawRoot = latestRoot;
+                partyCount = drawRoot->drawStock.PartyCnt;
+                stockCount = drawRoot->drawStock.StockCnt;
+            } while ((s32)i < (s32)partyCount + stockCount);
         }
     }
 }
-#else
-INCLUDE_ASM(const s32, "code_0022C578", campDrawStockSlots);
-#endif
 
 typedef struct
 {

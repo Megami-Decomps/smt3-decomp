@@ -4,6 +4,7 @@ Unit, Matter, Effect, Event, Light, Path and Model callback tables	basic	168 byt
 Type registry and camera callbacks	basic	96 bytes		docs/matching/basic/dds3BasicTables.md	38
 Mover callbacks and names				docs/matching/basic/dds3MoverBasic.md	3
 worldBasicTable data	basic/dds3WorldBasic	24 bytes		docs/matching/basic/dds3WorldBasic.md	3
+campDrawStockSlots	code_0022C578	1268 bytes	317 of 317 words match	docs/matching/camp/campDrawStockSlots.md	3
 Double-buffered view and light storage				docs/matching/camp/cmpViewPackets.md	3
 fldRunTamaFree	field/fldTest	188 bytes	47 of 47 words match	docs/matching/code_00116AD0.md	3
 fldRunEffTask	code_00116AD0	0x220	115 of 136 words differ	docs/matching/code_00116AD0.md	153

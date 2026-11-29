@@ -183,5 +183,6 @@ both native and emitted sizes when they differ.
 | 1 | effect/billManager | [effect/billManager.md](effect/billManager.md) |
 | 1 | code_001C55F8 | [code_001C55F8.md](code_001C55F8.md) |
 | 1 |  | [camp/cmpViewPackets.md](camp/cmpViewPackets.md) |
+| 1 | code_0022C578 | [camp/campDrawStockSlots.md](camp/campDrawStockSlots.md) |
 | 1 | basic/dds3WorldBasic | [basic/dds3WorldBasic.md](basic/dds3WorldBasic.md) |
 | 1 |  | [basic/dds3MoverBasic.md](basic/dds3MoverBasic.md) |
