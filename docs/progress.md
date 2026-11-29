@@ -28,6 +28,26 @@ Unfinished functions stay in the denominator. Function counts and code bytes
 are reported separately: a short and a large function each count once in the
 first, and by size in the second.
 
+## Matched under the rules
+
+The figures above are **bytes matched**. The headline figure is **matched
+under the rules**: those functions whose source also passes the [match] code
+rules (R1, R2, R4, R17, R18; see [AGENTS.md](../AGENTS.md#code-rules)). A
+byte-matched function that fails one is `MATCH-PENDING`: it stays in the build
+and is listed as open work.
+
+```sh
+tools/rules.sh                                # both numbers, per-rule counts
+tools/rules.sh --findings                     # one line per finding
+tools/rules.sh --pending build/pending.tsv    # the MATCH-PENDING list
+```
+
+The checker reads source only. Its "C functions compiled" line counts the
+definitions the matching build compiles, game units only, and is an upper
+bound on byte credit; the reconciled report below is what proves it per
+function. A gate compares one `--pending` list against main's to see which
+functions a change moved in or out.
+
 ## Scope
 
 The reconstruction target is Atlus game and engine EE code. These are tracked
