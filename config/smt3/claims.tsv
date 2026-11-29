@@ -1460,3 +1460,4 @@ src/smt3/field/fldWap.c	PiM-field-door-data-20261120	done	2026-11-20	0 fn / 2576
 src/smt3/field/fldBgmTop.c	PiM-field-bgm-top-data-20261120	done	2026-11-20	0 fn / 1200 data B	Typed writable bank table (60 rows); three native non-owning interior aliases, existing consumer and Door data bytes preserved.
 src/smt3/effect/effPCPBoss.c	KiB-blur-quad-20261122	done	2026-11-22	1 fn / 640 B	dds3EffectBlurDrawQuad exact 160/160. DDS1/DDS2 pixel-mode paired member assignments restore native packet/center scheduling without an empty asm. Whole owner 166/0.
 src/smt3/code_0022C578.c	redthing1	done	2026-11-29	1 fn / 1268 B	campDrawStockSlots exact at 0x0023E4C8; complete panel ABI recovered, paired cursor setup and signed ordinal match
+src/smt3/effect/effPCPBoss.c	KiB-bunsin-drawpoly-20261129	done	2026-11-29	1 fn / 772 B	effPCPBossBUNSINDrawPoly exact 193/193; native batch geometry, stack frame, descriptor publication and callbacks preserved.

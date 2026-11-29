@@ -603,3 +603,22 @@ paired-dimension ablation also shortens the routine by 12 bytes. The six
 remaining raw words in the qualified object resolve to the native
 GP-relative operands at link time. Using the saved pointer for the
 initial C store leaves one difference in the linked function.
+
+## effPCPBossBUNSINDrawPoly (effect/effPCPBoss, 772 bytes)
+
+193 of 193 words match at 0x00199120. The routine builds 100 four-vertex
+sections. It publishes each complete 32-vertex batch and emits the final
+16-vertex remainder with the corresponding primitive count. The native VU
+scratch, binary32 recurrence, and per-batch cursor resets are preserved.
+
+The 1,040-byte retail frame puts the positions at SP+0 and the UV pairs at
+SP+512, with a 128-byte reserved area before the saved state. The saved
+register reused as the vertex cursor first holds the work pointer until the
+radian update. The local constraints apply to real values that the packet
+builder and loop consume.
+
+The ordinary UV pointer store and the volatile color store reproduce the
+retail descriptor publication. Qualifying the UV store instead displaced
+three instructions, and a forced descriptor reread is not native behavior.
+The production form adds no descriptor reads and preserves the original
+store widths and order.

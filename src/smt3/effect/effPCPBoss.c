@@ -28,6 +28,7 @@ typedef union effPCPBossVector_t
 {
     u128 q;
     f32 f[4];
+    struct { f32 x, y; u32 z, w; } zero_zw;
 } effPCPBossVector_t;
 
 /* The placement block every effEveBEDCutCreate call in this unit fills on the
@@ -1310,92 +1311,125 @@ void effPCPBossBUNSINDelete(effPCPBossBUNSIN_t *pPCPBossBUNSIN)
     sdfChipFreeDirect(pPCPBossBUNSIN);
 }
 
-#ifdef NON_MATCHING
 void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work,
                               const u128 *center, u32 color, f32 sway, f32 angleRange,
                               f32 width, f32 height)
 {
     effPCPBossVector_t points[32];
-    f32 uv[64];
-    effPCPBossVector_t *point;
-    f32 *st;
-    f32 angle, angleStep, y, yStep, v, nextV, x, halfWidth;
-    u32 i;
-    u16 count;
+    union texCoord { f32 f; u32 bits; };
+    union { f32 uv[64]; union texCoord coord[64]; } tex;
+    /* The retail frame reserves this unused area after the UV pairs. */
+    u32 unusedColors[32];
+    FAKEMATCH_ASM_REG(effPCPBossVector_t *, point, "$16");
+    union texCoord *st;
+    f32 angle, angleStep, y, yStep, nextV, x, halfWidth;
+    f32 v;
+    f32 nextY;
+    f32 divisor;
+    f32 half;
+    f32 angleScale;
+    f32 angleIncrement;
+    f32 uvStep;
+    FAKEMATCH_ASM_REG(u32, i, "$19");
+    u32 count;
 
+    /* The model/vertex and packed color/UV cursor have disjoint phases. */
+    FAKEMATCH_ASM_REG(effPCPBossBUNSIN_t *, liveWork, "$16");
+    u32 liveColor;
+
+    FAKEMATCH_ASM_REG(effPCPBossWork_t *, descriptor, "$3");
+    u16 initialVertices;
+    u16 initialPolys;
+
+    liveWork = work;
+    liveColor = color;
     SDF_VU0_LOADIDENTITY();
     SDF_VU0_LOADVECTOR(center);
     VU0_ADD_VF31_VF10_XYZ();
     sdf3DPrimLinkTm(tag, 0);
     LookAtMatrix(dds3RenderTargetVector, dds3RenderEyeVector, effPCPBossTexRect);
     ReverseMatrix();
-    yStep = height / 100.0f;
-    angle = work->radian;
-    halfWidth = width * 0.5f;
-    effPCPBossWork.vertexCount = 32;
-    effPCPBossWork.primCount = 16;
-    effPCPBossWork.positions = points;
-    angleStep = (angleRange * 3.141592502593994140625f) / 100.0f;
-    effPCPBossWork.colors = NULL;
-    y = -(height * 0.5f);
-    work->radian = angle + SDF_FRAME_STEP(0.052359871566295624f);
-    effPCPBossWork.uvs = uv;
-    effPCPBossWork.color = color;
+    divisor = 100.0f;
+    angleScale = 3.141592502593994140625f;
+    angleRange *= angleScale;
+    angleIncrement = SDF_FRAME_STEP(0.052359871566295624f);
+    half = 0.5f;
+    descriptor = &effPCPBossWork;
+    yStep = height / divisor;
+    angle = liveWork->radian;
+    initialPolys = 16;
+    height *= half;
+    initialVertices = 32;
+    descriptor->vertexCount = initialVertices;
+    halfWidth = width * half;
+    descriptor->primCount = initialPolys;
+    descriptor->positions = points;
+    angleStep = angleRange / divisor;
+    descriptor->colors = NULL;
+    y = -height;
+    *(volatile f32 *)&liveWork->radian = angle + angleIncrement;
+    descriptor->uvs = tex.uv;
+    /* The color publication, not the UV pointer, carries the compiler ordering constraint. */
+    *(volatile u32 *)&descriptor->color = liveColor;
     point = points;
-    st = uv;
+    st = tex.coord;
     v = 0.0f;
+    uvStep = 0.01f;
     count = 0;
-    for (i = 0; i < 100; i++) {
-        nextV = v + 0.01f;
-        st[0] = 0.0f;
-        st[1] = v;
-        st[2] = 1.0f;
-        st[3] = v;
-        st[4] = 0.0f;
-        st[5] = nextV;
-        st[6] = 1.0f;
-        st[7] = nextV;
+    for (i = 0; ; ) {
+        nextV = v + uvStep;
+        st[6].f = st[2].f = 1.0f;
+        st[1].f = st[3].f = v;
+        st[7].f = st[5].f = nextV;
+        st[4].bits = st[0].bits = 0;
         st += 8;
         x = sdfSin(angle) * sway;
-        point[0].f[0] = x - halfWidth;
-        point[0].f[1] = y;
-        point[0].f[2] = 0.0f;
-        point[0].f[3] = 0.0f;
+        point->zero_zw.x = x - halfWidth;
+        point->zero_zw.y = y;
+        point->zero_zw.z = 0;
+        point->zero_zw.w = 0;
         SDF_VU0_LOADVECTOR(&point[0]);
         SDF_VU0_APPLYMATRIX();
-        SDF_VU0_STOREVECTOR(&point[0]);
-        point[1].f[0] = halfWidth + x;
-        point[1].f[1] = y;
-        point[1].f[2] = 0.0f;
-        point[1].f[3] = 0.0f;
-        SDF_VU0_LOADVECTOR(&point[1]);
+        SDF_VU0_STOREVECTOR(point);
+        point++;
+        point->zero_zw.x = halfWidth + x;
+        point->zero_zw.y = y;
+        point->zero_zw.z = 0;
+        point->zero_zw.w = 0;
+        SDF_VU0_LOADVECTOR(&point[0]);
         SDF_VU0_APPLYMATRIX();
-        SDF_VU0_STOREVECTOR(&point[1]);
-        point[2].f[0] = x - halfWidth;
-        point[2].f[1] = y + yStep;
-        point[2].f[2] = 0.0f;
-        point[2].f[3] = 0.0f;
-        SDF_VU0_LOADVECTOR(&point[2]);
+        SDF_VU0_STOREVECTOR(point);
+        point++;
+        point->zero_zw.x = x - halfWidth;
+        point->zero_zw.y = y + yStep;
+        point->zero_zw.z = 0;
+        point->zero_zw.w = 0;
+        SDF_VU0_LOADVECTOR(&point[0]);
         SDF_VU0_APPLYMATRIX();
-        SDF_VU0_STOREVECTOR(&point[2]);
-        point[3].f[0] = halfWidth + x;
-        point[3].f[1] = y + yStep;
-        point[3].f[2] = 0.0f;
-        point[3].f[3] = 0.0f;
-        SDF_VU0_LOADVECTOR(&point[3]);
+        SDF_VU0_STOREVECTOR(point);
+        point++;
+        ((volatile effPCPBossVector_t *)point)->zero_zw.x = halfWidth + x;
+        nextY = y + yStep;
+        ((volatile effPCPBossVector_t *)point)->zero_zw.y = nextY;
+        point->zero_zw.z = 0;
+        point->zero_zw.w = 0;
+        SDF_VU0_LOADVECTOR(&point[0]);
         SDF_VU0_APPLYMATRIX();
-        SDF_VU0_STOREVECTOR(&point[3]);
-        point += 4;
+        SDF_VU0_STOREVECTOR(point);
         count += 4;
-        y += yStep;
-        angle += angleStep;
+        i++;
+        FAKEMATCH_ASM_LIVE(i);
+        y = nextY;
+        point++;
         if (count >= 32) {
-            st = uv;
+            st = tex.coord;
             sdfDrawTagLink(tag, EE_ADDR(effPkt3DPrimMakePoly(&effPCPBossWork)));
             count = 0;
             point = points;
         }
         v = nextV;
+        angle += angleStep;
+        if (i >= 100) break;
     }
     if (count >= 4) {
         effPCPBossWork.primCount = count >> 1;
@@ -1403,9 +1437,6 @@ void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work,
         sdfDrawTagLink(tag, EE_ADDR(effPkt3DPrimMakePoly(&effPCPBossWork)));
     }
 }
-#else
-INCLUDE_ASM(const s32, "effect/effPCPBoss", effPCPBossBUNSINDrawPoly);
-#endif
 
 /* vu0 routine: the BUNSIN billboard quad. */
 void effPCPBossBUNSINDrawPoly2(void *tag, void *asset, const u128 *center, u32 color, f32 width,
