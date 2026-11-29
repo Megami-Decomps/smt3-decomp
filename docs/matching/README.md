@@ -130,6 +130,7 @@ both native and emitted sizes when they differ.
 | 1 | sdf/sdfSound | [sdf/sdfSound-declarations.md](sdf/sdfSound-declarations.md) |
 | 1 | sdf/sdfMovie | [sdf/sdfMovie.md](sdf/sdfMovie.md) |
 | 1 | sdf/sdfGraph | [sdf/sdfGraph.md](sdf/sdfGraph.md) |
+| 1 | sdf/sdfDraw | [sdf/sdfDraw.md](sdf/sdfDraw.md) |
 | 1 | sdf/sdfCoreDraw | [sdf/sdfCoreDraw.md](sdf/sdfCoreDraw.md) |
 | 1 |  | [sdf/sdfChipAndFileRpcStorage.md](sdf/sdfChipAndFileRpcStorage.md) |
 | 1 |  | [sdf/sdfCd.md](sdf/sdfCd.md) |

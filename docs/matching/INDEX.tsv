@@ -618,6 +618,7 @@ Default triangle indices				docs/matching/sdf/sdf3DPrim.md	3
 CD streaming sector buffer				docs/matching/sdf/sdfCd.md	3
 File RPC read staging buffer				docs/matching/sdf/sdfChipAndFileRpcStorage.md	15
 sdfCorePacketGen	sdf/sdfCoreDraw	0x944	70 of 583 words match	docs/matching/sdf/sdfCoreDraw.md	3
+sdfGrStdDrawEnvPredraw	sdf/sdfDraw	0x1B8	110 of 110 words match	docs/matching/sdf/sdfDraw.md	3
 sdfGrSetFrameSetMode	sdf/sdfGraph	0x58	22 of 22 words match	docs/matching/sdf/sdfGraph.md	3
 sdfIpuDecode	sdf/sdfIpu	0x1D0	18 of 114 words match	docs/matching/sdf/sdfIpu.md	3
 IPU output-mode data				docs/matching/sdf/sdfIpu.md	67

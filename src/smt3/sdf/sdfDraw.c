@@ -799,27 +799,30 @@ extern void sdfTexSetPacket(sdfTexPacket_t *packet, s32 width, s32 height, s32 g
                             s32 pixelFormat, s32 clutAddr, s32 clutFormat, s32 colorComp,
                             s32 mipmapCount, s32 mipmapParm, s32 wrapMode, s32 context);
 
-#ifdef NON_MATCHING
-/* 86 of 110 words; first differs at +0x88, where the scheduler issues the
- * height argument copy before the pixel-format one. The whole body is one
- * basic block, so the remaining 24 words are that one tie cascading. */
 void sdfGrStdDrawEnvPredraw(sdfGrStdDrawEnv_t *env, s32 evenOdd)
 {
     sdfGrFrameSet_t *view = env->view;
     s32 width = view->width;
-    s32 height = view->height;
+    s32 height;
     s32 frameAddress = view->buffers[evenOdd]->addr;
     s32 depthAddress = view->buffers[2]->addr;
     s32 frameFormat = view->bufferFormat;
-    s32 depthFormat = view->auxiliaryFormat;
+    s32 depthFormat;
     s64 frame;
 
-    sdfGrSetDrawFramePacket(&env->frame1, frameAddress, width, height, frameFormat,
-                            depthAddress, depthFormat, sdfGrBufferSlot, 0);
+    /* Capture these two fields at first use and keep them for context two. */
+    sdfGrSetDrawFramePacket(&env->frame1, frameAddress, width, (height = view->height),
+                            frameFormat, depthAddress, (depthFormat = view->auxiliaryFormat),
+                            sdfGrBufferSlot, 0);
     sdfGrSetDrawFramePacket(&env->frame2, frameAddress, width, height, frameFormat,
                             depthAddress, depthFormat, sdfGrBufferSlot, 1);
-    frame = (s64)(s32)((u32)(frameAddress >> 11) | ((u32)frameFormat << 24) |
-                       ((u32)(width >> 6) << 16)) | 0x00FFFFFF00000000ULL;
+    {
+        s64 formatBits = (s32)((u32)frameFormat << 24);
+        s64 addressBits = frameAddress >> 11;
+        s64 widthBits = (s32)((u32)(width >> 6) << 16);
+        s64 lower = formatBits | addressBits;
+        frame = widthBits | lower | 0x00FFFFFF00000000ULL;
+    }
     env->frameContextOne.data = frame;
     env->frameContextOne.reg = SDF_GS_FRAME_1;
     env->frameContextTwo.data = frame;
@@ -830,9 +833,6 @@ void sdfGrStdDrawEnvPredraw(sdfGrStdDrawEnv_t *env, s32 evenOdd)
     sdfTexSetPacket(&env->texturePackets[0], width, height, view->buffers[evenOdd ^ 1]->addr,
                     frameFormat, 0, 0, 1, 0, 0, 5, 0);
 }
-#else
-INCLUDE_ASM(const s32, "sdf/sdfDraw", sdfGrStdDrawEnvPredraw);
-#endif
 
 void sdfGrSetStdDrawEnv(sdfGrStdDrawEnv_t *aEnv, sdfGrFrameSet_t *aFrameSet) {
     sdfGrSetRegsPacketHeader(&aEnv->header, SDF_TEXTURE_SCENE_PAYLOAD_QWORDS);
