@@ -1383,14 +1383,15 @@ void fldRunEffSet(s32 id, f32 x, f32 y, f32 z, f32 r)
     }
 }
 
+#ifdef NON_MATCHING
 void fldRunEffTask(void)
 {
     sdfVector4_t pos;
     fldTest_FLDRUN_EFFTBL_t *entry;
     fldTest_FLDRUN_EFF_t *res;
-    FAKEMATCH_ASM_REG(s32, i, "$19") = 1;
+    s32 i = 1;
     fldTest_FLDRUN_EFFTBL_t **table;
-    FAKEMATCH_ASM_REG(s32, rotateMode, "$20") = 1;
+    s32 rotateMode = 1;
 
     f32 right;
     f32 pi;
@@ -1402,7 +1403,6 @@ void fldRunEffTask(void)
     pi = 3.14f;
     whole = 180.0f;
     /* Keep the real degree divisor in its native FPR allocation. */
-    FAKEMATCH_ASM_LIVE_F32(whole);
     table = fldRunEffTables;
     do {
         entry = *table;
@@ -1423,7 +1423,6 @@ void fldRunEffTask(void)
                             sdfMatrix4_t *matrixPtr = &matrix;
                             SetRotateMatrixY((right - res->r) * pi / whole);
                             /* Keep the VU store address distinct from the setter argument. */
-                            FAKEMATCH_ASM_READ(matrixPtr);
                             SDF_VU0_STOREMATRIX(matrixPtr);
                             dds3EffectSetRotateMatrix(res->d3p, &matrix);
                         }
@@ -1452,7 +1451,6 @@ void fldRunEffTask(void)
                         sdfMatrix4_t *matrixPtr = &matrix;
                         SetRotateMatrixY((right - res->r) * pi / whole);
                         /* Same store-address constraint as the node branch. */
-                        FAKEMATCH_ASM_READ(matrixPtr);
                         SDF_VU0_STOREMATRIX(matrixPtr);
                         dds3EffectPartSetRotateMatrix(res->pcf, &matrix);
                     }
@@ -1472,6 +1470,9 @@ advance:
         ++table;
     } while (i >= 0);
 }
+#else
+INCLUDE_ASM(const s32, "field/fldTest", fldRunEffTask);
+#endif
 
 void fldRunTamaSet(f32 x, f32 y, f32 z, f32 r)
 {
@@ -1515,6 +1516,7 @@ void fldRunTamaSet(f32 x, f32 y, f32 z, f32 r)
     fldRunTamaNext = fldRunTamaNext % 3;
 }
 
+#ifdef NON_MATCHING
 void fldRunTamaSe(void)
 {
     sdfVector4_t pos;
@@ -1541,8 +1543,8 @@ void fldRunTamaSe(void)
             SDF_VU0_STOREVECTOR_MEMOPS(pos);
             {
                 s32 mixed = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i];
-                FAKEMATCH_ASM_REG(s32, rounded, "$3");
-                FAKEMATCH_ASM_REG(s32, correction, "$5");
+                s32 rounded;
+                s32 correction;
                 s32 volume;
                 rounded = mixed;
                 if (mixed < 0) {
@@ -1567,8 +1569,8 @@ void fldRunTamaSe(void)
             SDF_VU0_STOREVECTOR_MEMOPS(pos);
             {
                 s32 mixed = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i];
-                FAKEMATCH_ASM_REG(s32, rounded, "$3");
-                FAKEMATCH_ASM_REG(s32, correction, "$5");
+                s32 rounded;
+                s32 correction;
                 s32 volume;
                 rounded = mixed;
                 if (mixed < 0) {
@@ -1590,8 +1592,8 @@ void fldRunTamaSe(void)
             SDF_VU0_STOREVECTOR_MEMOPS(pos);
             {
                 s32 mixed = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i];
-                FAKEMATCH_ASM_REG(s32, rounded, "$3");
-                FAKEMATCH_ASM_REG(s32, correction, "$5");
+                s32 rounded;
+                s32 correction;
                 s32 volume;
                 rounded = mixed;
                 if (mixed < 0) {
@@ -1606,6 +1608,9 @@ void fldRunTamaSe(void)
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldTest", fldRunTamaSe);
+#endif
 
 const sdfVector4_t fldRunTamaAxis = {0.0f, 1.0f, 0.0f, 1.0f};
 
@@ -2486,6 +2491,7 @@ typedef struct {
 extern const DanteGun1Frames_t fldRunDanteGun1Frames;
 extern const DanteGun1Marks_t fldRunDanteGun1Marks;
 
+#ifdef NON_MATCHING
 void fldRunDanteGun1(void)
 {
     sdfVector4_t pos __attribute__((aligned(16)));
@@ -2495,8 +2501,8 @@ void fldRunDanteGun1(void)
     f32 oldframe;
     f32 nowframe;
     s32 i;
-    FAKEMATCH_ASM_REG(s32, brightness, "$23");
-    FAKEMATCH_ASM_REG(s32, active, "$22");
+    s32 brightness;
+    s32 active;
 
     frames = fldRunDanteGun1Frames;
     marks = fldRunDanteGun1Marks;
@@ -2512,13 +2518,12 @@ void fldRunDanteGun1(void)
     fldRun_Dante.turn = fldTurnToward(fldRun_Dante.turn, 180.0f - fldRun_Dante.d_p_dir, 10.0f, 1.0f);
     if (distance > 100.0f) {
         f32 pi = 3.1399999f;
-        FAKEMATCH_ASM_REG(f32, degrees, "$f22") = 180.0f;
+        f32 degrees = 180.0f;
         f32 dx;
         f32 dz;
-        FAKEMATCH_ASM_LIVE_F32(degrees);
         {
             /* Keep the first sine argument in the native outgoing FPU register. */
-            FAKEMATCH_ASM_REG(f32, angle, "$f12") = fldRun_Dante.angleToPlayer;
+            f32 angle = fldRun_Dante.angleToPlayer;
             dx = sdfSin(angle * pi / degrees);
         }
         fldRun_Dante.x += dx * SDF_FRAME_STEP(fldRun_Dante.speed);
@@ -2534,11 +2539,11 @@ void fldRunDanteGun1(void)
     }
     for (i = 0, brightness = 8, active = 1; i < 4; i++) {
         if (oldframe < frames.values[i] && frames.values[i] <= nowframe) {
-            FAKEMATCH_ASM_REG(s32, hit, "$4");
-            FAKEMATCH_ASM_REG(s32, roll, "$5");
+            s32 hit;
+            s32 roll;
             s32 mark;
-            FAKEMATCH_ASM_REG(s32, farRoll, "$3");
-            FAKEMATCH_ASM_REG(s32, acceptFar, "$2");
+            s32 farRoll;
+            s32 acceptFar;
 
             fldRun_Dante.gunlight_anime = brightness;
             fldRun_Dante.flag |= 8;
@@ -2547,10 +2552,8 @@ void fldRunDanteGun1(void)
             }
             roll = (dds3GetRandA(NULL) >> 3) % 100;
             hit = 0;
-            FAKEMATCH_ASM_LIVE(roll);
             farRoll = roll;
             if (!(fldRun_Dante.flag & 1)) {
-                FAKEMATCH_ASM_LIVE(farRoll);
                 acceptFar = farRoll < 2;
                 if (distance > 2400.0f && acceptFar) {
                     hit = 1;
@@ -2561,17 +2564,14 @@ void fldRunDanteGun1(void)
                 } else if (distance > 600.0f && roll < 30) {
                     hit = 1;
                 } else {
-                    FAKEMATCH_ASM_REG(s32, accept, "$2");
+                    s32 accept;
                     accept = roll < 50;
-                    FAKEMATCH_ASM_LIVE(accept);
                     hit = active;
-                    FAKEMATCH_ASM_LIVE(hit);
                     if (!accept) {
                         hit = 0;
                     }
                 }
             }
-            FAKEMATCH_ASM_LIVE(hit);
             if (hit) {
                 s32 offset;
 
@@ -2602,6 +2602,9 @@ void fldRunDanteGun1(void)
         fldRun_Dante.flag |= 4;
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldTest", fldRunDanteGun1);
+#endif
 
 typedef struct {
     f32 values[6];
@@ -2619,6 +2622,7 @@ typedef struct {
 extern const DanteGun2Frames_t fldRunDanteGun2Frames;
 extern const DanteGun2MarkTable_t fldRunDanteGun2Marks;
 
+#ifdef NON_MATCHING
 void fldRunDanteGun2(void)
 {
     sdfVector4_t pos __attribute__((aligned(16)));
@@ -2628,8 +2632,8 @@ void fldRunDanteGun2(void)
     f32 oldframe;
     f32 nowframe;
     s32 i;
-    FAKEMATCH_ASM_REG(s32, brightness, "$23");
-    FAKEMATCH_ASM_REG(s32, active, "$22");
+    s32 brightness;
+    s32 active;
 
     /* Only the first six marks are copied from the eight-word ROM table. */
     frames = fldRunDanteGun2Frames;
@@ -2654,11 +2658,11 @@ void fldRunDanteGun2(void)
     /* Retain the two loop constants in their separate native saved registers. */
     for (i = 0, brightness = 8, active = 1; i < 6; i++) {
         if (oldframe < frames.values[i] && frames.values[i] <= nowframe) {
-            FAKEMATCH_ASM_REG(s32, hit, "$4");
-            FAKEMATCH_ASM_REG(s32, roll, "$5");
+            s32 hit;
+            s32 roll;
             s32 mark;
-            FAKEMATCH_ASM_REG(s32, farRoll, "$3");
-            FAKEMATCH_ASM_REG(s32, acceptFar, "$2");
+            s32 farRoll;
+            s32 acceptFar;
 
             fldRun_Dante.gunlight_anime = brightness;
             fldRun_Dante.flag |= 8;
@@ -2667,11 +2671,9 @@ void fldRunDanteGun2(void)
             }
             roll = (dds3GetRandA(NULL) >> 3) % 100;
             hit = 0;
-            FAKEMATCH_ASM_LIVE(roll);
             farRoll = roll;
             if (!(fldRun_Dante.flag & 1)) {
                 /* Keep the first comparison separate from the remaining roll tests. */
-                FAKEMATCH_ASM_LIVE(farRoll);
                 acceptFar = farRoll < 2;
 
                 if (distance > 2400.0f && acceptFar) {
@@ -2683,18 +2685,15 @@ void fldRunDanteGun2(void)
                 } else if (distance > 600.0f && roll < 30) {
                     hit = 1;
                 } else {
-                    FAKEMATCH_ASM_REG(s32, accept, "$2");
+                    s32 accept;
                     /* Keep both inputs live for the native conditional move. */
                     accept = roll < 50;
-                    FAKEMATCH_ASM_LIVE(accept);
                     hit = active;
-                    FAKEMATCH_ASM_LIVE(hit);
                     if (!accept) {
                         hit = 0;
                     }
                 }
             }
-            FAKEMATCH_ASM_LIVE(hit);
             if (hit) {
                 s32 offset;
 
@@ -2725,6 +2724,9 @@ void fldRunDanteGun2(void)
         fldRun_Dante.flag |= 4;
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldTest", fldRunDanteGun2);
+#endif
 
 #ifdef NON_MATCHING
 extern sdfVector4_t aViewEye;
@@ -3153,6 +3155,7 @@ extern void aDrawBoxF(s32 x, s32 y, s32 w, s32 h, u32 r, u32 g, u32 b, u32 a);
 
 extern const sdfVector4_t fldRunDanteAxis;
 
+#ifdef NON_MATCHING
 void fldRunDanteSetModel(void)
 {
     mdlObj_t *model = dds3ObjectBaseGetModelHandle(fldDanteUnit);
@@ -3163,8 +3166,8 @@ void fldRunDanteSetModel(void)
     f32 distance;
     f32 angle;
     s32 count;
-    FAKEMATCH_ASM_REG(fldTest_FLDRUN_DANTE_t *, throw_work, "$16");
-    FAKEMATCH_ASM_REG(fldTest_FLDRUN_DANTE_t *, frame_work, "$17");
+    fldTest_FLDRUN_DANTE_t *throw_work;
+    fldTest_FLDRUN_DANTE_t *frame_work;
 
     memset(&pos, 0, sizeof(pos));
     pos.w = 1.0f;
@@ -3210,23 +3213,20 @@ void fldRunDanteSetModel(void)
         dds3OffPoseSetFlag(fldDanteUnit->poseset, 8);
     }
     {
-        FAKEMATCH_ASM_REG(fldTest_FLDRUN_DANTE_t *, work, "$4") = &fldRun_Dante;
+        fldTest_FLDRUN_DANTE_t *work = &fldRun_Dante;
         /* Keep the motion update base in the native short-lived argument register. */
-        FAKEMATCH_ASM_LIVE(work);
         if (work->flag & 0x20) {
             mdlLoopMotion(model, 0, work->update_flag);
         } else if (work->flag & 2) {
-            FAKEMATCH_ASM_REG(s32, motion, "$3") = work->update_flag;
+            s32 motion = work->update_flag;
             s32 change = 1;
-            FAKEMATCH_ASM_LIVE(motion);
 
             switch (motion) {
             case 0:
             case 2:
             case 3:
                 {
-                    FAKEMATCH_ASM_REG(s32, delta, "$2") = motion ^ model->current.h.motionIndex;
-                    FAKEMATCH_ASM_LIVE(delta);
+                    s32 delta = motion ^ model->current.h.motionIndex;
                     change = delta != 0;
                 }
                 break;
@@ -3253,7 +3253,6 @@ void fldRunDanteSetModel(void)
         f32 oldframe;
         /* Frame history and gunlight use one callee-saved work base. */
         frame_work = &fldRun_Dante;
-        FAKEMATCH_ASM_LIVE(frame_work);
         flag = frame_work->flag;
         frame = model->first->frame;
         oldframe = frame_work->nowframe;
@@ -3267,17 +3266,13 @@ void fldRunDanteSetModel(void)
     if (sdfModelGetMarkPos(dds3GetUnitHandleObjectBasic(fldDanteUnit)->owner->inner, 0) != 0) {
         SDF_VU0_STOREVECTOR(&pos);
         {
-            FAKEMATCH_ASM_REG(f32, radius, "$f15") = 70.0f;
-            FAKEMATCH_ASM_REG(fldTest_FLDRUN_DANTE_t *, shadow_work, "$2") = &fldRun_Dante;
-            FAKEMATCH_ASM_REG(f32, mark_x, "$f12");
-            FAKEMATCH_ASM_REG(f32, ground_y, "$f13");
-            FAKEMATCH_ASM_LIVE_F32(radius);
-            FAKEMATCH_ASM_LIVE(shadow_work);
+            f32 radius = 70.0f;
+            fldTest_FLDRUN_DANTE_t *shadow_work = &fldRun_Dante;
+            f32 mark_x;
+            f32 ground_y;
             /* Keep the mark and ground coordinates in their native load order. */
             mark_x = pos.x;
-            FAKEMATCH_ASM_LIVE_F32(mark_x);
             ground_y = shadow_work->y;
-            FAKEMATCH_ASM_LIVE_F32_VOLATILE(ground_y);
             dds3DrawUnitObjectShadow(0x80, mark_x, ground_y, pos.z, radius);
         }
     }
@@ -3300,12 +3295,11 @@ void fldRunDanteSetModel(void)
         fldRunDanteGetDistAngle(&distance, &angle);
         intensity = 16;
         if (distance < 1800.0f) {
-            FAKEMATCH_ASM_REG(s32, near_intensity, "$2") = (s32)((1800.0f - distance) * 0.017777777f);
-            FAKEMATCH_ASM_LIVE(near_intensity);
+            s32 near_intensity = (s32)((1800.0f - distance) * 0.017777777f);
             intensity = near_intensity + 16;
         }
         {
-            FAKEMATCH_ASM_REG(s32, product, "$2") = (s32)((u32)intensity * (u32)frame_work->gunlight_anime);
+            s32 product = (s32)((u32)intensity * (u32)frame_work->gunlight_anime);
             if (product < 0) {
                 product += 7;
             }
@@ -3330,6 +3324,9 @@ void fldRunDanteSetModel(void)
         fldRunTamaSet(pos.x, pos.y, pos.z, fldRun_Dante.turn);
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldTest", fldRunDanteSetModel);
+#endif
 
 s32 fldRunDanteDistToTarget(f32 x, f32 y, f32 z)
 {

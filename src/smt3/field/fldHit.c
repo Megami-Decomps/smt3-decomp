@@ -1090,6 +1090,7 @@ extern void rsetOtOfs(s32 offset);
 extern void rsetTest(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void rsetAlpha(s32 mode);
 
+#ifdef NON_MATCHING
 void fldHitChkUnit(f32 *position)
 {
     sdfVector4_t current;
@@ -1111,7 +1112,7 @@ void fldHitChkUnit(f32 *position)
     s32 floorHit;
     s32 sky;
     s32 debug;
-    FAKEMATCH_ASM_REG(s32, reset, "$4");
+    s32 reset;
     s32 moved;
     s32 inside;
     fldCollisionFace_t *data;
@@ -1126,7 +1127,6 @@ void fldHitChkUnit(f32 *position)
     /* Share the actual no-floor value and the map reset in the native
      * outgoing register, preserving the ordering of both local stores. */
     reset = -1;
-    FAKEMATCH_ASM_LIVE(reset);
     floorHit = reset;
     fldHitChkMatter = -1;
     fldAutoMapNameD(reset);
@@ -1362,7 +1362,7 @@ void fldHitChkUnit(f32 *position)
                     /* Separate the returned clearance from the conditional push-out value.
                      * The latter is consumed by all three displacement coordinates. */
                     f32 initial;
-                    FAKEMATCH_ASM_REG(f32, effective, "$f5");
+                    f32 effective;
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
                                        fldMatterTable[index].numedges, &current.x,
                                        &fldMatterTable[index], radius);
@@ -1402,7 +1402,7 @@ void fldHitChkUnit(f32 *position)
                                 previous.z = previous.z + fldMatterTable[index].matter->poseset->pos.z;
                             }
                             {
-                                FAKEMATCH_ASM_REG(u16, hitValue, "$2") = 1;
+                                u16 hitValue = 1;
 
                                 fldMatterTable[index].hitflag = hitValue;
                             }
@@ -1431,10 +1431,9 @@ void fldHitChkUnit(f32 *position)
                             {
                                 /* Capture the coordinates this contact will publish. */
                                 f32 publishedX = current.x;
-                                FAKEMATCH_ASM_REG(f32, publishedY, "$f1") = current.y;
-                                FAKEMATCH_ASM_REG(f32, publishedZ, "$f2") = current.z;
-                                FAKEMATCH_ASM_REG(u16, hitValue, "$2") = 1;
-                                FAKEMATCH_ASM_LIVE(hitValue);
+                                f32 publishedY = current.y;
+                                f32 publishedZ = current.z;
+                                u16 hitValue = 1;
                                 fldMatterTable[index].hitflag = hitValue;
                                 fldGlobalBase.hitValid = 1;
                                 fldGlobalBase.hitX = publishedX;
@@ -1472,6 +1471,9 @@ void fldHitChkUnit(f32 *position)
     fldHitChkWork[1] = current.y;
     fldHitChkWork[2] = current.z;
 }
+#else
+INCLUDE_ASM(const s32, "field/fldHit", fldHitChkUnit);
+#endif
 
 extern f32 fldCamCalcSlopeOffset(f32 x, f32 z, f32 *xs, f32 *ys, f32 *zs);
 
@@ -1483,6 +1485,7 @@ extern f32 fldCamCalcSlopeOffset(f32 x, f32 z, f32 *xs, f32 *ys, f32 *zs);
  * constraints on real initialized values. They preserve the native a0 halfword
  * temporary and f1/f2 Y/Z homes; no call crosses any constrained lifetime.
  * These are target-specific compiler aids, not original-source evidence. */
+#ifdef NON_MATCHING
 void fldHitChkUnitVWM(f32 *position)
 {
     sdfVector4_t current;
@@ -1774,8 +1777,7 @@ void fldHitChkUnitVWM(f32 *position)
                             {
                                 /* Actual halfword publication value; native temporary is a0.
                                  * Local constraint, not a call-crossing register contract. */
-                                FAKEMATCH_ASM_REG(u16, hitValue, "$4") = 1;
-                                FAKEMATCH_ASM_LIVE(hitValue);
+                                u16 hitValue = 1;
                                 fldMatterTable[index].hitflag = hitValue;
                             }
                             fldGlobalBase.hitX = current.x;
@@ -1809,12 +1811,10 @@ void fldHitChkUnitVWM(f32 *position)
                                 }
                                 {
                                     f32 hitX = current.x;
-                                    FAKEMATCH_ASM_REG(f32, hitY, "$f1") = current.y;
-                                    FAKEMATCH_ASM_REG(f32, hitZ, "$f2") = current.z;
-                                    FAKEMATCH_ASM_LIVE_F32_PAIR(hitY, hitZ);
+                                    f32 hitY = current.y;
+                                    f32 hitZ = current.z;
                                     {
-                                        FAKEMATCH_ASM_REG(u16, hitValue, "$4") = 1;
-                                        FAKEMATCH_ASM_LIVE(hitValue);
+                                        u16 hitValue = 1;
                                         fldMatterTable[index].hitflag = hitValue;
                                     }
                                     fldGlobalBase.hitX = hitX;
@@ -1842,12 +1842,10 @@ void fldHitChkUnitVWM(f32 *position)
                                 }
                                 {
                                     f32 hitX = current.x;
-                                    FAKEMATCH_ASM_REG(f32, hitY, "$f1") = current.y;
-                                    FAKEMATCH_ASM_REG(f32, hitZ, "$f2") = current.z;
-                                    FAKEMATCH_ASM_LIVE_F32_PAIR(hitY, hitZ);
+                                    f32 hitY = current.y;
+                                    f32 hitZ = current.z;
                                     {
-                                        FAKEMATCH_ASM_REG(u16, hitValue, "$4") = 1;
-                                        FAKEMATCH_ASM_LIVE(hitValue);
+                                        u16 hitValue = 1;
                                         fldMatterTable[index].hitflag = hitValue;
                                     }
                                     fldGlobalBase.hitValid = 1;
@@ -1894,6 +1892,9 @@ void fldHitChkUnitVWM(f32 *position)
         fldHitChkWork[2] = outputZ;
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldHit", fldHitChkUnitVWM);
+#endif
 
 
 void func_0013B658(void) {

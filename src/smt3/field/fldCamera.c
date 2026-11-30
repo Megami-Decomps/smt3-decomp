@@ -227,6 +227,7 @@ extern void fldCamSetLeng(void);
  * pose-update base. Reverse collision deltas use their native local FPR homes;
  * each is consumed before the position-setter call and never spans a clobber.
  * Independent scalar stores are ordered so scheduling retains native accesses. */
+#ifdef NON_MATCHING
 void resetCamNormal(void) {
     union { u128 q; f32 f[4]; } eye, eyeBase, tgt, ta, tb, hitpos, pos;
     fldFollowCameraControl_t *control;
@@ -240,9 +241,9 @@ void resetCamNormal(void) {
     f32 dy;
     f32 dz;
     f32 len, ratio, scale;
-    FAKEMATCH_ASM_REG(f32, backZ, "$f3");
-    FAKEMATCH_ASM_REG(f32, backY, "$f1");
-    FAKEMATCH_ASM_REG(f32, backX, "$f4");
+    f32 backZ;
+    f32 backY;
+    f32 backX;
     f32 *targetPosition;
 
     control = fldGetFollowCameraControl();
@@ -250,13 +251,12 @@ void resetCamNormal(void) {
     dds3GetRotPoseSet(unit->handle);
     {
         f32 radians = EulerAngleAxisY();
-        FAKEMATCH_ASM_REG(fldAreaWork_t *, angleBase, "$2") = &fldGlobalBase;
-        FAKEMATCH_ASM_REG(f32, halfTurn, "$f1") = 180.0f;
-        FAKEMATCH_ASM_REG(f32, pi, "$f2") = 3.14f;
+        fldAreaWork_t *angleBase = &fldGlobalBase;
+        f32 halfTurn = 180.0f;
+        f32 pi = 3.14f;
         nextPose = unit->handle;
         angle = radians * halfTurn / pi;
         angleBase->camAngle2 = angle;
-        FAKEMATCH_ASM_READ(angleBase);
         angleBase->camAngle = angle;
     }
     dds3GetPosPoseSet(nextPose);
@@ -317,6 +317,9 @@ void resetCamNormal(void) {
     ((s32 (*)(dds3Basic_t *))node->basicfunction->mainprocuder)(node);
     fldCamSetLeng();
 }
+#else
+INCLUDE_ASM(const s32, "field/fldCamera", resetCamNormal);
+#endif
 
 
 /* Compiler reconstruction, not recovered source spelling: the initial angle

@@ -386,6 +386,7 @@ extern char *text2[];
 /* Copy the two native four-word offset tables before
  * reading their individual row offsets. Coordinate arithmetic wraps at 32
  * bits. The final row coordinates precede the bad-status dispatch. */
+#ifdef NON_MATCHING
 void rcvDrawRowText(s32 x, s32 y, s32 z, s32 color, s8 index, s32 ot)
 {
     extern const s32 D_0053D450[4];
@@ -397,7 +398,7 @@ void rcvDrawRowText(s32 x, s32 y, s32 z, s32 color, s8 index, s32 ot)
     datUnitWork_t *unit;
     frFontHandle_t *font;
     s32 statusIcon;
-    FAKEMATCH_ASM_REG(s32, actualStatus, "$8");
+    s32 actualStatus;
 
     __builtin_memcpy(xOffsets, D_0053D450, sizeof(xOffsets));
     __builtin_memcpy(yOffsets, D_0053D460, sizeof(yOffsets));
@@ -416,43 +417,39 @@ void rcvDrawRowText(s32 x, s32 y, s32 z, s32 color, s8 index, s32 ot)
     frDrawFontOt(font, 1, ot);
     frDestroyFontRequestAfter(font);
     {
-        FAKEMATCH_ASM_REG(u32, iconColor, "$7") = 0x80800000u;
-        FAKEMATCH_ASM_REG(s32, dep, "$6");
+        u32 iconColor = 0x80800000u;
+        s32 dep;
         s32 u, v;
         u32 ux, vy;
         datUnitWork_t *row;
         __builtin_memcpy(&u, &xOffsets[1], sizeof(u));
         dep = z;
-        FAKEMATCH_ASM_LIVE_PAIR(iconColor, dep);
         __builtin_memcpy(&v, &yOffsets[1], sizeof(v));
-        FAKEMATCH_ASM_LIVE_WITH_INPUT(v, iconColor);
         iconColor |= 0x8080u;
         ux = ((u32)u << 4);
         row = unit;
         /* Keep the outgoing row pointer at the actual X/Y argument phase. */
-        FAKEMATCH_ASM_LIVE_WITH_INPUT_PAIR(row, ux, v);
         vy = ((u32)v << 3);
         cmpDrawStatusIconRow((s32)((u32)x + ux),
                              (s32)((u32)y + vy), dep,
                              (s32)iconColor, row, 1, ot);
     }
     {
-        FAKEMATCH_ASM_REG(u32, ink, "$7");
-        FAKEMATCH_ASM_REG(s32, dep, "$6");
+        u32 ink;
+        s32 dep;
         s32 u;
         s32 v;
         datUnitWork_t *row;
         ink = 0x80808080;
         dep = z;
         u = (s32)((u32)x + ((u32)xOffsets[2] << 4));
-        FAKEMATCH_ASM_LIVE_PAIR(u, dep);
         v = (s32)((u32)y + ((u32)yOffsets[2] << 3));
         row = unit;
         cmpDrawStatusIconRow(u, v, dep, (s32)ink, row, 2, ot);
     }
     {
         /* Keep the real final X table load in its post-row draw phase. */
-        FAKEMATCH_ASM_REG(s32, offsetX, "$2") = ((const volatile s32 *)xOffsets)[3];
+        s32 offsetX = ((const volatile s32 *)xOffsets)[3];
         s32 offsetY = yOffsets[3];
         textX = (s32)((u32)x + ((u32)offsetX << 4));
         textY = (s32)((u32)y + ((u32)offsetY << 3));
@@ -460,7 +457,6 @@ void rcvDrawRowText(s32 x, s32 y, s32 z, s32 color, s8 index, s32 ot)
     /* Read the actual status after the icon callbacks, then keep its
      * promoted halfword in the native dispatch register. */
     actualStatus = ((const volatile datUnitWork_t *)unit)->badstatus;
-    FAKEMATCH_ASM_LIVE(actualStatus);
     switch (actualStatus) {
     case 0x40: statusIcon = 2; break;
     case 0x20: statusIcon = 3; break;
@@ -471,6 +467,9 @@ void rcvDrawRowText(s32 x, s32 y, s32 z, s32 color, s8 index, s32 ot)
     fclDrawSpriteRes(textX, textY, (s32)((u32)z << 4),
                      NULL, 0, statusIcon, rcvDrawWork->texHandle, rcvSpriteTable, ot);
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclRecoverCalc", rcvDrawRowText);
+#endif
 
 extern void fclDrawPanel(fclPanel_t *panel, s32 ot);
 extern void fclUpdatePanel(fclPanel_t *panel);

@@ -74,18 +74,19 @@ extern void cmpDrawBoxGDefault(s32 x, s32 y, s32 z, s32 width, s32 height,
 extern void cmpDrawBoxF(s32 x, s32 y, s32 z, s32 width, s32 height, s32 color, s32 ot);
 extern void fclDrawPanelType0Grad(fclPanel_t *panel, u32 ot);
 
+#ifdef NON_MATCHING
 void fclDrawPanelType0(fclPanel_t *panel, s32 ot)
 {
-    FAKEMATCH_ASM_REG(s32, value, "$6") = 100;
+    s32 value = 100;
     u32 topLight = 0x020D1240;
     u32 topDark = 0x020D1200;
-    FAKEMATCH_ASM_REG(u32, blendBase, "$21") = 0x0602253C;
-    FAKEMATCH_ASM_REG(s32, alphaMax, "$2") = 0x100;
+    u32 blendBase = 0x0602253C;
+    s32 alphaMax = 0x100;
     s32 width, t, curve, height, color;
     s32 colors[4], originalY;
     f32 root;
-    FAKEMATCH_ASM_REG(s32, h, "$9");
-    FAKEMATCH_ASM_REG(s32, timer, "$8");
+    s32 h;
+    s32 timer;
     u32 elapsed;
 
     /* Use the first height and timer samples for the opening curve and fill. */
@@ -100,16 +101,14 @@ void fclDrawPanelType0(fclPanel_t *panel, s32 ot)
     curve = (s32)(root * root);
     {
         /* Keep the converted animation amount live for the width adjustment. */
-        FAKEMATCH_ASM_REG(s32, animationAmount, "$23") = curve;
-        FAKEMATCH_ASM_LIVE(animationAmount);
+        s32 animationAmount = curve;
         curve = width - animationAmount;
     }
 
     {
-        FAKEMATCH_ASM_REG(u32, opacityNumerator, "$8");
+        u32 opacityNumerator;
         /* Reuse the dead curve inputs for the actual packed fill operands. */
         value = 0x11171800;
-        FAKEMATCH_ASM_LIVE_PAIR(value, alphaMax);
         opacityNumerator = (u32)timer * (u32)alphaMax;
         color = (opacityNumerator >> 8) | value;
     }
@@ -135,7 +134,7 @@ void fclDrawPanelType0(fclPanel_t *panel, s32 ot)
         y = (s32)((u32)originalY + 0x40u);
 
         {
-            FAKEMATCH_ASM_REG(u32, weight, "$6");
+            u32 weight;
             weight = panel->Timer;
             weight = 0x100U - weight;
             color = fclBlendColor(0x3C, blendBase, weight);
@@ -156,7 +155,7 @@ void fclDrawPanelType0(fclPanel_t *panel, s32 ot)
         cmpDrawBoxGDefault(0, y, panel->Z, 0x200, height, colors, ot);
     }
     {
-        FAKEMATCH_ASM_REG(s32, y, "$30");
+        s32 y;
         {
             s32 lowerHeight = (u16)panel->H;
             s32 lowerOrigin = panel->Y;
@@ -186,6 +185,9 @@ void fclDrawPanelType0(fclPanel_t *panel, s32 ot)
         fclDrawPanelType0Grad(panel, ot);
     }
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclPanel", fclDrawPanelType0);
+#endif
 
 void fclUpdatePanelType0(fclPanel_t *pPanel)
 {
@@ -207,30 +209,29 @@ extern void fclDrawSpriteSizeFilter(s32 x, s32 y, s32 z, s32 width, s32 height,
                                     s32 *textures, fclSpriteTbl_t *table, s32 ot);
 extern void fclDrawPanelBorder(void *work, s32 z, s32 inset, s32 ot);
 
+#ifdef NON_MATCHING
 void fclDrawPanelType1(fclPanel_t *panel, s32 ot)
 {
     s32 border = 6;
     s32 x;
     /* Localized reconstruction aids for the native border-offset and
      * saved width homes. Keep the captured width's separate subtraction. */
-    FAKEMATCH_ASM_REG(s32, offset, "s6");
-    FAKEMATCH_ASM_REG(s32, width, "s1") = (u16)panel->W;
+    s32 offset;
+    s32 width = (u16)panel->W;
     s32 z = panel->Z;
 
     /* The wide border literal ends at the initial conditional move. */
-    FAKEMATCH_ASM_REG(s32, thick, "$6") = 0x18;
+    s32 thick = 0x18;
     if (panel->Flag & 0x10000) border = thick;
     fclDrawPanelSprite2(0x44, ot);
     width -= border;
     z = (u32)z << 4;
     cmpDrawBoxF(panel->X, panel->Y, panel->Z, border, (u16)panel->H, 0x13141559, ot);
     width -= 0x13;
-    FAKEMATCH_ASM_LIVE(width);
     {
         /* Complete the fresh X before the outgoing width argument. */
         s32 boxX = (s32)((u32)panel->X + ((u32)(border + 0x13) << 4));
         /* Pair the outgoing width with the live panel used for Y/Z/H. */
-        FAKEMATCH_ASM_LIVE_PAIR(width, panel);
         cmpDrawBoxF(boxX, panel->Y, panel->Z, width, (u16)panel->H, 0x13141559, ot);
     }
     x = panel->X;
@@ -244,6 +245,9 @@ void fclDrawPanelType1(fclPanel_t *panel, s32 ot)
                         z, 0, NULL, 10, 4, D_00345D88, fclSpriteTable, ot);
     fclDrawPanelBorder(panel, z, border, ot);
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclPanel", fclDrawPanelType1);
+#endif
 
 void fclUpdatePanelType1(fclPanel_t *pPanel)
 {

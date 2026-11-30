@@ -539,31 +539,27 @@ extern void fldSetSceneParam5(fldSceneParam_t *param, s32 field, s32 area, const
                              s32 bgm, const char *script);
 extern const char fldElevatorPosName[], fldElevatorStartLabel[];
 
+#ifdef NON_MATCHING
 static const char warpFormat[16] = "WARP : %d\n";
-
-const char fldElevatorPosName[16] = "01pos_01";
-
-const char fldElevatorStartLabel[24] = "elvstart_label";
 
 void fldDoor_Warp(const char *name)
 {
-    FAKEMATCH_ASM_REG(const char *, lookupName, "$23") = name;
-    FAKEMATCH_ASM_REG(fldAreaWork_t *, earlyArea, "$20");
+    const char *lookupName = name;
+    fldAreaWork_t *earlyArea;
     fldSceneParam_t record;
     s32 block[2];
     s32 facility;
     u32 nextSequence;
     doormovetbl_s *entry;
-    FAKEMATCH_ASM_REG(s32, i, "$21");
+    s32 i;
     s32 nextArea;
     s32 nextFloor;
     s32 bgmMode;
     s32 slot;
-    FAKEMATCH_ASM_REG(s32, currentArea, "$16");
-    FAKEMATCH_ASM_REG(s32, elevatorFloor, "$18");
-    FAKEMATCH_ASM_REG(const char *, doorName, "$18");
+    s32 currentArea;
+    s32 elevatorFloor;
+    const char *doorName;
 
-    FAKEMATCH_ASM_LIVE(lookupName);
     if (lookupName == NULL && fldDoor_ChkWarp() == 0) return;
     i = 0;
     do {
@@ -585,11 +581,9 @@ void fldDoor_Warp(const char *name)
             continue;
         }
         {
-            FAKEMATCH_ASM_REG(s32, accepted, "$16");
-            FAKEMATCH_ASM_REG(s32, matched, "$19") = 1;
-            FAKEMATCH_ASM_REG(s32, kind, "$3");
-            FAKEMATCH_ASM_LIVE(doorName);
-            FAKEMATCH_ASM_LIVE(matched);
+            s32 accepted;
+            s32 matched = 1;
+            s32 kind;
             accepted = fldDoor_ChkWarp() != 0;
             if (accepted == 0) {
                 s32 cmp = strcmp(lookupName, doorName);
@@ -657,9 +651,8 @@ void fldDoor_Warp(const char *name)
         if (entry->variantMode == 0) {
             {
                 /* Only table values are halfwords. The fallback area and floor are full words. */
-                FAKEMATCH_ASM_REG(s32, encodedArea, "$4") = entry->variant;
-                FAKEMATCH_ASM_REG(s32, encodedFloor, "$6");
-                FAKEMATCH_ASM_READ(encodedArea);
+                s32 encodedArea = entry->variant;
+                s32 encodedFloor;
                 if (encodedArea == 0) nextArea = fldGlobalBase.area;
                 else nextArea = encodedArea;
                 encodedFloor = entry->sequenceKind;
@@ -673,8 +666,7 @@ void fldDoor_Warp(const char *name)
                 fldDoorExitFlag = entry->flags54;
                 strcpy((char *)fldDoorExitMode, entry->taskName);
                 {
-                    FAKEMATCH_ASM_REG(s32, resumeIndex, "$3") = i + 1;
-                    FAKEMATCH_ASM_READ(resumeIndex);
+                    s32 resumeIndex = i + 1;
                     gFldWap_after_nextidx = resumeIndex;
                 }
             }
@@ -684,16 +676,15 @@ void fldDoor_Warp(const char *name)
             {
                 s32 sceneCode;
                 s32 linkKind;
-                FAKEMATCH_ASM_REG(s32, sceneFloor, "$6");
-                FAKEMATCH_ASM_REG(s32, sceneArea, "$5");
+                s32 sceneFloor;
+                s32 sceneArea;
                 if ((u32)(u8)entry->kind - 3U < 2U) {
-                    FAKEMATCH_ASM_REG(s32, link, "$9");
+                    s32 link;
                     gfldPlayerHasiCnt = 15;
                     {
-                        FAKEMATCH_ASM_REG(s32, fadeRed, "$4") = 0;
-                        FAKEMATCH_ASM_REG(s32, fadeGreen, "$5") = 0;
+                        s32 fadeRed = 0;
+                        s32 fadeGreen = 0;
                         /* Preserve native setup of the two actual black color arguments. */
-                        FAKEMATCH_ASM_LIVE_PAIR(fadeRed, fadeGreen);
                         dds3FadeOut(fadeRed, fadeGreen, 0, 0);
                     }
                     link = (u8)entry->linkKind;
@@ -702,10 +693,8 @@ void fldDoor_Warp(const char *name)
                         /* The native signed link conversion spans the code and floor setup. */
                         link = (s32)((u32)link << 24);
                         sceneCode = entry->sequenceCode;
-                        FAKEMATCH_ASM_READ_PAIR(link, sceneCode);
                         linkKind = link >> 24;
                         sceneFloor = nextFloor;
-                        FAKEMATCH_ASM_LIVE(sceneFloor);
                         goto setFour;
                     }
                     fldSetSceneParam3(&record, sceneArea, nextFloor, entry->sequenceName);
@@ -760,6 +749,9 @@ void fldDoor_Warp(const char *name)
         i++;
     } while (i < 256);
 }
+#else
+INCLUDE_ASM(const s32, "field/fldWap", fldDoor_Warp);
+#endif
 
 extern void fldSetNextField(s32 field, s32 parameter);
 extern void fldAutoMapOpenBlock2(s32 fld, s32 area, s32 SBlock);
@@ -772,6 +764,12 @@ extern void fldSetSceneParam5(fldSceneParam_t *pParam, s32 loadField, s32 loadAr
 /* Shared with fldDoor_Warp; both native strings have retained padding. */
 extern const char fldElevatorPosName[]; /* "01pos_01" */
 extern const char fldElevatorStartLabel[]; /* "elvstart_label" */
+
+INCLUDE_RODATA(const s32, "field/fldWap", fldElevatorPosName);
+
+INCLUDE_RODATA(const s32, "field/fldWap", fldElevatorStartLabel);
+
+INCLUDE_RODATA(const s32, "field/fldWap", jtbl_00531F40);
 
 void fldDoor_WarpEx(s32 ex_no) {
     fldSceneParam_t record;
@@ -1465,6 +1463,7 @@ extern f32 EulerAngleAxisY(void);
     else (direction) = 2; \
 }
 
+#ifdef NON_MATCHING
 void fldSetupDoorScenes(void)
 {
     QWORD_ALIGNED sdfVector4_t quaternion;
@@ -1473,7 +1472,7 @@ void fldSetupDoorScenes(void)
     /* Local reconstruction constraint: keep the reloaded resource in v0 until
        its id and transform have been fetched. It is dead before the VU call;
        removing the binding coalesces it with the id and changes 21 words. */
-    FAKEMATCH_ASM_REG(fldResHead_t *, resource, "$2");
+    fldResHead_t *resource;
     doormovetbl_s *door;
     doormovework_s *work;
     /* These directions intentionally persist between door entries. */
@@ -1495,7 +1494,6 @@ void fldSetupDoorScenes(void)
             for (i = 0; i < fldEveRngCount; i++) {
                 if (gEvnRng[i]->name != NULL && strcmp(gEvnRng[i]->name, door->name) == 0) {
                     resource = gEvnRng[i];
-                    FAKEMATCH_ASM_LIVE(resource);
                     LOAD_DOOR_ANGLE(resource, angle);
                     work->x1 = angle;
                 }
@@ -1517,7 +1515,6 @@ void fldSetupDoorScenes(void)
                     for (i = 0; i < fldEveRngCount; i++) {
                         if (gEvnRng[i]->name != NULL && strcmp(gEvnRng[i]->name, door->name) == 0) {
                             resource = gEvnRng[i];
-                            FAKEMATCH_ASM_LIVE(resource);
                             LOAD_DOOR_ANGLE(resource, angle);
                             SET_DOOR_DIRECTION(angle, direction1);
                         }
@@ -1529,7 +1526,6 @@ void fldSetupDoorScenes(void)
                    mode read. The empty volatile constraint emits no code and
                    preserves the native shared-entry scheduling. */
                 s32 missingID = -1;
-                FAKEMATCH_ASM_LIVE_VOLATILE(missingID);
                 work->matter_resid2 = missingID;
             }
             if (door->secondaryMotion != 0) {
@@ -1539,7 +1535,6 @@ void fldSetupDoorScenes(void)
                     for (i = 0; i < fldEveRngCount; i++) {
                         if (gEvnRng[i]->name != NULL && strcmp(gEvnRng[i]->name, door->name) == 0) {
                             resource = gEvnRng[i];
-                            FAKEMATCH_ASM_LIVE(resource);
                             LOAD_DOOR_ANGLE(resource, angle);
                             SET_DOOR_DIRECTION(angle, direction2);
                         }
@@ -1575,6 +1570,9 @@ void fldSetupDoorScenes(void)
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldWap", fldSetupDoorScenes);
+#endif
 #undef SET_DOOR_MOTION
 #undef LOAD_DOOR_ANGLE
 #undef SET_DOOR_DIRECTION

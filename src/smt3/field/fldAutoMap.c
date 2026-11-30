@@ -536,6 +536,7 @@ void fldAutoMapDrawMdl1(sdfModelRootNode_t *emitter, f32 x, f32 y, f32 z) {
 /* The live operands below preserve the packet request and the real signed
  * geometry phases; the equivalent branch layout keeps the first table
  * address after the mode literal. */
+#ifdef NON_MATCHING
 void fldAutoMapDrawIconOfsR(s32 index, s32 mode, f32 x, f32 y) {
     sdfDrawTag_t *tag;
     sdfGrOt_t *ot;
@@ -557,15 +558,13 @@ void fldAutoMapDrawIconOfsR(s32 index, s32 mode, f32 x, f32 y) {
     s32 ax;
     s32 ay;
     s32 bx;
-    FAKEMATCH_ASM_REG(s32, by, "$14");
+    s32 by;
     s32 cx;
-    FAKEMATCH_ASM_REG(s32, cy, "$12");
+    s32 cy;
     s32 dx;
     s32 dy;
 
     /* Keep the actual request live while scaling the saved row before allocation. */
-    FAKEMATCH_ASM_LIVE(packetSize);
-    FAKEMATCH_ASM_LIVE_PAIR(rowBytes, packetSize);
     rowBytes = (s32)((u32)rowBytes * sizeof(fldAutoMapIconOfsTable[0]));
     tag = EE_ADDR_AS(sdfDrawTag_t *, sdfGrAllocPacketBuff(packetSize));
     sdfDrawTagInit(tag);
@@ -589,19 +588,18 @@ notU:
     goto rotatedV;
 rotatedU: {
         /* Mode 4 uses the U extent for screen Y. */
-        FAKEMATCH_ASM_REG(s32, extentY, "$6");
+        s32 extentY;
         f32 scale = 16.0f;
         f32 scaledY;
-        FAKEMATCH_ASM_REG(s32, yBias, "$3");
+        s32 yBias;
         s32 xBias;
-        FAKEMATCH_ASM_REG(s32, intY, "$4");
+        s32 intY;
         s32 intX;
         yBias = t[4];
         xBias = t[5];
         scaledY = y * scale;
         scale = x * scale;
         yBias *= 8;
-        FAKEMATCH_ASM_LIVE(xBias);
         xBias *= 16;
         intY = (s32)scaledY;
         intX = (s32)scale;
@@ -610,7 +608,6 @@ rotatedU: {
         extentY = tw * 8;
         by = (s32)((u32)cy + (u32)extentY);
         bx = (s32)((u32)cx + (u32)h16);
-        FAKEMATCH_ASM_READ(by);
         ay = cy;
         ax = bx;
         dx = cx;
@@ -624,7 +621,7 @@ rotatedV: {
         f32 scaledY;
         s32 intY;
         s32 intX;
-        FAKEMATCH_ASM_REG(s32, yBias, "$3");
+        s32 yBias;
         s32 xBias;
         yBias = t[5];
         xBias = t[4];
@@ -633,7 +630,6 @@ rotatedV: {
         intY = (s32)scaledY;
         intX = (s32)scale;
         yBias *= 8;
-        FAKEMATCH_ASM_LIVE_PAIR(yBias, xBias);
         xBias *= 16;
         dy = (s32)((u32)intY - (u32)yBias);
         ax = (s32)((u32)intX - (u32)xBias);
@@ -645,8 +641,8 @@ rotatedV: {
 unrotated: {
         s16 *geometry = (s16 *)((u8 *)&fldAutoMapIconOfsTable + rowBytes);
         s32 xBias;
-        FAKEMATCH_ASM_REG(s32, yBias, "$3");
-        FAKEMATCH_ASM_REG(s32, geomHeight, "$5");
+        s32 yBias;
+        s32 geomHeight;
         s32 geomWidth;
         s32 intY;
         s32 intX;
@@ -663,7 +659,6 @@ unrotated: {
         intX = (s32)scale;
         yBias *= 8;
         geomHeight *= 8;
-        FAKEMATCH_ASM_LIVE_PAIR(geomHeight, geomWidth);
         geomWidth *= 16;
         ay = (s32)((u32)intY - (u32)yBias);
         ax = (s32)((u32)intX - (u32)xBias);
@@ -681,6 +676,9 @@ draw:
     ot = fldDrawGetOt();
     ((void (*)(sdfGrOt_t *, sdfDrawTag_t *))fldDrawGetOt()->regFunc)(ot, tag);
 }
+#else
+INCLUDE_ASM(const s32, "field/fldAutoMap", fldAutoMapDrawIconOfsR);
+#endif
 
 extern f32 sdfSin(f32 aRadius);
 extern void SetRotateMatrixY(f32 aAngle);

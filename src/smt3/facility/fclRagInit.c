@@ -249,6 +249,7 @@ extern u8 ragList2Fixed[];
 
 extern u8 ragList3Fixed[];
 
+#ifdef NON_MATCHING
 s8 ragBuildList2(u8 index, u8 *work)
 {
     u8 *dst;
@@ -256,11 +257,11 @@ s8 ragBuildList2(u8 index, u8 *work)
     s32 roll = dds3GetRandA(0);
     u32 pickSize = 4;
     s8 pick[pickSize];
-    FAKEMATCH_ASM_REG(s32, extra, "$19") = (u32)roll % sizeof(pick);
+    s32 extra = (u32)roll % sizeof(pick);
     u32 n = 4;
     u8 *src;
     addr_t p;
-    FAKEMATCH_ASM_REG(u8, count, "$20");
+    u8 count;
     s32 i;
 
     dst = work + 0x3B;
@@ -276,7 +277,6 @@ s8 ragBuildList2(u8 index, u8 *work)
         src += 2;
     }
     count = n;
-    FAKEMATCH_ASM_LIVE(count);
     i = 0;
     if (extra != 0) {
         do {
@@ -284,17 +284,20 @@ s8 ragBuildList2(u8 index, u8 *work)
         } while (++i < extra);
     }
     {
-        FAKEMATCH_ASM_REG(u32, total, "$2");
-        FAKEMATCH_ASM_REG(u32, num, "$20");
+        u32 total;
+        u32 num;
         /* Materialize the real total before the byte count sent to qsort. */
         total = count + extra;
         num = (u8)total;
-        FAKEMATCH_ASM_LIVE(num);
         qsort(dst, num, 1, cmpItemOrder);
         return (s8)num;
     }
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclRagInit", ragBuildList2);
+#endif
 
+#ifdef NON_MATCHING
 s8 ragBuildList3(u8 index, u8 *work)
 {
     u8 *dst;
@@ -302,11 +305,11 @@ s8 ragBuildList3(u8 index, u8 *work)
     s32 roll = dds3GetRandA(0);
     u32 pickSize = 4;
     s8 pick[pickSize];
-    FAKEMATCH_ASM_REG(s32, extra, "$19") = (u32)roll % sizeof(pick);
+    s32 extra = (u32)roll % sizeof(pick);
     u32 n = 4;
     u8 *src;
     addr_t p;
-    FAKEMATCH_ASM_REG(u8, count, "$20");
+    u8 count;
     s32 i;
 
     dst = work + 0x44;
@@ -322,7 +325,6 @@ s8 ragBuildList3(u8 index, u8 *work)
         src += 2;
     }
     count = n;
-    FAKEMATCH_ASM_LIVE(count);
     i = 0;
     if (extra != 0) {
         do {
@@ -330,16 +332,18 @@ s8 ragBuildList3(u8 index, u8 *work)
         } while (++i < extra);
     }
     {
-        FAKEMATCH_ASM_REG(u32, total, "$2");
-        FAKEMATCH_ASM_REG(u32, num, "$20");
+        u32 total;
+        u32 num;
         /* Materialize the real total before the byte count sent to qsort. */
         total = count + extra;
         num = (u8)total;
-        FAKEMATCH_ASM_LIVE(num);
         qsort(dst, num, 1, cmpItemOrder);
         return (s8)num;
     }
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclRagInit", ragBuildList3);
+#endif
 
 typedef struct {
     u8 reserved00[2];

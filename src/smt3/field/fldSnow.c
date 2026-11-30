@@ -370,6 +370,7 @@ extern sdfTexHandle_t *fldSnowBlurHandle;
 extern volatile sdfVector4_t fldCamEye;
 extern volatile sdfVector4_t fldCamTarget;
 
+#ifdef NON_MATCHING
 void fldSnowTask(void)
 {
     /* ee-gcc retains these unconsumed stores, including Y in the mode branch delay slot. */
@@ -382,8 +383,8 @@ void fldSnowTask(void)
     f32 x;
     f32 speed;
     f32 drift;
-    FAKEMATCH_ASM_REG(f32, cameraX, "$f1");
-    FAKEMATCH_ASM_REG(f32, cameraZ, "$f3");
+    f32 cameraX;
+    f32 cameraZ;
     f32 eyeX;
     f32 eyeZ;
 
@@ -420,18 +421,16 @@ void fldSnowTask(void)
     rsetAlpha(1);
     {
         /* Real positive and negative offsets feed the four drawn corners. */
-        FAKEMATCH_ASM_REG(f32, positive, "$f5") = 12.0f;
-        FAKEMATCH_ASM_REG(f32, negative, "$f4") = -positive;
-        FAKEMATCH_ASM_REG(volatile sdfVector4_t *, eye, "$2") = &fldCamEye;
-        FAKEMATCH_ASM_REG(volatile sdfVector4_t *, target, "$3") = &fldCamTarget;
-        FAKEMATCH_ASM_REG(f32, one, "$f6");
-        FAKEMATCH_ASM_REG(u16, fullUV, "$4");
-        FAKEMATCH_ASM_LIVE_F32_PAIR(positive, negative);
+        f32 positive = 12.0f;
+        f32 negative = -positive;
+        volatile sdfVector4_t *eye = &fldCamEye;
+        volatile sdfVector4_t *target = &fldCamTarget;
+        f32 one;
+        u16 fullUV;
         cameraZ = target->z;
         cameraX = target->x;
         fullUV = 0x100;
         /* Keep the actual 16-bit endpoint live for its four UV stores. */
-        FAKEMATCH_ASM_LIVE(fullUV);
         eyeZ = eye->z;
         eyeX = eye->x;
         direction.x = eyeX - cameraX;
@@ -479,11 +478,11 @@ void fldSnowTask(void)
             addr_t offset = (u32)i * sizeof(fldSeedWork_t);
             fldSeedWork_t *item = (fldSeedWork_t *)(offset + (addr_t)gFldSeedBuff);
             if ((item->flg & 1) && item->y < gFldSnowYD) {
-                FAKEMATCH_ASM_REG(s32, color, "$6");
+                s32 color;
                 s32 alpha;
                 u32 middle, outer;
                 u32 upper;
-                FAKEMATCH_ASM_REG(s32, speedY, "$3");
+                s32 speedY;
                 speedY = item->spdy;
                 color = 0x80 - speedY;
                 sprite.pos.x = item->x;
@@ -520,11 +519,11 @@ void fldSnowTask(void)
             addr_t offset = (u32)i * sizeof(fldSeedWork_t);
             fldSeedWork_t *item = (fldSeedWork_t *)(offset + (addr_t)gFldSeedBuff);
             if ((item->flg & 1) && item->y < gFldSnowYD) {
-                FAKEMATCH_ASM_REG(s32, color, "$6");
+                s32 color;
                 s32 alpha;
                 u32 middle, outer;
                 u32 upper;
-                FAKEMATCH_ASM_REG(s32, speedY, "$3");
+                s32 speedY;
                 speedY = item->spdy;
                 color = 0x80 - speedY;
                 sprite.pos.x = item->x;
@@ -540,3 +539,6 @@ void fldSnowTask(void)
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldSnow", fldSnowTask);
+#endif

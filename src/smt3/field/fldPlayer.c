@@ -468,27 +468,27 @@ extern void dds3OnPoseSetFlag(dds3PoseSet_t *pose, u32 flag);
 extern f32 sdfSin(f32 angle);
 extern f32 sdfCos(f32 angle);
 
+#ifdef NON_MATCHING
 void fldPlayerCalc_WarpRun(void)
 {
     fldUnitControl_t *control = fldGetUnitControl();
-    FAKEMATCH_ASM_REG(mdlObj_t *, model, "$21") = dds3ObjectBaseGetModelHandle(control->handle);
+    mdlObj_t *model = dds3ObjectBaseGetModelHandle(control->handle);
     mdlObj_t *model2 = NULL;
-    FAKEMATCH_ASM_REG(s32, fastMode, "$4") = fldPlayerFastMode;
+    s32 fastMode = fldPlayerFastMode;
     sdfVector4_t position __attribute__((aligned(16)));
     sdfVector4_t alignedPrior __attribute__((aligned(16)));
     sdfVector4_t rotation __attribute__((aligned(16)));
     sdfVector4_t axis __attribute__((aligned(16)));
     f32 collisionPosition[4] __attribute__((aligned(16)));
     f32 angle, step, distance, pi;
-    FAKEMATCH_ASM_REG(dds3Basic_t *, basic, "$5");
+    dds3Basic_t *basic;
     dds3PoseSet_t *pose;
-    FAKEMATCH_ASM_REG(s32, motion, "$19");
-    FAKEMATCH_ASM_REG(s32, useCollision, "$2");
+    s32 motion;
+    s32 useCollision;
     sdfVector4_t *axisDest = &axis;
-    FAKEMATCH_ASM_REG(s32, warpMode, "$3") = 1;
+    s32 warpMode = 1;
     /* Retain the mode through the direct aggregate copy so cc1 can use
      * the native little-endian block move address scratch. */
-    FAKEMATCH_ASM_LIVE_WITH_INPUT(axisDest, warpMode);
     *axisDest = fldWarpRunAxis;
     if (fastMode != warpMode) {
         return;
@@ -502,10 +502,10 @@ void fldPlayerCalc_WarpRun(void)
     dds3GetPosPoseSet(control->handle);
     SDF_VU0_STOREVECTOR(&position);
     {
-        FAKEMATCH_ASM_REG(fldAreaWork_t *, earlyWorld, "$16") = &fldGlobalBase;
-        FAKEMATCH_ASM_REG(f32, posX, "$f5") = position.x;
-        FAKEMATCH_ASM_REG(f32, posY, "$f4") = position.y;
-        FAKEMATCH_ASM_REG(f32, posZ, "$f3") = position.z;
+        fldAreaWork_t *earlyWorld = &fldGlobalBase;
+        f32 posX = position.x;
+        f32 posY = position.y;
+        f32 posZ = position.z;
         useCollision = l_UseCollision;
         earlyWorld->prevX = earlyWorld->x;
         earlyWorld->prevY = earlyWorld->y;
@@ -520,9 +520,9 @@ void fldPlayerCalc_WarpRun(void)
                 dds3OnPoseSetFlag(control->handle2->poseset, 8);
             }
             if (l_UseCollision != 0) {
-                FAKEMATCH_ASM_REG(f32, by, "$f0");
-                FAKEMATCH_ASM_REG(f32, scaleInput, "$f1") = earlyWorld->float130;
-                FAKEMATCH_ASM_REG(f32, height, "$f1");
+                f32 by;
+                f32 scaleInput = earlyWorld->float130;
+                f32 height;
                 if (scaleInput > 0.0f) {
                     height = 5.0f;
                 } else {
@@ -535,27 +535,24 @@ void fldPlayerCalc_WarpRun(void)
         }
     }
     {
-        FAKEMATCH_ASM_REG(f32, pitch, "$f0") = fldCamPitch;
-        FAKEMATCH_ASM_REG(f32, priorPitch, "$f1");
+        f32 pitch = fldCamPitch;
+        f32 priorPitch;
         {
-            FAKEMATCH_ASM_REG(f32, bound, "$f2") = 360.0f;
-            FAKEMATCH_ASM_LIVE_F32(bound);
+            f32 bound = 360.0f;
             priorPitch = pitch;
             if (pitch >= bound) {
                 do {
                     pitch = priorPitch - bound;
                     priorPitch = pitch;
                 } while (pitch >= bound);
-                FAKEMATCH_ASM_LIVE_F32(pitch);
                 fldCamPitch = pitch;
             }
         }
         {
-            FAKEMATCH_ASM_REG(f32, zeroPitch, "$f2") = 0.0f;
+            f32 zeroPitch = 0.0f;
             priorPitch = pitch;
             if (priorPitch < zeroPitch) {
-                FAKEMATCH_ASM_REG(f32, fullPitch, "$f3") = 360.0f;
-                FAKEMATCH_ASM_LIVE_F32(fullPitch);
+                f32 fullPitch = 360.0f;
                 do {
                     pitch = priorPitch + fullPitch;
                     priorPitch = pitch;
@@ -566,8 +563,8 @@ void fldPlayerCalc_WarpRun(void)
     }
     {
         fldAreaWork_t *camWorld = &fldGlobalBase;
-        FAKEMATCH_ASM_REG(f32, turn, "$f1") = 360.0f;
-        FAKEMATCH_ASM_REG(f32, a, "$f0") = camWorld->camAngle;
+        f32 turn = 360.0f;
+        f32 a = camWorld->camAngle;
         if (a >= turn) {
             a = a - turn;
             while (a >= turn) { a = a - turn; }
@@ -575,11 +572,11 @@ void fldPlayerCalc_WarpRun(void)
         }
     }
     {
-        FAKEMATCH_ASM_REG(fldAreaWork_t *, camWorld, "$2") = &fldGlobalBase;
-        FAKEMATCH_ASM_REG(f32, zero, "$f1") = 0.0f;
-        FAKEMATCH_ASM_REG(f32, a, "$f0") = camWorld->camAngle;
+        fldAreaWork_t *camWorld = &fldGlobalBase;
+        f32 zero = 0.0f;
+        f32 a = camWorld->camAngle;
         if (a < zero) {
-            FAKEMATCH_ASM_REG(f32, turn, "$f2") = 360.0f;
+            f32 turn = 360.0f;
             a = a + turn;
             while (a < zero) { a = a + turn; }
             camWorld->camAngle = a;
@@ -588,24 +585,22 @@ void fldPlayerCalc_WarpRun(void)
     {
         /* The wrapping step uses separate previous and next values in
          * the native FP loop, with the true 360-degree bound alongside. */
-        FAKEMATCH_ASM_REG(f32, warp, "$f0") = fldPlayerWarpState;
-        FAKEMATCH_ASM_REG(f32, prior, "$f1");
-        FAKEMATCH_ASM_REG(f32, full, "$f2") = 360.0f;
-        FAKEMATCH_ASM_LIVE_F32(full);
+        f32 warp = fldPlayerWarpState;
+        f32 prior;
+        f32 full = 360.0f;
         prior = warp;
         if (warp >= full) {
             do {
                 warp = prior - full;
                 prior = warp;
             } while (warp >= full);
-            FAKEMATCH_ASM_LIVE_F32(warp);
             fldPlayerWarpState = warp;
         }
         {
-            FAKEMATCH_ASM_REG(f32, zeroWarp, "$f2") = 0.0f;
+            f32 zeroWarp = 0.0f;
             prior = warp;
             if (prior < zeroWarp) {
-                FAKEMATCH_ASM_REG(f32, turnWarp, "$f3") = 360.0f;
+                f32 turnWarp = 360.0f;
                 do {
                     warp = prior + turnWarp;
                     prior = warp;
@@ -640,15 +635,14 @@ void fldPlayerCalc_WarpRun(void)
     /* GetPos set the original W lane; the motion update replaced XYZ only. */
     dds3SetPosPoseSet(control->handle, &position);
     if (l_UseCollision != 0) {
-        FAKEMATCH_ASM_REG(f32, cx, "$f2") = position.x;
-        FAKEMATCH_ASM_REG(f32, cy, "$f0") = position.y;
-        FAKEMATCH_ASM_REG(f32, cz, "$f1") = position.z;
-        FAKEMATCH_ASM_REG(f32 *, cp, "$4") = collisionPosition;
+        f32 cx = position.x;
+        f32 cy = position.y;
+        f32 cz = position.z;
+        f32 *cp = collisionPosition;
         /* Collision reads XYZ only; the fourth scratch lane is inherited. */
         collisionPosition[0] = cx;
         cp[1] = cy;
         cp[2] = cz;
-        FAKEMATCH_ASM_LIVE_F32_WITH_MEM(cx, cp[0]);
         fldGlobalBase.x = cx;
         fldGlobalBase.y = cy;
         fldGlobalBase.z = cz;
@@ -661,7 +655,6 @@ void fldPlayerCalc_WarpRun(void)
             setHandle = control->handle;
             /* The pose-set call consumes this initialized coordinate packet
              * and actor handle. Keep both live before publishing XYZ. */
-            FAKEMATCH_ASM_LIVE_WITH_MEM(setHandle, position);
             fldGlobalBase.x = position.x;
             fldGlobalBase.y = position.y;
             fldGlobalBase.z = position.z;
@@ -672,13 +665,11 @@ void fldPlayerCalc_WarpRun(void)
         dds3GetPosPoseSet(control->handle);
         SDF_VU0_STOREVECTOR(&position);
         basic = control->handle;
-        FAKEMATCH_ASM_READ(basic);
         {
-            FAKEMATCH_ASM_REG(sdfVector4_t *, poseX, "$3");
+            sdfVector4_t *poseX;
             sdfVector4_t *snapDst = &alignedPrior;
             /* Materialize the real local destination while its source
              * is still the actor's native pose pointer. */
-            FAKEMATCH_ASM_READ(snapDst);
 
             /* Pose-set storage and this full previous-position snapshot
              * are quadword aligned, including the fourth lane. */
@@ -723,33 +714,28 @@ void fldPlayerCalc_WarpRun(void)
     }
     step = SDF_FRAME_CHASE(step, angle, 2.0f);
     {
-        FAKEMATCH_ASM_REG(f32, nextAngle, "$f1");
+        f32 nextAngle;
         if ((angle >= 0.0f && angle <= step) || (angle <= 0.0f && -step <= angle)) {
             nextAngle = fldPlayerWarpState;
         } else if (angle < 0.0f) {
             /* Consume the current heading in the native arithmetic input
              * register, separate from the result in nextAngle. */
-            FAKEMATCH_ASM_REG(f32, currentAngle, "$f0") = fldGlobalBase.camAngle;
-            FAKEMATCH_ASM_LIVE_F32(currentAngle);
+            f32 currentAngle = fldGlobalBase.camAngle;
             nextAngle = currentAngle - step;
         } else {
-            FAKEMATCH_ASM_REG(f32, currentAngle, "$f0") = fldGlobalBase.camAngle;
-            FAKEMATCH_ASM_LIVE_F32(currentAngle);
+            f32 currentAngle = fldGlobalBase.camAngle;
             nextAngle = currentAngle + step;
         }
-        FAKEMATCH_ASM_LIVE_F32(nextAngle);
         fldGlobalBase.camAngle = nextAngle;
     }
     SDF_VU0_LOADVECTOR(axisDest);
     FromRotation(fldGlobalBase.camAngle * 3.1399999f / 180.0f);
     {
-        FAKEMATCH_ASM_REG(fldAreaWork_t *, areaBase, "$3");
+        fldAreaWork_t *areaBase;
         sdfVector4_t *rotStore = &rotation;
-        FAKEMATCH_ASM_LIVE(rotStore);
         SDF_VU0_STOREVECTOR(rotStore);
         {
-            FAKEMATCH_ASM_REG(sdfVector4_t *, rotArg, "$16") = &rotation;
-            FAKEMATCH_ASM_READ(rotArg);
+            sdfVector4_t *rotArg = &rotation;
             dds3SetRotPoseSet(control->handle, rotArg);
             {
                 dds3Basic_t *secondaryRotation = control->handle2;
@@ -762,7 +748,7 @@ void fldPlayerCalc_WarpRun(void)
         {
             s32 area = areaBase->area;
             /* The alternate motion is a real conditional-move input. */
-            FAKEMATCH_ASM_REG(s32, specialMotion, "$5") = 8;
+            s32 specialMotion = 8;
             if (area == 23) {
                 motion = specialMotion;
             }
@@ -771,54 +757,51 @@ void fldPlayerCalc_WarpRun(void)
     {
         /* The actual signed index is promoted for the comparison;
          * its incoming value is dead before either motion call. */
-        FAKEMATCH_ASM_REG(s32, currentMotion, "$4") = model->current.h.motionIndex;
+        s32 currentMotion = model->current.h.motionIndex;
         if (currentMotion != motion) {
-            FAKEMATCH_ASM_REG(f32, speed, "$f20") = 1.0f;
-            FAKEMATCH_ASM_REG(f32, blend, "$f12") = 5.0f;
-            FAKEMATCH_ASM_REG(s32, chosen, "$6");
+            f32 speed = 1.0f;
+            f32 blend = 5.0f;
+            s32 chosen;
             /* Keep the true blend and motion live until the speed input
              * is ready, then form A2 before publishing the old node's speed.
              * These constraints only select the EE issue order. */
-            FAKEMATCH_ASM_LIVE_F32_GPR_WITH_F32(blend, motion, speed);
             chosen = motion;
-            FAKEMATCH_ASM_LIVE_F32_WITH_GPR(speed, chosen);
             model->first->speed = speed;
             mdlSmoothLoopMotion(model, 0, chosen, blend, blend);
             if (control->handle2 != NULL) {
                 /* The secondary call has a distinct controller load and
                  * reuses the same live speed after the primary call. */
                 struct sdfMotionCtrlr_t *first = model2->first;
-                FAKEMATCH_ASM_REG(f32, secondBlend, "$f12") = 5.0f;
-                FAKEMATCH_ASM_REG(s32, secondChosen, "$6");
-                FAKEMATCH_ASM_LIVE_F32_GPR_WITH_F32(secondBlend, motion, speed);
+                f32 secondBlend = 5.0f;
+                s32 secondChosen;
                 secondChosen = motion;
-                FAKEMATCH_ASM_LIVE_F32_WITH_GPR(speed, secondChosen);
                 first->speed = speed;
                 mdlSmoothLoopMotion(model2, 0, secondChosen, secondBlend, secondBlend);
             }
         }
     }
     {
-        FAKEMATCH_ASM_REG(f32, finalX, "$f1") = position.x;
+        f32 finalX = position.x;
         fldAreaWork_t *finalBase = &fldGlobalBase;
-        FAKEMATCH_ASM_REG(f32, finalY, "$f2") = position.y;
-        FAKEMATCH_ASM_REG(f32, finalZ, "$f0") = position.z;
-        FAKEMATCH_ASM_LIVE_F32(finalX);
-        FAKEMATCH_ASM_READ(finalBase);
-        FAKEMATCH_ASM_LIVE_F32_PAIR(finalY, finalZ);
+        f32 finalY = position.y;
+        f32 finalZ = position.z;
         finalBase->x = finalX;
         finalBase->y = finalY;
         finalBase->z = finalZ;
     }
 }
+#else
+INCLUDE_ASM(const s32, "field/fldPlayer", fldPlayerCalc_WarpRun);
+#endif
 
+#ifdef NON_MATCHING
 s32 fldPlayerCalcHasigo(void) {
     fldUnitControl_t *ctl = fldGetUnitControl();
     sdfVector4_t pos;
     /* The signed arms share the updated Y/Z pair in their native FPRs. */
-    FAKEMATCH_ASM_REG(f32, y, "$f0");
-    FAKEMATCH_ASM_REG(f32, x, "$f5");
-    FAKEMATCH_ASM_REG(f32, z, "$f4");
+    f32 y;
+    f32 x;
+    f32 z;
     f32 prevX;
     f32 prevY, prevZ;
     fldAreaWork_t *global;
@@ -829,48 +812,43 @@ s32 fldPlayerCalcHasigo(void) {
         SDF_VU0_STOREVECTOR(&pos);
         global = &fldGlobalBase;
         next = &pos;
-        FAKEMATCH_ASM_LIVE_PAIR(global, next);
         y = pos.y - 2.0f;
         z = pos.z;
-        FAKEMATCH_ASM_LIVE_F32(z);
     } else if (gfldPlayerDamegeCnt < 0) {
         dds3GetPosPoseSet(ctl->handle);
         SDF_VU0_STOREVECTOR(&pos);
         global = &fldGlobalBase;
         next = &pos;
-        FAKEMATCH_ASM_LIVE_PAIR(global, next);
         y = pos.y + 2.0f;
         z = pos.z;
-        FAKEMATCH_ASM_LIVE_F32(z);
     } else {
         return 0;
     }
     /* Keep old and outgoing X together at the head of the commit. */
     prevX = global->x;
     x = pos.x;
-    FAKEMATCH_ASM_LIVE_F32_PAIR(prevX, x);
     prevY = global->y;
     prevZ = global->z;
     target = ctl->handle;
     /* The local Y write precedes Z; the setter consumes the completed pose. */
-    FAKEMATCH_ASM_LIVE_F32(y);
     pos.y = y;
     pos.z = z;
     global->prevX = prevX;
     /* Publish the previous X before the other previous coordinates. */
-    FAKEMATCH_ASM_READ_MEM(global->prevX);
     global->prevY = prevY;
     global->prevZ = prevZ;
     global->z = z;
     global->x = x;
     /* Keep the real setter argument ready for the native Y delay slot. */
-    FAKEMATCH_ASM_READ(target);
     global->y = y;
     dds3SetPosPoseSet(target, next);
     fldPlayerSdwOff();
     fldPlayerSvsOff();
     return 0;
 }
+#else
+INCLUDE_ASM(const s32, "field/fldPlayer", fldPlayerCalcHasigo);
+#endif
 
 const sdfVector4_t fldWarpRunAxis = {0.0f, 1.0f, 0.0f, 1.0f};
 
@@ -2666,6 +2644,7 @@ extern f32 EulerAngleAxisY(void);
 extern void dds3OnPoseSetFlag(dds3PoseSet_t *pose, u32 flag);
 
 
+#ifdef NON_MATCHING
 void fldPlayerPosRot(void)
 {
     fldUnitControl_t *control = fldGetUnitControl();
@@ -2683,23 +2662,21 @@ void fldPlayerPosRot(void)
     dds3GetRotPoseSet(control->handle);
     angle = EulerAngleAxisY() * 180.0f;
     {
-        FAKEMATCH_ASM_REG(dds3Basic_t *, positionHandle, "$4");
-        FAKEMATCH_ASM_REG(fldAreaWork_t *, area, "$2");
+        dds3Basic_t *positionHandle;
+        fldAreaWork_t *area;
         positionHandle = control->handle;
         angle = angle / 3.1399999f;
         area = &fldGlobalBase;
-        FAKEMATCH_ASM_READ(area);
         area->camAngle2 = angle;
-        FAKEMATCH_ASM_LIVE_F32(angle);
         area->camAngle = angle;
         dds3GetPosPoseSet(positionHandle);
     }
     SDF_VU0_STOREVECTOR(&pos);
     {
-        FAKEMATCH_ASM_REG(f32, newX, "$f3") = pos.x;
-        FAKEMATCH_ASM_REG(f32, oldX, "$f5") = fldGlobalBase.x;
-        FAKEMATCH_ASM_REG(f32, oldY, "$f1") = fldGlobalBase.y;
-        FAKEMATCH_ASM_REG(f32, oldZ, "$f2") = fldGlobalBase.z;
+        f32 newX = pos.x;
+        f32 oldX = fldGlobalBase.x;
+        f32 oldY = fldGlobalBase.y;
+        f32 oldZ = fldGlobalBase.z;
         fldGlobalBase.prevX = oldX;
         fldGlobalBase.prevY = oldY;
         fldGlobalBase.prevZ = oldZ;
@@ -2718,22 +2695,19 @@ void fldPlayerPosRot(void)
         pose = basic->poseset;
         SDF_VU0_COPYVECTOR(&pose->pos2, &pose->pos);
     } else {
-        FAKEMATCH_ASM_REG(dds3Basic_t *, interpolationBasic, "$6");
-        FAKEMATCH_ASM_REG(sdfVector4_t *, interpolationPos, "$3");
-        FAKEMATCH_ASM_REG(sdfVector4_t *, oldPosition, "$4");
+        dds3Basic_t *interpolationBasic;
+        sdfVector4_t *interpolationPos;
+        sdfVector4_t *oldPosition;
         fldPlayerSdwOn();
         basic = control->handle;
         oldPosition = &oldPos;
         pose = basic->poseset;
         interpolationBasic = basic;
-        FAKEMATCH_ASM_LIVE(interpolationBasic);
         interpolationPos = &pose->pos2;
-        FAKEMATCH_ASM_READ(interpolationPos);
         SDF_VU0_COPYVECTOR(oldPosition, interpolationPos);
         {
             f32 previousX = oldPos.x;
             f32 targetX = pos.x;
-            FAKEMATCH_ASM_LIVE_F32_VOLATILE(targetX);
             if (sdfFabs(previousX - targetX) < 1.0f) {
                 interpolationPos->x = targetX;
             } else {
@@ -2745,34 +2719,29 @@ void fldPlayerPosRot(void)
         } else {
             interpolationBasic->poseset->pos2.y = oldPos.y + (pos.y - oldPos.y) / 3.0f;
         }
-        FAKEMATCH_ASM_LIVE(interpolationBasic);
         if (sdfFabs(oldPos.z - pos.z) < 1.0f) {
             interpolationBasic->poseset->pos2.z = pos.z;
         } else {
             interpolationBasic->poseset->pos2.z = oldPos.z + (pos.z - oldPos.z) / 3.0f;
         }
-        FAKEMATCH_ASM_LIVE(interpolationBasic);
         {
-            FAKEMATCH_ASM_REG(dds3PoseSet_t *, currentPose, "$2");
+            dds3PoseSet_t *currentPose;
             currentPose = interpolationBasic->poseset;
-            FAKEMATCH_ASM_READ(currentPose);
             currentPose->pos2.w = 1.0f;
         }
     }
     {
-        FAKEMATCH_ASM_REG(dds3Basic_t *, otherHandle, "$3") = control->handle2;
+        dds3Basic_t *otherHandle = control->handle2;
         if (otherHandle != NULL) {
-            FAKEMATCH_ASM_REG(dds3Basic_t *, callHandle, "$4") = otherHandle;
-            FAKEMATCH_ASM_REG(dds3PoseSet_t *, other, "$3");
-            FAKEMATCH_ASM_REG(dds3PoseSet_t *, sourcePose, "$2");
-            FAKEMATCH_ASM_REG(sdfVector4_t *, callPos, "$5");
+            dds3Basic_t *callHandle = otherHandle;
+            dds3PoseSet_t *other;
+            dds3PoseSet_t *sourcePose;
+            sdfVector4_t *callPos;
             sourcePose = basic->poseset;
             callPos = &pos;
-            FAKEMATCH_ASM_READ_PAIR(sourcePose, callPos);
             other = otherHandle->poseset;
-            FAKEMATCH_ASM_READ_PAIR(other, sourcePose);
             {
-                FAKEMATCH_ASM_REG(f32, copyX, "$f1") = sourcePose->pos2.x;
+                f32 copyX = sourcePose->pos2.x;
                 other->pos2.x = copyX;
             }
             other->pos2.y = sourcePose->pos2.y;
@@ -2805,6 +2774,9 @@ void fldPlayerPosRot(void)
     fldPlayerPosRotWork.rot.z = pose->rot.z;
     fldPlayerPosRotWork.rot.w = pose->rot.w;
 }
+#else
+INCLUDE_ASM(const s32, "field/fldPlayer", fldPlayerPosRot);
+#endif
 const sdfVector4Unaligned_t fldWm3Scale = {1.0f, 1.0f, 1.0f, 1.0f};
 
 const sdfVector4Unaligned_t fldWm4Scale = {1.0f, 1.0f, 1.0f, 1.0f};

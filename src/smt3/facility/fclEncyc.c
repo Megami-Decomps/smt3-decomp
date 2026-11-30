@@ -3111,30 +3111,27 @@ extern void ChangeDevilObjectReadMain(s32 index, fclEncyc_instance_tag *pinst);
 
 /* Native selects the cursor pair at 0x64/0x66 or 0x68/0x6A.
  * The independent sort-mode byte at 0x6C is not part of either pair. */
+#ifdef NON_MATCHING
 void CirculateDevilObject(fclEncyc_instance_tag *pinst, s32 direction)
 {
     cmpCursorFullWork_t work;
     u8 *fields;
-    FAKEMATCH_ASM_REG(s32, slot, "$18");
-    FAKEMATCH_ASM_REG(s32, chosen, "$3") = (s16)pinst->unk_58 == 1 ? 0 : 2;
-    FAKEMATCH_ASM_REG(u8 *, instanceCursorBase, "$19") = (u8 *)pinst + 4;
+    s32 slot;
+    s32 chosen = (s16)pinst->unk_58 == 1 ? 0 : 2;
+    u8 *instanceCursorBase = (u8 *)pinst + 4;
     s32 index;
-    FAKEMATCH_ASM_REG(s16 *, sortedZero, "$8");
-    FAKEMATCH_ASM_REG(fclEncyc_instance_tag *, lookupInst, "$5");
+    s16 *sortedZero;
+    fclEncyc_instance_tag *lookupInst;
 
-    FAKEMATCH_ASM_LIVE(instanceCursorBase);
-    FAKEMATCH_ASM_LIVE(chosen);
     slot = chosen * 2;
     memset(&work, 0, sizeof(work));
     fields = (u8 *)&work + 0x20;
     {
-        FAKEMATCH_ASM_REG(u8 *, cursorPair, "$3") = EE_ADDR_AS(u8 *, (addr_t)slot + EE_ADDR(instanceCursorBase));
-        FAKEMATCH_ASM_REG(u8 *, shiftPair, "$2") = cursorPair;
-        FAKEMATCH_ASM_REG(s32, mode, "$5") = (s16)pinst->unk_58;
-        FAKEMATCH_ASM_REG(u8, rowShift, "$4");
-        FAKEMATCH_ASM_REG(u16, rowPos, "$2");
-        FAKEMATCH_ASM_LIVE(cursorPair);
-        FAKEMATCH_ASM_LIVE(shiftPair);
+        u8 *cursorPair = EE_ADDR_AS(u8 *, (addr_t)slot + EE_ADDR(instanceCursorBase));
+        u8 *shiftPair = cursorPair;
+        s32 mode = (s16)pinst->unk_58;
+        u8 rowShift;
+        u16 rowPos;
         rowShift = shiftPair[0x62];
         rowPos = *(u16 *)(cursorPair + 0x60);
         work.cursor.unk_24 = rowShift;
@@ -3153,12 +3150,11 @@ void CirculateDevilObject(fclEncyc_instance_tag *pinst, s32 direction)
         }
     }
     cmpFindNextCursorItem(&work.cursor, direction != 0 ? 1 : -1, 1);
-    FAKEMATCH_ASM_LIVE_WITH_MEM(slot, work.cursor.unk_24);
     {
-        FAKEMATCH_ASM_REG(u8 *, cursorPair, "$4");
-        FAKEMATCH_ASM_REG(u8 *, posPair, "$2");
-        FAKEMATCH_ASM_REG(s32, rowShift, "$6");
-        FAKEMATCH_ASM_REG(u16, rowPos, "$3");
+        u8 *cursorPair;
+        u8 *posPair;
+        s32 rowShift;
+        u16 rowPos;
         /* Prepare the two real destination paths after navigation. Keeping their
          * distinct address and call-argument phases gives ee-as the native
          * publication order; neither address is dereferenced before its branch. */
@@ -3167,18 +3163,13 @@ void CirculateDevilObject(fclEncyc_instance_tag *pinst, s32 direction)
         rowShift = ((const volatile u8 *)fields)[4];
         cursorPair = EE_ADDR_AS(u8 *, (addr_t)slot + EE_ADDR(instanceCursorBase));
         rowPos = *(const volatile u16 *)(fields + 2);
-        FAKEMATCH_ASM_LIVE(cursorPair);
         posPair = cursorPair;
-        FAKEMATCH_ASM_LIVE_PAIR(sortedZero, lookupInst);
-        FAKEMATCH_ASM_LIVE_PAIR(lookupInst, posPair);
-        FAKEMATCH_ASM_LIVE_PAIR(cursorPair, posPair);
         *(u16 *)(posPair + 0x60) = rowPos;
         *(s16 *)(cursorPair + 0x62) = rowShift;
     }
     index = work.cursor.unk_22 + (u8)work.cursor.unk_24;
     if ((s16)pinst->unk_58 == 1) {
-        FAKEMATCH_ASM_REG(u8 *, entry, "$2") = EE_ADDR_AS(u8 *, (addr_t)index + EE_ADDR(instanceCursorBase));
-        FAKEMATCH_ASM_LIVE(entry);
+        u8 *entry = EE_ADDR_AS(u8 *, (addr_t)index + EE_ADDR(instanceCursorBase));
         ChangeDevilObjectRegistConfirm(entry[0x70], lookupInst);
     } else {
         s16 *sorted = pinst->entries.read.sorted[1];
@@ -3186,6 +3177,9 @@ void CirculateDevilObject(fclEncyc_instance_tag *pinst, s32 direction)
         ChangeDevilObjectReadMain(sorted[index], pinst);
     }
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclEncyc", CirculateDevilObject);
+#endif
 
 extern void RequestModelLoad(fclEncyc_instance_tag *pinst, s32 id);
 

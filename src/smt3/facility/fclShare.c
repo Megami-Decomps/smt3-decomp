@@ -158,6 +158,7 @@ extern void sdfDrawTagInit(sdfDrawTag_t *a);
 extern void sdfDrawTagLink(sdfDrawTag_t *aTag, addr_t aPacket);
 extern void sdfTexSetFilter(sdfTexHandle_t *aHandle, s32 aMagMode, s32 aMinMode);
 
+#ifdef NON_MATCHING
 void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSprite, u8 FlipFlag,
                        u8 AlphaFlag, u8 FilterFlag, s32 OtNo)
 {
@@ -174,10 +175,10 @@ void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSpri
     u32 c;
     u32 wide;
     u32 tall;
-    FAKEMATCH_ASM_REG(u32, uMin, "$5");
-    FAKEMATCH_ASM_REG(u32, vMin, "$3");
-    FAKEMATCH_ASM_REG(u32, uMax, "$2");
-    FAKEMATCH_ASM_REG(u32, vMax, "$4");
+    u32 uMin;
+    u32 vMin;
+    u32 uMax;
+    u32 vMax;
     u8 flip = FlipFlag;
 
     if (FilterFlag == 0) {
@@ -215,7 +216,7 @@ void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSpri
         x1 = t;
     }
     {
-        FAKEMATCH_ASM_REG(s32, yFlip, "$2") = flip & 2;
+        s32 yFlip = flip & 2;
         if (yFlip != 0) {
             t = y0;
             y0 = y1;
@@ -264,6 +265,9 @@ void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSpri
     otp->regFunc(otp, tag);
     fclDrawPanelSprite2(0x44, OtNo);
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclShare", fclDrawSpriteCore);
+#endif
 
 extern f32 sdfSin(f32 aRadius);
 
@@ -289,6 +293,7 @@ typedef struct
 
 extern void fclCalcRotPos(s32 *pBufX, s32 *pBufY, f32 DistX, s32 DistY, s32 CenterX, s32 CenterY, s32 Angle);
 
+#ifdef NON_MATCHING
 void fclDrawSpriteAngleCore(s32 X, s32 Y, s32 W, s32 H, f32 Angle, s32 *pCol,
                             fclSprite_t *pSprite, u8 FlipFlag, u8 AlphaFlag, u8 FilterFlag, s32 OtNo)
 {
@@ -307,7 +312,7 @@ void fclDrawSpriteAngleCore(s32 X, s32 Y, s32 W, s32 H, f32 Angle, s32 *pCol,
     s32 cx;
     s32 cy;
     s32 t;
-    FAKEMATCH_ASM_REG(s32, blendMode, "$8");
+    s32 blendMode;
 
     if (FilterFlag == 0) {
         sdfTexSetFilter(EE_ADDR_AS(sdfTexHandle_t *, pSprite->tex), 0, 1);
@@ -331,40 +336,37 @@ void fclDrawSpriteAngleCore(s32 X, s32 Y, s32 W, s32 H, f32 Angle, s32 *pCol,
     pt[3].y = y1;
     /* Keep native outgoing rotation arguments within each call's phase. */
     {
-        FAKEMATCH_ASM_REG(f32, outgoingAngle, "$f12") = Angle;
-        FAKEMATCH_ASM_LIVE_F32(outgoingAngle);
+        f32 outgoingAngle = Angle;
         fclCalcRotPos(&pt[0].x, &pt[0].y, outgoingAngle, -hw, -hh, cx, cy);
     }
     {
-        FAKEMATCH_ASM_REG(s32, dy, "$7") = -hh;
-        FAKEMATCH_ASM_REG(s32, dx, "$6") = hw;
-        FAKEMATCH_ASM_REG(s32, xMid, "$8") = cx;
-        FAKEMATCH_ASM_REG(s32, yMid, "$9") = cy;
+        s32 dy = -hh;
+        s32 dx = hw;
+        s32 xMid = cx;
+        s32 yMid = cy;
         fclCalcRotPos(&pt[1].x, &pt[1].y, Angle, dx, dy, xMid, yMid);
     }
     {
-        FAKEMATCH_ASM_REG(s32, dx, "$6") = -hw;
-        FAKEMATCH_ASM_REG(s32, dy, "$7") = hh;
-        FAKEMATCH_ASM_REG(s32, xMid, "$8") = cx;
-        FAKEMATCH_ASM_REG(s32, yMid, "$9") = cy;
+        s32 dx = -hw;
+        s32 dy = hh;
+        s32 xMid = cx;
+        s32 yMid = cy;
         fclCalcRotPos(&pt[2].x, &pt[2].y, Angle, dx, dy, xMid, yMid);
     }
     {
-        FAKEMATCH_ASM_REG(s32, dx, "$6") = hw;
-        FAKEMATCH_ASM_REG(s32, dy, "$7") = hh;
-        FAKEMATCH_ASM_REG(s32, xMid, "$8") = cx;
-        FAKEMATCH_ASM_REG(s32, yMid, "$9") = cy;
+        s32 dx = hw;
+        s32 dy = hh;
+        s32 xMid = cx;
+        s32 yMid = cy;
         fclCalcRotPos(&pt[3].x, &pt[3].y, Angle, dx, dy, xMid, yMid);
     }
     {
-        FAKEMATCH_ASM_REG(u32, tex0, "$5") = pSprite->unk_08;
-        FAKEMATCH_ASM_REG(u32, tex2, "$6") = pSprite->unk_0C;
-        FAKEMATCH_ASM_REG(u32, rawFlip, "$2") = FlipFlag & 1;
-        FAKEMATCH_ASM_REG(u32, tex3, "$3") = pSprite->unk_0E;
-        FAKEMATCH_ASM_REG(u32, tex1, "$4") = pSprite->unk_0A;
+        u32 tex0 = pSprite->unk_08;
+        u32 tex2 = pSprite->unk_0C;
+        u32 rawFlip = FlipFlag & 1;
+        u32 tex3 = pSprite->unk_0E;
+        u32 tex1 = pSprite->unk_0A;
         u32 flipX;
-        FAKEMATCH_ASM_READ(tex2);
-        FAKEMATCH_ASM_READ_PAIR(rawFlip, tex1);
         flipX = (u8)rawFlip;
         uv[0] = tex0;
         uv[2] = tex2;
@@ -400,7 +402,7 @@ void fclDrawSpriteAngleCore(s32 X, s32 Y, s32 W, s32 H, f32 Angle, s32 *pCol,
         u64 p0;
         u64 p1;
         u32 alpha;
-        FAKEMATCH_ASM_REG(u32, c, "$2");
+        u32 c;
         c = (u32)*pCol;
         alpha = *(const u8 *)pCol;
         p0 = ((c >> 24) & 0xff) | ((u64)((c >> 16) & 0xff) << 32);
@@ -417,31 +419,29 @@ void fclDrawSpriteAngleCore(s32 X, s32 Y, s32 W, s32 H, f32 Angle, s32 *pCol,
     /* Keep real coordinate and UV lanes in their native packing phases.
      * Each hard register is reused only after its previous lane is consumed. */
     {
-        FAKEMATCH_ASM_REG(u64, top, "$4");
-        FAKEMATCH_ASM_REG(u64, left, "$7");
+        u64 top;
+        u64 left;
         u64 uv0;
         u64 z;
         s32 rawZ;
         s32 logicalZ;
         u64 y0hi;
-        FAKEMATCH_ASM_REG(u64, right, "$6");
-        FAKEMATCH_ASM_REG(u64, uv1, "$4");
+        u64 right;
+        u64 uv1;
         u64 xy0;
-        FAKEMATCH_ASM_REG(u64, y1hi, "$2");
-        FAKEMATCH_ASM_REG(u64, bottom, "$4");
-        FAKEMATCH_ASM_REG(u64, xy1, "$3");
+        u64 y1hi;
+        u64 bottom;
+        u64 xy1;
         u64 uv2;
-        FAKEMATCH_ASM_REG(u64, y2hi, "$2");
-        FAKEMATCH_ASM_REG(u64, uv3, "$6");
-        FAKEMATCH_ASM_REG(u64, xy2, "$3");
-        FAKEMATCH_ASM_REG(u64, y3hi, "$2");
+        u64 y2hi;
+        u64 uv3;
+        u64 xy2;
+        u64 y3hi;
         u64 xy3;
         top = uv[1];
         blendMode = 1;
-        FAKEMATCH_ASM_READ_PAIR(top, blendMode);
         left = uv[0];
         top <<= 32;
-        FAKEMATCH_ASM_READ(top);
         rawZ = pSprite->Z;
         uv0 = left | top;
         y0hi = (u32)pt[0].y;
@@ -450,17 +450,14 @@ void fclDrawSpriteAngleCore(s32 X, s32 Y, s32 W, s32 H, f32 Angle, s32 *pCol,
         /* Load right U between the low Y load and the Y lane shift. */
         right = uv[2];
         y0hi <<= 32;
-        FAKEMATCH_ASM_READ(right);
         z = (u32)logicalZ;
         uv1 = right | top;
         xy0 = (u32)pt[0].x | y0hi;
-        FAKEMATCH_ASM_READ(uv1);
         prim[8] = uv1;
         prim[4] = xy0;
         prim[5] = z;
         y1hi = (u32)pt[1].y;
         bottom = uv[3];
-        FAKEMATCH_ASM_READ_PAIR(y1hi, bottom);
         xy1 = (u32)pt[1].x;
         y1hi <<= 32;
         bottom <<= 32;
@@ -471,18 +468,14 @@ void fclDrawSpriteAngleCore(s32 X, s32 Y, s32 W, s32 H, f32 Angle, s32 *pCol,
         prim[10] = xy1;
         prim[14] = uv2;
         y2hi <<= 32;
-        FAKEMATCH_ASM_READ(y2hi);
         uv3 = right | bottom;
-        FAKEMATCH_ASM_READ_PAIR(y2hi, uv3);
         xy2 = (u32)pt[2].x | y2hi;
         prim[20] = uv3;
         y3hi = (u32)pt[3].y;
         prim[17] = z;
         /* Expose the completed packet word to retain native Z/XY store order. */
-        FAKEMATCH_ASM_READ_MEM(prim[17]);
         prim[16] = xy2;
         y3hi <<= 32;
-        FAKEMATCH_ASM_READ(y3hi);
         xy3 = (u32)pt[3].x | y3hi;
         prim[23] = z;
         prim[22] = xy3;
@@ -509,6 +502,9 @@ blendDone:
     otp->regFunc(otp, tag);
     fclDrawPanelSprite2(0x44, OtNo);
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclShare", fclDrawSpriteAngleCore);
+#endif
 
 /* Both native mode paths test the same signed pad-state byte. */
 s32 func_00214FD8(s32 mode)
@@ -723,13 +719,12 @@ void fclDrawPanelBorder(void *work, s32 z, s32 inset, s32 ot)
 extern void fclDrawPanelSprite(s32 id, s32 ot);
 extern void fclDrawPhaseValue(void *work, s32 color, s32 ot);
 
+#ifdef NON_MATCHING
 void fclDrawPhaseHeader(u8 *work, s32 color, s32 mode, s32 ot)
 {
-    FAKEMATCH_ASM_REG(s32, orderTable, "$17") = ot;
-    FAKEMATCH_ASM_REG(s32, phaseColor, "$19") = color;
+    s32 orderTable = ot;
+    s32 phaseColor = color;
 
-    FAKEMATCH_ASM_LIVE(orderTable);
-    FAKEMATCH_ASM_LIVE_PAIR(orderTable, phaseColor);
     fclDrawPanelSprite(0x33001, orderTable);
     if (mode == 1) {
         fclDrawPhaseValue(work, phaseColor, orderTable);
@@ -738,8 +733,11 @@ void fclDrawPhaseHeader(u8 *work, s32 color, s32 mode, s32 ot)
     }
     {
         /* Keep the final ID in a wide EE register until the s32 call. */
-        FAKEMATCH_ASM_REG(long, sid, "$4");
+        long sid;
         sid = 0x5101BL;
         fclDrawPanelSprite(sid, orderTable);
     }
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclShare", fclDrawPhaseHeader);
+#endif

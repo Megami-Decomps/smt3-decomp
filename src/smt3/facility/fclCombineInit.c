@@ -1682,14 +1682,15 @@ extern void cmbSetRaceResult(cmbRaceSortEntry_t *list, u16 count);
 extern s32 cmbEntryIsValid(u16 devilId);
 extern s32 cmbDevilIsSpecial(u16 devilId);
 
+#ifdef NON_MATCHING
 u16 cmbFindBirthResult(u16 devilId, u8 directionArg)
 {
     s32 direction = directionArg;
     s32 count = cmbRaceTable;
     u8 race = datDevilTable[devilId].race;
-    FAKEMATCH_ASM_REG(s32, index, "$19") = -1;
+    s32 index = -1;
     s32 step;
-    FAKEMATCH_ASM_REG(s32, originOrRejected, "$17") = 0;
+    s32 originOrRejected = 0;
     s32 i;
     u16 current;
     u16 first;
@@ -1702,15 +1703,13 @@ u16 cmbFindBirthResult(u16 devilId, u8 directionArg)
          * rejection flag after the walk starts. Keep both initialized values
          * live at the scan boundary to recover the retail stack-based first load. */
         i = originOrRejected;
-        FAKEMATCH_ASM_LIVE_WITH_INPUT(i, originOrRejected);
         step = originOrRejected;
         if (count > 0) {
-            FAKEMATCH_ASM_REG(s32, bound, "$5") = count;
+            s32 bound = count;
             first = list[0].index;
             if (first == devilId) {
                 index = 0;
             } else {
-                FAKEMATCH_ASM_READ(bound);
                 ++i;
               scanTest:
                 {
@@ -1769,6 +1768,9 @@ u16 cmbFindBirthResult(u16 devilId, u8 directionArg)
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclCombineInit", cmbFindBirthResult);
+#endif
 
 s8 cmbFindRaceEntry(u16 devilId, u8 race)
 {
@@ -1881,6 +1883,7 @@ s32 cmbCalcResultLevel(cmbUnit_t *unitA, cmbUnit_t *unitB, cmbUnit_t *unitC, s8 
     return (a + b + c + 2) / 3;
 }
 
+#ifdef NON_MATCHING
 s32 cmbGetRaceCombineResult(s32 race, u8 level)
 {
     u32 raceId = (u8)race;
@@ -1895,34 +1898,31 @@ s32 cmbGetRaceCombineResult(s32 race, u8 level)
     u16 eligibleCount = 0;
     s32 i;
     typedef cmbRaceSortEntry_t RaceEntries[count];
-    FAKEMATCH_ASM_REG(RaceEntries *, entriesBase, "$18") = &entries;
+    RaceEntries *entriesBase = &entries;
     u32 offset;
 
     /* Keep the actual sorted buffer base, index and info slot in their
      * retail homes for the predicate scan and its continuation. */
     if (raceId == 0)
         return 0;
-    FAKEMATCH_ASM_READ(entriesBase);
     cmbSetRaceResult(*entriesBase, (u16)cmbRaceTable);
     i = 0;
-    FAKEMATCH_ASM_READ(i);
     offset = (u32)i * sizeof(cmbRaceSortEntry_t);
     if (count > 0) {
         volatile s32 loopCount = count;
         /* Byte offsets are within the whole sorted array, not one row.
          * The info member follows the two u16 fields in each row. */
-        FAKEMATCH_ASM_REG(const u8 *, infoBase, "$23") =
+        const u8 *infoBase =
             (const u8 *)entriesBase + 2 * sizeof(u16);
         s32 limit;
         do {
             cmbRaceSortEntry_t *entry;
             struct datDevilTableEntry_t *info;
             u32 entryRace;
-            FAKEMATCH_ASM_REG(struct datDevilTableEntry_t *const *, infoSlot, "$4");
+            struct datDevilTableEntry_t *const *infoSlot;
             infoSlot = (struct datDevilTableEntry_t *const *)(infoBase + offset);
             entry = (cmbRaceSortEntry_t *)((char *)entriesBase + offset);
             info = *infoSlot;
-            FAKEMATCH_ASM_READ(info);
             entryRace = info->race;
 
             ++i;
@@ -1957,10 +1957,9 @@ selector:
         u32 entryLevel;
         /* The threshold and accepted flag use the same retail scratch
          * register in distinct lifetimes. */
-        FAKEMATCH_ASM_REG(u32, targetLevel, "$3");
+        u32 targetLevel;
         /* The empty constraint leaves the live count unchanged. The native
          * selector still has a second test; zero cannot reach it from above. */
-        FAKEMATCH_ASM_LIVE(eligibleCount);
         i = 0;
         if (eligibleCount == 0)
             goto lastResult;
@@ -1969,7 +1968,6 @@ selector:
         do {
             entryLevel = devils[*cursor].level;
             /* Keep the initialized threshold load in the selector loop. */
-            FAKEMATCH_ASM_LIVE_MEM(levelWord);
             targetLevel = levelWord;
             if (entryLevel < targetLevel) {
                 if (!hasPrevious)
@@ -1980,9 +1978,8 @@ selector:
              * for its continuation. Holding it here gives the native delay
              * slot and keeps the flag's value in its own block. */
             ++i;
-            FAKEMATCH_ASM_READ(i);
             {
-                FAKEMATCH_ASM_REG(s32, accepted, "$3") = 1;
+                s32 accepted = 1;
                 hasPrevious = accepted;
             }
             ++cursor;
@@ -1991,6 +1988,9 @@ selector:
 lastResult:
     return eligible[eligibleCount - 1];
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclCombineInit", cmbGetRaceCombineResult);
+#endif
 
 void cmbGetDevilIdAndRace(cmbUnit_t *unit, u16 *devilId, u8 *race)
 {
@@ -3248,17 +3248,17 @@ void cmbDrawResultIcon(s8 mode, s32 z, s32 unused2, s32 unused3, s32 alpha, s32 
 
 extern void fclDrawPanelSprite(s32 id, s32 ot);
 
+#ifdef NON_MATCHING
 void cmbDrawResultHeader(s32 x, s32 y, s32 z, s32 width, s32 height,
                          u32 color, u32 borderColor, s32 ot)
 {
     /* Retain the live order and incoming depth in their native phases. */
-    FAKEMATCH_ASM_REG(s32, order, "s2") = 0x47;
+    s32 order = 0x47;
     fclSpriteTbl_t *realTable;
     s32 zArg = z;
 
-    FAKEMATCH_ASM_LIVE_PAIR(order, zArg);
     {
-        FAKEMATCH_ASM_REG(long, id, "$4");
+        long id;
         s32 firstOrder;
         firstOrder = 0x47;
         id = 0x33001L;
@@ -3276,9 +3276,7 @@ void cmbDrawResultHeader(s32 x, s32 y, s32 z, s32 width, s32 height,
         /* Keep the fresh work base and the adjusted texture argument in
          * separate compiler phases. The constraints emit no instructions. */
         buf = CMB_GBWK;
-        FAKEMATCH_ASM_LIVE(buf);
         tex = buf->texHandle;
-        FAKEMATCH_ASM_LIVE(tex);
         fclDrawSpriteRes(0, 0, 0xFFFFF0, NULL, 0, 8, tex, realTable, order);
     }
     {
@@ -3287,16 +3285,18 @@ void cmbDrawResultHeader(s32 x, s32 y, s32 z, s32 width, s32 height,
         s32 savedZ;
         buf = CMB_GBWK;
         savedZ = zArg;
-        FAKEMATCH_ASM_LIVE_WITH_MEM(savedZ, CMB_GBWK);
         depth = (s32)((u32)savedZ << 4);
         fclDrawSpriteRes(0, 0, depth, NULL, 0, 0xD, buf->texHandle, realTable, ot);
     }
     {
-        FAKEMATCH_ASM_REG(long, finalId, "a0");
+        long finalId;
         finalId = 0x5101BL;
         fclDrawPanelSprite(finalId, 0x47);
     }
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclCombineInit", cmbDrawResultHeader);
+#endif
 
 
 extern void cmpUpdateListSelection(void *pos, void *list, s32 unused,
@@ -5095,36 +5095,33 @@ void cmbDrawActionModel(struct mdlObj_t *model, u16 id, f32 *position, u32 color
 
 extern s32 sdfModelGetMarkPos(sdfModelRootNode_t *root, s32 id);
 
+#ifdef NON_MATCHING
 void cmbGetModelMarkPos(f32 (*positions)[4], f32 *sizes, s32 *found)
 {
     s32 i = 0;
-    FAKEMATCH_ASM_REG(s32, actionOffset, "$21") = 0;
-    FAKEMATCH_ASM_REG(s32, markOffset, "$22") = 0;
+    s32 actionOffset = 0;
+    s32 markOffset = 0;
     f32 (*cursor)[4] = positions;
     volatile f32 mark[4] __attribute__((aligned(16)));
 
     do {
         s32 *status = (s32 *)((__SIZE_TYPE__)(i * sizeof(*found)) + (__SIZE_TYPE__)found);
         cmbGbWork_t *work;
-        FAKEMATCH_ASM_REG(u32, idOffset, "$19") =
+        u32 idOffset =
             (u32)actionOffset + (u32)&((cmbGbWork_t *)0)->actionData[0].id;
-        FAKEMATCH_ASM_REG(u8 *, actionBytes, "$2");
+        u8 *actionBytes;
         mdlObj_t *model;
         datUnitVisual_t *modelParams;
-        FAKEMATCH_ASM_REG(u8 *, initialMarkBytes, "$5");
+        u8 *initialMarkBytes;
         f32 *scale;
         s32 sceneFound;
 
         /* Keep the actual action and mark strides independent across callbacks. */
-        FAKEMATCH_ASM_LIVE_PAIR(actionOffset, markOffset);
         *status = 0;
-        FAKEMATCH_ASM_LIVE(idOffset);
         work = CMB_GBWK;
         /* Start the camera-mark argument from the same work lookup as the model test. */
         initialMarkBytes = (u8 *)work + markOffset;
-        FAKEMATCH_ASM_LIVE_PAIR(work, initialMarkBytes);
         actionBytes = (u8 *)work + idOffset;
-        FAKEMATCH_ASM_LIVE(actionBytes);
         model = ((cmbActionData_t *)(actionBytes - (u32)&((cmbActionData_t *)0)->id))->model;
         initialMarkBytes += (u32)&((cmbGbWork_t *)0)->modelMark;
         if (model == NULL) goto advance;
@@ -5134,12 +5131,11 @@ void cmbGetModelMarkPos(f32 (*positions)[4], f32 *sizes, s32 *found)
         modelParams = datModelParamTable;
         if (sceneFound == 0) goto advance;
         /* Only the successful camera lookup uses the model table and publishes output. */
-        FAKEMATCH_ASM_LIVE(modelParams);
         *status = 1;
         *scale = modelParams[CMB_GBWK->stockSlot[i].id].formsize;
         {
             /* Smoke tests a fresh action, not the saved pre-camera work. */
-            FAKEMATCH_ASM_REG(__SIZE_TYPE__, smokeAddr, "$2") =
+            __SIZE_TYPE__ smokeAddr =
                 (__SIZE_TYPE__)actionOffset + (__SIZE_TYPE__)CMB_GBWK;
             if (cmbGetSmokeType((u16)*(s16 *)(smokeAddr + (__SIZE_TYPE__)&((cmbGbWork_t *)0)->actionData[0].id)) != 0) {
                 f32 x, y, z;
@@ -5170,6 +5166,9 @@ void cmbGetModelMarkPos(f32 (*positions)[4], f32 *sizes, s32 *found)
         actionOffset += sizeof(cmbActionData_t);
     } while (i < 3);
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclCombineInit", cmbGetModelMarkPos);
+#endif
 
 
 /* These localized constraints reconstruct the native argument scheduling:
@@ -5472,10 +5471,11 @@ const cmbPanelScale_t cmbPanelScaleTable = { { 36.0f, 10.0f, 16.0f, 12.0f } };
 
 const char fclCombineTargetModelName[16] = "target.PB";
 
+#ifdef NON_MATCHING
 void cmbUpdateTimeTable(void)
 {
     s8 mode = cmbActionMode;
-    FAKEMATCH_ASM_REG(cmbGbWork_t *, work, "$7") = CMB_GBWK;
+    cmbGbWork_t *work = CMB_GBWK;
     cmbTimeTable_t *table = &cmbTimeTable[mode];
     s32 index;
     s32 firstIndex = work->actionTargetIndex;
@@ -5486,7 +5486,7 @@ void cmbUpdateTimeTable(void)
     nextMode = (u8)cmbActionMode;
     if (firstIndex < table->count - 1) {
         /* Keep the actual current-row address in the native scaled-index register. */
-        FAKEMATCH_ASM_REG(cmbTimeTableEntry_t *, row, "$2") = &table->entries[firstIndex];
+        cmbTimeTableEntry_t *row = &table->entries[firstIndex];
         if ((u32)work->actionFrame >= SDF_FRAMES(row[1].frame)) {
             printf("Updating time table : %d -> %d\n", firstIndex, firstIndex + 1);
 
@@ -5500,15 +5500,13 @@ void cmbUpdateTimeTable(void)
             }
         }
     }
-    FAKEMATCH_ASM_LIVE_WITH_MEM(work, work->actionTargetIndex);
     index = work->actionTargetIndex;
-    FAKEMATCH_ASM_LIVE_WITH_MEM(nextMode, work->actionTargetIndex);
     mode = (s8)nextMode;
     entry = &cmbTimeTable[mode].entries[index];
     action = entry->action;
     if (action != NULL) {
         /* Bind only the dispatch-phase pointer, after the callback has been loaded. */
-        FAKEMATCH_ASM_REG(cmbTimeTableEntry_t *, event, "$2") = entry;
+        cmbTimeTableEntry_t *event = entry;
         switch (event->mode) {
         case 0:
             {
@@ -5525,7 +5523,7 @@ void cmbUpdateTimeTable(void)
     }
     {
         /* The same frame goes to the division and the diagnostic argument. */
-        FAKEMATCH_ASM_REG(s32, frame, "$5") = work->actionFrame;
+        s32 frame = work->actionFrame;
         s32 interval = 100;
 
         if (frame % interval == 0) {
@@ -5535,6 +5533,9 @@ void cmbUpdateTimeTable(void)
     }
     work->actionFrame = (s32)((u32)work->actionFrame + 1);
 }
+#else
+INCLUDE_ASM(const s32, "facility/fclCombineInit", cmbUpdateTimeTable);
+#endif
 
 typedef struct effEVECombParSmokeParam_t {
     f32 position[4];
