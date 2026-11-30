@@ -258,16 +258,16 @@ Page-zero sprite resources				docs/matching/facility/fclTerminalUpdate.md	65
 ragBuildList2 and ragBuildList3 (372 bytes each)			30 of 91 words differ	docs/matching/fclRagInit.md	3
 fldAutoMapCloseBlock2	field/fldAutoMap	0xA8	42 of 42 words match	docs/matching/field/fldAutoMap.md	3
 fldAutoMapDrawIconOfsR	field/fldAutoMap	0x244	81 of 145 words differ	docs/matching/field/fldAutoMap.md	83
-fldAutoMapSeqStart	field/fldAutoMap	0x30C	148 of 195 words match	docs/matching/field/fldAutoMap.md	121
-fldAutoMapDrawIconOfsRF	field/fldAutoMap	0x33C	207 of 207 words match	docs/matching/field/fldAutoMap.md	161
-fldDrawAreaBlockFont	field/fldAutoMap	0x388	226 of 226 words match	docs/matching/field/fldAutoMap.md	220
-Area title table				docs/matching/field/fldAutoMap.md	365
-NPC resource paths				docs/matching/field/fldAutoMap.md	375
-Full-open diagnostic text				docs/matching/field/fldAutoMap.md	383
-Field model and blur slot storage				docs/matching/field/fldAutoMap.md	392
-Automap position storage				docs/matching/field/fldAutoMap.md	403
-Automap window texture handles				docs/matching/field/fldAutoMap.md	413
-Automap name-length storage				docs/matching/field/fldAutoMap.md	421
+fldAutoMapSeqStart	field/fldAutoMap	0x30C		docs/matching/field/fldAutoMap.md	121
+fldAutoMapDrawIconOfsRF	field/fldAutoMap	0x33C	207 of 207 words match	docs/matching/field/fldAutoMap.md	150
+fldDrawAreaBlockFont	field/fldAutoMap	0x388	226 of 226 words match	docs/matching/field/fldAutoMap.md	209
+Area title table				docs/matching/field/fldAutoMap.md	354
+NPC resource paths				docs/matching/field/fldAutoMap.md	364
+Full-open diagnostic text				docs/matching/field/fldAutoMap.md	372
+Field model and blur slot storage				docs/matching/field/fldAutoMap.md	381
+Automap position storage				docs/matching/field/fldAutoMap.md	392
+Automap window texture handles				docs/matching/field/fldAutoMap.md	402
+Automap name-length storage				docs/matching/field/fldAutoMap.md	410
 resetCamNormal	field/fldCamera	0x374	204 of 216 words differ	docs/matching/field/fldCamera.md	3
 resetCamNormal2	field/fldCamera	0x360	207 of 215 words differ	docs/matching/field/fldCamera.md	38
 fldCamParamTable and fldFollowCameraControl (636 data bytes)				docs/matching/field/fldCamera.md	47
@@ -470,7 +470,7 @@ SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/
 nbDebugProcess1	newbattle/nbDebugProcess	0x2A8	170 of 170 words match	docs/matching/newbattle/nbDebugProcess.md	3
 SelectDevil	newbattle/nbDebugProcess	0x218	121 of 131 words differ	docs/matching/newbattle/nbDebugProcess.md	43
 SelectMotData	newbattle/nbDebugProcess	0x434	269 of 269 words match	docs/matching/newbattle/nbDebugProcess.md	70
-SelectMot	newbattle/nbDebugProcess	0x27C	115 of 157 words differ	docs/matching/newbattle/nbDebugProcess.md	144
+SelectMot	newbattle/nbDebugProcess	0x27C	115 of 157 words differ	docs/matching/newbattle/nbDebugProcess.md	143
 Effect2	newbattle/nbE911	456 bytes	94 of 114 words match	docs/matching/newbattle/nbE911.md	3
 nbApplyBadCurse	newbattle/nbEncProcess	0x174		docs/matching/newbattle/nbEncProcess.md	3
 nbFindBadCurseTarget	newbattle/nbEncProcess	0x18C		docs/matching/newbattle/nbEncProcess.md	17

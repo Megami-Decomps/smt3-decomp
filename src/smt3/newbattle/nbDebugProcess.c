@@ -366,17 +366,20 @@ extern char nbDebugEmptyStockLabel[];
 extern char *text2[];
 
 #ifdef NON_MATCHING
+/* NON_MATCHING: native row coordinates are formed before the selected-row
+ * drawing branch. Keep the next row Y separate from the two current pixel
+ * coordinates. Stock base is ordinary RAM, re-read across the drawing calls.
+ * The canonical unitwork view names the native record base at global + 0xA54.
+ * Allocation and scheduling still differ; production uses INCLUDE_ASM. */
 s32 nbDebugStockSelect(void)
 {
     sdfDrawTag_t *tag;
     frFontHandle_t *request;
     datUnitWork_t *unit;
-    s32 i = 0;
-    s32 y = 70;
-    s32 color;
-    s32 attr, result, rowY;
-    s32 name;
-    char **stockNames;
+    s32 i = 0, y = 70;
+    s32 color, attr, base, result, index, rowY, fontY;
+    u32 flags;
+    u16 name;
 
     tag = EE_ADDR_AS(sdfDrawTag_t *, sdfGrAllocPacketBuff(0x20));
     sdfDrawTagInit(tag);
@@ -384,14 +387,10 @@ s32 nbDebugStockSelect(void)
     D_002F67F8.regFunc(&D_002F67F8, tag);
     tag = EE_ADDR_AS(sdfDrawTag_t *, sdfGrAllocPacketBuff(0x20));
     sdfDrawTagInit(tag);
-    stockNames = text2;
+    base = nbDebugStockBase;
     do {
-        const s32 base = nbDebugStockBase;
-        typeof(DDS3_GBWK) work = DDS3_GBWK;
-        s32 ordinal = base + i;
-        s32 cursor = nbDebugStockCursor;
-        unit = &work->unitwork[ordinal];
-        if (cursor == i) {
+        unit = &DDS3_GBWK->unitwork[base + i];
+        if (nbDebugStockCursor == i) {
             attr = 4;
             color = 0xFF0080;
         } else {
@@ -401,75 +400,33 @@ s32 nbDebugStockSelect(void)
         rowY = y + 4;
         DispBadStatus(0xAA, rowY, unit->badstatus, attr);
         rowY *= 8;
-        {
-            /* The occupied-row font address uses the raw X column
-             * and the current pixel Y before the branch. */
-            u32 stockTemp = 0xFA;
-            s32 fontX;
-            s32 fontArgY;
-            s32 ink;
-            const char *emptyFormat;
-            s32 depthArg;
-            u32 unknown;
-            frFontHandle_t *requestDefault;
-            fontX = stockTemp * 16;
-            /* Stage the actual font depth and ink before the occupancy
-             * split. The empty-row printer prepares its own call args. */
-            stockTemp = unit->flag;
-            depthArg = 0xFF0000;
-            fontArgY = y * 8;
-            unknown = stockTemp & 4;
-            stockTemp &= 1;
-            ink = color;
-            depthArg |= 0xFF80;
-            requestDefault = NULL;
+        fontY = y * 8;
+        y += 20;
+        flags = unit->flag;
+        if (flags & 1) {
             name = 0xFF;
-            emptyFormat = nbDebugEmptyStockLabel;
-            y += 20;
-            if (stockTemp) {
-                char **nameSlot;
-                if (!unknown) {
-                    name = unit->id;
-                }
-                /* Hold the actual entry address in the native temporary,
-                 * so its ordinary load can fill the font call delay slot. */
-                {
-                    char **saved = stockNames;
-                    nameSlot = EE_ADDR_AS(char **, name * sizeof(*saved) + EE_ADDR(saved));
-                }
-                request = frwGetSmallFontFRQ(fontX, fontArgY, depthArg, ink, *nameSlot, requestDefault);
-                frDrawFont(request);
-                frDestroyFontRequestAfter(request);
-            } else {
-                s32 emptyXBase = 4000;
-                s32 emptyY;
-                emptyY = rowY + 0x7900;
-                sdfDrawTagLink(tag, EE_ADDR(sdfDevPrintf(emptyXBase + 0x7000, emptyY,
-                                                      0xFFFF80, attr, emptyFormat, (s32)EE_ADDR(requestDefault), name)));
+            if (!(flags & 4)) {
+                name = unit->id;
             }
+            request = frwGetSmallFontFRQ(0xFA * 16, fontY, 0xFFFF80, color, text2[name], NULL);
+            frDrawFont((frFontHandle_t *)request);
+            frDestroyFontRequestAfter((frFontHandle_t *)request);
+        } else {
+            sdfDrawTagLink(tag, EE_ADDR(sdfDevPrintf(0x7FA0, rowY + 0x7900,
+                                                  0xFFFF80, attr, nbDebugEmptyStockLabel, 0, 0xFF)));
         }
+        base = nbDebugStockBase;
     } while (++i < 12);
     D_002F67F8.regFunc(&D_002F67F8, tag);
     result = dds3SelectMenu(0, 1, 16, 1, 12, NULL, &nbDebugStockBase, NULL, &nbDebugStockCursor);
     if (result == -1) {
         return -2;
     }
-    {
-        s32 accepted = 1;
-        if (result != accepted) return -1;
+    if (result != 1) {
+        return -1;
     }
-    {
-        s32 cursor = nbDebugStockCursor;
-        s32 chosen = nbDebugStockBase + cursor;
-        s32 selected = chosen;
-        /* Carry the real selection separately from the index used to read
-         * the record. Keeping the rejection value local preserves the
-         * retail branch and its saved-register read in the delay slot. */
-        if (!(DDS3_GBWK->unitwork[chosen].flag & 1)) {
-            selected = -1;
-        }
-        return selected;
-    }
+    index = nbDebugStockBase + nbDebugStockCursor;
+    return (DDS3_GBWK->akuma[index].flag & 1) ? index : -1;
 }
 #else
 INCLUDE_ASM(const s32, "newbattle/nbDebugProcess", nbDebugStockSelect);
