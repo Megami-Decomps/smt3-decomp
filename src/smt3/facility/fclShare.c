@@ -144,7 +144,6 @@ void func_002146F8(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSprite,
     fclDrawSpriteCore(X << 4, Y << 3, W, H, pCol, pSprite, FlipFlag, 0, 1, OtNo);
 }
 
-/* NON_MATCHING: 104 of 180 words differ (first at +0x20). */
 /* Behaviour also checked against retail: 3 PCSX2 call vectors give the same return and memory,
  * menu main savestate, covering only the paths those calls took.
  * (sdfport bc29478, tools/funcvec, tests/funcvec.sh). */
@@ -158,7 +157,6 @@ extern void sdfDrawTagInit(sdfDrawTag_t *a);
 extern void sdfDrawTagLink(sdfDrawTag_t *aTag, addr_t aPacket);
 extern void sdfTexSetFilter(sdfTexHandle_t *aHandle, s32 aMagMode, s32 aMinMode);
 
-#ifdef NON_MATCHING
 void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSprite, u8 FlipFlag,
                        u8 AlphaFlag, u8 FilterFlag, s32 OtNo)
 {
@@ -175,10 +173,6 @@ void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSpri
     u32 c;
     u32 wide;
     u32 tall;
-    u32 uMin;
-    u32 vMin;
-    u32 uMax;
-    u32 vMax;
     u8 flip = FlipFlag;
 
     if (FilterFlag == 0) {
@@ -196,17 +190,13 @@ void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSpri
         const u16 *rightU = &pSprite->u1;
         const u16 *rightV = &pSprite->v1;
         x0 = (u32)X + 0x6FF8;
-        uMin = *leftU;
-        vMin = *leftV;
-        uMax = *rightU;
-        vMax = *rightV;
         y0 = (u32)Y + 0x78FC;
         wide = (u32)W << 4;
         tall = (u32)H << 3;
-        uv[0] = uMin + 8;
-        uv[2] = uMax + 8;
-        uv[1] = vMin + 8;
-        uv[3] = vMax + 8;
+        uv[0] = *leftU + 8;
+        uv[2] = *rightU + 8;
+        uv[1] = *leftV + 8;
+        uv[3] = *rightV + 8;
         x1 = x0 + wide;
         y1 = y0 + tall;
     }
@@ -265,9 +255,6 @@ void fclDrawSpriteCore(s32 X, s32 Y, s32 W, s32 H, s32 *pCol, fclSprite_t *pSpri
     otp->regFunc(otp, tag);
     fclDrawPanelSprite2(0x44, OtNo);
 }
-#else
-INCLUDE_ASM(const s32, "facility/fclShare", fclDrawSpriteCore);
-#endif
 
 extern f32 sdfSin(f32 aRadius);
 

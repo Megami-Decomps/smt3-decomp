@@ -71,16 +71,12 @@ and input contracts are not newly qualified by this local lane proof.
 
 ## fclDrawSpriteCore (fclShare, 728 bytes)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 9 of 182 words differ. The notes below describe the constrained
-version.
-
-All 182 native words match. Four genuine unsigned halfword UV fields are
-read through their typed member addresses after packet setup. The widened
-values feed the real UV array, without a redundant mask on the selected
-endpoint. Coordinates and dimensions use unsigned intermediates for the
-native wrapping 32-bit arithmetic. The ordinary narrow flip flag drives
+All 182 native instructions match in ordinary C, with no compiler-steering
+constraints. After packet setup, read both unsigned halfword U endpoints,
+then both V endpoints, directly into the actual biased UV array. These real
+stores preserve the native read widths and order without separate wide
+endpoint temporaries or redundant masks. Coordinates and dimensions keep
+the native wrapping 32-bit arithmetic. The ordinary narrow flip flag drives
 the two coordinate swaps.
 
 The optional override uses both the packed color word and the native
@@ -90,10 +86,13 @@ the two native 64-bit depth stores have zero high halves even for negative
 sprite depths. Packet and draw-tag allocations, alpha panel sprites, and
 texture registration preserve native callbacks and layout.
 
-Earlier drafts were guarded while the UV loads, primitive-pointer copy,
+Older drafts were guarded while the UV loads, primitive-pointer copy,
 and width/height setup differed. The complete matched owner still uses
 the genuine addressable UV array and the two-argument packet-size
 provider. This C shape is not a claim about original source spelling.
+
+The complete linked image matches retail, with 23 other typed symbols and
+54 ordered relocations unchanged in the owner.
 
 ## fclDrawPhaseValue (facility/fclShare, 380 bytes)
 
