@@ -1,4 +1,5 @@
 #include "common.h"
+#include "pbMapStorage.h"
 #include "dds3PadButtonState.h"
 #include "pbMenuDispatch.h"
 #include "pbRecord.h"
@@ -90,7 +91,6 @@ extern void dds3ResetProcessFlag(dds3ProcessID_t *target, u32 flag, s32 type);
 
 extern pbProcHandle_t *blockDB;
 
-extern char pbMapPathBuf[];
 
 extern const char pbMapPathPb1Format[], pbMapPathPb2Format[];
 

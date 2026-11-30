@@ -555,6 +555,7 @@ pb_draw_error_Process	pb/pbMCard	540 bytes	27 of 135 words	docs/matching/pb/pbMC
 Memory card messages and move directions				docs/matching/pb/pbMCard.md	32
 pbEditInitProc	pb/pbMain	0x148	82 of 82 words match	docs/matching/pb/pbMain.md	3
 pb_draw_bg_Process	pb/pbMain	0x26C	155 of 155 words match	docs/matching/pb/pbMain.md	30
+Map editor root and filename storage				docs/matching/pb/pbMain.md	70
 pb_draw_mapbase_Process	pb/pbModel	0x214	133 of 133 words match	docs/matching/pb/pbModel.md	3
 func_001D35F0	pb/pbModel	0x23C	143 of 143 words match	docs/matching/pb/pbModel.md	38
 pbDrawMapPolyTransformed			10 of 262 words matching	docs/matching/pb/pbModel.md	68

@@ -83,6 +83,7 @@ both native and emitted sizes when they differ.
 | 3 |  | [sdf/sdfSoundRuntimeStorage.md](sdf/sdfSoundRuntimeStorage.md) |
 | 3 | sdf/sdfSound | [sdf/sdfSound.md](sdf/sdfSound.md) |
 | 3 |  | [pipe/pipeObject.md](pipe/pipeObject.md) |
+| 3 | pb/pbMain | [pb/pbMain.md](pb/pbMain.md) |
 | 3 | newbattle/nbUnitProcess | [newbattle/nbUnitProcess.md](newbattle/nbUnitProcess.md) |
 | 3 |  | [newbattle/nbResultProcess.md](newbattle/nbResultProcess.md) |
 | 3 | newbattle/nbEncProcess | [newbattle/nbEncProcess.md](newbattle/nbEncProcess.md) |
@@ -101,7 +102,6 @@ both native and emitted sizes when they differ.
 | 2 | sdf/sdfIpu | [sdf/sdfIpu.md](sdf/sdfIpu.md) |
 | 2 | pipe/mnMyLink | [pipe/mnMyLink.md](pipe/mnMyLink.md) |
 | 2 | pb/pbRecord | [pb/pbRecord.md](pb/pbRecord.md) |
-| 2 | pb/pbMain | [pb/pbMain.md](pb/pbMain.md) |
 | 2 | pb/pbMCard | [pb/pbMCard.md](pb/pbMCard.md) |
 | 2 | newbattle/nbSkillError | [newbattle/nbSkillError.md](newbattle/nbSkillError.md) |
 | 2 | newbattle/nbMainProcess | [newbattle/nbMainProcess.md](newbattle/nbMainProcess.md) |

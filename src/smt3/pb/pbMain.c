@@ -1,4 +1,5 @@
 #include "common.h"
+#include "pbMapStorage.h"
 #include "pbMenuDispatch.h"
 #include "pbRecord.h"
 #include "kernel.h"
@@ -93,7 +94,6 @@ extern void dds3ResetProcessFlag(dds3ProcessID_t *target, u32 flag, s32 type);
 
 extern pbProcHandle_t *blockDB;
 
-extern char pbMapPathBuf[];
 
 extern pbProcHandle_t *pbWaitLoadMapData(pbProcHandle_t *parent);
 
@@ -145,12 +145,8 @@ extern u8 pbMapPathIdx, pbMenuIndex, pbMenuState;
 extern const char pbDrawBgProcName[], pbMapPathFormat[];
 extern char pbLoadMapDataProcName[];
 
-typedef struct { dds3ProcessID_t *id; } pbMapEditorState_t;
 extern s32 pbEditorState;
 extern s32 pbEditWork;
-/* Constructors consume the editor root's process-link prefix. The unsized
- * view preserves its non-small-data address form. */
-extern pbMapEditorState_t pbMapEditorState[];
 extern pbProcHandle_t *(*pbEditorCreateTable[])(pbProcHandle_t *parent);
 
 extern void dds3AdminiCallSequence(s32 sequence, void *data, u32 size, s32 restore);

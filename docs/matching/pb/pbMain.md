@@ -66,3 +66,12 @@ no-op builds.
 Source commit `23812ac2f851a52fd96f4fb89a7a9563810cc845` passed exact-source hosted CI
 [41000591538](https://github.com/Megami-Decomps/smt3-decomp/actions/runs/41000591538),
 including build and deploy.
+
+## Map editor root and filename storage
+
+The editor root at `0x56CD70` is the four-byte process link that
+`pbStartMapEditor` writes and passes to the editor and background constructors.
+The map loaders in the main and menu units use the same 64-byte filename
+buffer at `0x56CD80` for formatting and the subsequent file request. Both
+definitions stay in zero-fill storage, with the adjacent 12-byte alignment
+range left raw. This changes no retail instructions or initialized bytes.
