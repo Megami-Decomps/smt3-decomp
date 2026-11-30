@@ -107,6 +107,7 @@ Shock, Bind, and Paralyze sphere parameters				docs/matching/effect/effBattleSys
 Status and negotiation effect part records				docs/matching/effect/effBattleSystem.md	137
 Battle position provider table				docs/matching/effect/effBattleSystem.md	153
 Debug and field-state storage				docs/matching/effect/effBattleSystem.md	162
+Saved battle light work	effect/effBattleSavedLightStorage	100 bytes		docs/matching/effect/effBattleSystem.md	169
 dds3EffectFilterDrawTexQuad	effect/effBlur_Filter	0x1B8		docs/matching/effect/effBlur_Filter.md	3
 Rectangle blur source parameters				docs/matching/effect/effBlur_Filter.md	38
 Position work	effect/effDebugTriangleStorage	64 bytes		docs/matching/effect/effDebugTriangleStorage.md	3

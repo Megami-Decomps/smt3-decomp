@@ -36,6 +36,7 @@ both native and emitted sizes when they differ.
 | 7 | newbattle/nbCommSelProcess | [newbattle/nbCommSelProcess.md](newbattle/nbCommSelProcess.md) |
 | 7 |  | [field/fld_Npc.md](field/fld_Npc.md) |
 | 7 | field/fldSe | [field/fldSe.md](field/fldSe.md) |
+| 7 | effect/effBattleSystem | [effect/effBattleSystem.md](effect/effBattleSystem.md) |
 | 6 | pipe/pipeSection | [pipe/pipeSection.md](pipe/pipeSection.md) |
 | 6 | pb/pbModel | [pb/pbModel.md](pb/pbModel.md) |
 | 6 | newdata/datCalc | [newdata/datCalc.md](newdata/datCalc.md) |
@@ -46,7 +47,6 @@ both native and emitted sizes when they differ.
 | 6 | field/fldEveHit | [field/fldEveHit.md](field/fldEveHit.md) |
 | 6 | field/fldDraw | [field/fldDraw.md](field/fldDraw.md) |
 | 6 | facility/fclRecoverCalc | [facility/fclRecoverCalc.md](facility/fclRecoverCalc.md) |
-| 6 | effect/effBattleSystem | [effect/effBattleSystem.md](effect/effBattleSystem.md) |
 | 6 | code_0029B780 | [code_0029B780.md](code_0029B780.md) |
 | 5 | sdk/libgraph | [sdk/libgraph.md](sdk/libgraph.md) |
 | 5 | sdk/libgcc | [sdk/libgcc.md](sdk/libgcc.md) |

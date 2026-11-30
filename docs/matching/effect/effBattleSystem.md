@@ -165,3 +165,12 @@ The debug formatter writes the player and enemy distance labels at
 `0x56A920` and `0x56A940` before publishing their pointers to menu entries
 3 and 4. Both are distinct zero-fill 32-byte buffers. The following
 storage begins at `0x56A960` and remains raw.
+
+## Saved battle light work (effect/effBattleSavedLightStorage, 100 bytes)
+
+The formation position and the saved parallel and ambient light are three
+aligned, full-vector snapshots at `0x0056AC30..0x0056AC60`. The matching
+save/restore and debug paths keep the same addresses. The resource at
+`0x0056AC60` is the existing 52-byte field-light record: the filter writes
+its diffuse and ambient channels and hands the same record to the light
+provider. The four bytes at `0x0056AC94` stay in the raw tail.
