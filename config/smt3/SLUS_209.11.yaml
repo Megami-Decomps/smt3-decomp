@@ -1856,7 +1856,10 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x574990, name: facility/cmbActionTargetModelStorage }
       - { start: 0x452B54, type: bss, vram: 0x57499C, name: bss_facility_action_target_pad }
       - { start: 0x452B54, type: .bss, vram: 0x5749A0, name: facility/fclWorkValueStorage }
-      - { start: 0x452B54, type: bss, vram: 0x5749E0, name: bss_after_facility_work_values }
+      - { start: 0x452B54, type: .bss, vram: 0x5749E0, name: movie/movieViewerProcStorage }
+      - { start: 0x452B54, type: bss, vram: 0x5749F4, name: bss_movie_viewer_proc_pad }
+      - { start: 0x452B54, type: .bss, vram: 0x5749F8, name: movie/movieViewerDebugStorage }
+      - { start: 0x452B54, type: bss, vram: 0x574A48, name: bss_before_cmp_view_packets }
       - { start: 0x452B54, type: .bss, vram: 0x574A60, name: camp/cmpViewPacketStorage }
       - { start: 0x452B54, type: .bss, vram: 0x574E80, name: newbattle/nbResultWork }
       - { start: 0x452B54, type: .bss, vram: 0x575350, name: newbattle/nbStageStateStorage }

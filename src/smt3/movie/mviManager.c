@@ -7,6 +7,7 @@
 #include "sdfFrame.h"
 #include "event.h"
 #include "mviManager.h"
+#include "movieViewerStorage.h"
 
 extern void *dds3StartProcess(char *v1, u32 dDS3_PRIORITY_DRAW_PB, s32 v2, s32 v3,
                               void *drawExit, void *deleteExit, void *p);
@@ -145,26 +146,12 @@ s32 movie_22B8F0(void)
     return func_0022B7F8() == 2;
 }
 
-typedef struct
-{
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ void *chip;
-    /* 0x08 */ s16 top;
-    /* 0x0A */ s16 cursor;
-    /* 0x0C */ u16 unk_0C;
-    /* 0x0E */ s8 playing;
-    /* 0x0F */ u8 pad_0F;
-    /* 0x10 */ sdfDrawTag_t *packets;
-} movieViewerChipList_t;
-
 /* One entry: the next link, then the path it was scanned from. */
 typedef struct movieViewerChip_t
 {
     /* 0x00 */ struct movieViewerChip_t *next;
     /* 0x04 */ char path[1];
 } movieViewerChip_t;
-
-extern movieViewerChipList_t movieViewerWork;
 
 void movieViewerFree(void)
 {
@@ -178,9 +165,9 @@ void movieViewerFree(void)
             chip = next;
         } while (chip != NULL);
         movieViewerWork.chip = NULL;
-        movieViewerWork.top = 0;
+        movieViewerWork.scrollTop = 0;
         movieViewerWork.cursor = 0;
-        movieViewerWork.unk_0C = 0;
+        movieViewerWork.count = 0;
     }
 }
 
@@ -233,7 +220,7 @@ void movieViewerScanDir(void)
         return;
     }
     count = 0;
-    link = (movieViewerChip_t **)&movieViewerWork.chip;
+    link = &movieViewerWork.chip;
     while ((length = sceDread(handle, &entry)) > 0) {
         if ((entry.mode & 0xF000) == 0x1000) {
             continue;
@@ -253,7 +240,7 @@ void movieViewerScanDir(void)
         link = &chip->next;
     }
     *link = NULL;
-    movieViewerWork.unk_0C = count;
+    movieViewerWork.count = count;
     sceDclose(handle);
 }
 
@@ -296,11 +283,11 @@ void movieDebugDrawInfo(void)
     if (movieViewerWork.chip == NULL || movieViewerWork.playing != 0) {
         return;
     }
-    tag = movieViewerWork.packets;
+    tag = movieViewerWork.tag;
     sdfDrawTagLink(tag, dds3PrimFrameRect(0x7150, 0x7948, 0xFF0080, 0xF60, 0x3F0, 0x30000000,
                                           0x60404040));
     selected = movieViewerWork.cursor;
-    i = movieViewerWork.top;
+    i = movieViewerWork.scrollTop;
     chip = movieViewerWork.chip;
     selected -= i;
     for (; i > 0; i--) {
@@ -310,7 +297,7 @@ void movieDebugDrawInfo(void)
         sdfDrawTagLink(tag, sdfDevPrintf(0x7240, 0x79C0 + i * 0x60, 0xFF0080, 0, movieDebugRowFmt,
                                          (i == selected) ? '>' : ' ', chip->path));
     }
-    if (movieViewerWork.top != 0) {
+    if (movieViewerWork.scrollTop != 0) {
         sdfPrimLinkF3(tag, 0x8000A0C0, 0, 0x7900, 0x7978, 0x7840, 0x79A8, 0x79C0, 0x79A8,
                       0xFF0080, 0);
     }

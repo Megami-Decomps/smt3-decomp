@@ -381,6 +381,8 @@ Card warnings and selection prompts				docs/matching/mc/slMain.md	185
 New Cycle explanation and return prompt				docs/matching/mc/slMain.md	197
 Model debug storage				docs/matching/model/mdlEffect.md	3
 Model file and kind registries				docs/matching/model/mdlManager.md	3
+Viewer process state	movie/movieViewerProcStorage	20 bytes		docs/matching/movie/MovieViewerStorage.md	3
+Viewer debug state	movie/movieViewerDebugStorage	80 bytes		docs/matching/movie/MovieViewerStorage.md	10
 Flow2_6	newbattle/NbNegoFlowFullMoon	0x278	158 of 158 words match	docs/matching/newbattle/NbNegoFlowFullMoon.md	3
 Flow5_6 and Flow5_18 (0xD8 each)				docs/matching/newbattle/NbNegoFlowInnen.md	3
 Flow5_3	newbattle/NbNegoFlowInnen	0x164	89 of 89 words match	docs/matching/newbattle/NbNegoFlowInnen.md	21

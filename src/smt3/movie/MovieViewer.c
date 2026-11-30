@@ -1,6 +1,7 @@
 #include "common.h"
 #include "eeregs.h"
 #include "mviManager.h"
+#include "movieViewerStorage.h"
 #include "facility.h"
 #include "fpu.h"
 #include "libsdf.h"
@@ -32,22 +33,6 @@ extern sdfMovieCb_t movieCb;
 
 extern void movieStop(void);
 
-/* The viewer's memory window: one word and one 0x40-byte block, each copied
- * from its source address when its pending flag is set. */
-typedef struct
-{
-    /* 0x00 */ u8 started;
-    /* 0x01 */ u8 cursor;
-    /* 0x02 */ u8 wordPending;
-    /* 0x03 */ u8 blockPending;
-    /* 0x04 */ u32 regAddr;
-    /* 0x08 */ u8 *buffer;
-    /* 0x0C */ s32 word;
-    /* 0x10 */ u8 block[0x40];
-} movieViewerWork_t;
-
-extern movieViewerWork_t movieViewerDebugFlag;
-
 extern s32 dds3KillProcess(dds3ProcessID_t *id, s32 shutdowntimer);
 
 extern void (*DrawPhaseTable[])(fclEncyc_instance_tag *work);
@@ -55,21 +40,6 @@ extern void (*DrawPhaseTable[])(fclEncyc_instance_tag *work);
 extern s32 dds3WaitMovieEnd(void);
 
 extern void *dds3PrimFrameRect(s32 aX, s32 aY, s32 aZ, s32 aW, s32 aH, u32 aBgCol, u32 aFrameCol);
-
-/* The viewer process' own state; the draw tag is at 0x10. */
-typedef struct
-{
-    /* 0x00 */ void *proc;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s16 scrollTop;
-    /* 0x0A */ s16 cursor;
-    /* 0x0C */ s16 count;
-    /* 0x0E */ s8 playing;
-    /* 0x0F */ s8 unk_0F;
-    /* 0x10 */ sdfDrawTag_t *tag;
-} movieViewerProcWork_t;
-
-extern movieViewerProcWork_t movieViewerWork;
 
 extern s8 dds3PadButtonState[];
 
