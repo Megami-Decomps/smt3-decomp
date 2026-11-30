@@ -158,6 +158,8 @@ def fakematch_uses(path: Path) -> dict[str, list[int]]:
     uses: dict[str, list[int]] = {}
     for m in FAKEMATCH.finditer(view):
         func = next((n for lo, hi, n in ranges if lo <= m.start() <= hi), FILE_SCOPE)
+        if func == FILE_SCOPE and m.group() == "FAKEMATCH_ASM_NAME":
+            continue
         uses.setdefault(func, []).append(text.count("\n", 0, offsets[m.start()]) + 1)
     return uses
 

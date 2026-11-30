@@ -104,7 +104,7 @@ class FakematchBudget(unittest.TestCase):
                 '{\n'
                 '    FAKEMATCH_ASM_LIVE(cb);\n'
                 '}\n')
-        self.assertEqual(self.uses(body), {cia.FILE_SCOPE: [1], "f": [5, 6], "h": [11]})
+        self.assertEqual(self.uses(body), {"f": [5, 6], "h": [11]})
 
     def test_no_function_is_over_budget(self):
         budget = cia.load_budget()

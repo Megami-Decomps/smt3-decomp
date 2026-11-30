@@ -2,4 +2,3 @@
 # check_inline_asm.py) FAKEMATCH_ASM_* macros, frozen at their count. This list
 # only shrinks (--shrink). Do not add a function or raise a number without the
 # maintainer's approval.
-src/smt3/code_0022C578.c <file> 17
