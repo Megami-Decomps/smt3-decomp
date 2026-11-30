@@ -115,6 +115,7 @@ both native and emitted sizes when they differ.
 | 2 | field/fldSky | [field/fldSky.md](field/fldSky.md) |
 | 2 | facility/fclRibbon | [facility/fclRibbon.md](facility/fclRibbon.md) |
 | 2 | fclRagUpdate | [facility/fclRagUpdate.md](facility/fclRagUpdate.md) |
+| 2 | facility/cmbActionTargetModelStorage | [facility/fclActionWorkStorage.md](facility/fclActionWorkStorage.md) |
 | 2 |  | [event/evtViewerMenuTables.md](event/evtViewerMenuTables.md) |
 | 2 | event/evtDebug | [event/evtDebug.md](event/evtDebug.md) |
 | 2 | effect/parManager | [effect/parManager.md](effect/parManager.md) |

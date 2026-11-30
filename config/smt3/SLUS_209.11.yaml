@@ -1852,6 +1852,10 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x570190, name: bss_after_panel_vertices }
       - { start: 0x452B54, type: .bss, vram: 0x573190, name: facility/cmbPanelColorStorage }
       - { start: 0x452B54, type: bss, vram: 0x573D90, name: bss_after_panel_colors }
+      - { start: 0x452B54, type: .bss, vram: 0x574990, name: facility/cmbActionTargetModelStorage }
+      - { start: 0x452B54, type: bss, vram: 0x57499C, name: bss_facility_action_target_pad }
+      - { start: 0x452B54, type: .bss, vram: 0x5749A0, name: facility/fclWorkValueStorage }
+      - { start: 0x452B54, type: bss, vram: 0x5749E0, name: bss_after_facility_work_values }
       - { start: 0x452B54, type: .bss, vram: 0x574A60, name: camp/cmpViewPacketStorage }
       - { start: 0x452B54, type: .bss, vram: 0x574E80, name: newbattle/nbResultWork }
       - { start: 0x452B54, type: .bss, vram: 0x575350, name: newbattle/nbStageStateStorage }
