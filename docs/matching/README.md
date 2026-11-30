@@ -94,6 +94,7 @@ both native and emitted sizes when they differ.
 | 3 | fclTerminalUpdate | [facility/fclTerminalUpdate.md](facility/fclTerminalUpdate.md) |
 | 3 | facility/fclShopUpdate | [facility/fclShopUpdate.md](facility/fclShopUpdate.md) |
 | 3 | event/evtEventViewerMenu | [event/evtEventViewerMenu.md](event/evtEventViewerMenu.md) |
+| 3 | effect/effBattleBedWorkStorage | [effect/effBattleDebugStorage.md](effect/effBattleDebugStorage.md) |
 | 3 | effect/effBattle | [effect/effBattle.md](effect/effBattle.md) |
 | 3 | code_001D1470 | [code_001D1470.md](code_001D1470.md) |
 | 3 | historical code_00144798 | [code_00144798.md](code_00144798.md) |

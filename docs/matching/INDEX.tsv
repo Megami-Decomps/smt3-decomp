@@ -93,6 +93,9 @@ dds3BillboardManagerInit	effect/billManager	0xB8	46 of 46 words match	docs/match
 effBTLCutDraw	effect/effBattle	0x420	264 of 264 words match	docs/matching/effect/effBattle.md	3
 Cut-camera state mapping	effect	6 bytes		docs/matching/effect/effBattle.md	51
 Debug and field-state storage				docs/matching/effect/effBattle.md	57
+BED path and cut counters	effect/effBattleBedWorkStorage	720 bytes		docs/matching/effect/effBattleDebugStorage.md	3
+Camera viewer selected path	newbattle/nbCameraViewerPathStorage	504 bytes		docs/matching/effect/effBattleDebugStorage.md	11
+Font allocator control	interface/fmGsControlStorage	32 bytes		docs/matching/effect/effBattleDebugStorage.md	17
 Effect editor menu flag				docs/matching/effect/effBattleFieldAndSystemEditMenus.md	14
 EFFECT editor items				docs/matching/effect/effBattleFilterAndHelper.md	24
 Formation point-light storage				docs/matching/effect/effBattleLight.md	3

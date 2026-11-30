@@ -1819,7 +1819,7 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x569A20, name: effect/effBattlePartCenterStorage }
       - { start: 0x452B54, type: .bss, vram: 0x569C20, name: effect/effBattleLightStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56A920, name: effect/effBattleDistanceLabelStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56A960, name: bss_after_battle_distance_labels }
+      - { start: 0x452B54, type: .bss, vram: 0x56A960, name: effect/effBattleBedWorkStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56AC30, name: effect/effBattleSavedLightStorage }
       - { start: 0x452B54, type: bss, vram: 0x56AC94, name: bss_after_saved_battle_light }
       - { start: 0x452B54, type: .bss, vram: 0x56AF30, name: effect/effMagaBillboardUvStorage }
@@ -1831,7 +1831,9 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x56B350, name: newbattle/nbCameraBossCurveStorage }
       - { start: 0x452B54, type: bss, vram: 0x56B3F8, name: bss_camera_boss_curve_alignment }
       - { start: 0x452B54, type: .bss, vram: 0x56B400, name: newbattle/nbCameraBossVectorStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56B470, name: bss_after_camera_boss_vectors }
+      - { start: 0x452B54, type: .bss, vram: 0x56B470, name: newbattle/nbCameraViewerPathStorage }
+      - { start: 0x452B54, type: .bss, vram: 0x56B668, name: interface/fmGsControlStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56B688, name: bss_before_font_dump_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56B690, name: interface/frFontDumpStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56BA30, name: interface/frFontSystemStorage }
       - { start: 0x452B54, type: bss, vram: 0x56BBCC, name: bss_after_font_system }

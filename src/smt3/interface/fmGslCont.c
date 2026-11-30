@@ -1,19 +1,5 @@
-#include "font.h"
+#include "fmGsControlStorage.h"
 
-typedef struct FontGsControl_t FontGsControl_t;
-
-struct FontGsControl_t {
-    sdfMemHandle_t *mh;
-    sdfMemHandle_t *ud_mh;
-    s32 unit_width; /* 0x08 */
-    s32 unit_height; /* 0x0C */
-    s32 unit_size; /* 0x10 */
-    s32 unit_num_max; /* 0x14 */
-    u32 unit_nums; /* 0x18 */
-    FontMem_t *root; /* 0x1C */
-};
-
-extern FontGsControl_t gFGC;
 extern s8 fmFontMemInitialized;
 extern u32 frSpaceAdvanceOffset;
 extern sdfMemHandle_t *sdfMemAllocDirect(s32 aSize);
