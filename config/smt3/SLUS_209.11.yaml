@@ -1852,7 +1852,12 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x573D90, name: bss_after_panel_colors }
       - { start: 0x452B54, type: .bss, vram: 0x574A60, name: camp/cmpViewPacketStorage }
       - { start: 0x452B54, type: .bss, vram: 0x574E80, name: newbattle/nbResultWork }
-      - { start: 0x452B54, type: bss, vram: 0x575350, name: bss_battle_after_result }
+      - { start: 0x452B54, type: .bss, vram: 0x575350, name: newbattle/nbStageStateStorage }
+      - { start: 0x452B54, type: bss, vram: 0x57535C, name: bss_battle_after_stage_state }
+      - { start: 0x452B54, type: .bss, vram: 0x575440, name: newbattle/nbFormRotPoseStorage }
+      - { start: 0x452B54, type: bss, vram: 0x575450, name: bss_battle_midi_path }
+      - { start: 0x452B54, type: .bss, vram: 0x575490, name: newbattle/nbBadCurseTableStorage }
+      - { start: 0x452B54, type: bss, vram: 0x5754E0, name: bss_battle_after_curse_table }
       - { start: 0x452B54, type: .bss, vram: 0x5756C0, name: sdf/sdfSystemThreadStackStorage }
       - { start: 0x452B54, type: .bss, vram: 0x5776C0, name: sdf/sdfVblankThreadStackStorage }
       - { start: 0x452B54, type: .bss, vram: 0x577EC0, name: sdf/sdfChipControlStorage }

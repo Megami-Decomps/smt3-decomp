@@ -2,6 +2,7 @@
 #include "effRectangleBlur.h"
 #include "kernel.h"
 #include "nb.h"
+#include "nbStageState.h"
 #include "ps2asm.h"
 #include "model.h"
 #include "event.h"
@@ -17,16 +18,6 @@ typedef struct nbQuadVector_t {
     f32 z;
     f32 w;
 } __attribute__((aligned(16))) nbQuadVector_t;
-
-/* One object: StageData is its byte at +1 and nbStageParam its word at +8. */
-typedef struct nbStageState_t {
-    u8 stat;
-    u8 data;
-    u8 pad02[2];
-    s16 major;
-    u16 minor;
-    u32 param;
-} nbStageState_t;
 
 extern char nbStageLightName[];
 
@@ -124,9 +115,6 @@ extern void FromEuler(f32 aRotateX, f32 aRotateY, f32 aRotateZ);
 
 extern s32 evtLoadArea(s32 fld, s32 area);
 
-
-
-extern nbStageState_t nbStageState;
 
 extern void fldSkyCalcTable(void);
 

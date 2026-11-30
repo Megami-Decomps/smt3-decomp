@@ -232,3 +232,10 @@ initialisation statements; all six declaration orders of the three vectors
 (which only move the frame slots); moving either initialisation into the
 `case 0` arm; and `void *`, `u128 *`, `f32 *` and absent prototypes for
 `dds3SetRotPoseSet`.
+
+## Battle stage state (newbattle/nbStageStateStorage, 12 bytes)
+
+The battle stage loader and fade controller share one zero-initialized record
+at `0x00575350`. The native state/data byte accesses, area-ID halfwords and
+fade-parameter word at +8 use the same record. The four raw bytes at
+`0x0057535C` stay outside that object.

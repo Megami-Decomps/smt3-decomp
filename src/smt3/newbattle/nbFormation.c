@@ -245,8 +245,6 @@ extern void Mult(void);
 
 extern const f32 nbFormRotScale[4];
 
-extern f32 nbFormRotPose[4];
-
 extern f32 nbFormPartyInterval;
 
 extern void nbSetFormPos(nbFormation_t *form, sdfVector4_t *pos);
@@ -545,8 +543,8 @@ void nbSetFormRot(nbFormation_t *form, sdfVector4_t *rot)
     SDF_VU0_LOADVECTOR(rot);
     SDF_VU0_LOADVECTOR_B(nbFormRotScale);
     Mult();
-    SDF_VU0_STOREVECTOR_NOMEM(nbFormRotPose);
-    dds3SetRotPoseSet(form->basic, nbFormRotPose);
+    SDF_VU0_STOREVECTOR_NOMEM(&nbFormRotPose);
+    dds3SetRotPoseSet(form->basic, &nbFormRotPose);
     SDF_VU0_COPYVECTOR(p, rot);
 }
 

@@ -454,8 +454,10 @@ Effect2	newbattle/nbE911	456 bytes	94 of 114 words match	docs/matching/newbattle
 nbApplyBadCurse	newbattle/nbEncProcess	0x174		docs/matching/newbattle/nbEncProcess.md	3
 nbFindBadCurseTarget	newbattle/nbEncProcess	0x18C		docs/matching/newbattle/nbEncProcess.md	17
 nbSetBadCurseTimer	newbattle/nbEncProcess	0x2C		docs/matching/newbattle/nbEncProcess.md	51
+Curse selection table	newbattle/nbBadCurseTableStorage	80 bytes		docs/matching/newbattle/nbEncProcess.md	69
 nbGetEncountJoken	newbattle/nbEncount	0x174	24 of 66 words match	docs/matching/newbattle/nbEncount.md	3
 nbSetPartyFormation	newbattle/nbFormation	0x418		docs/matching/newbattle/nbFormation.md	3
+Formation rotation vector	newbattle/nbFormRotPoseStorage	16 bytes		docs/matching/newbattle/nbFormation.md	26
 nbCallNewBattle	newbattle/nbInit	0xA0	29 of 40 words differ	docs/matching/newbattle/nbInit.md	3
 RunNumEffectKouka	newbattle/nbKoukaProcess	0x144	81 of 81 words match	docs/matching/newbattle/nbKoukaProcess.md	3
 nbClipKoukaNum	newbattle/nbKoukaProcess	0x234	141 of 141 words match	docs/matching/newbattle/nbKoukaProcess.md	45
@@ -517,6 +519,7 @@ nbDrawKoukaSprite	newbattle/nbStageProcess	0x108	24 of 66 words differ	docs/matc
 CheckAction_TARSEL	newbattle/nbActionProcess	0x1CC	115 of 115 words	docs/matching/newbattle/nbStageProcess.md	124
 SetDamagePacket	newbattle/nbActionProcess	0x1E0	120 of 120 words	docs/matching/newbattle/nbStageProcess.md	147
 StageLoad	newbattle/nbStageProcess	0x1B4	109 of 109 words match	docs/matching/newbattle/nbStageProcess.md	166
+Battle stage state	newbattle/nbStageStateStorage	12 bytes		docs/matching/newbattle/nbStageProcess.md	236
 UpdateSelect	newbattle/nbTarSelProcess	0x174	93 of 93 words match	docs/matching/newbattle/nbTarSelProcess.md	3
 CursorSelect	newbattle/nbTarSelProcess	0x294	165 of 165 words match	docs/matching/newbattle/nbTarSelProcess.md	55
 OnOffTargetCursor	newbattle/nbTarSelProcess	132 bytes	33 of 33 words match	docs/matching/newbattle/nbTarSelProcess.md	125

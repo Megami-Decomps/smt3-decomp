@@ -27,8 +27,8 @@ both native and emitted sizes when they differ.
 | 10 | pb/pbGame | [pb/pbGame.md](pb/pbGame.md) |
 | 10 | newbattle/nbActionProcess | [newbattle/nbActionProcess.md](newbattle/nbActionProcess.md) |
 | 9 |  | [rodata-fill-audit.md](rodata-fill-audit.md) |
+| 9 | newbattle/nbStageProcess | [newbattle/nbStageProcess.md](newbattle/nbStageProcess.md) |
 | 9 |  | [newbattle/nbPanelProcess.md](newbattle/nbPanelProcess.md) |
-| 8 | newbattle/nbStageProcess | [newbattle/nbStageProcess.md](newbattle/nbStageProcess.md) |
 | 8 | newbattle/nbCalc | [newbattle/nbCalc.md](newbattle/nbCalc.md) |
 | 7 | sdk/libgcc_signed_divmod | [sdk/libgcc_longlong.md](sdk/libgcc_longlong.md) |
 | 7 |  | [sdk/libcdvd.md](sdk/libcdvd.md) |
@@ -68,6 +68,7 @@ both native and emitted sizes when they differ.
 | 4 | nme/Nme_Init | [nme/Nme_Init.md](nme/Nme_Init.md) |
 | 4 | nme/Nme_Calc | [nme/Nme_Calc.md](nme/Nme_Calc.md) |
 | 4 | newbattle/nbTest | [newbattle/nbTest.md](newbattle/nbTest.md) |
+| 4 | newbattle/nbEncProcess | [newbattle/nbEncProcess.md](newbattle/nbEncProcess.md) |
 | 4 | newbattle/nbDebugProcess | [newbattle/nbDebugProcess.md](newbattle/nbDebugProcess.md) |
 | 4 | newbattle/nbAi | [newbattle/nbAi.md](newbattle/nbAi.md) |
 | 4 | kernel/dds3AdminiProcess | [kernel/dds3AdminiProcess.md](kernel/dds3AdminiProcess.md) |
@@ -86,7 +87,6 @@ both native and emitted sizes when they differ.
 | 3 | pb/pbMain | [pb/pbMain.md](pb/pbMain.md) |
 | 3 | newbattle/nbUnitProcess | [newbattle/nbUnitProcess.md](newbattle/nbUnitProcess.md) |
 | 3 |  | [newbattle/nbResultProcess.md](newbattle/nbResultProcess.md) |
-| 3 | newbattle/nbEncProcess | [newbattle/nbEncProcess.md](newbattle/nbEncProcess.md) |
 | 3 | newbattle/NbNegoFlowNg | [newbattle/NbNegoFlowNg.md](newbattle/NbNegoFlowNg.md) |
 | 3 | ModeSelect | [kernel/ModeSelect.md](kernel/ModeSelect.md) |
 | 3 | field/fldMain | [field/fldMain.md](field/fldMain.md) |
@@ -107,6 +107,7 @@ both native and emitted sizes when they differ.
 | 2 | newbattle/nbSkillError | [newbattle/nbSkillError.md](newbattle/nbSkillError.md) |
 | 2 | newbattle/nbMainProcess | [newbattle/nbMainProcess.md](newbattle/nbMainProcess.md) |
 | 2 | newbattle/nbKoukaProcess | [newbattle/nbKoukaProcess.md](newbattle/nbKoukaProcess.md) |
+| 2 | newbattle/nbFormation | [newbattle/nbFormation.md](newbattle/nbFormation.md) |
 | 2 | newbattle/nbCameraProcess | [newbattle/nbCameraProcess.md](newbattle/nbCameraProcess.md) |
 | 2 | newbattle/NbNegoFlowOne | [newbattle/NbNegoFlowOne.md](newbattle/NbNegoFlowOne.md) |
 | 2 |  | [newbattle/NbNegoFlowInnen.md](newbattle/NbNegoFlowInnen.md) |
@@ -148,7 +149,6 @@ both native and emitted sizes when they differ.
 | 1 |  | [newbattle/nbPanelParamTableData.md](newbattle/nbPanelParamTableData.md) |
 | 1 | newbattle/nbMakaProcess | [newbattle/nbMakaProcess.md](newbattle/nbMakaProcess.md) |
 | 1 | newbattle/nbInit | [newbattle/nbInit.md](newbattle/nbInit.md) |
-| 1 | newbattle/nbFormation | [newbattle/nbFormation.md](newbattle/nbFormation.md) |
 | 1 | newbattle/nbEncount | [newbattle/nbEncount.md](newbattle/nbEncount.md) |
 | 1 | newbattle/nbE911 | [newbattle/nbE911.md](newbattle/nbE911.md) |
 | 1 | newbattle/nbCameraStartEnd | [newbattle/nbCameraStartEnd.md](newbattle/nbCameraStartEnd.md) |

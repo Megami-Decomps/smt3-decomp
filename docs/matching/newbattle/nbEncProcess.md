@@ -65,3 +65,10 @@ their instruction and ordered relocation contracts. Plain and stock-dump
 assembly and raw ELF output agree in all four checked macro contexts.
 This is a measured reconstruction, not evidence of the original source
 spelling or a claim about an unobserved compiler pass.
+
+## Curse selection table (newbattle/nbBadCurseTableStorage, 80 bytes)
+
+The zero-initialized table at `0x00575490` holds ten eight-byte rows. Each
+row is a signed step number and a signed weight, matching the existing
+append, weighted selection, debug print and weight-clear accesses. The
+adjacent path scratch is left in its original storage.

@@ -22,3 +22,10 @@ pose writes. Retail and the linked candidate propagate that word without
 a new writer on the observed path. The matched BSMIZ boss command likewise
 preserves native unwritten-lane propagation through raw hardware operations.
 This reconstructs the retail EE transfer, not a portable guarantee of W.
+
+## Formation rotation vector (newbattle/nbFormRotPoseStorage, 16 bytes)
+
+After scaling a formation's rotation, `nbSetFormRot` stores one aligned
+quadword to `0x00575440`. It passes that same address to the model rotation
+provider before restoring the formation's original rotation vector. The
+adjacent MIDI-path storage is not part of the vector.

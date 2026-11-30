@@ -10,5 +10,6 @@ extern nbFormationVector_t nbFormPartyRot;
 extern nbFormationVector_t nbFormEnemyRot;
 extern nbFormationVector_t nbFormDefaultPos;
 extern nbFormationVector_t nbFormDefaultRot;
+extern nbFormationVector_t nbFormRotPose;
 
 #endif
