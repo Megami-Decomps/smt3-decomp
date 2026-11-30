@@ -74,19 +74,20 @@ extern s32 nmeGetInputMode(nmeWork_t *work);
 extern u8 frDisableMode(u8 flag);
 extern u8 frEnableMode(s32 flag);
 
+#ifdef NON_MATCHING
 void nmeDrawNameText(s32 x, s32 y, s32 secondX, s32 secondY, u32 color, s32 mode)
 {
     u8 text[3];
-    FAKEMATCH_ASM_REG(s32, cursor, "$19");
-    FAKEMATCH_ASM_REG(s32, i, "$17");
-    FAKEMATCH_ASM_REG(s32, spriteMode, "$20") = mode;
+    s32 cursor;
+    s32 i;
+    s32 spriteMode = mode;
     u32 spriteX;
     u32 firstXCell = x;
-    FAKEMATCH_ASM_REG(u32, firstYCell, "$22") = y;
+    u32 firstYCell = y;
     u32 secondXCell = secondX;
     u32 secondYCell = secondY;
     nmeWork_t *work;
-    FAKEMATCH_ASM_REG(u32, firstSpriteY, "$21") = firstYCell + 0x16;
+    u32 firstSpriteY = firstYCell + 0x16;
 
     memcpy(text, nmeNameTextTemplate, sizeof(text));
     cursor = nmeGetCursorPos(namelist_buttonAnim_end);
@@ -103,9 +104,8 @@ void nmeDrawNameText(s32 x, s32 y, s32 secondX, s32 secondY, u32 color, s32 mode
         spriteX += 0x150;
     }
     {
-        FAKEMATCH_ASM_REG(u32, secondSpriteY, "$21");
+        u32 secondSpriteY;
         spriteX = secondXCell * 16 + 0xF0;
-        FAKEMATCH_ASM_LIVE(spriteX);
         secondSpriteY = secondYCell + 0x16;
         for (i = 0; i < 8; i++) {
             s32 sprite = 8;
@@ -123,11 +123,9 @@ void nmeDrawNameText(s32 x, s32 y, s32 secondX, s32 secondY, u32 color, s32 mode
     {
         u32 headerX = firstXCell - 0x13;
         u32 headerY = firstYCell + 9;
-        FAKEMATCH_ASM_REG(fclSpriteTbl_t *, table, "$11") = GBWK_2;
-        FAKEMATCH_ASM_REG(nmeWork_t *, textureWork, "$10");
-        FAKEMATCH_ASM_LIVE_WITH_MEM(headerX, namelist_buttonAnim_end);
+        fclSpriteTbl_t *table = GBWK_2;
+        nmeWork_t *textureWork;
         textureWork = namelist_buttonAnim_end;
-        FAKEMATCH_ASM_LIVE_PAIR(headerX, headerY);
         fclDrawSpriteRes(headerX * 16, headerY * 8, 0, NULL, 0, 0x12,
                          (s32 *)textureWork->textures, table, 0x47);
     }
@@ -136,22 +134,20 @@ void nmeDrawNameText(s32 x, s32 y, s32 secondX, s32 secondY, u32 color, s32 mode
         nmeWork_t *glyphWork;
         glyphWork = namelist_buttonAnim_end;
         if (glyphWork->inputRowEnabled[0] > 0) {
-            FAKEMATCH_ASM_REG(u32, glyphX, "$18");
+            u32 glyphX;
             u32 glyphRawY = firstYCell;
-            FAKEMATCH_ASM_REG(u32, glyphY, "$20");
+            u32 glyphY;
             u32 priority = 0;
-            FAKEMATCH_ASM_REG(u32, cells, "$4") = 0x15;
-            FAKEMATCH_ASM_REG(u32, advance, "$19");
-            FAKEMATCH_ASM_REG(u32, scaledX, "$2");
+            u32 cells = 0x15;
+            u32 advance;
+            u32 scaledX;
             scaledX = firstXCell * 16;
-            FAKEMATCH_ASM_LIVE_PAIR(cells, scaledX);
             glyphY = glyphRawY * 8;
             glyphX = scaledX + 0xF0;
-            FAKEMATCH_ASM_LIVE_VOLATILE(priority);
             advance = cells * 16;
             do {
                 frFontHandle_t *font;
-                FAKEMATCH_ASM_REG(s32, keepGoing, "$2");
+                s32 keepGoing;
                 text[0] = glyphWork->inputChars[0][i][0];
                 text[1] = glyphWork->inputChars[0][i][1];
                 i++;
@@ -171,11 +167,9 @@ void nmeDrawNameText(s32 x, s32 y, s32 secondX, s32 secondY, u32 color, s32 mode
         }
     }
     {
-        FAKEMATCH_ASM_REG(u32, headerX, "$4") = secondXCell - 0x13;
-        FAKEMATCH_ASM_REG(u32, headerY, "$5") = secondYCell + 9;
-        FAKEMATCH_ASM_REG(s32, depth, "$2") = 0x47;
-        FAKEMATCH_ASM_LIVE_PAIR(headerX, headerY);
-        FAKEMATCH_ASM_LIVE(headerX);
+        u32 headerX = secondXCell - 0x13;
+        u32 headerY = secondYCell + 9;
+        s32 depth = 0x47;
         headerX *= 16;
         headerY *= 8;
         fclDrawSpriteRes(headerX, headerY, 0, NULL, 0, 0x11,
@@ -186,25 +180,21 @@ void nmeDrawNameText(s32 x, s32 y, s32 secondX, s32 secondY, u32 color, s32 mode
         glyphWork = namelist_buttonAnim_end;
         i = 0;
         if (glyphWork->inputRowEnabled[1] > 0) {
-            FAKEMATCH_ASM_REG(u32, glyphRawX, "$4") = secondXCell;
-            FAKEMATCH_ASM_REG(u32, glyphRawY, "$5") = secondYCell;
-            FAKEMATCH_ASM_REG(u32, glyphX, "$18");
-            FAKEMATCH_ASM_REG(u32, glyphY, "$20");
-            FAKEMATCH_ASM_REG(u32, scaledX, "$2");
+            u32 glyphRawX = secondXCell;
+            u32 glyphRawY = secondYCell;
+            u32 glyphX;
+            u32 glyphY;
+            u32 scaledX;
             u32 priority = 0;
-            FAKEMATCH_ASM_REG(u32, cells, "$10") = 0x15;
-            FAKEMATCH_ASM_REG(u32, advance, "$19");
-            FAKEMATCH_ASM_LIVE(cells);
-            FAKEMATCH_ASM_LIVE(i);
+            u32 cells = 0x15;
+            u32 advance;
             advance = cells * 16;
-            FAKEMATCH_ASM_LIVE_PAIR(glyphRawX, glyphRawY);
             scaledX = glyphRawX * 16;
-            FAKEMATCH_ASM_LIVE_VOLATILE(priority);
             glyphY = glyphRawY * 8;
             glyphX = scaledX + 0xF0;
             do {
                 frFontHandle_t *font;
-                FAKEMATCH_ASM_REG(s32, keepGoing, "$2");
+                s32 keepGoing;
                 text[0] = glyphWork->inputChars[1][i][0];
                 text[1] = glyphWork->inputChars[1][i][1];
                 i++;
@@ -224,16 +214,20 @@ void nmeDrawNameText(s32 x, s32 y, s32 secondX, s32 secondY, u32 color, s32 mode
     frEnableMode(1);
     cmpSetSkillListRows(-1);
 }
+#else
+INCLUDE_ASM(const s32, "nme/Nme_Calc", nmeDrawNameText);
+#endif
 
+#ifdef NON_MATCHING
 void nmeDrawNameString(s32 x, s32 y, u32 color, s32 mode)
 {
     u8 text[3];
     s32 cursor, i;
     /* Keep the input cells and sprite position live across their draw calls. */
-    FAKEMATCH_ASM_REG(u32, spriteX, "$16");
-    FAKEMATCH_ASM_REG(u32, initialX, "$18") = x;
-    FAKEMATCH_ASM_REG(u32, initialY, "$19") = y;
-    FAKEMATCH_ASM_REG(u32, spriteYCells, "$20") = initialY + 0x12;
+    u32 spriteX;
+    u32 initialX = x;
+    u32 initialY = y;
+    u32 spriteYCells = initialY + 0x12;
     u32 nameX;
     nmeWork_t *work;
 
@@ -256,19 +250,17 @@ void nmeDrawNameString(s32 x, s32 y, u32 color, s32 mode)
     work = namelist_buttonAnim_end;
     i = 0;
     if (work->inputRowEnabled[2] > 0) {
-        FAKEMATCH_ASM_REG(u32, cells, "$2") = 0x12;
-        FAKEMATCH_ASM_REG(u32, nameY, "$20");
-        FAKEMATCH_ASM_REG(u32, nameAdvance, "$19");
+        u32 cells = 0x12;
+        u32 nameY;
+        u32 nameAdvance;
         u32 priority;
 
         /* The sprite loop has finished: the glyph Y and stride reuse its
          * saved registers. Keep the real first glyph index and stride
          * setup distinct from the independent zero priority. */
-        FAKEMATCH_ASM_LIVE_PAIR(cells, i);
         nameY = initialY * 8;
         nameX = initialX * 16;
         priority = 0;
-        FAKEMATCH_ASM_LIVE_VOLATILE(priority);
         nameAdvance = cells * 16;
         do {
             frFontHandle_t *font;
@@ -287,6 +279,9 @@ void nmeDrawNameString(s32 x, s32 y, u32 color, s32 mode)
     }
     cmpSetSkillListRows(-1);
 }
+#else
+INCLUDE_ASM(const s32, "nme/Nme_Calc", nmeDrawNameString);
+#endif
 
 void nmeDrawEditIcons(void)
 {

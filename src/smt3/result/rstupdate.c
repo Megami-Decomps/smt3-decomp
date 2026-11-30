@@ -159,6 +159,7 @@ extern s32 cmpChkPadPressUpDown(void);
 extern s32 cmpDisablePadBitStop(cmpPadStopWork_t *work, s32 bits, s32 stop);
 extern void cmpPlayCursorSE(u32 button);
 
+#ifdef NON_MATCHING
 void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
 {
     s32 values[6];
@@ -199,7 +200,6 @@ void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
                 {
                     s32 next = (s32)startPos->AsignParam - 1;
                     /* Keep the actual subtraction at word width before the native byte store. */
-                    FAKEMATCH_ASM_LIVE(next);
                     startPos->AsignParam = next;
                 }
             }
@@ -222,11 +222,9 @@ void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
     case 0x20:
         /* Keep this cursor pointer load in the right-move arm. */
         work = startPos;
-        FAKEMATCH_ASM_LIVE(work);
         {
             s8 dir = 1;
             /* The real direction operand stays live before address setup. */
-            FAKEMATCH_ASM_READ(dir);
             cmpMoveCursor(&work->paramCursor.cursor, dir);
         }
         break;
@@ -234,18 +232,16 @@ void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
     {
         /* Local operand placement preserves the shared HP/MP call and its
          * path-specific setup. These constraints emit no instructions. */
-        FAKEMATCH_ASM_REG(s8, mode, "$4");
+        s8 mode;
         datUnitWork_t *arg;
         arg = unit;
         mode = 0;
-        FAKEMATCH_ASM_READ(arg);
         rstSetMaxHpMp(mode, arg);
     }
     i = cmpChkPadPressUpDown();
     work = startPos;
     if (i == 0) {
         /* The idle cursor uses the saved work pointer; reacquire it after the call. */
-        FAKEMATCH_ASM_LIVE(work);
         cmpMoveCursor(&work->paramCursor.cursor, 0);
         work = startPos;
     }
@@ -254,12 +250,13 @@ void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
 
         /* Keep the actual pad mask before the final cursor address setup. */
         selected = button;
-        FAKEMATCH_ASM_READ(selected);
 
-        FAKEMATCH_ASM_LIVE(work);
         cmpPlayCursorSE((u16)cmpDisablePadBitStop(&work->paramCursor, selected, 0x30));
     }
 }
+#else
+INCLUDE_ASM(const s32, "result/rstupdate", rstUpdateSeqAsignPlayerParam);
+#endif
 
 void rstUpdateSeqPlayerLevelUpOnly(void)
 {

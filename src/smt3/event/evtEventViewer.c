@@ -980,28 +980,29 @@ extern void dds3SetLightDir(s32 frame, s32 light, f32 *direction);
 extern void dds3SetAmbientColor(s32 frame, f32 *color);
 extern void dds3SetFogPara(s32 frame, f32 max, f32 min, f32 near, f32 far);
 
+#ifdef NON_MATCHING
 void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *previous,
                s32 nowFrame, s32 *nearestFrame)
 {
     /* These local EE homes preserve the native fade arguments and the
      * disjoint time/selector and previous-frame/output work phases. */
     s32 color = 0;
-    FAKEMATCH_ASM_REG(s32, alpha, "$8") = 0;
+    s32 alpha = 0;
     s32 hokan = 1;
-    FAKEMATCH_ASM_REG(s32, current, "$6") = nowFrame;
-    FAKEMATCH_ASM_REG(void *, saved, "$16") = previous;
+    s32 current = nowFrame;
+    void *saved = previous;
     evtViewerInfo_t *viewer = viewerinfo;
     s32 start = ((evtFrameInfo_t *)saved) != NULL ? ((evtFrameInfo_t *)saved)->frame : viewer->firstframe;
     s32 end = next != NULL ? next->frame : viewer->lastframe;
     f32 ratio;
     s32 duration, remaining, type;
     /* Blur uses the time delta, then the two signed-short publications. */
-    FAKEMATCH_ASM_REG(s32, elapsed, "$8");
+    s32 elapsed;
     f32 firstSoften, firstBias, nextSoften, nextBias;
     void *first, *second;
     s16 blurAlpha, blurScale;
-    FAKEMATCH_ASM_REG(s32, outputScale, "$6");
-    FAKEMATCH_ASM_REG(s32, outputAlpha, "$5");
+    s32 outputScale;
+    s32 outputAlpha;
     evtFrameInfo_t *after;
 
     if (end != start) {
@@ -1055,7 +1056,7 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
                 fade = 1.0f;
             } else {
                 /* Keep the active start frame through the fade comparison. */
-                FAKEMATCH_ASM_REG(s32, begin, "$7") = ((evtFrameInfo_t *)saved)->frame;
+                s32 begin = ((evtFrameInfo_t *)saved)->frame;
                 s32 length = ((evtFrameInfo_t *)saved)->index;
                 s32 limit = begin + length;
                 if (current < limit) {
@@ -1333,6 +1334,9 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         break;
     }
 }
+#else
+INCLUDE_ASM(const s32, "event/evtEventViewer", RunFrame2);
+#endif
 
 extern evtUnit_t *evtGetUnitHandle2(dds3Basic_t *basic);
 extern void evtLinkLightObjectBasic(evtUnit_t *unit, dds3Basic_t *light,

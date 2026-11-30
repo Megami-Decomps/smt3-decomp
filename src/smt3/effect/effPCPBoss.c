@@ -814,6 +814,7 @@ extern void effPCPBossONGYModelTexRender(const void *target, nbFormation_t *form
 EXTERN_LATE_CONST effPCPBossVector_t D_00533DA0;
 extern sdfGrOt_t sdfGrOtTable[];
 
+#ifdef NON_MATCHING
 void effPCPBossONGYDraw(effPCPBossONGY_t *work)
 {
     effPCPBossVector_t origin;
@@ -834,21 +835,21 @@ void effPCPBossONGYDraw(effPCPBossONGY_t *work)
     f32 rate;
     u16 vertices;
     /* Actual packet count and descriptor base, live only until their setup stores. */
-    FAKEMATCH_ASM_REG(u16, polygons, "$5");
-    FAKEMATCH_ASM_REG(effPCPBossWork_t *, prim, "$3");
+    u16 polygons;
+    effPCPBossWork_t *prim;
     f32 angle;
     f32 angleStep;
     f32 sway;
     f32 y;
-    FAKEMATCH_ASM_REG(f32, v, "$f4");
+    f32 v;
     f32 nextV;
     f32 x;
     f32 width;
     f32 uvStep;
-    FAKEMATCH_ASM_REG(f32, yStep, "$f24");
+    f32 yStep;
     f32 height;
     f32 renderHeight;
-    FAKEMATCH_ASM_REG(f32, offset, "$f20");
+    f32 offset;
     f32 scaleValue;
     mdlObj_t *model;
     sdfGrOt_t *ot;
@@ -889,8 +890,8 @@ void effPCPBossONGYDraw(effPCPBossONGY_t *work)
     sdfMotionSeek(((mdlObj_t *)effPCPBossTexHandle)->first,
                   (form->hunit->owner)->first->frame);
     {
-        FAKEMATCH_ASM_REG(f32, drawHeight, "$f12") = renderHeight;
-        FAKEMATCH_ASM_REG(nbFormation_t *, drawForm, "$5") = form;
+        f32 drawHeight = renderHeight;
+        nbFormation_t *drawForm = form;
 
         target.f[1] -= offset;
         effPCPBossONGYModelTexRender(&target, drawForm, drawHeight);
@@ -934,7 +935,7 @@ void effPCPBossONGYDraw(effPCPBossONGY_t *work)
     st = uv;
     color = firstColors;
     for (i = 0; i < 300; i++) {
-        FAKEMATCH_ASM_REG(f32, angleArg, "$f12");
+        f32 angleArg;
         f32 lastY;
         nextV = v + uvStep;
         st[1] = v;
@@ -942,7 +943,6 @@ void effPCPBossONGYDraw(effPCPBossONGY_t *work)
         st += 2;
         st[0] = 1.0f;
         angleArg = angle;
-        FAKEMATCH_ASM_LIVE_F32_WITH_MEM(angleArg,st[0]);
         st[1] = v;
         st += 2;
         st[1] = nextV;
@@ -1011,6 +1011,9 @@ void effPCPBossONGYDraw(effPCPBossONGY_t *work)
     ot->regFunc(ot, tag);
     work->frame++;
 }
+#else
+INCLUDE_ASM(const s32, "effect/effPCPBoss", effPCPBossONGYDraw);
+#endif
 
 
 s32 effPCPBossONGYGetLength(void)
@@ -1311,6 +1314,7 @@ void effPCPBossBUNSINDelete(effPCPBossBUNSIN_t *pPCPBossBUNSIN)
     sdfChipFreeDirect(pPCPBossBUNSIN);
 }
 
+#ifdef NON_MATCHING
 void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work,
                               const u128 *center, u32 color, f32 sway, f32 angleRange,
                               f32 width, f32 height)
@@ -1320,7 +1324,7 @@ void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work,
     union { f32 uv[64]; union texCoord coord[64]; } tex;
     /* The retail frame reserves this unused area after the UV pairs. */
     u32 unusedColors[32];
-    FAKEMATCH_ASM_REG(effPCPBossVector_t *, point, "$16");
+    effPCPBossVector_t *point;
     union texCoord *st;
     f32 angle, angleStep, y, yStep, nextV, x, halfWidth;
     f32 v;
@@ -1330,14 +1334,14 @@ void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work,
     f32 angleScale;
     f32 angleIncrement;
     f32 uvStep;
-    FAKEMATCH_ASM_REG(u32, i, "$19");
+    u32 i;
     u32 count;
 
     /* The model/vertex and packed color/UV cursor have disjoint phases. */
-    FAKEMATCH_ASM_REG(effPCPBossBUNSIN_t *, liveWork, "$16");
+    effPCPBossBUNSIN_t *liveWork;
     u32 liveColor;
 
-    FAKEMATCH_ASM_REG(effPCPBossWork_t *, descriptor, "$3");
+    effPCPBossWork_t *descriptor;
     u16 initialVertices;
     u16 initialPolys;
 
@@ -1418,7 +1422,6 @@ void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work,
         SDF_VU0_STOREVECTOR(point);
         count += 4;
         i++;
-        FAKEMATCH_ASM_LIVE(i);
         y = nextY;
         point++;
         if (count >= 32) {
@@ -1437,6 +1440,9 @@ void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work,
         sdfDrawTagLink(tag, EE_ADDR(effPkt3DPrimMakePoly(&effPCPBossWork)));
     }
 }
+#else
+INCLUDE_ASM(const s32, "effect/effPCPBoss", effPCPBossBUNSINDrawPoly);
+#endif
 
 /* vu0 routine: the BUNSIN billboard quad. */
 void effPCPBossBUNSINDrawPoly2(void *tag, void *asset, const u128 *center, u32 color, f32 width,
@@ -1516,6 +1522,7 @@ extern void effPCPBossBUNSINDrawPoly(sdfDrawTag_t *tag, effPCPBossBUNSIN_t *work
 EXTERN_LATE_CONST effPCPBossVector_t D_00533DC0;
 extern void nbFormDispOff2(nbFormation_t *form);
 
+#ifdef NON_MATCHING
 void effPCPBossBUNSINDraw(effPCPBossBUNSIN_t *work)
 {
     struct {
@@ -1529,12 +1536,12 @@ void effPCPBossBUNSINDraw(effPCPBossBUNSIN_t *work)
     u32 bits, color;
     /* The strip index stays in the native callee-saved loop counter
      * across the color blend and DrawPoly. */
-    FAKEMATCH_ASM_REG(u32, i, "$17");
+    u32 i;
     int more;
     /* DrawPoly consumes the strip angle in this FP argument register. */
-    FAKEMATCH_ASM_REG(f32, stripAngle, "$f13");
+    f32 stripAngle;
     /* Native packed color lives in the caller-scratch result register until its stack store. */
-    FAKEMATCH_ASM_REG(u32, packedColor, "$2");
+    u32 packedColor;
     s32 motion;
     void *texture;
     s32 frame;
@@ -1542,7 +1549,7 @@ void effPCPBossBUNSINDraw(effPCPBossBUNSIN_t *work)
     s32 moving;
     f32 projectionScalar;
     /* Native tapers the full strip width in f0 into the per-strip width. */
-    FAKEMATCH_ASM_REG(f32, fullWidth, "$f0");
+    f32 fullWidth;
     f32 launchWidth, launchHeight;
     /* The VU store uses a caller-scratch address; DrawPoly needs its own
      * surviving pointer so the next strip can recover the store address. */
@@ -1551,12 +1558,12 @@ void effPCPBossBUNSINDraw(effPCPBossBUNSIN_t *work)
     u32 rgba;
     /* The MMI read uses the surviving address of the live RGBA word.
      * The C store below still names the frame object directly. */
-    FAKEMATCH_ASM_REG(u32 *, rgbaScratch, "$23");
+    u32 *rgbaScratch;
     f32 attenuation;
     /* Persistent height and tapered width survive the color-blend call. */
-    FAKEMATCH_ASM_REG(f32, segmentHeight, "$f23");
+    f32 segmentHeight;
     f32 rate, scaleValue, y;
-    FAKEMATCH_ASM_REG(f32, width, "$f21");
+    f32 width;
 
     if (!dds3CheckRenderTexture()) {
         return;
@@ -1603,7 +1610,6 @@ void effPCPBossBUNSINDraw(effPCPBossBUNSIN_t *work)
     launchWidth = 543.99993896484375f;
     launchHeight = 680.0f;
     /* Keep the actual launch width live across the Y adjustment to the packet call. */
-    FAKEMATCH_ASM_LIVE_F32(launchWidth);
     v.position.f[1] -= projectionScalar;
     effPCPBossBUNSINDrawPoly2(tag, work, &v.position.q, 0x80808080, launchWidth, launchHeight);
     forming = frame < SDF_FRAMES(10);
@@ -1665,7 +1671,6 @@ void effPCPBossBUNSINDraw(effPCPBossBUNSIN_t *work)
         segmentHeight = 680.0f;
         projectionScalar = 543.99993896484375f;
         rgba = 0x80808080U;
-        FAKEMATCH_ASM_LIVE_F32_PAIR(projectionScalar, segmentHeight);
         center = segment;
         do {
             SDF_VU0_LOADVECTOR(&v.start);
@@ -1685,7 +1690,6 @@ void effPCPBossBUNSINDraw(effPCPBossBUNSIN_t *work)
             effPCPBossBUNSINDrawPoly(tag, work, &center->q, color, width, stripAngle, projectionScalar, segmentHeight);
             more = ++i < 15;
             /* The next segment uses this rate after DrawPoly returns. */
-            FAKEMATCH_ASM_LIVE_F32_VOLATILE(rate);
             rate += 0.066666662693023681640625f;
             segment = center;
         } while (more);
@@ -1695,6 +1699,9 @@ submit:
     ot->regFunc(ot, tag);
     work->frame = (s32)((u32)work->frame + 1);
 }
+#else
+INCLUDE_ASM(const s32, "effect/effPCPBoss", effPCPBossBUNSINDraw);
+#endif
 
 s32 effPCPBossBUNSINGetLength(void)
 {
@@ -5042,22 +5049,23 @@ void effPadVibeFadeIN(u32 mode, u8 power, s32 frame)
 
 extern f32 sdfCos(f32 angle);
 
+#ifdef NON_MATCHING
 void dds3EffectBlurDrawQuad(const dds3Effect_Blur_t *source, effBlurPrimTriStrip_t *quad)
 {
     const u8 *color = (const u8 *)&source->abgr;
     s32 x0, y0, x1, y1;
     /* Carry the converted center inputs and their biases in the native
      * pre-call calculation homes. Neither value crosses a callback. */
-    FAKEMATCH_ASM_REG(f32, centerInputX, "$f1");
-    FAKEMATCH_ASM_REG(f32, centerInputY, "$f0");
-    FAKEMATCH_ASM_REG(f32, xBias, "$f5") = 256.0f;
-    FAKEMATCH_ASM_REG(f32, yBias, "$f4") = 224.0f;
-    FAKEMATCH_ASM_REG(f32, translatedX, "$f14");
-    FAKEMATCH_ASM_REG(f32, translatedY, "$f15");
+    f32 centerInputX;
+    f32 centerInputY;
+    f32 xBias = 256.0f;
+    f32 yBias = 224.0f;
+    f32 translatedX;
+    f32 translatedY;
     /* The two normalized centers and one scale snapshot stay live across
      * both trig calls, in saved FPRs. */
-    FAKEMATCH_ASM_REG(f32, finalX, "$f21");
-    FAKEMATCH_ASM_REG(f32, finalY, "$f23");
+    f32 finalX;
+    f32 finalY;
     f32 scale;
     f32 uvScale, yCenterScale;
     f32 cosine, sine;
@@ -5143,6 +5151,9 @@ void dds3EffectBlurDrawQuad(const dds3Effect_Blur_t *source, effBlurPrimTriStrip
     quad->vtx[3].t = y + finalY;
     quad->vtx[3].s = x + finalX;
 }
+#else
+INCLUDE_ASM(const s32, "effect/effPCPBoss", dds3EffectBlurDrawQuad);
+#endif
 
 const effPCPBossVector_t D_00533DA0 = { .f = { 0.0f, 1.0f, 0.0f, 0.0f } };
 

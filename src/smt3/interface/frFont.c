@@ -840,6 +840,7 @@ s32 frGetYShiftLev(s8 Style, s32 FontNo) {
 
 extern u32 frSpaceAdvanceOffset;
 
+#ifdef NON_MATCHING
 void frGetXShiftLev(frTextHandle_t *glyph, s32 shiftIndex, s32 isFirst)
 {
     frFontData_t *entry;
@@ -847,7 +848,7 @@ void frGetXShiftLev(frTextHandle_t *glyph, s32 shiftIndex, s32 isFirst)
     u8 fontIndex;
     u8 flags;
     /* Local target allocation aid for the live mode across the two calls. */
-    FAKEMATCH_ASM_REG(s32, defaultSlot, "s2") = 0;
+    s32 defaultSlot = 0;
     s32 baseWidth;
     s32 metricCodeIndex;
     s32 leftOffset;
@@ -895,13 +896,11 @@ void frGetXShiftLev(frTextHandle_t *glyph, s32 shiftIndex, s32 isFirst)
     if (glyph->glyphCodeOrContext.glyphCode == 0x20) {
         /* Keep the actual reloaded width and wrapped result in the native
          * registers. These values are local to this path and cross no call. */
-        FAKEMATCH_ASM_REG(s32, spaceWidth, "v0");
-        FAKEMATCH_ASM_REG(s32, spaceAdvance, "v1");
+        s32 spaceWidth;
+        s32 spaceAdvance;
         /* Native reload and load-before-constant scheduling on the real byte;
          * the memory operand is not a general memory barrier. */
-        FAKEMATCH_ASM_LIVE_MEM(glyph->renderValueOrSetupOrShade.setupBytes.fontIndex);
         fontIndex = glyph->renderValueOrSetupOrShade.setupBytes.fontIndex;
-        FAKEMATCH_ASM_LIVE_VOLATILE(fontIndex);
         if (fontIndex == 1) {
             spaceWidth = glyph->advance;
         } else if (fontIndex == 0) {
@@ -911,7 +910,6 @@ void frGetXShiftLev(frTextHandle_t *glyph, s32 shiftIndex, s32 isFirst)
         }
         /* The provider stores an arbitrary u32; preserve native wrapping. */
         spaceAdvance = (spaceWidth >> 1) + frSpaceAdvanceOffset;
-        FAKEMATCH_ASM_LIVE(spaceAdvance);
         glyph->advance = spaceAdvance;
         return;
     }
@@ -953,6 +951,9 @@ notSpace:
     glyph->advance = advance;
     glyph->x = -leftOffset;
 }
+#else
+INCLUDE_ASM(const s32, "interface/frFont", frGetXShiftLev);
+#endif
 
 /* Create a glyph wrapper for source and append it to an optional destination chain. */
 frFontHandle_t *frSetUserImage(GsFont_t *pFont, frFontHandle_t *pFRQ) {
@@ -1812,6 +1813,7 @@ void frPushTagChar(frMsgInfo_t *ctx, u16 code) {
 }
 
 /* Decode the current message control tag. */
+#ifdef NON_MATCHING
 s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
     s32 *offset = &mi->Ofs;
     s32 argCount = code & 0xF;
@@ -1851,14 +1853,12 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
      * input constraints preserve those two real scheduling phases; they
      * do not add a memory barrier or promise anything about the callback. */
     case 0xF20A: {
-        FAKEMATCH_ASM_REG(s32, raw, "$5") = text[pos];
-        FAKEMATCH_ASM_REG(s32, nameIndex, "$16");
+        s32 raw = text[pos];
+        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
-        FAKEMATCH_ASM_READ(raw);
         owner = mi;
-        FAKEMATCH_ASM_READ(owner);
         *offset = next;
         nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
@@ -1868,14 +1868,12 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
         break;
     }
     case 0xF20B: {
-        FAKEMATCH_ASM_REG(s32, raw, "$5") = text[pos];
-        FAKEMATCH_ASM_REG(s32, nameIndex, "$16");
+        s32 raw = text[pos];
+        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
-        FAKEMATCH_ASM_READ(raw);
         owner = mi;
-        FAKEMATCH_ASM_READ(owner);
         *offset = next;
         nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
@@ -1885,14 +1883,12 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
         break;
     }
     case 0xF20C: {
-        FAKEMATCH_ASM_REG(s32, raw, "$5") = text[pos];
-        FAKEMATCH_ASM_REG(s32, nameIndex, "$16");
+        s32 raw = text[pos];
+        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
-        FAKEMATCH_ASM_READ(raw);
         owner = mi;
-        FAKEMATCH_ASM_READ(owner);
         *offset = next;
         nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
@@ -1902,14 +1898,12 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
         break;
     }
     case 0xF20D: {
-        FAKEMATCH_ASM_REG(s32, raw, "$5") = text[pos];
-        FAKEMATCH_ASM_REG(s32, nameIndex, "$16");
+        s32 raw = text[pos];
+        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
-        FAKEMATCH_ASM_READ(raw);
         owner = mi;
-        FAKEMATCH_ASM_READ(owner);
         *offset = next;
         nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
@@ -2001,7 +1995,7 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
          * halfword, so the alternate lookup retains the native reload. */
         const u16 *key = &frMessageCode;
         s32 first;
-        FAKEMATCH_ASM_REG(frMsgInfo_t *, owner, "$4");
+        frMsgInfo_t *owner;
         first = frFindTagCode(*key);
         owner = mi;
         if (first < 0) {
@@ -2028,6 +2022,9 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
     }
     return 0;
 }
+#else
+INCLUDE_ASM(const s32, "interface/frFont", frAnalyzeTag);
+#endif
 
 s32 frGetTagArgCount(s32 tagCode) {
     s32 argCount = 2;
@@ -2110,6 +2107,7 @@ s32 frCalcStringHash(s8 *text) {
 }
 
 /* Keep the native tag decoder visible to the message loop compiler. */
+#ifdef NON_MATCHING
 frFontHandle_t *frAnalyzeMessage(frMsgInfo_t *pMsgInfo) {
     u8 encoded[3];
     s32 isFirst = 1;
@@ -2184,6 +2182,9 @@ frFontHandle_t *frAnalyzeMessage(frMsgInfo_t *pMsgInfo) {
     frEnableMode(2);
     return pMsgInfo->pFRQ;
 }
+#else
+INCLUDE_ASM(const s32, "interface/frFont", frAnalyzeMessage);
+#endif
 
 frFontHandle_t *MessageRequest(s32 X, s32 Y, u8 *pMsg, frFontHandle_t *pFRQ) {
     return MessageRequestEx2(X, Y, 0, 0, 0, 0, 0x80, pMsg, pFRQ);

@@ -1028,27 +1028,24 @@ u8 *itfMesMngGetVar(s32 id, s32 index) {
  * is consumed into loopCount before tailB takes $6; no binding crosses a call.
  * These emit no instructions or memory barrier, and do not imply original
  * source spelling. The saved pointer supplies each iteration's work refresh. */
+#ifdef NON_MATCHING
 void itfMesMngGetVarLocalize(s32 id)
 {
-    FAKEMATCH_ASM_REG(u8 *, work, "$9") = DDS3_GBWK;
+    u8 *work = DDS3_GBWK;
     char *out = itfMesMngVarText;
-    FAKEMATCH_ASM_REG(u8 *, saved, "$14") = work;
+    u8 *saved = work;
     s32 lead;
-    FAKEMATCH_ASM_REG(s32, tailA, "$10");
-    FAKEMATCH_ASM_REG(s32, tailB, "$6");
-    FAKEMATCH_ASM_REG(s32, count, "$6") = id + 0x6650;
-    FAKEMATCH_ASM_REG(s32, loopCount, "$13");
+    s32 tailA;
+    s32 tailB;
+    s32 count = id + 0x6650;
+    s32 loopCount;
     s32 k = 0;
 
-    FAKEMATCH_ASM_LIVE(out);
-    FAKEMATCH_ASM_LIVE(count);
-    FAKEMATCH_ASM_LIVE(saved);
     /* The native first byte count is consumed in $4 by this zero test.
      * This local operand constrains that actual value, not memory ordering;
      * it emits no instruction and ends before $4 is reused for lead. */
     {
-        FAKEMATCH_ASM_REG(u32, initialCount, "$4") = (work + 4)[count];
-        FAKEMATCH_ASM_LIVE(initialCount);
+        u32 initialCount = (work + 4)[count];
         if (initialCount != 0) {
             loopCount = count;
             lead = id * 20 + 0x6600;
@@ -1076,6 +1073,9 @@ void itfMesMngGetVarLocalize(s32 id)
         *out = 0;
     }
 }
+#else
+INCLUDE_ASM(const s32, "interface/itfMesManager", itfMesMngGetVarLocalize);
+#endif
 
 extern char itfMesFmtInt[];
 

@@ -432,6 +432,7 @@ extern u32 dds3GetRandA(void *state);
 extern void objOptionInc(tagPipeObject *objPtr, u8 op);
 extern u16 myStatus;
 
+#ifdef NON_MATCHING
 void objOption(tagPipeObject *objPtr, u8 option)
 {
     tagPipeObject object;
@@ -453,14 +454,13 @@ void objOption(tagPipeObject *objPtr, u8 option)
     if (id == 10) {
         s32 status = (myStatus & 0xF00) >> 8;
         u32 randomValue;
-        FAKEMATCH_ASM_REG(u32, threshold, "$16") = option;
+        u32 threshold = option;
 
         switch (status) {
         case 0:
             threshold += 0x80;
             randomValue = dds3GetRandA(NULL);
             /* Keep the actual widened threshold through this RNG phase. */
-            FAKEMATCH_ASM_LIVE(threshold);
             randomValue = (u8)randomValue;
             break;
         case 1:
@@ -473,7 +473,7 @@ void objOption(tagPipeObject *objPtr, u8 option)
             return;
         }
         {
-            FAKEMATCH_ASM_REG(s32, reject, "$2");
+            s32 reject;
             reject = randomValue < threshold;
             if (reject) return;
         }
@@ -500,8 +500,6 @@ void objOption(tagPipeObject *objPtr, u8 option)
             tagPipeObject *dst = &object;
             u8 currentId;
             /* The constructor consumes this real source and destination. */
-            FAKEMATCH_ASM_LIVE_PAIR(objPtr, dst);
-            FAKEMATCH_ASM_READ(currentOffset);
             currentId = objPtr->id;
             objMake(dst, currentOffset, currentId, wayCode, objPtr->action, 0);
             objAdd(&object);
@@ -513,6 +511,9 @@ void objOption(tagPipeObject *objPtr, u8 option)
         objAdd(objPtr);
     }
 }
+#else
+INCLUDE_ASM(const s32, "pipe/pipeObject", objOption);
+#endif
 
 
 void objOptionInc(tagPipeObject *objPtr, u8 op)

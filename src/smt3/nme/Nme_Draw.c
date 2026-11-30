@@ -309,6 +309,7 @@ extern const u8 *nmeNameListRows __attribute__((section(".data")));
  * uses the same three-byte copy and two glyph stores before frLinkFontString;
  * here no stack bytes escape and removing the scaffold loses the native trace.
  * The byte view starts at the complete cursor object's range fields. */
+#ifdef NON_MATCHING
 void nmeMoveCursorBy(s8 delta)
 {
     u8 *range = (u8 *)&nmeUpdateWork->inputCursor + 0x20;
@@ -325,7 +326,6 @@ void nmeMoveCursorBy(s8 delta)
         s32 sum;
         u8 bound = range[0], shown = range[6];
         /* Keep the native high-byte phase until the signed step is formed. */
-        FAKEMATCH_ASM_LIVE(shiftedDelta);
         step = (s32)shiftedDelta >> 24;
         sum = old + step;
         position = (s16)sum;
@@ -345,15 +345,13 @@ scan:
 valid:
     row = nmeNameListRows + (s32)position * 32;
     {
-        FAKEMATCH_ASM_REG(s32, first, "$3") = row[0];
+        s32 first = row[0];
         s32 second;
-        FAKEMATCH_ASM_REG(s32, secondCode, "$2");
+        s32 secondCode;
         text[0] = first;
         second = row[1];
         /* The copied byte and its widened comparison value have separate homes. */
-        FAKEMATCH_ASM_LIVE(second);
         secondCode = (u8)second;
-        FAKEMATCH_ASM_LIVE(secondCode);
         text[1] = second;
         if (first != 0x80 || first != secondCode) return;
     }
@@ -375,6 +373,9 @@ clamp:
 done:
     return;
 }
+#else
+INCLUDE_ASM(const s32, "nme/Nme_Draw", nmeMoveCursorBy);
+#endif
 
 /* Native dispatchers pass the mode word; this helper derives the row globally. */
 void nmeSyncCursor(s32 mode) {

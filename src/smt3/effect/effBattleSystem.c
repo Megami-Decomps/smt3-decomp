@@ -1556,6 +1556,7 @@ extern void effBTLModelGetSphereCenter(nbFormation_t *formation);
 extern void nbMakeUnitDrawMatrix(nbFormation_t *formation);
 extern void mdlLink(mdlObj_t *model, void *ot);
 
+#ifdef NON_MATCHING
 void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
 {
     sdf3DLight_t light __attribute__((aligned(16)));
@@ -1568,16 +1569,13 @@ void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
     effBTLModelColorParam_t color;
     effBTLAimParams_t aim;
     mdlObj_t *model;
-    FAKEMATCH_ASM_REG(effBattleSystem_effBTLSystem_Hansya_tag *, work, "$17");
-    FAKEMATCH_ASM_REG(effHansyaLights_t *, out, "$19") = &lights;
+    effBattleSystem_effBTLSystem_Hansya_tag *work;
+    effHansyaLights_t *out = &lights;
     u32 frame;
     work = input;
-    FAKEMATCH_ASM_LIVE(work);
     frame = work->frame;
 
-    FAKEMATCH_ASM_READ_PAIR(out, frame);
     initial.lights[0] = &light;
-    FAKEMATCH_ASM_READ_MEM(initial.lights[0]);
     initial.lights[1] = NULL;
     initial.lights[2] = NULL;
     *out = initial;
@@ -1588,38 +1586,31 @@ void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
     {
         if (frame == SDF_FRAMES(3)) {
             s32 skill = effBTLSkillGetID();
-            FAKEMATCH_ASM_REG(u32, diffuse, "$2");
+            u32 diffuse;
             u32 amb;
-            FAKEMATCH_ASM_REG(u32, modelColor, "$4");
-            FAKEMATCH_ASM_REG(u32, duration, "$6");
-            FAKEMATCH_ASM_REG(u32, active, "$7");
-            FAKEMATCH_ASM_REG(u32, aimKind, "$5");
-            FAKEMATCH_ASM_REG(const datNormalSkill_t *, skillRows, "$4");
+            u32 modelColor;
+            u32 duration;
+            u32 active;
+            u32 aimKind;
+            const datNormalSkill_t *skillRows;
             /* Distinct native home for the first row-base use; the
              * later palette lookup materializes its own pointer. */
             skillRows = datSkillTable.normal;
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(skillRows, skill);
             if (skillRows[skill].koukatype == 0) {
                 duration = 8;
-                FAKEMATCH_ASM_LIVE(duration);
                 active = 1;
                 aimKind = 2;
                 diffuse = 0x80B4B4B4U;
                 amb = 0x80231E1EU;
                 modelColor = 0x80800000U;
-                FAKEMATCH_ASM_LIVE_PAIR(active, aimKind);
-                FAKEMATCH_ASM_LIVE_WITH_INPUT_PAIR(diffuse, modelColor, amb);
                 modelColor |= 0x80AAU;
             } else {
                 duration = 8;
-                FAKEMATCH_ASM_LIVE(duration);
                 active = 1;
                 aimKind = 2;
                 diffuse = 0x80B4B4B4U;
                 amb = 0x80302212U;
                 modelColor = 0x80FF8080U;
-                FAKEMATCH_ASM_LIVE_PAIR(active, aimKind);
-                FAKEMATCH_ASM_LIVE_WITH_INPUT_PAIR(modelColor, diffuse, amb);
             }
             *(volatile u8 *)&pointLight.unknown01 = aimKind;
             *(volatile u32 *)&pointLight.diffuse = diffuse;
@@ -1636,7 +1627,6 @@ void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
             *(volatile u32 *)&pointLight.unknown1C = active;
             *(volatile u32 *)&color.unknown04 = 0;
             *(volatile u32 *)&color.unknown08 = 0;
-            FAKEMATCH_ASM_LIVE_MEM(color.unknown08);
             effBTLPointLightSet(&pointLight, ((volatile effBattleSystem_effBTLSystem_Hansya_tag *)work)->pFormation);
             effBTLModelColorSet(&color, work->pFormation);
         }
@@ -1646,7 +1636,6 @@ void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
         ToMatrix();
         {
             sdfMatrix4_t *dst = &rotation;
-            FAKEMATCH_ASM_LIVE(dst);
             SDF_VU0_STOREMATRIX(dst);
         }
         dds3EffectPartSetRotateMatrix(work->hPart, &rotation);
@@ -1669,13 +1658,12 @@ void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
             SDF_VU0_STOREVECTOR_RWADDR_MEMORY(positionSlot);
         }
         {
-            FAKEMATCH_ASM_REG(const datNormalSkill_t *, lateRows, "$16");
+            const datNormalSkill_t *lateRows;
             s32 slot;
             dds3EffectPartSetPosition(work->hPart2, &position);
             /* The second real table base survives the skill getter. */
             lateRows = datSkillTable.normal;
             slot = effBTLSkillGetID();
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(lateRows, slot);
             if (lateRows[slot].koukatype == 0) {
                 light.color.x = 0.6078431010246277f;
                 light.color.y = 0.23529411f;
@@ -1689,13 +1677,11 @@ void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
         light.color.w = 0.0f;
         SDF_VU0_COPYVECTOR(&ambient, &light.color);
         {
-            FAKEMATCH_ASM_REG(f32, x, "$f2") = -0.7299999594688416f;
-            FAKEMATCH_ASM_REG(sdf3DLight_t **, listArg, "$5") = out->lights;
-            FAKEMATCH_ASM_REG(f32, y, "$f1") = 1.5499999523162842f;
-            FAKEMATCH_ASM_REG(sdf3DLightParallelPacket_t *, packetArg, "$4") = &work->lightPacket;
-            FAKEMATCH_ASM_REG(f32, z, "$f0") = 0.24f;
-            FAKEMATCH_ASM_LIVE_F32_GPR_WITH_F32(y, listArg, x);
-            FAKEMATCH_ASM_LIVE_F32_GPR_WITH_F32(z, packetArg, y);
+            f32 x = -0.7299999594688416f;
+            sdf3DLight_t **listArg = out->lights;
+            f32 y = 1.5499999523162842f;
+            sdf3DLightParallelPacket_t *packetArg = &work->lightPacket;
+            f32 z = 0.24f;
             light.v.x = x;
             light.v.y = y;
             light.v.z = z;
@@ -1709,6 +1695,9 @@ void effBTLSys_Hansya_Draw(effBattleSystem_effBTLSystem_Hansya_tag *input)
         work->frame++;
     }
 }
+#else
+INCLUDE_ASM(const s32, "effect/effBattleSystem", effBTLSys_Hansya_Draw);
+#endif
 
 u32 effBTLSys_Hansya_GetLength(void *hData)
 {
@@ -3358,6 +3347,7 @@ extern u32 effBTLUnitAmbientColor;
 extern effBTLAimParams_t effBTLAimParams;
 extern u32 mdlGetColor(mdlObj_t *model);
 
+#ifdef NON_MATCHING
 void *func_00174DC0(void *unused)
 {
     nbMainProcessData_t *data = nbGetMainProcessData();
@@ -3365,8 +3355,8 @@ void *func_00174DC0(void *unused)
     nbFormation_t *formations = data->form;
     nbFormation_t *formation;
     /* The model callback result stays in its return register until it is published. */
-    FAKEMATCH_ASM_REG(u32, color, "$2");
-    FAKEMATCH_ASM_REG(void *, result, "$2") = NULL;
+    u32 color;
+    void *result = NULL;
 
     if (!(party->flag & 1))
         return result;
@@ -3378,9 +3368,9 @@ void *func_00174DC0(void *unused)
             {
                 evtUnit_t *unit = formation->hunit;
                 /* Keep the actual ambient and light lanes separate after the model callback. */
-                FAKEMATCH_ASM_REG(u32, ambient, "$4");
+                u32 ambient;
                 u32 lightWord;
-                FAKEMATCH_ASM_REG(u32, mask, "$3") = 0x00FFFFFF;
+                u32 mask = 0x00FFFFFF;
                 u32 alpha = 0x80000000;
                 effBTLAimParams_t *aim = &effBTLAimParams;
                 ambient = unit->color50;
@@ -3388,9 +3378,7 @@ void *func_00174DC0(void *unused)
                 ambient &= mask;
                 /* Materialize the real selector address and keep its initialized
                  * direction byte at the native store before the RGB packing. */
-                FAKEMATCH_ASM_READ(aim);
                 aim->directionMode = 0;
-                FAKEMATCH_ASM_READ_MEM(aim->directionMode);
                 mask = lightWord & mask;
                 ambient |= alpha;
                 mask |= alpha;
@@ -3405,6 +3393,9 @@ void *func_00174DC0(void *unused)
     }
     return result;
 }
+#else
+INCLUDE_ASM(const s32, "effect/effBattleSystem", func_00174DC0);
+#endif
 
 extern void *func_00174DC0(void *unused);
 extern s8 dds3PadBitTable[] __attribute__((section(".data")));
@@ -3417,6 +3408,7 @@ extern void evtSetUnitLightDir(evtUnit_t *unit, s32 frame);
 extern void effBTLPartGetPointLightPtr(nbFormation_t *formation, effBTLAimParams_t *params,
                                       sdfVector4_t *direction);
 
+#ifdef NON_MATCHING
 void eff_174E88(void *unused)
 {
     nbMainProcessData_t *data = nbGetMainProcessData();
@@ -3472,6 +3464,9 @@ void eff_174E88(void *unused)
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "effect/effBattleSystem", eff_174E88);
+#endif
 
 extern dds3LightState_t dds3LightParam;
 SYMBOL_AT(sdfVector4_t, dds3AmbientColor, dds3LightParam, 0x10);

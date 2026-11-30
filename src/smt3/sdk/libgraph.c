@@ -510,6 +510,7 @@ const char sceGsExecStoreImageDma1ToMemMsg[] = "sceGsExecStoreImage: DMA Ch.1 (G
 const char sceGsExecStoreImageVif1Msg[] = "sceGsExecStoreImage: Enough data does not reach VIF1\n";
 extern const u128 sceGsStoreImageFlushPacket;
 
+#ifdef NON_MATCHING
 s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
 {
     s32 width;
@@ -554,11 +555,10 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
             extraQwc = 0;
             roundedHeight = height;
         } else {
-            FAKEMATCH_ASM_REG(s32, roundedQwc, "$2");
-            FAKEMATCH_ASM_REG(s32, roundedPixels, "$3");
+            s32 roundedQwc;
+            s32 roundedPixels;
             roundedHeight = (height + 3) & 0x1FFC;
             roundedPixels = width * roundedHeight;
-            FAKEMATCH_ASM_LIVE(roundedPixels);
             roundedQwc = roundedPixels >> 2;
             extraQwc = roundedQwc - dmaQwc - qwcTail - 1;
         }
@@ -568,13 +568,12 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
     case 49: {
         /* The 24-bit path needs the unscaled product and the full byte count
          * as separate inputs to the multiply-by-three and remainder split. */
-        FAKEMATCH_ASM_REG(s32, qwc, "$4");
-        FAKEMATCH_ASM_REG(s32, pixels, "$5");
+        s32 qwc;
+        s32 pixels;
         s32 doublePixels;
         pixels = width * height;
         doublePixels = pixels * 2;
         bytes = doublePixels + pixels;
-        FAKEMATCH_ASM_LIVE(bytes);
         qwc = bytes >> 4;
         byteTail = bytes & 0xF;
         qwcTail = qwc & 7;
@@ -584,8 +583,8 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
             roundedHeight = height;
         } else {
             s32 roundedQwc;
-            FAKEMATCH_ASM_REG(s32, tripledPixels, "$2");
-            FAKEMATCH_ASM_REG(s32, nonDmaQwc, "$3");
+            s32 tripledPixels;
+            s32 nonDmaQwc;
             roundedHeight = (height + 15) & 0x1FF0;
             /* Subtract the DMA and tail words before excluding the partial word. */
             tripledPixels = width * roundedHeight * 3;
@@ -612,11 +611,10 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
             extraQwc = 0;
             roundedHeight = height;
         } else {
-            FAKEMATCH_ASM_REG(s32, roundedQwc, "$2");
-            FAKEMATCH_ASM_REG(s32, roundedPixels, "$3");
+            s32 roundedQwc;
+            s32 roundedPixels;
             roundedHeight = (height + 7) & 0xFFFFFFF8;
             roundedPixels = width * roundedHeight;
-            FAKEMATCH_ASM_LIVE(roundedPixels);
             roundedQwc = roundedPixels >> 3;
             extraQwc = roundedQwc - dmaQwc - qwcTail - 1;
         }
@@ -634,11 +632,10 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
             extraQwc = 0;
             roundedHeight = height;
         } else {
-            FAKEMATCH_ASM_REG(s32, roundedQwc, "$2");
-            FAKEMATCH_ASM_REG(s32, roundedPixels, "$3");
+            s32 roundedQwc;
+            s32 roundedPixels;
             roundedHeight = (height + 7) & 0xFFFFFFF8;
             roundedPixels = width * roundedHeight;
-            FAKEMATCH_ASM_LIVE(roundedPixels);
             roundedQwc = roundedPixels >> 4;
             extraQwc = roundedQwc - dmaQwc - qwcTail - 1;
         }
@@ -659,11 +656,10 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
             extraQwc = 0;
             roundedHeight = height;
         } else {
-            FAKEMATCH_ASM_REG(s32, roundedQwc, "$2");
-            FAKEMATCH_ASM_REG(s32, roundedPixels, "$3");
+            s32 roundedQwc;
+            s32 roundedPixels;
             roundedHeight = (height + 7) & 0xFFFFFFF8;
             roundedPixels = width * roundedHeight;
-            FAKEMATCH_ASM_LIVE(roundedPixels);
             roundedQwc = roundedPixels >> 5;
             extraQwc = roundedQwc - dmaQwc - qwcTail - 1;
         }
@@ -784,7 +780,7 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
         u32 byteReadyMask = 0x1F000000U;
         {
             /* Keep the first fullness sample distinct from the MMIO address. */
-            FAKEMATCH_ASM_REG(u32, initialSample, "$3") = *(volatile u32 *)0x10003C00;
+            u32 initialSample = *(volatile u32 *)0x10003C00;
             if ((initialSample & byteReadyMask) == 0) {
                 do {
                     if ((u32)timeout++ > 0x1000000U) {
@@ -835,6 +831,9 @@ s32 sceGsExecStoreImage(sceGsStoreImage *pkt, void *addr)
     *(volatile u128 *)0x10005000 = sceGsStoreImageFlushPacket;
     return 0;
 }
+#else
+INCLUDE_ASM(const s32, "sdk/libgraph", sceGsExecStoreImage);
+#endif
 
 u64 sceGsPutIMR(u64 imr)
 {

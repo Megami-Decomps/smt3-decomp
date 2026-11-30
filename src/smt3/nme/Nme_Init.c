@@ -443,6 +443,7 @@ extern s32 nmeDraw(dds3ProcessID_t *processId);
 extern s32 nmeUpdate(dds3ProcessID_t *processId);
 extern void dds3FadeIn(s32 red, s32 green, s32 blue, s32 frames);
 
+#ifdef NON_MATCHING
 void nmeStartProcesses(s8 target, s8 mode, s32 unused)
 {
     if (nmeProcessId != NULL) {
@@ -462,26 +463,26 @@ void nmeStartProcesses(s8 target, s8 mode, s32 unused)
         /* Localized EE compiler constraints on the real fade arguments keep
          * the shared RGB base and frame value through their native consumers.
          * They reconstruct allocation/scheduling, not original source spelling. */
-        FAKEMATCH_ASM_REG(s32, frames, "$7") = 30;
-        FAKEMATCH_ASM_REG(u8 *, color, "$5") = nmeFadeColor;
-        FAKEMATCH_ASM_LIVE_PAIR(frames, color);
+        s32 frames = 30;
+        u8 *color = nmeFadeColor;
         if (event == 0) {
             s32 white = -1;
             color[2] = white;
             /* Keep the live white value at the blue/red store boundary. */
-            FAKEMATCH_ASM_LIVE(white);
             color[0] = color[1] = white;
         } else {
             color[0] = 0;
             color[1] = 0;
             /* The initialized green byte remains live until the fade reload.
              * This input-only constraint emits no access and claims no write. */
-            FAKEMATCH_ASM_READ_MEM(color[1]);
             color[2] = 0;
         }
         dds3FadeIn(color[0], color[1], color[2], frames);
     }
 }
+#else
+INCLUDE_ASM(const s32, "nme/Nme_Init", nmeStartProcesses);
+#endif
 
 
 void nmeNameProcessEnd(void) {

@@ -333,33 +333,30 @@ s32 __ieee754_rem_pio2f(f32 x, f32 *y)
 /* NON_MATCHING. Behaviour checked against retail: 3 PCSX2 call vectors give the same return and memory,
  * capture_006, covering only the paths those calls took.
  * (sdfport 73e010f, tools/funcvec, tests/funcvec.sh). */
+#ifdef NON_MATCHING
 f32 __ieee754_sqrtf(f32 x)
 {
     f32 result;
-    FAKEMATCH_ASM_REG(s32, mantissa, "$5");
-    FAKEMATCH_ASM_REG(s32, exponent, "$7");
+    s32 mantissa;
+    s32 exponent;
     s32 partial;
     s32 root;
     u32 bit;
-    FAKEMATCH_ASM_REG(u32, fractionMask, "$3");
-    FAKEMATCH_ASM_REG(u32, magnitudeMask, "$2");
+    u32 fractionMask;
+    u32 magnitudeMask;
     {
-        FAKEMATCH_ASM_REG(s32, inputWord, "$3");
+        s32 inputWord;
         GET_FLOAT_WORD(inputWord, x);
-        FAKEMATCH_ASM_LIVE(inputWord);
         mantissa = inputWord;
-        FAKEMATCH_ASM_LIVE(mantissa);
     }
     /* Keep the high and low halves of the native magnitude/fraction masks
      * distinct through integer scheduling, after saving the input word. */
     magnitudeMask = 0x7FFF0000U;
-    FAKEMATCH_ASM_LIVE(magnitudeMask);
     fractionMask = 0x007F0000U;
     magnitudeMask |= 0xFFFFU;
     fractionMask |= 0xFFFFU;
-    FAKEMATCH_ASM_LIVE_PAIR(magnitudeMask, fractionMask);
     {
-        FAKEMATCH_ASM_REG(s32, test, "$2") = fractionMask < ((u32)mantissa & magnitudeMask);
+        s32 test = fractionMask < ((u32)mantissa & magnitudeMask);
         if (!test) return x;
     }
     exponent = mantissa >> 23;
@@ -368,20 +365,16 @@ f32 __ieee754_sqrtf(f32 x)
         return delta / delta;
     }
     exponent -= 127;
-    FAKEMATCH_ASM_LIVE(exponent);
     {
         s32 implicit;
         s32 fraction;
         s32 odd;
         implicit = 0x800000;
         /* Schedule the restored leading bit before masking the fraction. */
-        FAKEMATCH_ASM_READ(implicit);
         fraction = (s32)((u32)mantissa & fractionMask);
         odd = exponent & 1;
         mantissa = fraction | implicit;
-        FAKEMATCH_ASM_LIVE_PAIR(mantissa, odd);
         partial = 0;
-        FAKEMATCH_ASM_READ_PAIR(partial, odd);
         mantissa = (s32)((u32)mantissa << odd);
     }
     bit = 0x01000000U;
@@ -403,16 +396,18 @@ f32 __ieee754_sqrtf(f32 x)
     } while (bit);
     if (mantissa) root += root & 1;
     {
-        FAKEMATCH_ASM_REG(s32, half, "$2") = root >> 1;
-        FAKEMATCH_ASM_REG(u32, scale, "$3") = (u32)exponent << 23;
-        FAKEMATCH_ASM_REG(u32, bias, "$5") = 0x3F000000U;
-        FAKEMATCH_ASM_LIVE_PAIR(half, scale);
+        s32 half = root >> 1;
+        u32 scale = (u32)exponent << 23;
+        u32 bias = 0x3F000000U;
         bias += (u32)half;
         bias += scale;
         SET_FLOAT_WORD(result, bias);
     }
     return result;
 }
+#else
+INCLUDE_ASM(const s32, "sdk/libm", __ieee754_sqrtf);
+#endif
 
 f32 __kernel_cosf(f32 x, f32 tail)
 {

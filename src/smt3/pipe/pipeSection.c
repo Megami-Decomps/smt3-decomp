@@ -366,6 +366,7 @@ s32 pipeSoundSection(void)
 extern tagPipePartsInfo *getPartsInfo(s16 partsID);
 extern s32 pipeLinkId;
 
+#ifdef NON_MATCHING
 void pipeOffset(void)
 {
     tagPipeLinkData *node = linkHeader00.head;
@@ -378,7 +379,7 @@ void pipeOffset(void)
     s8 count;
     s32 countBits;
     s32 next;
-    FAKEMATCH_ASM_REG(s32, storableNext, "$5");
+    s32 storableNext;
 
     position = offsetCount;
     if ((u32)position < part->frame || position < 0)
@@ -389,22 +390,18 @@ void pipeOffset(void)
     }
     sentinel = 0xffff;
     /* Retain the real loop sentinel before the first next-link load. */
-    FAKEMATCH_ASM_READ(sentinel);
     node = node->next;
     do {
         tagPipePartsInfo *info;
         u32 prev;
         /* Read the prior reached part before advancing its real frame. */
-        FAKEMATCH_ASM_LIVE(part);
         prev = part->frame;
-        FAKEMATCH_ASM_READ(prev);
         start = (s32)((u32)start + prev);
         info = getPartsInfo(node->partsID);
         id = node->id;
         part = info->data;
         /* Compare the reached part frame against the post-provider position. */
         position = offsetCount;
-        FAKEMATCH_ASM_LIVE_PAIR(part, position);
         if ((u32)position < (u32)start + part->frame)
             goto step_late;
         if (position < start) {
@@ -420,13 +417,10 @@ step_late:
 adjust:
     count = *(s8 *)&offsetStepCount;
     /* Keep the signed test first, before the separate unsigned snapshot. */
-    FAKEMATCH_ASM_READ(count);
     {
         u32 stepped = (u32)position + (u32)(s32)step;
         /* These real values hold the ID publication between the two
          * coordinate adds, without introducing a new memory access. */
-        FAKEMATCH_ASM_READ(id);
-        FAKEMATCH_ASM_LIVE(stepped);
         pipeLinkId = id;
         next = (s32)(stepped + 7);
     }
@@ -452,6 +446,9 @@ adjust:
 finish:
     return;
 }
+#else
+INCLUDE_ASM(const s32, "pipe/pipeSection", pipeOffset);
+#endif
 
 void pipeStart(void)
 {

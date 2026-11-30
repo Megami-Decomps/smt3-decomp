@@ -976,19 +976,18 @@ extern s32 cmpStockHasRoom(cmpStockPanelWork_t *work, s8 index);
 
 /* Target-specific reconstruction aids retain genuine index/result phases and
  * the selected-row offset; these do not establish original source spelling. */
+#ifdef NON_MATCHING
 s32 cmpSetStockRemoveEff(u8 *work)
 {
-    FAKEMATCH_ASM_REG(s32, index, "$17") = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
+    s32 index = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
     s32 raw = cmpStockHasRoom((cmpStockPanelWork_t *)work, 0);
-    FAKEMATCH_ASM_REG(s32, room, "$18");
+    s32 room;
     s32 arg;
     s32 slot;
     s32 offset;
     u8 *target;
     work += 0xAC;
-    FAKEMATCH_ASM_READ(index);
     arg = index;
-    FAKEMATCH_ASM_READ(arg);
     room = raw;
     slot = cmpFindFreeStockSlot(arg, room);
     offset = slot * 16;
@@ -996,11 +995,13 @@ s32 cmpSetStockRemoveEff(u8 *work)
     target += 0x1078;
     if (room != 0) {
         /* Keep the real row offset separate from the default-row pointer. */
-        FAKEMATCH_ASM_LIVE(offset);
         target = work + offset + 0x3C;
     }
     return cmpGetCursorSlotValue(0, (cmpCursorSlot_t *)target) != 0x100;
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpSetStockRemoveEff);
+#endif
 
 
 extern s32 cmpFindFreeStockSlot(s32 index, s32 room);
@@ -1012,21 +1013,20 @@ s32 cmpStockHasRoom(cmpStockPanelWork_t *work, s8 index);
 
 extern void cmpSetCursorSlot(s8 index, s8 state, u8 param, cmpCursorSlot_t *slot);
 
+#ifdef NON_MATCHING
 void cmpSetIniStockRecoverEff(u8 *work)
 {
-    FAKEMATCH_ASM_REG(s32, index, "$17") = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
+    s32 index = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
     s32 raw = cmpStockHasRoom((cmpStockPanelWork_t *)work, 0);
-    FAKEMATCH_ASM_REG(s32, room, "$18");
-    FAKEMATCH_ASM_REG(s32, arg, "$4");
+    s32 room;
+    s32 arg;
     s32 slot;
-    FAKEMATCH_ASM_REG(s32, offset, "$2");
-    FAKEMATCH_ASM_REG(u8 *, target, "$7");
+    s32 offset;
+    u8 *target;
 
     work += 0xAC;
-    FAKEMATCH_ASM_READ(index);
     arg = index;
     /* Materialize the real $4 argument before capturing the room result. */
-    FAKEMATCH_ASM_READ(arg);
     room = raw;
     slot = cmpFindFreeStockSlot(arg, room);
     offset = slot * 16;
@@ -1034,11 +1034,13 @@ void cmpSetIniStockRecoverEff(u8 *work)
     target += 0x1078;
     if (room != 0) {
         /* Keep the real selected-row offset as a distinct consumed phase. */
-        FAKEMATCH_ASM_LIVE(offset);
         target = work + offset + 0x3C;
     }
     cmpSetCursorSlot(0, 4, 0x10, (cmpCursorSlot_t *)target);
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpSetIniStockRecoverEff);
+#endif
 
 
 #ifdef NON_MATCHING
@@ -4415,17 +4417,18 @@ extern void cmpDrawBoxGDefault(s32 x, s32 y, s32 z, s32 width, s32 height,
                               s32 *colors, s32 ot);
 
 /* The background and foreground boxes share one animation displacement. */
+#ifdef NON_MATCHING
 void campDhDrawBoxSprite(s32 timer)
 {
-    FAKEMATCH_ASM_REG(s32, ticks, "$3") = (s32)((u32)timer * 6);
+    s32 ticks = (s32)((u32)timer * 6);
     s32 phase = ticks % 512;
-    FAKEMATCH_ASM_REG(s32, rising, "$9");
+    s32 rising;
     s32 offset;
     s32 colors[4];
-    FAKEMATCH_ASM_REG(s32, square, "$7");
-    FAKEMATCH_ASM_REG(s32, divisor, "$3");
-    FAKEMATCH_ASM_REG(s32, qlo, "lo1");
-    FAKEMATCH_ASM_REG(s32, q, "$2");
+    s32 square;
+    s32 divisor;
+    s32 qlo;
+    s32 q;
 
     if (phase >= 0x100) {
         phase = 0x200 - phase;
@@ -4439,18 +4442,14 @@ void campDhDrawBoxSprite(s32 timer)
     {
         s32 weighted;
         s32 coscale;
-        FAKEMATCH_ASM_REG(s32, top, "$8");
-        FAKEMATCH_ASM_REG(s32, bottom, "$6");
+        s32 top;
+        s32 bottom;
         square = 0x50;
         divisor = 0x4000;
         coscale = 160;
         weighted = phase * phase;
         top = 0x006E0000;
         bottom = 0x006E0000;
-        FAKEMATCH_ASM_LIVE_PAIR(divisor, weighted);
-        FAKEMATCH_ASM_LIVE_PAIR(square, coscale);
-        FAKEMATCH_ASM_LIVE_PAIR(weighted, top);
-        FAKEMATCH_ASM_LIVE_PAIR(weighted, bottom);
         top |= 0x9813;
         weighted *= square;
         bottom |= 0x9800;
@@ -4460,9 +4459,7 @@ void campDhDrawBoxSprite(s32 timer)
         ((volatile s32 *)colors)[1] = top;
         ((volatile s32 *)colors)[3] = bottom;
         ((volatile s32 *)colors)[2] = bottom;
-        FAKEMATCH_ASM_LIVE_LO1_WITH_MEM(qlo, colors[2]);
         q = qlo;
-        FAKEMATCH_ASM_LIVE(q);
         offset = rising ? coscale - q : q;
     }
     fclDrawPanelSprite2(0x48, 0x47);
@@ -4476,17 +4473,15 @@ void campDhDrawBoxSprite(s32 timer)
         raw = -offset;
         pal = colors;
         /* Keep the raw Y and the still-live displacement in their native phases. */
-        FAKEMATCH_ASM_LIVE_PAIR(raw, offset);
         z = 0;
         w = 0x200;
         h = offset + 0xE6;
         ot = 0x47;
-        FAKEMATCH_ASM_READ_PAIR(h, ot);
         cmpDrawBoxGDefault(0, raw * 8, z, w, h, pal, ot);
     }
     {
-        FAKEMATCH_ASM_REG(s32, hi, "$8") = 0x00121880;
-        FAKEMATCH_ASM_REG(s32, lo, "$2") = 0x00121800;
+        s32 hi = 0x00121880;
+        s32 lo = 0x00121800;
         colors[2] = hi;
         colors[3] = hi;
         colors[0] = lo;
@@ -4495,6 +4490,9 @@ void campDhDrawBoxSprite(s32 timer)
     fclDrawPanelSprite2(0x44, 0x47);
     cmpDrawBoxGDefault(0, 0x3B0, 0, 0x200, offset + 0x14A, colors, 0x47);
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", campDhDrawBoxSprite);
+#endif
 
 
 void campDhDrawGaugeBars(s32 unusedAlpha)
@@ -6508,13 +6506,14 @@ void cmpDrawStatusBars(s32 x, s32 y, u8 *alpha)
 
 /* EE drawing coordinates keep the low 32 bits. The signed count is read
  * after the grid and again after each row's drawing callbacks. */
+#ifdef NON_MATCHING
 void cmpDrawSkillRowText(s32 x, s32 y, s32 *colors, datUnitWork_t *unit,
                          s32 mode, s8 *count)
 {
     s32 row;
     s32 col;
-    FAKEMATCH_ASM_REG(s32, i, "$16");
-    FAKEMATCH_ASM_REG(u32, alpha, "$6") = 0x80;
+    s32 i;
+    u32 alpha = 0x80;
 
     if ((unit->flag & 4) != 0 && DDS3_GBWK->equipHearts == 0) {
         fclDrawSpriteRes((s32)((u32)x * 16u), (s32)((u32)y * 8u + 4u), 0, colors, 1, 0xC,
@@ -6530,25 +6529,19 @@ void cmpDrawSkillRowText(s32 x, s32 y, s32 *colors, datUnitWork_t *unit,
         u32 numerator;
         if (colors != NULL) alpha = *(u8 *)colors;
         boxY = (s32)((u32)y + 0x136u);
-        FAKEMATCH_ASM_LIVE(boxY);
         boxY = (s32)((u32)boxY << 3);
         numerator = alpha * 13;
-        FAKEMATCH_ASM_LIVE(boxY);
-        FAKEMATCH_ASM_LIVE(numerator);
         alpha = 0;
-        FAKEMATCH_ASM_LIVE(alpha);
         cmpDrawBoxF((s32)((u32)x * 16u), boxY, alpha, 0x200, 0x61,
                     numerator / 64, 0x47);
     }
     for (row = 0; row < 4; row++) {
-        FAKEMATCH_ASM_REG(s32, curY, "$19") = (s32)((u32)y + (u32)row * 0x16u);
+        s32 curY = (s32)((u32)y + (u32)row * 0x16u);
         s32 sprite = row < 3 ? 1 : 2;
         /* Keep this row Y as the same live value through grid setup.
          * An input-only constraint leaves the two sprite constants transposed. */
-        FAKEMATCH_ASM_LIVE(curY);
         for (col = 0; col < 2; col++) {
             s32 drawId = sprite;
-            FAKEMATCH_ASM_LIVE(drawId);
             fclDrawSpriteRes((s32)((u32)x * 16u + (u32)col * 0x740u), (s32)((u32)curY * 8u),
                              0, colors, 5, (u16)drawId, D_00345D88, fclSpriteTable, 0x47);
         }
@@ -6556,12 +6549,12 @@ void cmpDrawSkillRowText(s32 x, s32 y, s32 *colors, datUnitWork_t *unit,
     i = 0;
     if (*count > 0) {
         s32 rowOrder = 0x47;
-        FAKEMATCH_ASM_REG(s32, panelMode, "$17") = 4;
+        s32 panelMode = 4;
         do {
-            FAKEMATCH_ASM_REG(s32, biased, "$3") = i + 3;
-            FAKEMATCH_ASM_REG(s32, column, "$4");
+            s32 biased = i + 3;
+            s32 column;
             s32 xOffset;
-            FAKEMATCH_ASM_REG(s32, multiple, "$5");
+            s32 multiple;
             s32 line;
 
             if (i >= 0) column = i;
@@ -6586,24 +6579,28 @@ void cmpDrawSkillRowText(s32 x, s32 y, s32 *colors, datUnitWork_t *unit,
             }
             i++;
             {
-                FAKEMATCH_ASM_REG(s32, more, "$2") = i < *count;
+                s32 more = i < *count;
                 if (!more) break;
             }
         } while (1);
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpDrawSkillRowText);
+#endif
 
 extern volatile s32 cmpStatusAnimLive[] FAKEMATCH_ASM_NAME("cmpStatusAnimCount");
 
 extern s32 cmpStatusAnimCount[];
 
+#ifdef NON_MATCHING
 void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
 {
     s32 count;
-    FAKEMATCH_ASM_REG(s32, start, "$3");
+    s32 start;
     s32 row;
-    FAKEMATCH_ASM_REG(s32, ox, "$8");
-    FAKEMATCH_ASM_REG(s32, oy, "$9");
+    s32 ox;
+    s32 oy;
     s8 column;
     s32 index;
     u32 indexBits;
@@ -6617,7 +6614,6 @@ void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
     if (cmpParamGaugeState[1] == 0) {
         return;
     }
-    FAKEMATCH_ASM_READ_PAIR(ox, oy);
     row = index / 4;
     column = index % 4;
     x = (s32)((u32)ox + (u32)row * 116);
@@ -6636,10 +6632,10 @@ void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
     do {
         s32 intensity;
         s32 colors[4];
-        FAKEMATCH_ASM_REG(s32, ax, "$4");
-        FAKEMATCH_ASM_REG(s32, ay, "$5");
-        FAKEMATCH_ASM_REG(s32, w, "$7");
-        FAKEMATCH_ASM_REG(s32, h, "$8");
+        s32 ax;
+        s32 ay;
+        s32 w;
+        s32 h;
         s32 color;
 
         count = cmpStatusAnimCount[1];
@@ -6665,6 +6661,9 @@ void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
         i++;
     } while (i < count / 2);
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpDrawSkillIcons);
+#endif
 
 extern s32 cmpFindSkillEntry(u16 skillId);
 extern char *text1[];
@@ -6937,6 +6936,7 @@ void cmpDrawItemListScrollBar(s32 alpha, cmpCursorInfo_t *cursor)
  * completed foreground sprite ID before its call. Each value is initialized
  * for a real call argument and dies at that call; the empty constraints emit
  * no instructions. This is target allocation/scheduling, not original spelling. */
+#ifdef NON_MATCHING
 void cmpDrawItemListRow(s32 x, s32 y, s32 z, s32 row, s32 ot)
 {
     s32 colors[4];
@@ -6948,27 +6948,26 @@ void cmpDrawItemListRow(s32 x, s32 y, s32 z, s32 row, s32 ot)
     colors[1] = color;
     fclDrawPanelSprite(0x1003, ot);
     {
-        FAKEMATCH_ASM_REG(s32, boxX, "$4");
-        FAKEMATCH_ASM_REG(s32, boxY, "$5");
-        FAKEMATCH_ASM_REG(s32 *, boxColors, "$9");
-        FAKEMATCH_ASM_REG(s32, boxZ, "$6");
-        FAKEMATCH_ASM_REG(s32, boxOT, "$10");
+        s32 boxX;
+        s32 boxY;
+        s32 *boxColors;
+        s32 boxZ;
+        s32 boxOT;
         boxColors = colors;
-        FAKEMATCH_ASM_READ(boxColors);
         boxZ = z;
         boxOT = ot;
-        FAKEMATCH_ASM_READ_PAIR(boxZ, boxOT);
         boxX = x;
         boxY = y;
-        FAKEMATCH_ASM_READ_PAIR(boxX, boxY);
         cmpDrawBoxGDefault(boxX, boxY, boxZ, 0x95, 0xB6, boxColors, boxOT);
     }
     {
-        FAKEMATCH_ASM_REG(s32, spriteId, "$4") = 0x5101B;
-        FAKEMATCH_ASM_READ(spriteId);
+        s32 spriteId = 0x5101B;
         fclDrawPanelSprite(spriteId, ot);
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpDrawItemListRow);
+#endif
 
 
 /* NON_MATCHING. Behaviour checked against retail: 3 PCSX2 call vectors give the same return and memory,
@@ -7213,6 +7212,7 @@ u16 cmpGetSkillCost(u16 skill, u16 *work)
 extern const u8 D_0053FEB8[];
 extern char cmpFmtSkillCost[];
 
+#ifdef NON_MATCHING
 void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
                          s8 rowFlag, s8 selected, u16 *work, u16 skill, s32 alpha)
 {
@@ -7221,10 +7221,10 @@ void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
     s32 adjustedAlpha;
     s32 scaled;
     /* The sprite and returned font have distinct live phases around the draw calls. */
-    FAKEMATCH_ASM_REG(s32, sprite, "$17");
+    s32 sprite;
     s32 icon;
     frFontHandle_t *font;
-    FAKEMATCH_ASM_REG(s32, baseIcon, "$21");
+    s32 baseIcon;
 
     buffer[0] = D_0053FEB8[0];
     memset(buffer + 1, 0, 0x1F);
@@ -7246,7 +7246,6 @@ void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
         if (selected == 0) {
             s32 plain = sprite;
             sprite = 0x15;
-            FAKEMATCH_ASM_LIVE(sprite);
             if (rowFlag == 0) {
                 sprite = plain;
             }
@@ -7257,15 +7256,12 @@ void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
         u16 cost = cmpGetSkillCost(skill, work);
         /* Keep the real default available for the later icon classification. */
         baseIcon = 2;
-        FAKEMATCH_ASM_LIVE(baseIcon);
         sprintf(buffer, cmpFmtSkillCost, cost);
         {
             /* The native font call prepares X and priority before its sprite delay slot. */
-            FAKEMATCH_ASM_REG(s32, fontX, "$4") = x;
+            s32 fontX = x;
             s32 priority = 0x10;
-            FAKEMATCH_ASM_LIVE(fontX);
             sprite = baseIcon;
-            FAKEMATCH_ASM_LIVE(priority);
             font = frwGetSmallNumFontFRQ(fontX, (s32)((u32)y + 0x10u), priority, (u32)textColor, buffer, NULL);
         }
         frDrawFontOt(font, 1, 0x47);
@@ -7295,13 +7291,15 @@ drawIconOne:
 drawIconTwo:
         /* Keep the actual icon-two ID calculation here, before atlas setup. */
         sprite += 17;
-        FAKEMATCH_ASM_READ(sprite);
         fclDrawSpriteRes((s32)((u32)x + 0x230u), (s32)((u32)y + 0x20u), 0x10, colors, 7, (u16)sprite,
                          D_00345D88, fclSpriteTable, 0x47);
     }
 done:
     return;
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpDrawSkillListRow);
+#endif
 
 
 void cmpDrawSkillListScrollBar(s32 a, cmpCursorInfo_t *cursor)
@@ -8711,6 +8709,7 @@ extern void cmpDrawListColumn(s32 x, s32 y, s32 z, s32 width, s32 height,
                               s8 row, s32 intensity, cmpCursorInfo_t *cursor,
                               cmpListRowDraw_t draw);
 
+#ifdef NON_MATCHING
 void cmpDrawScrollBar(s32 x, s32 y, s32 z, s32 width, s32 height, s32 color,
                       s32 initial_alpha, s8 row, cmpCursorInfo_t *initial_cursor,
                       cmpListRowDraw_t initial_draw, s32 initial_ot)
@@ -8719,9 +8718,9 @@ void cmpDrawScrollBar(s32 x, s32 y, s32 z, s32 width, s32 height, s32 color,
     cmpListRowDraw_t draw;
     /* Hold the live cursor, order-table and alpha values in their native
      * call-preserved homes. The other temporaries below end before calls. */
-    FAKEMATCH_ASM_REG(cmpCursorInfo_t *, cursor, "$16");
-    FAKEMATCH_ASM_REG(s32, ot, "$17");
-    FAKEMATCH_ASM_REG(s32, alpha, "$19");
+    cmpCursorInfo_t *cursor;
+    s32 ot;
+    s32 alpha;
 
     cursor = initial_cursor;
     ot = initial_ot;
@@ -8732,13 +8731,12 @@ void cmpDrawScrollBar(s32 x, s32 y, s32 z, s32 width, s32 height, s32 color,
          * phase, not C pointer arithmetic beyond the header subobject. */
         phase = (s8)*(const u8 *)EE_ADDR_PTR(EE_ADDR(cursor) + 0x38u);
         if (phase < 0) {
-            FAKEMATCH_ASM_REG(u32, fullAlpha, "$2");
-            FAKEMATCH_ASM_REG(u32, storedAlpha, "$3");
+            u32 fullAlpha;
+            u32 storedAlpha;
 
             fullAlpha = 0x100u;
             storedAlpha = (u32)cursor->unk_30;
             /* Retain the real stored alpha separately from the result. */
-            FAKEMATCH_ASM_LIVE(storedAlpha);
             alpha = (s32)(fullAlpha - storedAlpha);
         }
     }
@@ -8749,14 +8747,14 @@ void cmpDrawScrollBar(s32 x, s32 y, s32 z, s32 width, s32 height, s32 color,
     }
     {
         /* Use the wider live initial value to keep the ID halves paired. */
-        FAKEMATCH_ASM_REG(long, id, "$4");
+        long id;
         id = 0x7101BL;
         fclDrawPanelSprite(id, ot);
     }
     cmpDrawListRows(x, y, z, width, height, color, row, alpha,
                     phase, 0, cursor, draw, ot);
     {
-        FAKEMATCH_ASM_REG(long, id, "$4");
+        long id;
         id = 0x5101BL;
         fclDrawPanelSprite(id, ot);
     }
@@ -8764,6 +8762,9 @@ void cmpDrawScrollBar(s32 x, s32 y, s32 z, s32 width, s32 height, s32 color,
         cmpDrawListColumn(x, y, z, width, height, row, alpha, cursor, draw);
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpDrawScrollBar);
+#endif
 
 
 void cmpDrawScrollThumb(s32 x, s32 y, s32 z, s32 color, s32 kind)
@@ -9248,13 +9249,14 @@ s32 campDrawStockIcon(s8 a, s8 b, s8 *rows, s8 *cols, s8 force)
 
 /* Draw the fixed background first. The cursor pass reads the current work
  * root at each callback boundary, not a snapshot from the background. */
+#ifdef NON_MATCHING
 void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
                        s8 force, cmpStockPanelWork_t *stock, s32 unused_ot)
 {
     s32 colors[4];
     /* Keep the actual sprite order in its call-preserved slot for the
      * first drawing loop. The local binding is a target allocation aid. */
-    FAKEMATCH_ASM_REG(s32, drawOrder, "$19") = 0x47;
+    s32 drawOrder = 0x47;
     s32 row;
     s32 rowUnits = 0;
     s32 separatorY = 0x1C8;
@@ -9290,17 +9292,16 @@ void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
 
     {
         campWork_t *work;
-        FAKEMATCH_ASM_REG(campWork_t *, entryWork, "$3") = campWork;
-        FAKEMATCH_ASM_REG(u32, entryAddress, "$2") = 0x10000U;
+        campWork_t *entryWork = campWork;
+        u32 entryAddress = 0x10000U;
 
         /* The entry test reads the current work root after drawing. Keep its
          * real pointer in the short-lived native operand for this load. */
-        FAKEMATCH_ASM_LIVE(entryWork);
         row = 0;
         if (*EE_ADDR_AS(s8 *, entryAddress + EE_ADDR(entryWork) - 0x7D52U) > 0) {
             u8 *cursorBase = stockBase + 0x3C;
 
-            FAKEMATCH_ASM_REG(s32, count, "$2");
+            s32 count;
 
             do {
                 /* Word-valued icon result is narrowed in the label callee. */
@@ -9315,19 +9316,21 @@ void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
                                    (cmpCursorSlot_t *)cursorBase, cursorMode, alpha);
                 cursorBase += 0x10;
                 {
-                    FAKEMATCH_ASM_REG(campWork_t *, lastWork, "$3") = campWork;
-                    FAKEMATCH_ASM_REG(u32, lastHigh, "$2") = 0x10000U;
+                    campWork_t *lastWork = campWork;
+                    u32 lastHigh = 0x10000U;
 
                     /* Match the native large offset: 0x10000 - 0x7D52
                      * is drawStock.PartyCnt at 0x82AE. Keep the temporary
                      * bias numeric; it need not name a subobject. */
-                    FAKEMATCH_ASM_LIVE_PAIR(lastHigh, lastWork);
                     count = *EE_ADDR_AS(s8 *, lastHigh + EE_ADDR(lastWork) - 0x7D52U);
                 }
             } while (++row < count);
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", campDrawStockRow1);
+#endif
 
 /* Word-sized mode forwards the icon result; Label2 performs the native byte
  * normalization on entry. Phase-local pointer and call-coordinate bindings
@@ -9335,6 +9338,7 @@ void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
 extern s32 campDrawStockLabel2(s32 x, s32 y, s32 z, s8 slot, s8 localSlot,
                                cmpCursorSlot_t *cursor, s32 mode, s32 alpha);
 
+#ifdef NON_MATCHING
 void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpStockPanelWork_t *work, s32 unused_ot)
 {
     s32 i = 0;
@@ -9364,7 +9368,7 @@ void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpSto
     }
 
     {
-        FAKEMATCH_ASM_REG(campWork_t *, drawWork, "$5") = campWork;
+        campWork_t *drawWork = campWork;
 
         visibleRow = 0;
         i = drawWork->drawStock.PartyCnt;
@@ -9377,12 +9381,12 @@ void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpSto
             s32 mode;
             s32 alpha;
             cmbUnit_t *partyUnit;
-            FAKEMATCH_ASM_REG(s32, callX, "$4");
-            FAKEMATCH_ASM_REG(s32, callY, "$5");
+            s32 callX;
+            s32 callY;
             cmpCursorSlot_t *cursor;
 
-            FAKEMATCH_ASM_REG(campWork_t *, slotWork, "$6") = campWork;
-            FAKEMATCH_ASM_REG(dds3GlobalWork_t *, globalWork, "$7") = DDS3_GBWK;
+            campWork_t *slotWork = campWork;
+            dds3GlobalWork_t *globalWork = DDS3_GBWK;
             slot = slotWork->drawStock.StockIdx[i];
             i++;
             partyUnit = &globalWork->party[slot];
@@ -9405,6 +9409,9 @@ void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpSto
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", campDrawStockRow2);
+#endif
 
 
 /* Callers forward word results; retail normalizes both bytes on entry. */
@@ -9517,25 +9524,24 @@ s32 campCheckStockFree(s32 x, s32 y, s8 index, s8 room, s8 known, s32 f, s8 g)
 }
 
 
+#ifdef NON_MATCHING
 s32 campCheckStockRoom(s8 index, s8 listIndex, s8 *pRoom, u8 *pFlag, cmpStockPanelWork_t *work, s8 skip)
 {
     s32 ofs = index * 0x103C + 0xD0;
-    FAKEMATCH_ASM_REG(u8 *, phase, "$8") = (u8 *)work;
+    u8 *phase = (u8 *)work;
     u8 *p;
-    FAKEMATCH_ASM_REG(u8 *, q, "$8");
-    FAKEMATCH_ASM_REG(u8, flag, "$6");
-    FAKEMATCH_ASM_REG(s8 *, roomOut, "$18") = pRoom;
+    u8 *q;
+    u8 flag;
+    s8 *roomOut = pRoom;
     s32 ret;
     s32 room;
 
     /* Preserve the native incoming base, byte-load and status-load phases.
      * The row copy feeds the actual status read before publishing the flag.
      * Both pointers are kept at the native +0x10 row position. */
-    FAKEMATCH_ASM_LIVE_PAIR(phase, ofs);
     p = phase + ofs;
     flag = ((cmpCursorFullWork_t *)(p - 0x24))->phase;
     q = p;
-    FAKEMATCH_ASM_LIVE_PAIR(q, flag);
     ret = ((cmpCursorFullWork_t *)(q - 0x24))->cursor.unk_30;
     *pFlag = flag;
 
@@ -9546,9 +9552,13 @@ s32 campCheckStockRoom(s8 index, s8 listIndex, s8 *pRoom, u8 *pFlag, cmpStockPan
     }
     return ret;
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", campCheckStockRoom);
+#endif
 
 /* Target-specific register homes retain real row and unit values.
  * See docs/matching/camp/campDrawStockSlots.md for the paired checks. */
+#ifdef NON_MATCHING
 void campDrawStockSlots(s8 *indices, s32 active, s8 *flags,
                         cmpStockPanelWork_t *stock)
 {
@@ -9557,7 +9567,7 @@ void campDrawStockSlots(s8 *indices, s32 active, s8 *flags,
     s8 activeMode = (s8)active;
     s8 cols[2];
     /* The two row outputs advance separately across the slot callbacks. */
-    FAKEMATCH_ASM_REG(s8 *, columnCursor, "$20");
+    s8 *columnCursor;
     s8 rows[2];
     s32 colors[4];
     s32 color;
@@ -9570,7 +9580,7 @@ void campDrawStockSlots(s8 *indices, s32 active, s8 *flags,
 
     s8 emptySlot = -1;
 
-    FAKEMATCH_ASM_REG(s8 *, rowOut, "$19") = rows;
+    s8 *rowOut = rows;
 
     color = cmpCursorBlinkColor(0x100);
     colors[0] = color;
@@ -9584,7 +9594,7 @@ void campDrawStockSlots(s8 *indices, s32 active, s8 *flags,
 
     do {
         /* Signed selector consumed by the empty test and stock lookup. */
-        FAKEMATCH_ASM_REG(s32, index, "$3") = *selected;
+        s32 index = *selected;
 
         if (index < 0) {
             goto empty;
@@ -9594,9 +9604,9 @@ void campDrawStockSlots(s8 *indices, s32 active, s8 *flags,
             /* Keep the signed index, the byte address in the complete
              * work object and the final record in their EE homes until
              * the two live eligibility loads. */
-            FAKEMATCH_ASM_REG(s32, resolved, "$7");
-            FAKEMATCH_ASM_REG(u8 *, unitBase, "$4");
-            FAKEMATCH_ASM_REG(datUnitWork_t *, unit, "$3");
+            s32 resolved;
+            u8 *unitBase;
+            datUnitWork_t *unit;
 
             resolved = global->stock[index];
             unitBase = (u8 *)global + resolved * (s32)sizeof(*unit);
@@ -9626,7 +9636,7 @@ empty:
         {
             /* Use v1 for the actual next ordinal; the following byte
              * conversion feeds the counted-loop test, after all calls. */
-            FAKEMATCH_ASM_REG(s32, nextRow, "$3") = i + 1;
+            s32 nextRow = i + 1;
             i = (s8)nextRow;
         }
         ++columnCursor;
@@ -9670,7 +9680,7 @@ empty:
         s8 slot = 0;
         s8 *roomOut = &room;
         u8 *flagOut = &flag;
-        FAKEMATCH_ASM_REG(s32, opacityFull, "$16") = 0x100; /* Maximum opacity reused across the four slot callbacks. */
+        s32 opacityFull = 0x100; /* Maximum opacity reused across the four slot callbacks. */
 
         do {
             s32 result = campCheckStockRoom(flags[0], slot, roomOut, flagOut,
@@ -9684,7 +9694,7 @@ empty:
             campWork_t *latestRoot = campWork;
             /* Retain the latest root during each scan, including the
              * callback-sensitive refresh before the next count reads. */
-            FAKEMATCH_ASM_REG(campWork_t *, drawRoot, "$5") = latestRoot;
+            campWork_t *drawRoot = latestRoot;
             s8 partyCount = drawRoot->drawStock.PartyCnt;
             s8 stockCount = drawRoot->drawStock.StockCnt;
             u32 opacity;
@@ -9698,7 +9708,7 @@ empty:
             do {
                 u8 currentPartyCount = (u8)drawRoot->drawStock.PartyCnt;
                 /* Keep the signed stock index in a3 while forming the unit address. */
-                FAKEMATCH_ASM_REG(s32, stockIndex, "$7") = drawRoot->drawStock.StockIdx[i];
+                s32 stockIndex = drawRoot->drawStock.StockIdx[i];
                 datUnitWork_t *unit = &DDS3_GBWK->unitwork[stockIndex];
                 s8 localIndex = (s8)(i - currentPartyCount);
                 u32 unitFlags = unit->flag;
@@ -9722,6 +9732,9 @@ empty:
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", campDrawStockSlots);
+#endif
 
 typedef struct
 {
@@ -9970,17 +9983,18 @@ s32 cmpAddQuePanelEff(s32 a1, s32 a2, s32 a3, u16 a4, u16 a5, u8 a6, u8 a7, s32 
     return -1;
 }
 
+#ifdef NON_MATCHING
 void cmpDrawPanelEffBox(void *entry, s32 ot)
 {
     cmpPanelEffState_t *state = entry;
-    FAKEMATCH_ASM_REG(s32, drawOrder, "$19") = ot;
+    s32 drawOrder = ot;
 
     s32 gray = 0x80;
-    FAKEMATCH_ASM_REG(s32, seedFrame, "$2") = state->frame;
+    s32 seedFrame = state->frame;
     s32 frame;
     s32 fade;
-    FAKEMATCH_ASM_REG(u32, rawWidth, "$3") = state->width;
-    FAKEMATCH_ASM_REG(s32, halfWidth, "$21");
+    u32 rawWidth = state->width;
+    s32 halfWidth;
     u32 colorA = state->color8;
     u32 colorB = state->color4;
     s32 centerHalf;
@@ -9989,12 +10003,9 @@ void cmpDrawPanelEffBox(void *entry, s32 ot)
     s32 colors[4];
     s32 i;
 
-    FAKEMATCH_ASM_LIVE_PAIR(gray, rawWidth);
     fade = seedFrame < 0x81;
-    FAKEMATCH_ASM_LIVE_PAIR(fade, seedFrame);
     frame = seedFrame;
     halfWidth = rawWidth >> 1;
-    FAKEMATCH_ASM_LIVE_PAIR(halfWidth, frame);
     if (!fade) {
         colorA = fclBlendColor(0x80, colorA, (s32)((u32)frame * 2u - 0x100u));
         colorB = fclBlendColor(0x80, colorB, (s32)((u32)frame * 2u - 0x100u));
@@ -10029,7 +10040,6 @@ void cmpDrawPanelEffBox(void *entry, s32 ot)
             s32 *palette = colors;
 
             /* Use the captured half-width with the actual refreshed X. */
-            FAKEMATCH_ASM_LIVE_WITH_MEM(halfWidth, state->x);
             right = (u32)halfWidth + 8u;
             colors[0] = colorA;
             colors[1] = gray;
@@ -10038,10 +10048,7 @@ void cmpDrawPanelEffBox(void *entry, s32 ot)
             /* Observe the refreshed X with the real unscaled offset,
              * then the refreshed Y with the scaled offset. The empty
              * constraints reconstruct the native argument schedule. */
-            FAKEMATCH_ASM_LIVE_MEM_WITH_REG(state->x, right);
-            FAKEMATCH_ASM_LIVE(right);
             right *= 16u;
-            FAKEMATCH_ASM_LIVE_MEM_WITH_REG(state->y, right);
             x = state->x;
             z = state->z;
             height = state->height;
@@ -10061,6 +10068,9 @@ void cmpDrawPanelEffBox(void *entry, s32 ot)
         frame /= 2;
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpDrawPanelEffBox);
+#endif
 
 void cmpDrawPanelEffRing(cmpPanelEffState_t *state, s32 ot)
 {
@@ -11753,17 +11763,18 @@ s32 cmpMoveCursor2(cmpCursorInfo_t *cursor, s8 dir)
     } while (0);
 }
 
+#ifdef NON_MATCHING
 void cmpChangeCursorListNums(s32 countValue, u8 *cursorData)
 {
     cmpCursorInfo_t *cursor = (cmpCursorInfo_t *)cursorData;
     volatile cmpCursorInfo_t *live = cursor;
     u8 count = countValue;
-    FAKEMATCH_ASM_REG(u32, oldCount, "$3") = live->unk_20;
-    FAKEMATCH_ASM_REG(u32, visible, "$4");
-    FAKEMATCH_ASM_REG(s32, range, "$7");
-    FAKEMATCH_ASM_REG(s32, currentY, "$2");
-    FAKEMATCH_ASM_REG(s32, top, "$7");
-    FAKEMATCH_ASM_REG(s32, offset, "$2");
+    u32 oldCount = live->unk_20;
+    u32 visible;
+    s32 range;
+    s32 currentY;
+    s32 top;
+    s32 offset;
 
     if (oldCount == count) {
         return;
@@ -11776,19 +11787,16 @@ void cmpChangeCursorListNums(s32 countValue, u8 *cursorData)
     if (count < visible) {
         cursor->unk_26 = count;
         visible = count;
-        FAKEMATCH_ASM_LIVE(visible);
         range = (u8)visible;
     } else {
         if (count != 0) {
-            FAKEMATCH_ASM_REG(s32, shrinking, "$2") = count < oldCount;
+            s32 shrinking = count < oldCount;
             /* Keep the second range read distinct from the visible-count snapshot. */
-            FAKEMATCH_ASM_LIVE_MEM(cursor->unk_26);
             range = cursor->unk_26;
             if (shrinking) {
                 s32 remaining = count - cursor->unk_22;
                 u32 position;
                 /* Retail compares the signed position, then rereads it unsigned. */
-                FAKEMATCH_ASM_LIVE_MEM(cursor->unk_22);
                 position = *(const u16 *)&cursor->unk_22;
                 if (remaining < range) {
                     s32 total = live->unk_20;
@@ -11801,22 +11809,20 @@ void cmpChangeCursorListNums(s32 countValue, u8 *cursorData)
     }
     if ((u8)cursor->unk_24 >= visible) {
         /* The low byte of visible + 255 is visible - 1. */
-        FAKEMATCH_ASM_REG(s32, index, "$2") = visible + 255U;
+        s32 index = visible + 255U;
         cursor->unk_24 = index;
     }
     offset = range - (s8)cursor->unk_21;
-    FAKEMATCH_ASM_LIVE(offset);
     offset -= 1;
-    FAKEMATCH_ASM_LIVE(offset);
     {
-        FAKEMATCH_ASM_REG(u32, column, "$3") = (u8)cursor->unk_25;
+        u32 column = (u8)cursor->unk_25;
         if (offset < (s32)column) {
             cursor->unk_25 = offset;
         }
     }
     currentY = cursor->CursorPos;
     if (currentY != 0) {
-        FAKEMATCH_ASM_REG(s32, product, "$3") = (s32)((u32)range - 1U);
+        s32 product = (s32)((u32)range - 1U);
         top = cursor->unk_1C;
         /* Coordinate arithmetic wraps at 32 bits; the limit comparison is signed. */
         product = (s32)((u32)product * (u32)cursor->StepY);
@@ -11824,13 +11830,15 @@ void cmpChangeCursorListNums(s32 countValue, u8 *cursorData)
         if (product < offset) {
             offset = (s32)((u32)product + (u32)top);
             /* Keep the corrected coordinate in the native store register. */
-            FAKEMATCH_ASM_LIVE(offset);
             cursor->CursorPos = offset;
         }
     }
     cursor->unk_20 = count;
     cmpClearCursorSlots(cursor);
 }
+#else
+INCLUDE_ASM(const s32, "code_0022C578", cmpChangeCursorListNums);
+#endif
 
 void cmpMoveCursorListEnd(cmpCursorInfo_t *cursor)
 {

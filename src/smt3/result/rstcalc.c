@@ -1410,31 +1410,28 @@ s8 cmbGetHeartsParamByIndex(s32 rawRace, s32 rawIndex, s32 rawExtra)
     }
 }
 
+#ifdef NON_MATCHING
 s32 cmbGetHeartsParamEx(s8 devilId, s8 index, s32 registered)
 {
     s32 race = devilId;
     s32 stat = index;
     s32 extra = 0;
-    FAKEMATCH_ASM_REG(s32, value, "$6");
-    FAKEMATCH_ASM_REG(u32, registeredByte, "$2") = (u32)registered << 24;
+    s32 value;
+    u32 registeredByte = (u32)registered << 24;
     u32 row;
-    FAKEMATCH_ASM_REG(u8, bonus, "$2");
+    u8 bonus;
 
     /* Preserve the signed inputs in their wider live homes for both the
      * provider call and the later saved-parameter lookup. */
-    FAKEMATCH_ASM_LIVE_PAIR(race, stat);
     /* Keep the shifted low byte in the native branch operand. */
-    FAKEMATCH_ASM_LIVE(registeredByte);
     if (registeredByte != 0) {
         extra = 1;
         /* Keep the real provider flag setup on the nonzero arm. */
-        FAKEMATCH_ASM_READ(extra);
     }
 
     value = cmbGetHeartsParamByIndex(race, stat, extra);
     /* Keep the signed provider result in its native home across the saved
      * bonus lookup, which reloads the global work after the provider. */
-    FAKEMATCH_ASM_READ(value);
     {
         dds3GlobalWork_t *root;
         s32 offset = race * 2;
@@ -1450,6 +1447,9 @@ s32 cmbGetHeartsParamEx(s8 devilId, s8 index, s32 registered)
 
     return (s8)(value + bonus);
 }
+#else
+INCLUDE_ASM(const s32, "result/rstcalc", cmbGetHeartsParamEx);
+#endif
 
 s32 cmbGetHeartsParam(s8 devilId, s8 index)
 {

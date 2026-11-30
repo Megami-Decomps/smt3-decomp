@@ -173,6 +173,7 @@ extern f32 evtMoonGlowAngle;
 extern f32 evtMoonTimer, evtMoonPhase, evtMoonState;
 extern s32 evtMoonMove;
 
+#ifdef NON_MATCHING
 s32 evtMoonProcess2(dds3ProcessID_t *id) {
     f32 nextShown;
     f32 nextHidden;
@@ -180,10 +181,10 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
     f32 oneMinusShown;
     f32 moveTimer;
     f32 moveStrength;
-    FAKEMATCH_ASM_REG(f32, duration, "$f2");
+    f32 duration;
     f32 moveScale;
     f32 moveAlpha;
-    FAKEMATCH_ASM_REG(f32, glowBeforeTick, "$f2");
+    f32 glowBeforeTick;
     u32 packedAlpha;
     s32 offsetX;
     s32 offsetY;
@@ -191,7 +192,7 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
     s32 iconY;
     s32 firstAlpha;
     s32 baseAlpha;
-    FAKEMATCH_ASM_REG(s32, secondAlpha, "$23");
+    s32 secondAlpha;
     u8 glyphPhase;
     u8 pulsePhase;
     u8 alphaPhase;
@@ -201,9 +202,9 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
     u8 finalPhase;
     evtMoonProcessData_t *data;
     dds3GlobalWork_t *moonWork;
-    FAKEMATCH_ASM_REG(dds3GlobalWork_t *, badgeWork, "$2");
-    FAKEMATCH_ASM_REG(dds3GlobalWork_t *, initialWork, "$3");
-    FAKEMATCH_ASM_REG(dds3GlobalWork_t *, incomingWork, "$4");
+    dds3GlobalWork_t *badgeWork;
+    dds3GlobalWork_t *initialWork;
+    dds3GlobalWork_t *incomingWork;
 
     moveScale = 0.0f;
     firstAlpha = 0;
@@ -216,9 +217,7 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
     data = dds3GetProcessData(id);
     /* Separate the post-call acquisition from the two later member reads. */
     incomingWork = DDS3_GBWK;
-    FAKEMATCH_ASM_LIVE(incomingWork);
     initialWork = incomingWork;
-    FAKEMATCH_ASM_LIVE(initialWork);
     if (initialWork->moonFlags & 2) {
         if (gMoonCnt < 1.0f) {
             nextShown = gMoonCnt + 0.09999999404f;
@@ -383,12 +382,10 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
             iconX = offsetX + 0x1E;
             DrwSprite2D(iconX, iconY, 0x1C, 0x1C, 0x1E, 0x15, 0x1C, 0x1C, ((u32)firstAlpha << 0x18) | 0x808080, data->MoonTmx3);
             {
-                FAKEMATCH_ASM_REG(u32, secondPacked, "$2");
-                FAKEMATCH_ASM_REG(u32, shiftedBits, "$2");
+                u32 secondPacked;
+                u32 shiftedBits;
                 /* Form the second sprite payload only after the first draw. */
-                FAKEMATCH_ASM_LIVE(secondAlpha);
                 shiftedBits = (u32)secondAlpha << 0x18;
-                FAKEMATCH_ASM_LIVE(shiftedBits);
                 secondPacked = shiftedBits | 0x808080;
 
                 DrwSprite2D(iconX, iconY, 0x1C, 0x1C, 0x63, 0x1E, 0x1C, 0x1C, secondPacked, data->MoonTmx1);
@@ -453,7 +450,6 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
             {
                 /* The native glow stage rereads the byte, including on no-overlay paths. */
                 dds3GlobalWork_t *glowWork = moonWork;
-                FAKEMATCH_ASM_LIVE(glowWork);
                 glowPhase = glowWork->moonPhase;
             }
             switch (glowPhase) {
@@ -626,15 +622,12 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
                 u32 markerHigh;
                 packedAlpha = (u32)baseAlpha << 0x18;
                 if (badgeWork->moonPhase == 0) {
-                    FAKEMATCH_ASM_REG(s32, badgeX, "$4") = iconX;
-                    FAKEMATCH_ASM_LIVE_PAIR(badgeX, packedAlpha);
+                    s32 badgeX = iconX;
                     DrwSprite2D(badgeX, iconY, 0x1C, 0x1C, 1, 0x15, 0x1C, 0x1C, packedAlpha, data->MoonTmx3);
                     markerHigh = 0x800000;
                 } else {
                     markerHigh = 0x800000;
-                    FAKEMATCH_ASM_LIVE(markerHigh);
                 }
-                FAKEMATCH_ASM_LIVE(markerHigh);
                 markerHigh |= 0x8080;
                 DrwSprite2D(iconX, iconY, 0x1C, 0x1C, 1, 0x15, 0x1C, 0x1C, packedAlpha | markerHigh, data->MoonTmx3);
             }
@@ -672,6 +665,9 @@ s32 evtMoonProcess2(dds3ProcessID_t *id) {
     }
     return 0;
 }
+#else
+INCLUDE_ASM(const s32, "event/evtMoon", evtMoonProcess2);
+#endif
 
 extern s32 dds3GetRandIntA(s32 minimum, s32 range);
 extern s32 evtBitCheck(s32 eventNo);

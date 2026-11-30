@@ -403,6 +403,7 @@ extern u64 __malloc_max_total_mem __attribute__((section(".data")));
 
 /* Localized constraints preserve real value lifetimes in the native allocator.
  * These target-specific reconstruction aids do not establish original spelling. */
+#ifdef NON_MATCHING
 void malloc_extend_top(_reent *r, u32 needed)
 {
     mallocChunkPrefix_t *oldTop = __malloc_av_.top;
@@ -412,7 +413,7 @@ void malloc_extend_top(_reent *r, u32 needed)
     s32 correction;
     u32 misalignment;
     u8 *newTop;
-    FAKEMATCH_ASM_REG(u8 *, secondBreak, "$4");
+    u8 *secondBreak;
     mallocFenceposts_t *fenceposts;
 
     if (__malloc_sbrk_base != (void *)-1) {
@@ -426,11 +427,9 @@ void malloc_extend_top(_reent *r, u32 needed)
     __malloc_current_mallinfo.arena += increment;
     if (newTop == oldEnd) {
         /* The native live growth size is held in $4 until its header store. */
-        FAKEMATCH_ASM_REG(u32, contiguousSize, "$4") = increment + oldSize;
-        FAKEMATCH_ASM_REG(u32, contiguousHeader, "$2");
-        FAKEMATCH_ASM_LIVE(contiguousSize);
+        u32 contiguousSize = increment + oldSize;
+        u32 contiguousHeader;
         contiguousHeader = contiguousSize | 1;
-        FAKEMATCH_ASM_LIVE(contiguousHeader);
         __malloc_av_.top->size = contiguousHeader;
     } else {
         if (__malloc_sbrk_base == (void *)-1) {
@@ -450,7 +449,6 @@ void malloc_extend_top(_reent *r, u32 needed)
             correction += (s32)pageComplement;
         }
         secondBreak = _sbrk_r(r, correction);
-        FAKEMATCH_ASM_LIVE(secondBreak);
         if (secondBreak == (void *)-1) return;
         {
             __malloc_current_mallinfo.arena += correction;
@@ -458,16 +456,14 @@ void malloc_extend_top(_reent *r, u32 needed)
             {
                 /* Form the real header at its store phase. The break pointer
                  * dies here; neither live range crosses a provider call. */
-                FAKEMATCH_ASM_REG(u32, newTopSize, "$4") =
+                u32 newTopSize =
                     (EE_ADDR(secondBreak) - EE_ADDR(newTop) + correction) | 1;
-                FAKEMATCH_ASM_LIVE(newTopSize);
                 __malloc_av_.top->size = newTopSize;
             }
         }
         if (oldTop != (void *)&__malloc_av_) {
             if (oldSize < 16) {
-                FAKEMATCH_ASM_REG(mallocChunkPrefix_t *, smallTop, "$3") = __malloc_av_.top;
-                FAKEMATCH_ASM_LIVE(smallTop);
+                mallocChunkPrefix_t *smallTop = __malloc_av_.top;
                 smallTop->size = 1;
                 return;
             }
@@ -488,6 +484,9 @@ void malloc_extend_top(_reent *r, u32 needed)
         __malloc_max_total_mem = __malloc_current_mallinfo.arena;
     }
 }
+#else
+INCLUDE_ASM(const s32, "sdk/libc", malloc_extend_top);
+#endif
 
 INCLUDE_ASM(const s32, "sdk/libc", _malloc_r);
 

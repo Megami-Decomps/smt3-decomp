@@ -224,12 +224,13 @@ extern void aDrawBoxG(s32 x, s32 y, s32 w, s32 h, u32 r0, u32 g0, u32 b0, u32 a0
                       u32 r1, u32 g1, u32 b1, u32 a1, u32 r2, u32 g2, u32 b2, u32 a2,
                       u32 r3, u32 g3, u32 b3, u32 a3);
 
+#ifdef NON_MATCHING
 void ObjDispOff(void)
 {
     s32 step;
     /* Keep the live clamp input/result together through regmove. This value
      * dies at the first cover test, before any call; no empty operand is needed. */
-    FAKEMATCH_ASM_REG(s32, cover, "$2");
+    s32 cover;
     s32 width;
     s32 x;
     s32 fade;
@@ -273,7 +274,7 @@ void ObjDispOff(void)
     if (oStaff_UI->unk_010C < 0) {
         /* Keep the actual frame input/result together through the EE multiply
          * expansion. Its last use is x, before any drawing call. */
-        FAKEMATCH_ASM_REG(s32, slide, "$2");
+        s32 slide;
         width = 0x100;
         fade = 0;
         slide = oStaff_UI->unk_0100;
@@ -302,8 +303,8 @@ void ObjDispOff(void)
     } else {
         /* Local reconstruction aids for the input and adjacent product/test
          * lifetimes. Both values die before the drawing calls. */
-        FAKEMATCH_ASM_REG(s32, slice, "$2");
-        FAKEMATCH_ASM_REG(s32, frame, "$4");
+        s32 slice;
+        s32 frame;
         fade = 0;
         width = 0x300;
         frame = oStaff_UI->unk_0100;
@@ -325,7 +326,6 @@ void ObjDispOff(void)
                 fade = width - 0x200;
                 /* Hold the real numerator at this point for EE scheduling;
                  * this empty operand is not a memory barrier. */
-                FAKEMATCH_ASM_LIVE(fade);
                 fade /= 2;
                 width = 0x200 - x;
             } else {
@@ -361,6 +361,9 @@ void ObjDispOff(void)
     }
     oStaff_UI->unk_0100 = (s32)((u32)oStaff_UI->unk_0100 + SDF_FRAME_DUE());
 }
+#else
+INCLUDE_ASM(const s32, "staff/stfMain", ObjDispOff);
+#endif
 
 extern s32 p2sdGetPcmState(void);
 

@@ -542,6 +542,7 @@ sdfDmaTag_t *sdfModelSetOneSkinDrawPacket(sdfModelNode_t *aNode, sdfShapeOneSkin
 /* Behaviour checked against retail: 3 PCSX2 call vectors give the same return and memory,
  * capture_009, covering only the paths those calls took.
  * (sdfport 73e010f, tools/funcvec, tests/funcvec.sh). */
+#ifdef NON_MATCHING
 void sdfModelLinkShapedDrawPacket(sdfModelNode_t *aNode, sdfShapeShapedPacket_t *aDataPtr,
                                   sdfDrawTag_t *aDrawTag, s32 aId)
 {
@@ -553,7 +554,7 @@ void sdfModelLinkShapedDrawPacket(sdfModelNode_t *aNode, sdfShapeShapedPacket_t 
     s32 listCount;
     sdfModelMorph_t *morph;
     void *buf;
-    FAKEMATCH_ASM_REG(void *, allocation, "$6");
+    void *allocation;
     sdfDmaTag_t *tag;
     sdfModelShapeList_t **cursor;
 
@@ -572,20 +573,17 @@ void sdfModelLinkShapedDrawPacket(sdfModelNode_t *aNode, sdfShapeShapedPacket_t 
     /* The allocation argument dies at MatRef; its saved buffer copy outlives
      * the node. These local constraints reproduce that target allocation. */
     allocation = EE_ADDR_AS(void *, sdfGrAllocPacketBuff((used * 16 + 0x10) * listCount + 0x40));
-    FAKEMATCH_ASM_LIVE(allocation);
     buf = allocation;
     {
-        FAKEMATCH_ASM_REG(u64, vif, "$3");
+        u64 vif;
         {
-            FAKEMATCH_ASM_REG(sdfDmaTag_t *, result, "$2") =
+            sdfDmaTag_t *result =
                 sdfModelSetMatRefPacket(aNode->root, matIndex, allocation, aId);
             vif = (u64)0x6002C000 << 32;
-            FAKEMATCH_ASM_READ_PAIR(result, vif);
             tag = result;
         }
         {
-            FAKEMATCH_ASM_REG(u32, dma, "$2") = 0x10000001;
-            FAKEMATCH_ASM_READ(dma);
+            u32 dma = 0x10000001;
             *(u64 *)tag = dma;
         }
         *(u64 *)&tag->dat0 = vif;
@@ -601,9 +599,7 @@ void sdfModelLinkShapedDrawPacket(sdfModelNode_t *aNode, sdfShapeShapedPacket_t 
     ((sdfModelShapedHeader_t *)tag)->code1 = 0x14000000;
     /* Genuine cursor inputs constrain the header-to-list scheduling phase;
      * they are not memory barriers or claims about original source spelling. */
-    FAKEMATCH_ASM_READ(tag);
     tag += 2;
-    FAKEMATCH_ASM_READ(aDataPtr);
     cursor = aDataPtr->shapeList;
     j = 0;
     do {
@@ -615,7 +611,7 @@ void sdfModelLinkShapedDrawPacket(sdfModelNode_t *aNode, sdfShapeShapedPacket_t 
                 (sdfModelShapeEntry_t *)(EE_ADDR_AS(u8 *, (out[m].targetId * 8)) + EE_ADDR(list));
 
             {
-                FAKEMATCH_ASM_REG(u32, address, "$4") = EE_ADDR(entry[1].dataPtr);
+                u32 address = EE_ADDR(entry[1].dataPtr);
                 u32 count = entry[1].qwc;
                 *(u64 *)&tag->dat0 = 0;
                 *(u64 *)tag =
@@ -624,10 +620,10 @@ void sdfModelLinkShapedDrawPacket(sdfModelNode_t *aNode, sdfShapeShapedPacket_t 
             tag++;
         }
         {
-            FAKEMATCH_ASM_REG(u32, address, "$4") = EE_ADDR(list->next);
-            FAKEMATCH_ASM_REG(u32, count, "$3") = list->count;
+            u32 address = EE_ADDR(list->next);
+            u32 count = list->count;
             u32 word = count | 0x30000000;
-            FAKEMATCH_ASM_REG(u32, physical, "$2") = EE_PHYSICAL(address);
+            u32 physical = EE_PHYSICAL(address);
             *(u64 *)&tag->dat0 = 0;
             *(u64 *)tag = (u64)word | ((u64)physical << 32);
         }
@@ -638,6 +634,9 @@ void sdfModelLinkShapedDrawPacket(sdfModelNode_t *aNode, sdfShapeShapedPacket_t 
     QUAD_ZERO(*(u128 *)tag);
     sdfDrawTagLink2(aDrawTag, EE_ADDR(buf), EE_ADDR(tag));
 }
+#else
+INCLUDE_ASM(const s32, "sdf/sdfModel", sdfModelLinkShapedDrawPacket);
+#endif
 
 sdfModelPacketHeader_tag *sdfModelNewPacketHeader(sdfModelNode_t *aNode, s32 aOtIndex, s32 aId)
 {

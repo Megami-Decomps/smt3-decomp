@@ -448,10 +448,11 @@ void dds3DrawConfigValue(s32 x, s32 y, s32 z, s32 index, s32 selected, s32 ot)
     frDestroyFontRequestAfter((frFontHandle_t *)font);
 }
 
+#ifdef NON_MATCHING
 void dds3DrawConfigText(s32 inputX, s32 y, s32 z, s32 count, s32 index, s32 inputValue, s32 ot)
 {
-    FAKEMATCH_ASM_REG(s32, x, "$20") = inputX;
-    FAKEMATCH_ASM_REG(s32, value, "$16") = inputValue;
+    s32 x = inputX;
+    s32 value = inputValue;
     const u8 *work = GBWK;
     s32 row = index;
     s32 drawOptions;
@@ -462,22 +463,18 @@ void dds3DrawConfigText(s32 inputX, s32 y, s32 z, s32 count, s32 index, s32 inpu
     s32 i;
 
     {
-        FAKEMATCH_ASM_REG(s32, valueRow, "$7");
-        FAKEMATCH_ASM_REG(u32, difference, "$3");
-        FAKEMATCH_ASM_REG(s32, valueOt, "$9") = ot;
+        s32 valueRow;
+        u32 difference;
+        s32 valueOt = ot;
         /* The first value draw consumes the GBWK cursor, the saved row and
          * its ordering-table argument together. Keep those real operands in
          * one handoff so ee-gcc issues the OT move before the cursor reloads. */
-        FAKEMATCH_ASM_LIVE_REG_MEM_REG(work, row, valueOt);
         valueRow = row;
         drawOptions = valueRow < 3;
         difference = (u32)valueRow ^ (u32)(*(const s16 *)(work + 0x3E) + work[0x40]);
-        FAKEMATCH_ASM_LIVE(difference);
         selected = difference == 0;
         dds3DrawConfigValue(x, y, z, valueRow, selected, valueOt);
     }
-    FAKEMATCH_ASM_LIVE(x);
-    FAKEMATCH_ASM_LIVE(value);
     if (drawOptions && value >= 0)
         dds3DrawConfigBar(x, y, z, row, value, ot);
     color = dds3GetConfigFadeAlpha() | 0x80808000;
@@ -501,6 +498,9 @@ void dds3DrawConfigText(s32 inputX, s32 y, s32 z, s32 count, s32 index, s32 inpu
         fclDrawSpriteRes(0, y, (s32)((u32)z << 4), colors, 0, 12, D_00345D88, dds3ConfigLayoutTable, ot);
     }
 }
+#else
+INCLUDE_ASM(const s32, "code_0029B780", dds3DrawConfigText);
+#endif
 
 s32 dds3DrawConfigBackground(s32 flags)
 {

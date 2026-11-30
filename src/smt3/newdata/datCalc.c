@@ -880,24 +880,26 @@ s32 datCheckPlayerDead(void)
  * Local constraints retain the actual base/address and narrowing intermediates;
  * the live parameter pairs with the shift so its load precedes that shift.
  * These are target allocation/scheduling aids, not original source spelling. */
+#ifdef NON_MATCHING
 s32 datGetPlayerParam(s32 id)
 {
-    FAKEMATCH_ASM_REG(u32, base, "v1") = EE_ADDR(DDS3_GBWK);
-    FAKEMATCH_ASM_REG(u32, hearts, "a2") = ((dds3GlobalWork_t *)base)->heartsequip;
-    FAKEMATCH_ASM_REG(u32, addr, "a0") = (u32)id + base;
+    u32 base = EE_ADDR(DDS3_GBWK);
+    u32 hearts = ((dds3GlobalWork_t *)base)->heartsequip;
+    u32 addr = (u32)id + base;
     s32 param = *(s8 *)(addr + 0xA6Au);
     s8 signedId = id;
     s8 signedHearts;
-    FAKEMATCH_ASM_REG(u32, shiftedHearts, "v0");
-    FAKEMATCH_ASM_REG(s32, bonus, "v0");
-    FAKEMATCH_ASM_LIVE(hearts);
+    u32 shiftedHearts;
+    s32 bonus;
     shiftedHearts = hearts << 24;
-    FAKEMATCH_ASM_LIVE_PAIR(shiftedHearts, param);
     signedHearts = ((s32)shiftedHearts) >> 24;
     if (hearts) bonus = cmbGetHeartsParam(signedHearts, signedId);
     else bonus = 0;
     return param - bonus;
 }
+#else
+INCLUDE_ASM(const s32, "newdata/datCalc", datGetPlayerParam);
+#endif
 
 void datAddPlayerParam(s32 id, s32 add)
 {

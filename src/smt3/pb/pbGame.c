@@ -1124,6 +1124,7 @@ s32 moveBlock(dds3ProcessID_t *id) {
     return 0;
 }
 
+#ifdef NON_MATCHING
 void deleteMoveBlock(dds3ProcessID_t *id) {
     pbProcHandle_t *panel = id->workdata;
     pbRoundBlock_t *work = panel->data.round;
@@ -1156,9 +1157,9 @@ void deleteMoveBlock(dds3ProcessID_t *id) {
                 s32 y;
                 s32 x;
                 u32 nblock;
-                FAKEMATCH_ASM_REG(u32, baseY, "$2");
+                u32 baseY;
                 u32 offY;
-                FAKEMATCH_ASM_REG(u32, baseX, "$3");
+                u32 baseX;
                 u32 offX;
                 s32 cellOffset;
                 size_t displacement;
@@ -1167,9 +1168,7 @@ void deleteMoveBlock(dds3ProcessID_t *id) {
                 offY = (u16)entry->y;
                 /* Retain the entry Y offset and group X origin at their
                  * native read phases, before forming the signed coordinates. */
-                FAKEMATCH_ASM_READ(offY);
                 baseX = (u16)loopBlock->cellX;
-                FAKEMATCH_ASM_READ(baseX);
                 y = (s16)(baseY + offY);
                 offX = (u16)entry->x;
                 x = (s16)(baseX + offX);
@@ -1178,7 +1177,6 @@ void deleteMoveBlock(dds3ProcessID_t *id) {
                 displacement = 2 * cellOffset + (s32)sizeof(a->unk00);
                 *(u16 *)((size_t)a + displacement) &= 0xF7FF;
                 /* Preserve actual carried offset until the old entry was consumed. */
-                FAKEMATCH_ASM_LIVE_PAIR(loopBlock, byteOffset);
                 byteOffset += sizeof(*entry);
                 nblock = loopBlock->num;
                 if (i >= nblock) break;
@@ -1190,6 +1188,9 @@ void deleteMoveBlock(dds3ProcessID_t *id) {
     sdfChipFreeDelayedDirect(work);
     sdfChipFreeDelayedDirect(panel);
 }
+#else
+INCLUDE_ASM(const s32, "pb/pbGame", deleteMoveBlock);
+#endif
 
 void rotXY(s16 *x, s16 *y, s32 dir) {
     s16 ox = *x;

@@ -606,19 +606,22 @@ extern void dds3AdminiCallSequence(s32 sequence, void *data, u32 size, s32 resto
 #define TITLE_BUTTON_PRESSED() (dds3PadButtonState[0x21] < 0 || dds3PadButtonState[0x23] < 0 || \
     dds3PadButtonState[0x22] < 0 || dds3PadButtonState[0x20] < 0 || dds3PadButtonState[0x2C] < 0)
 
+#ifdef NON_MATCHING
+extern void p2sdLoadSMGFile(s32 MidiNo);
+
 s32 dds3Titlemain(dds3ProcessID_t *id)
 {
     s32 counter;
     s32 alpha;
     s32 endFrame;
     u32 initialMode;
-    FAKEMATCH_ASM_REG(dds3TitleWork_t *, fadeWork, "$4");
-    FAKEMATCH_ASM_REG(s32, fadeCounter, "$3");
-    FAKEMATCH_ASM_REG(dds3TitleWork_t *, advanceWork, "$3");
+    dds3TitleWork_t *fadeWork;
+    s32 fadeCounter;
+    dds3TitleWork_t *advanceWork;
     s32 stageScalar;
-    FAKEMATCH_ASM_REG(dds3TitleWork_t *, callbackTimerWork, "$4");
-    FAKEMATCH_ASM_REG(s32, callbackPriorTimer, "$3");
-    FAKEMATCH_ASM_REG(s32, callbackUpdatedTimer, "$2");
+    dds3TitleWork_t *callbackTimerWork;
+    s32 callbackPriorTimer;
+    s32 callbackUpdatedTimer;
 
     rsetOtOfs(0x48);
     rsetAlpha(0);
@@ -674,7 +677,7 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         break;
     case 5:
         {
-        FAKEMATCH_ASM_REG(s32, timer, "$3");
+        s32 timer;
         alpha = (s32)(128U - ((u32)titleWork->unk_20 << 3));
         if (alpha > 0)
             DrwSprite2D(0x5A, 0x90, 0x13C, 0x81, 0x7C, 0, 0x13C, 0x81,
@@ -697,7 +700,7 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
             DrwSprite2D(0xA4, 0x5E, 0xB8, 0x104, 0, 0, 0x7B, 0xAE,
                         ((u32)alpha << 24) | 0x808080, titleWork->texHandle[0]);
         {
-        FAKEMATCH_ASM_REG(s32, sampled, "$3");
+        s32 sampled;
         sampled = titleWork->unk_20;
         if (sampled < 20) {
             stageScalar = (s32)((u32)sampled + SDF_FRAME_DUE());
@@ -715,7 +718,7 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         callbackTimerWork = titleWork;
         callbackPriorTimer = callbackTimerWork->unk_20;
         {
-        FAKEMATCH_ASM_REG(s32, timerActive, "$2");
+        s32 timerActive;
         timerActive = callbackPriorTimer < 50;
         if (timerActive) {
             callbackUpdatedTimer = (s32)((u32)callbackPriorTimer + SDF_FRAME_DUE());
@@ -780,12 +783,11 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
     case 12:
         {
             dds3TitleWork_t *work = titleWork;
-            FAKEMATCH_ASM_REG(s32, old, "$3");
-            FAKEMATCH_ASM_REG(s32, incremented, "$2");
+            s32 old;
+            s32 incremented;
             old = work->unk_20;
             if (old < 4) {
                 incremented = (s32)((u32)old + SDF_FRAME_DUE());
-                FAKEMATCH_ASM_LIVE(incremented);
                 work->unk_20 = incremented;
                 break;
             }
@@ -799,7 +801,6 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
             work->unk_24 = 0;
             work->unk_2C = 0;
             work->cursor = 0;
-            FAKEMATCH_ASM_LIVE(work);
             work->unk_20 = 0;
         }
         break;
@@ -808,7 +809,7 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         callbackTimerWork = titleWork;
         callbackPriorTimer = callbackTimerWork->unk_20;
         {
-        FAKEMATCH_ASM_REG(s32, timerActive, "$2");
+        s32 timerActive;
         timerActive = callbackPriorTimer < 15;
         if (timerActive) {
             callbackUpdatedTimer = (s32)((u32)callbackPriorTimer + SDF_FRAME_DUE());
@@ -861,7 +862,7 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         dds3TitleUpdateFade();
         if (titleWork->unk_20 == 16) movieStop();
         {
-        FAKEMATCH_ASM_REG(s32, sampled, "$3");
+        s32 sampled;
         sampled = titleWork->unk_20;
         if (sampled < 18) {
             stageScalar = (s32)((u32)sampled + SDF_FRAME_DUE());
@@ -971,13 +972,12 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
             stageScalar = advanceWork->mode;
         advance_mode:
             advanceWork->unk_20 = 0;
-            FAKEMATCH_ASM_LIVE_WITH_MEM(stageScalar, advanceWork->unk_20);
             advanceWork->mode = (s32)((u32)stageScalar + 1);
         }
         break;
     case 24:
         {
-        FAKEMATCH_ASM_REG(s32, timer, "$2");
+        s32 timer;
         timer = (s32)((u32)titleWork->unk_20 + SDF_FRAME_DUE());
         titleWork->unk_20 = timer;
         if (timer >= 6) {
@@ -1004,7 +1004,7 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         break;
     case 26:
         {
-        FAKEMATCH_ASM_REG(s32, timer, "$2");
+        s32 timer;
         timer = titleWork->unk_20;
         if (timer > 0) titleWork->unk_20 = (s32)((u32)timer + SDF_FRAME_DUE());
         else if (dds3WaitMovieEnd() != 0 || (movieCb.decodeCb.frame >= 31 && TITLE_BUTTON_PRESSED())) {
@@ -1020,7 +1020,7 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         break;
     case 27:
         {
-        FAKEMATCH_ASM_REG(s32, timer, "$2");
+        s32 timer;
         timer = (s32)((u32)titleWork->unk_20 + SDF_FRAME_DUE());
         titleWork->unk_20 = timer;
         if (timer >= 5) {
@@ -1045,6 +1045,9 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
     }
     return 0;
 }
+#else
+INCLUDE_ASM(const s32, "kernel/dds3TitleMain", dds3Titlemain);
+#endif
 #undef TITLE_BUTTON_ACTIVE
 #undef TITLE_BUTTON_PRESSED
 

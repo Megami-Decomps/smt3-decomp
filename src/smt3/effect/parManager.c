@@ -1312,6 +1312,7 @@ void dds3Particle_SparkDelete(void *hData) {
 
 /* vu0 routine: seed a ballistic packet; positions are emitter-relative and
  * then offset by the origin. */
+#ifdef NON_MATCHING
 void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
     parSparkPacket_t *packet = (parSparkPacket_t *)pSpark->head.buffer->pPhysics;
     sdfVector4_t position;
@@ -1343,7 +1344,6 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
             direction.y = 0;
             {
                 f32 draw = (dds3GetRandFloatA(dds3EffectBase) - 0.5f) * 2.0f;
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 direction.z = draw;
             }
             SDF_VU0_LOADVECTOR(&direction);
@@ -1363,7 +1363,6 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
             direction.y = -(1.0f - cone);
             {
                 f32 draw = (dds3GetRandFloatA((sdfRandCB_t *)ParRand) - 0.5f) * 2.0f * cone;
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 direction.z = draw;
             }
             SDF_VU0_LOADVECTOR(&direction);
@@ -1375,7 +1374,6 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
             packet->vel[2] = direction.z * speed * jitter;
             {
                 f32 draw = (dds3GetRandFloatA(dds3EffectBase) * 0.5f + 0.5f) * gravity;
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 packet->verticalAcceleration = draw;
             }
         } else {
@@ -1405,17 +1403,14 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
             packet->pos[2] = pSpark->head.origin[2];
             {
                 f32 draw = (dds3GetRandFloatA(dds3EffectBase) - 0.5f) * 2.0f;
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 direction.x = draw;
             }
             {
                 f32 draw = -((dds3GetRandFloatA(dds3EffectBase) - 0.5f) * 2.0f);
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 direction.y = draw;
             }
             {
                 f32 draw = (dds3GetRandFloatA(dds3EffectBase) - 0.5f) * 2.0f;
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 direction.z = draw;
             }
             SDF_VU0_LOADVECTOR(&direction);
@@ -1444,7 +1439,6 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
             direction.x = (dds3GetRandFloatA(dds3EffectBase) - 0.5f) * 2.0f;
             {
                 f32 draw = (dds3GetRandFloatA(dds3EffectBase) - 0.5f) * 2.0f;
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 direction.y = draw;
             }
             direction.z = (dds3GetRandFloatA(dds3EffectBase) - 0.5f) * 2.0f;
@@ -1487,13 +1481,11 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
         sdfRandCB_t *effectState = dds3EffectBase;
         sdfRandCB_t *first;
         /* Keep the particle RNG argument in its native local lifetime. */
-        FAKEMATCH_ASM_LIVE(state);
         sample = dds3GetRandA(state);
         spread = pSpark->spread;
         first = effectState;
         /* Keep the next shared effect RNG argument ready before the age
          * divide, without introducing a value definition here. */
-        FAKEMATCH_ASM_READ(first);
         packet->age = -SDF_FRAMES(sample % (spread + 1));
         packet->color = 0;
         jitter = pSpark->head.speedJitter;
@@ -1502,7 +1494,6 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
         if (jitter != 0) {
             {
                 f32 draw = (dds3GetRandFloatA(effectState) * jitter + (1.0f - jitter)) * (3.14159265f * 2.0f);
-                FAKEMATCH_ASM_LIVE_F32(draw);
                 packet->spin = draw;
             }
         } else {
@@ -1511,6 +1502,9 @@ void dds3Particle_SparkBuffInit(dds3Particle_Spark_t3 *pSpark, s32 number) {
     }
     dds3Particle_EffectReset(&pSpark->head.sub, number);
 }
+#else
+INCLUDE_ASM(const s32, "effect/parManager", dds3Particle_SparkBuffInit);
+#endif
 
 
 /* Scale velocity, add its stored vertical acceleration, and advance position.
