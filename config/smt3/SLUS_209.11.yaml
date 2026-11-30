@@ -1872,7 +1872,9 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x575450, name: newbattle/nbSoundMidiPathStorage }
       - { start: 0x452B54, type: .bss, vram: 0x575490, name: newbattle/nbBadCurseTableStorage }
       - { start: 0x452B54, type: .bss, vram: 0x5754E0, name: newbattle/nbBossModelSwapStorage }
-      - { start: 0x452B54, type: bss, vram: 0x575618, name: bss_battle_after_boss_model_swaps }
+      - { start: 0x452B54, type: .bss, vram: 0x575618, name: file/fileQueueStorage }
+      - { start: 0x452B54, type: .bss, vram: 0x575658, name: mc/mcCardStorage }
+      - { start: 0x452B54, type: bss, vram: 0x5756A8, name: bss_before_sdf_system_stack }
       - { start: 0x452B54, type: .bss, vram: 0x5756C0, name: sdf/sdfSystemThreadStackStorage }
       - { start: 0x452B54, type: .bss, vram: 0x5776C0, name: sdf/sdfVblankThreadStackStorage }
       - { start: 0x452B54, type: .bss, vram: 0x577EC0, name: sdf/sdfChipControlStorage }

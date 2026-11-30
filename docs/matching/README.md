@@ -113,6 +113,7 @@ both native and emitted sizes when they differ.
 | 2 | newbattle/NbNegoFlowOne | [newbattle/NbNegoFlowOne.md](newbattle/NbNegoFlowOne.md) |
 | 2 |  | [newbattle/NbNegoFlowInnen.md](newbattle/NbNegoFlowInnen.md) |
 | 2 | movie/movieViewerProcStorage | [movie/MovieViewerStorage.md](movie/MovieViewerStorage.md) |
+| 2 | file/fileQueueStorage | [io/fileAndCardStorage.md](io/fileAndCardStorage.md) |
 | 2 | field/fldTest | [field/fldTestShadowData.md](field/fldTestShadowData.md) |
 | 2 | field/fldSky | [field/fldSky.md](field/fldSky.md) |
 | 2 | facility/fclRibbon | [facility/fclRibbon.md](facility/fclRibbon.md) |
