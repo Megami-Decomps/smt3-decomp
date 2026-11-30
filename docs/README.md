@@ -7,6 +7,8 @@ quickstart.
 
 - [Contributing](CONTRIBUTING.md): the matching workflow, matching rules, and
   naming and type conventions.
+- [Cleanup plan](cleanup-plan.md): the order of work from bytes matched to clean
+  matches, with no fake matches left.
 - [Toolchain](toolchain.md): the original compiler and assembler, the evidence
   for them, and the pinned 32-bit runtime.
 - [Names](names.md): where the function, variable and file names come from, and
