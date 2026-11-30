@@ -34,14 +34,15 @@ SYMBOL_AT_REGION(nbResultScore_t, resultScoreFillBase, nbResultScoreTable, 0);
     (*EE_ADDR_AS(type *, out + (addr_t)((size_t)&((nbResultScore_t *)0)->field - \
                                       (size_t)&((nbResultScore_t *)0)->resultadd)))
 
+#ifdef NON_MATCHING
 void nbResultLoadTextures(void)
 {
-    FAKEMATCH_ASM_REG(s32, count, "$18");
+    s32 count;
     s32 i;
     s32 div;
     addr_t out;
     dds3GlobalWork_t *global;
-    FAKEMATCH_ASM_REG(s32, one, "$20");
+    s32 one;
     nbResultCaption_t *caption;
     nbResultScore_t *clear;
 
@@ -78,7 +79,7 @@ void nbResultLoadTextures(void)
     {
         /* Refresh the stock snapshot only after GetAddExp and only if there
          * is space for another score. Rejected entries still reread stockCount. */
-        FAKEMATCH_ASM_REG(dds3GlobalWork_t *, view, "$5") = global;
+        dds3GlobalWork_t *view = global;
         i = 0;
         if ((s32)view->stockCount > 0) {
             {
@@ -87,27 +88,24 @@ void nbResultLoadTextures(void)
                 out = EE_ADDR(&rows->resultadd);
             }
             do {
-                FAKEMATCH_ASM_REG(unsigned char *, adjusted, "$4") = (unsigned char *)view + 4;
-                FAKEMATCH_ASM_REG(unsigned char *, stock, "$3") = EE_ADDR_AS(unsigned char *, (addr_t)i + EE_ADDR(adjusted));
-                FAKEMATCH_ASM_REG(u32, index, "$10");
-                FAKEMATCH_ASM_REG(u32, stride, "$6");
+                unsigned char *adjusted = (unsigned char *)view + 4;
+                unsigned char *stock = EE_ADDR_AS(unsigned char *, (addr_t)i + EE_ADDR(adjusted));
+                u32 index;
+                u32 stride;
                 unsigned char *earlyRow;
                 datUnitWork_t *unit;
                 u32 flags;
 
                 index = stock[((size_t)&((dds3GlobalWork_t *)0)->stockOrder[0]) - 4];
-                FAKEMATCH_ASM_LIVE(index);
                 {
                     /* 236 bytes per real stock unit: ((16*n - n)*4 - n)*4.
                      * The intermediates share v0 before the final stride. */
                     u32 scaled = ((u32)index << 4) - index;
-                    FAKEMATCH_ASM_LIVE(scaled);
                     scaled = (scaled << 2) - index;
                     stride = scaled << 2;
                 }
                 earlyRow = EE_ADDR_AS(unsigned char *, (addr_t)stride + EE_ADDR(adjusted));
                 flags = *(u32 *)(earlyRow + ((size_t)&((dds3GlobalWork_t *)0)->unitwork[0].flag) - 4);
-                FAKEMATCH_ASM_LIVE_WITH_INPUT(i, flags);
                 i++;
                 if (!(flags & 1)) {
                     goto next;
@@ -116,12 +114,11 @@ void nbResultLoadTextures(void)
                     s32 skew = 0xc0;
                     s32 addExp;
                     s32 quotient;
-                    FAKEMATCH_ASM_REG(u32, passIndex, "$4");
-                    FAKEMATCH_ASM_REG(s32, targetCap, "$5");
+                    u32 passIndex;
+                    s32 targetCap;
                     if (!(flags & 2)) {
                         goto next;
                     }
-                    FAKEMATCH_ASM_LIVE(skew);
                     unit = (datUnitWork_t *)((unsigned char *)view + stride +
                                            (size_t)&((dds3GlobalWork_t *)0)->unitwork[0]);
 
@@ -130,46 +127,33 @@ void nbResultLoadTextures(void)
                         s32 exp;
                         u16 level;
                         u32 fields;
-                        FAKEMATCH_ASM_REG(unsigned char *, levelBase, "$9");
-                        FAKEMATCH_ASM_REG(unsigned char *, expBase, "$3");
+                        unsigned char *levelBase;
+                        unsigned char *expBase;
                         fields = stride + ((size_t)&((dds3GlobalWork_t *)0)->unitwork[0].level) - 8;
                         /* Co-schedule the real field displacement and the first
                          * score value without extending either past its use. */
-                        FAKEMATCH_ASM_LIVE_PAIR(fields, one);
                         levelBase = (unsigned char *)view + fields;
                         /* Level uses the old view in a1 before that register
                          * takes the cap; the EXP address uses the adjusted view. */
                         targetCap = D_005510E8;
-                        FAKEMATCH_ASM_LIVE_WITH_INPUT(adjusted, targetCap);
 
                         SCORE_AT(s32, useflg) = one;
                         expBase = adjusted + fields;
                         /* Hold the actual level address through the independent EXP
                          * address and unit calculations before the ordered reads. */
-                        FAKEMATCH_ASM_LIVE_WITH_INPUT(levelBase, expBase);
-                        FAKEMATCH_ASM_LIVE_WITH_INPUT(levelBase, unit);
-                        FAKEMATCH_ASM_LIVE_WITH_MEM(levelBase, SCORE_AT(s32, useflg));
                         level = *(u16 *)(levelBase + 8);
-                        FAKEMATCH_ASM_LIVE_WITH_INPUT(expBase, level);
                         exp = *(s32 *)expBase;
                         passIndex = index;
-                        FAKEMATCH_ASM_LIVE_WITH_INPUT_PAIR(unit, exp, passIndex);
                         SCORE_AT(datUnitWork_t *, unit) = unit;
-                        FAKEMATCH_ASM_LIVE_WITH_MEM(exp, SCORE_AT(datUnitWork_t *, unit));
                         SCORE_AT(s32, exp_cnt) = exp;
-                        FAKEMATCH_ASM_LIVE_WITH_MEM(level, SCORE_AT(s32, exp_cnt));
                         SCORE_AT(s32, l_lv) = level;
                     }
-                    FAKEMATCH_ASM_LIVE_WITH_MEM(skew, SCORE_AT(s32, l_lv));
                     SCORE_AT(s32, ofsx) = skew;
                     SCORE_AT(s32, lvupflg) = 0;
-                    FAKEMATCH_ASM_LIVE_AFTER_MEM_PAIR(index, SCORE_AT(s32, lvupflg), SCORE_AT(s32, ofsx));
                     SCORE_AT(s32, unitidx) = index;
                     SCORE_AT(s32, lvupanmflg) = 0;
                     SCORE_AT(s32, lvupanmcnt) = 0;
                     SCORE_AT(s32, lvuplvanmcnt) = 0;
-                    FAKEMATCH_ASM_LIVE_PAIR(div, index);
-                    FAKEMATCH_ASM_LIVE(targetCap);
                     addExp = GetAddExp(passIndex, targetCap);
                     *EE_ADDR_AS(s32 *, out - sizeof(s32)) = addExp;
                     quotient = addExp / div;
@@ -194,7 +178,7 @@ next:
     }
     caption = nbResultCaptions;
     {
-        FAKEMATCH_ASM_REG(s32, cap, "$10") = 63;
+        s32 cap = 63;
         do {
             cap--;
             caption->flag = 0;
@@ -205,6 +189,9 @@ next:
         } while (cap >= 0);
     }
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbResultProcess", nbResultLoadTextures);
+#endif
 #undef SCORE_AT
 
 extern sdfTexHandle_t *nbResultTex1, *nbResultTex2, *nbResultTexHandle;

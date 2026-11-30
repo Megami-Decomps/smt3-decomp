@@ -2220,6 +2220,7 @@ extern u32 nbCameraBoss_Kagu_MJINKO_Type;
 /* The animated variants initialize XYZ only at four native aligned stack
  * positions. The VU reads and interpolates the entire physical quadword;
  * C does not initialize or consume the fourth lane as a scalar. */
+#ifdef NON_MATCHING
 s32 nbCameraBoss_Kagu_MJINKO_Set(nbCamera_t *pNbCamera)
 {
     f32 rate;
@@ -2301,11 +2302,10 @@ s32 nbCameraBoss_Kagu_MJINKO_Set(nbCamera_t *pNbCamera)
 adjust_target:
     {
         /* Keep the shared animated distance live through the XYZ loads. */
-        FAKEMATCH_ASM_REG(f32, distance, "$f2") = 1.0f;
+        f32 distance = 1.0f;
         f32 x = pNbCamera->target.x;
         f32 y = pNbCamera->target.y;
         f32 z = pNbCamera->target.z;
-        FAKEMATCH_ASM_LIVE_F32_VOLATILE(distance);
         x += pNbCamera->direction.x;
         y += pNbCamera->direction.y;
         z += pNbCamera->direction.z;
@@ -2321,11 +2321,11 @@ adjust_target:
          * then commits them together. Five live component homes keep the
          * pool traversal and the common stores in native order. They have
          * no lifetime across a call; target Z needs no explicit home. */
-        FAKEMATCH_ASM_REG(f32, dx, "$f1");
-        FAKEMATCH_ASM_REG(f32, dy, "$f2");
-        FAKEMATCH_ASM_REG(f32, dz, "$f3");
-        FAKEMATCH_ASM_REG(f32, tx, "$f4");
-        FAKEMATCH_ASM_REG(f32, ty, "$f5");
+        f32 dx;
+        f32 dy;
+        f32 dz;
+        f32 tx;
+        f32 ty;
         f32 tz;
         s32 before = pNbCamera->frame < 75;
         if (before) {
@@ -2344,11 +2344,9 @@ adjust_target:
             tz = -1987.5699f;
         }
         {
-            FAKEMATCH_ASM_REG(f32, distance, "$f7") = 1.0f;
+            f32 distance = 1.0f;
             f32 fovy = 0.698131621f;
             /* Stage the actual distance and fovy used by the common stores. */
-            FAKEMATCH_ASM_LIVE_F32_VOLATILE(distance);
-            FAKEMATCH_ASM_LIVE_F32(fovy);
             pNbCamera->direction.x = dx;
             pNbCamera->direction.y = dy;
             pNbCamera->direction.z = dz;
@@ -2363,6 +2361,9 @@ adjust_target:
     }
     return 1;
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbCameraBoss", nbCameraBoss_Kagu_MJINKO_Set);
+#endif
 
 s32 nbCameraBoss_Pish_PRESS_Set(nbCamera_t *pNbCamera)
 {

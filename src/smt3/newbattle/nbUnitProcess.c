@@ -438,6 +438,7 @@ extern u32 datGetAisyo(datUnitWork_t *work, s32 attr);
 extern s16 rstGetEquipHeartsAisyo(void);
 extern u32 datAisyoTable[448][16];
 
+#ifdef NON_MATCHING
 void nbAddUnitStock(nbMainProcessData_t *data, s32 side, s32 stockno, s32 formindex)
 {
     nbMainProcessData_t *state = data;
@@ -459,10 +460,9 @@ void nbAddUnitStock(nbMainProcessData_t *data, s32 side, s32 stockno, s32 formin
      * every constrained pointer is consumed below and dies before either call. */
     switch (side) {
     case 1: {
-        FAKEMATCH_ASM_REG(nbParty_t *, base, "$3");
+        nbParty_t *base;
         nbParty_t *slots;
         base = state->party;
-        FAKEMATCH_ASM_LIVE(base);
         slots = base;
         for (i = 4; i < 14; i++) {
             if ((u16)(slots[i].flag & 1) == 0) {
@@ -483,10 +483,9 @@ void nbAddUnitStock(nbMainProcessData_t *data, s32 side, s32 stockno, s32 formin
         break;
     }
     case 0: {
-        FAKEMATCH_ASM_REG(nbParty_t *, base, "$3");
+        nbParty_t *base;
         nbParty_t *slots;
         base = state->party;
-        FAKEMATCH_ASM_LIVE(base);
         slots = base;
         for (i = 0; i < 4; i++) {
             if ((u16)(slots[i].flag & 1) == 0) {
@@ -517,10 +516,9 @@ void nbAddUnitStock(nbMainProcessData_t *data, s32 side, s32 stockno, s32 formin
      * affinity callback. Reuse party for the
      * entry stores and later affinity copy so it represents both real phases. */
     {
-        FAKEMATCH_ASM_REG(nbParty_t *, base, "$3");
+        nbParty_t *base;
         nbParty_t *entry;
         base = state->party;
-        FAKEMATCH_ASM_LIVE(base);
         entry = EE_ADDR_AS(nbParty_t *, ((u32)(partyindex * sizeof(nbParty_t)) + EE_ADDR(base)));
         party = entry;
         party->flag = partyflag;
@@ -571,6 +569,9 @@ void nbAddUnitStock(nbMainProcessData_t *data, s32 side, s32 stockno, s32 formin
     form->allshotr = allshot;
     nbGetMotionNo((nbFormation_t *)form, 0);
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbUnitProcess", nbAddUnitStock);
+#endif
 
 void nbSummonUnit(s32 side, s32 stockno, s32 formindex)
 {

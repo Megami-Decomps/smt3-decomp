@@ -365,16 +365,17 @@ extern s32 nbDebugStockBase;
 extern char nbDebugEmptyStockLabel[];
 extern char *text2[];
 
+#ifdef NON_MATCHING
 s32 nbDebugStockSelect(void)
 {
     sdfDrawTag_t *tag;
     frFontHandle_t *request;
     datUnitWork_t *unit;
-    FAKEMATCH_ASM_REG(s32, i, "$21") = 0;
-    FAKEMATCH_ASM_REG(s32, y, "$22") = 70;
-    FAKEMATCH_ASM_REG(s32, color, "$17");
+    s32 i = 0;
+    s32 y = 70;
+    s32 color;
     s32 attr, result, rowY;
-    FAKEMATCH_ASM_REG(s32, name, "$10");
+    s32 name;
     char **stockNames;
 
     tag = EE_ADDR_AS(sdfDrawTag_t *, sdfGrAllocPacketBuff(0x20));
@@ -389,7 +390,6 @@ s32 nbDebugStockSelect(void)
         typeof(DDS3_GBWK) work = DDS3_GBWK;
         s32 ordinal = base + i;
         s32 cursor = nbDebugStockCursor;
-        FAKEMATCH_ASM_LIVE_WITH_INPUT_PAIR(ordinal, work, cursor);
         unit = &work->unitwork[ordinal];
         if (cursor == i) {
             attr = 4;
@@ -404,61 +404,45 @@ s32 nbDebugStockSelect(void)
         {
             /* The occupied-row font address uses the raw X column
              * and the current pixel Y before the branch. */
-            FAKEMATCH_ASM_REG(u32, stockTemp, "$2") = 0xFA;
-            FAKEMATCH_ASM_REG(s32, fontX, "$4");
-            FAKEMATCH_ASM_REG(s32, fontArgY, "$5");
-            FAKEMATCH_ASM_REG(s32, ink, "$7");
-            FAKEMATCH_ASM_REG(const char *, emptyFormat, "$8");
-            FAKEMATCH_ASM_REG(s32, depthArg, "$6");
-            FAKEMATCH_ASM_REG(u32, unknown, "$3");
-            FAKEMATCH_ASM_REG(frFontHandle_t *, requestDefault, "$9");
-            FAKEMATCH_ASM_LIVE(stockTemp);
+            u32 stockTemp = 0xFA;
+            s32 fontX;
+            s32 fontArgY;
+            s32 ink;
+            const char *emptyFormat;
+            s32 depthArg;
+            u32 unknown;
+            frFontHandle_t *requestDefault;
             fontX = stockTemp * 16;
-            FAKEMATCH_ASM_LIVE_VOLATILE(fontX);
             /* Stage the actual font depth and ink before the occupancy
              * split. The empty-row printer prepares its own call args. */
             stockTemp = unit->flag;
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(stockTemp, fontX);
             depthArg = 0xFF0000;
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(depthArg, stockTemp);
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(y, stockTemp);
             fontArgY = y * 8;
-            FAKEMATCH_ASM_LIVE_VOLATILE(fontArgY);
             unknown = stockTemp & 4;
             stockTemp &= 1;
-            FAKEMATCH_ASM_LIVE_PAIR(unknown, stockTemp);
             ink = color;
-            FAKEMATCH_ASM_LIVE(ink);
             depthArg |= 0xFF80;
             requestDefault = NULL;
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(requestDefault, depthArg);
             name = 0xFF;
             emptyFormat = nbDebugEmptyStockLabel;
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(emptyFormat, requestDefault);
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(y, fontArgY);
             y += 20;
-            FAKEMATCH_ASM_LIVE(y);
             if (stockTemp) {
-                FAKEMATCH_ASM_REG(char **, nameSlot, "$2");
+                char **nameSlot;
                 if (!unknown) {
                     name = unit->id;
                 }
                 /* Hold the actual entry address in the native temporary,
                  * so its ordinary load can fill the font call delay slot. */
                 {
-                    FAKEMATCH_ASM_REG(char **, saved, "$30") = stockNames;
-                    FAKEMATCH_ASM_LIVE(saved);
+                    char **saved = stockNames;
                     nameSlot = EE_ADDR_AS(char **, name * sizeof(*saved) + EE_ADDR(saved));
                 }
-                FAKEMATCH_ASM_LIVE(nameSlot);
                 request = frwGetSmallFontFRQ(fontX, fontArgY, depthArg, ink, *nameSlot, requestDefault);
                 frDrawFont(request);
-                FAKEMATCH_ASM_LIVE_WITH_INPUT(i, request);
                 frDestroyFontRequestAfter(request);
             } else {
-                FAKEMATCH_ASM_REG(s32, emptyXBase, "$2") = 4000;
-                FAKEMATCH_ASM_REG(s32, emptyY, "$5");
-                FAKEMATCH_ASM_LIVE(emptyXBase);
+                s32 emptyXBase = 4000;
+                s32 emptyY;
                 emptyY = rowY + 0x7900;
                 sdfDrawTagLink(tag, EE_ADDR(sdfDevPrintf(emptyXBase + 0x7000, emptyY,
                                                       0xFFFF80, attr, emptyFormat, (s32)EE_ADDR(requestDefault), name)));
@@ -471,24 +455,25 @@ s32 nbDebugStockSelect(void)
         return -2;
     }
     {
-        FAKEMATCH_ASM_REG(s32, accepted, "$2") = 1;
+        s32 accepted = 1;
         if (result != accepted) return -1;
     }
     {
         s32 cursor = nbDebugStockCursor;
-        FAKEMATCH_ASM_REG(s32, chosen, "$4") = nbDebugStockBase + cursor;
-        FAKEMATCH_ASM_REG(s32, selected, "$2") = chosen;
+        s32 chosen = nbDebugStockBase + cursor;
+        s32 selected = chosen;
         /* Carry the real selection separately from the index used to read
          * the record. Keeping the rejection value local preserves the
          * retail branch and its saved-register read in the delay slot. */
-        FAKEMATCH_ASM_LIVE(selected);
         if (!(DDS3_GBWK->unitwork[chosen].flag & 1)) {
             selected = -1;
-            FAKEMATCH_ASM_LIVE(selected);
         }
         return selected;
     }
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbDebugProcess", nbDebugStockSelect);
+#endif
 
 void DispBadStatus(s32 x, s32 y, u32 status, s32 color)
 {
@@ -855,33 +840,32 @@ extern char nbDebugIndexFmt[];
 /* The printer uses two independent coordinate streams. Keep the native
  * index-draw phases separate from the raw column passed to the font loop.
  * Local EE constraints only preserve real argument, cursor and table values. */
+#ifdef NON_MATCHING
 s32 SelectMot(nbDebugProcessData_t *d, s32 active)
 {
-    FAKEMATCH_ASM_REG(sdfDrawTag_t *, tag, "$18");
-    FAKEMATCH_ASM_REG(s32, i, "$17") = 0;
-    FAKEMATCH_ASM_REG(s32, y, "$19") = 0x7BA0;
-    FAKEMATCH_ASM_REG(s32, yText, "$20") = 80;
+    sdfDrawTag_t *tag;
+    s32 i = 0;
+    s32 y = 0x7BA0;
+    s32 yText = 80;
     s32 xText = 0x1AE;
     const char **labels;
-    FAKEMATCH_ASM_REG(frFontHandle_t *, request, "$16");
+    frFontHandle_t *request;
     s32 attr, result, base;
     s32 pad;
-    FAKEMATCH_ASM_REG(s32, selected, "$2");
-    FAKEMATCH_ASM_REG(s32, color, "$16");
+    s32 selected;
+    s32 color;
     s32 x = 0x1900;
-    FAKEMATCH_ASM_REG(s32, enable, "$21") = active;
-    FAKEMATCH_ASM_REG(nbDebugProcessData_t *, work, "$22") = d;
+    s32 enable = active;
+    nbDebugProcessData_t *work = d;
     u8 button;
 
     tag = EE_ADDR_AS(sdfDrawTag_t *, sdfGrAllocPacketBuff(0x20));
-    FAKEMATCH_ASM_LIVE(tag);
     sdfDrawTagInit(tag);
     nbGetUnitWorkFromFormindex(work->form->formindex);
     dds3ConsPanelTagLinkZ(tag, 0x18C, 0x4C, 8, 20, 0xFF0000);
     labels = nbDebugMotionLabels;
     selected = nbDebugMotionCursor;
     /* Once the initial cursor is read, both values feed the first row. */
-    FAKEMATCH_ASM_LIVE_PAIR(labels, selected);
     i = 0;
     do {
         attr = 0;
@@ -896,16 +880,13 @@ s32 SelectMot(nbDebugProcessData_t *d, s32 active)
             }
         }
         {
-            FAKEMATCH_ASM_REG(const char *, fmt, "$8") = nbDebugIndexFmt;
+            const char *fmt = nbDebugIndexFmt;
             s32 rowIndex = slSelectMotIndex + i;
-            FAKEMATCH_ASM_REG(s32, rawIndexColumn, "$2") = x;
-            FAKEMATCH_ASM_LIVE_PAIR(rawIndexColumn, y);
-            FAKEMATCH_ASM_LIVE_PAIR(rawIndexColumn, fmt);
+            s32 rawIndexColumn = x;
             sdfDrawTagLink(tag, EE_ADDR(sdfDevPrintf(rawIndexColumn + 0x7000,
                 y, 0xFFFF80, attr, fmt, rowIndex)));
         }
         y += 0xB0;
-        FAKEMATCH_ASM_LIVE(xText);
         request = frwGetSmallFontFRQ(xText * 16, yText * 8, 0xFF0005, color,
                                      labels[slSelectMotIndex + i], NULL);
         i++;
@@ -937,7 +918,7 @@ s32 SelectMot(nbDebugProcessData_t *d, s32 active)
     }
 left:
     {
-        FAKEMATCH_ASM_REG(s32, previous, "$2");
+        s32 previous;
         if (!((u8)dds3PadButtonState[4] & 2)) goto done;
         previous = slSelectMotIndex;
         if (previous > 0) {
@@ -951,6 +932,9 @@ done:
 inactive:
     return 0;
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbDebugProcess", SelectMot);
+#endif
 
 extern char nbDebugHexIndexFmt[];
 extern s32 devilbase;
@@ -959,28 +943,27 @@ extern s32 devilcur;
 /* The index and name columns use distinct coordinates and reloads around
  * their drawing calls. The EE register constraints below keep real live
  * draw values in their native homes; they do not emit code or fence RAM. */
+#ifdef NON_MATCHING
 s32 SelectDevil(nbDebugProcessData_t *d)
 {
-    FAKEMATCH_ASM_REG(sdfDrawTag_t *, tag, "$18");
+    sdfDrawTag_t *tag;
     frFontHandle_t *request;
-    FAKEMATCH_ASM_REG(s32, y, "$19");
+    s32 y;
     s32 attr, color, result, base;
-    FAKEMATCH_ASM_REG(s32, i, "$17");
-    FAKEMATCH_ASM_REG(s32, yText, "$20");
+    s32 i;
+    s32 yText;
     char **names;
     u8 button;
-    FAKEMATCH_ASM_REG(s32, xText, "$21") = 0xE6;
+    s32 xText = 0xE6;
     s32 x = 0xAA0;
 
     tag = EE_ADDR_AS(sdfDrawTag_t *, sdfGrAllocPacketBuff(0x20));
-    FAKEMATCH_ASM_LIVE(tag);
     sdfDrawTagInit(tag);
     dds3ConsPanelTagLinkZ(tag, 0xA2, 0x48, 15, 20, 0xFF0000);
     y = 0x7BA0;
     yText = 80;
     i = 0;
     names = text2;
-    FAKEMATCH_ASM_LIVE(names);
 
     do {
         s32 pageRow;
@@ -993,11 +976,9 @@ s32 SelectDevil(nbDebugProcessData_t *d)
         }
         /* Keep the live raw X distinct from the format-address high half. */
         {
-            FAKEMATCH_ASM_REG(s32, rawIndexColumn, "$30") = x;
-            FAKEMATCH_ASM_LIVE_PAIR(rawIndexColumn, y);
+            s32 rawIndexColumn = x;
             x = rawIndexColumn;
         }
-        FAKEMATCH_ASM_LIVE_VOLATILE(xText);
         sdfDrawTagLink(tag, EE_ADDR(sdfDevPrintf(x + 0x7000, y, 0xFFFF80, attr,
                                              nbDebugHexIndexFmt, devilbase + i)));
         y += 0xB0;
@@ -1005,8 +986,7 @@ s32 SelectDevil(nbDebugProcessData_t *d)
         ++i;
         {
             /* Keep the table base separate during the name-column load. */
-            FAKEMATCH_ASM_REG(char **, labels, "$23") = names;
-            FAKEMATCH_ASM_LIVE(labels);
+            char **labels = names;
             names = labels;
         }
         request = frwGetSmallFontFRQ(xText << 4, yText * 8, 0xFF0005, color,
@@ -1034,7 +1014,7 @@ s32 SelectDevil(nbDebugProcessData_t *d)
     }
 left:
     {
-        FAKEMATCH_ASM_REG(s32, previous, "$2");
+        s32 previous;
         if (!((u8)dds3PadButtonState[4] & 2)) goto done;
         previous = devilbase;
         if (previous > 0) {
@@ -1046,6 +1026,9 @@ left:
 done:
     return 0;
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbDebugProcess", SelectDevil);
+#endif
 
 void SetSelect(void)
 {

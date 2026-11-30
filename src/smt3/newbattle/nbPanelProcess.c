@@ -2739,24 +2739,22 @@ extern s32 StockIDListCursor;
 extern s32 StockIDListTop;
 extern u32 StockIDList[];
 
+#ifdef NON_MATCHING
 void nbPanelStockSelectInit(void)
 {
     /* Keep the post-call work snapshot and the stock walk in their EE
      * registers. The empty constraints retain native address formation
      * and count-load/increment scheduling without adding instructions. */
-    FAKEMATCH_ASM_REG(dds3GlobalWork_t *, readBase, "$7");
-    FAKEMATCH_ASM_REG(dds3GlobalWork_t *, original, "$10");
-    FAKEMATCH_ASM_REG(u32, i, "$9");
-    FAKEMATCH_ASM_REG(u32, n, "$2");
-    FAKEMATCH_ASM_REG(s32, count, "$8");
+    dds3GlobalWork_t *readBase;
+    dds3GlobalWork_t *original;
+    u32 i;
+    u32 n;
+    s32 count;
 
     nbGetMainProcessData();
     readBase = DDS3_GBWK;
-    FAKEMATCH_ASM_LIVE_VOLATILE(readBase);
     nbPanelStockShiftX = 300;
-    FAKEMATCH_ASM_READ_MEM(nbPanelStockShiftX);
     i = 0;
-    FAKEMATCH_ASM_LIVE_WITH_MEM(readBase, nbPanelStockShiftX);
     n = readBase->stockCount;
     original = readBase;
     StockIDListCursor = 0;
@@ -2765,27 +2763,25 @@ void nbPanelStockSelectInit(void)
     StockIDListCount = 0;
     if (n != 0) {
         u32 *output = StockIDList;
-        FAKEMATCH_ASM_REG(s32, wanted, "$12") = 0x800;
+        s32 wanted = 0x800;
         count = 0;
         do {
-            FAKEMATCH_ASM_REG(u32, index, "$5");
-            FAKEMATCH_ASM_REG(u32, delta, "$6");
+            u32 index;
+            u32 delta;
             /* The flag-load base dies before the row pointer takes $4. */
-            FAKEMATCH_ASM_REG(const u8 *, basePlus4, "$4");
-            FAKEMATCH_ASM_REG(const fldAnahoriAkuma_t *, unit, "$4");
+            const u8 *basePlus4;
+            const fldAnahoriAkuma_t *unit;
             u32 flags;
             basePlus4 = (const u8 *)readBase + 4;
             {
-                FAKEMATCH_ASM_REG(const u8 *, row, "$3") =
+                const u8 *row =
                     (const u8 *)EE_ADDR_PTR((addr_t)i + EE_ADDR(basePlus4));
                 i++;
-                FAKEMATCH_ASM_LIVE(row);
                 /* Work + 4 + 0x1910 is the stock-order array. */
                 index = row[0x1910];
             }
             {
-                FAKEMATCH_ASM_REG(u32, stride, "$2") = index * sizeof(*unit);
-                FAKEMATCH_ASM_LIVE(stride);
+                u32 stride = index * sizeof(*unit);
                 delta = stride + 0xA50;
             }
             flags = *(const u32 *)(basePlus4 + delta);
@@ -2798,16 +2794,12 @@ void nbPanelStockSelectInit(void)
         keep:
             {
                 u32 offset = (u32)count * sizeof(*output);
-                FAKEMATCH_ASM_READ(offset);
                 ++count;
-                FAKEMATCH_ASM_READ(count);
                 *(u32 *)EE_ADDR_PTR((addr_t)offset + EE_ADDR(output)) = index;
             }
         again:
             readBase = original;
-            FAKEMATCH_ASM_LIVE_WITH_MEM(readBase, original->stockCount);
             n = readBase->stockCount;
-            FAKEMATCH_ASM_LIVE(n);
         } while (i < n);
         StockIDListCount = count;
     }
@@ -2817,6 +2809,9 @@ void nbPanelStockSelectInit(void)
     nbPanelStockRun = 1;
     nbPanelStockPad = 1;
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbPanelProcess", nbPanelStockSelectInit);
+#endif
 
 extern s8 dds3PadButtonState[];
 extern s32 StockIDListCount;

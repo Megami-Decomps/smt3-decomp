@@ -382,6 +382,7 @@ u32 nbPow10(u32 v, s32 n)
 
 extern void *memcpy(void *a, const void *b, size_t c);
 
+#ifdef NON_MATCHING
 void nbDrawMakaNum(nbMakaProcessData_t *w, s32 x, s32 y, u32 col, s32 alpha)
 {
     char *nums[10];
@@ -408,28 +409,24 @@ void nbDrawMakaNum(nbMakaProcessData_t *w, s32 x, s32 y, u32 col, s32 alpha)
     nbPnlSprite(
         ({
             s32 edgeX = (s32)((u32)x + 0xE1);
-            FAKEMATCH_ASM_LIVE(edgeX);
             edgeX;
         }),
         ({
             s32 edgeY = y;
-            FAKEMATCH_ASM_LIVE(edgeY);
             edgeY;
         }),
         ({
             s32 edgeWidth = -0x36;
-            FAKEMATCH_ASM_LIVE(edgeWidth);
             edgeWidth;
         }),
         0x21, 2, 0x5D, 0x36, 0x21, col,
         ({
             void *edgeTexture = data->pnltex[3];
-            FAKEMATCH_ASM_READ(edgeTexture);
             edgeTexture;
         }));
 
     {
-        FAKEMATCH_ASM_REG(s32, rawY, "$17") = y;
+        s32 rawY = y;
         s32 callY;
         void *texture;
         s32 callX;
@@ -438,17 +435,13 @@ void nbDrawMakaNum(nbMakaProcessData_t *w, s32 x, s32 y, u32 col, s32 alpha)
          * becomes the digit count. Stage the translated X with outgoing Y
          * and reload the texture after the previous sprite. */
 
-        FAKEMATCH_ASM_LIVE(rawY);
         callY = rawY;
         i = 6;
         callX = (s32)((u32)x + 0x36);
-        FAKEMATCH_ASM_LIVE(callX);
-        FAKEMATCH_ASM_LIVE_PAIR(callX, callY);
         nbPnlSprite(callX, callY,
                     0x75, 0x21, 0x37, 0x5D, 1, 0x21, col,
                     ({
                         texture = data->pnltex[3];
-                        FAKEMATCH_ASM_READ(texture);
                         texture;
                     }));
     }
@@ -470,6 +463,9 @@ void nbDrawMakaNum(nbMakaProcessData_t *w, s32 x, s32 y, u32 col, s32 alpha)
         dx = (s32)((u32)dx + 0xD);
     } while (--i >= 0);
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbMakaProcess", nbDrawMakaNum);
+#endif
 
 
 void nbMakaStep(nbMakaProcessData_t *w)
@@ -612,8 +608,6 @@ void nbStartEventPacks(nbMainProcessData_t *data)
 extern char nbDigitString0[], nbDigitString1[], nbDigitString2[], nbDigitString3[], nbDigitString4[],
     nbDigitString5[], nbDigitString6[], nbDigitString7[], nbDigitString8[], nbDigitString9[];
 
-char *const nbDigitStringTable[10] = { nbDigitString0, nbDigitString1, nbDigitString2, nbDigitString3, nbDigitString4, nbDigitString5, nbDigitString6, nbDigitString7, nbDigitString8, nbDigitString9 };
-
 char nbMakaProcessName[8] = "nb_maka";
 
 char nbDigitString0[2] = "0";
@@ -635,4 +629,6 @@ char nbDigitString7[2] = "7";
 char nbDigitString8[2] = "8";
 
 char nbDigitString9[2] = "9";
+
+INCLUDE_RODATA(const s32, "newbattle/nbMakaProcess", nbDigitStringTable);
 

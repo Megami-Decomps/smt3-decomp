@@ -1280,16 +1280,17 @@ const char nbKoukaListSelectFmt[40] = "\310\277\261\307\262\363\277\364=%d, sele
 
 /* The target-count bytes are addressed from an interior base in retail. */
 SYMBOL_AT_REGION(u8, koukaHitBase, datSkillTable, 16);
+#ifdef NON_MATCHING
 void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32 nskill)
 {
-    FAKEMATCH_ASM_REG(nbActionProcessData_t *, action, "$19") = a;
+    nbActionProcessData_t *action = a;
     s8 candidates[32][2];
     s8 (*out)[2];
     s8 (*candidate)[2];
     nbFormation_t *form;
     datUnitWork_t *work;
     s32 i, j, count, watermark, index, limit, hp;
-    FAKEMATCH_ASM_REG(s32, hits, "$22");
+    s32 hits;
     s32 first, second;
     u32 animetype;
     s8 tmp;
@@ -1297,7 +1298,7 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
     watermark = 101;
     {
         typedef s8 (*RowCursor)[2];
-        FAKEMATCH_ASM_REG(RowCursor, init, "$2") = koukalist;
+        RowCursor init = koukalist;
         for (i = 31; i >= 0; i--) {
             (*init)[0] = -1;
             (*init)[1] = 0;
@@ -1310,31 +1311,29 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
     {
         const u8 *counts = koukaHitBase + nskill * sizeof(datNormalSkill_t);
         s32 max = counts[5];
-        FAKEMATCH_ASM_REG(s32, min, "$16") = counts[4];
-        FAKEMATCH_ASM_REG(s32, more, "$3");
-        FAKEMATCH_ASM_LIVE(min);
+        s32 min = counts[4];
+        s32 more;
         hits = min;
         more = min < max;
-        FAKEMATCH_ASM_LIVE(more);
         if (more) {
             hits = min + dds3GetRandIntA(NULL, max - min + 1);
         }
     }
     printf(nbKoukaListSelectFmt, hits, select);
     {
-        FAKEMATCH_ASM_REG(u32, rowOffset, "$20");
+        u32 rowOffset;
         i = 0;
         rowOffset = 0;
         for (; i < 16; i++, rowOffset += sizeof(*form)) {
             u32 mask = 1U << i;
             nbMainProcessData_t *data;
-            FAKEMATCH_ASM_REG(nbFormation_t *, form, "$4");
-            FAKEMATCH_ASM_REG(u32, status, "$3");
+            nbFormation_t *form;
+            u32 status;
             if (!(select & mask)) {
                 continue;
             }
             {
-                FAKEMATCH_ASM_REG(u32, base, "$2");
+                u32 base;
                 data = action->data;
                 base = (u32)data->form;
                 form = (nbFormation_t *)(rowOffset + base);
@@ -1344,7 +1343,7 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
                 continue;
             }
             {
-                FAKEMATCH_ASM_REG(u32, edge, "$2") = status & 0x40;
+                u32 edge = status & 0x40;
 
                 if (!edge) {
                     continue;
@@ -1356,27 +1355,23 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
         }
     }
     {
-        FAKEMATCH_ASM_REG(const u8 *, base, "$3") = (const u8 *)&datSkillTable;
-        FAKEMATCH_ASM_REG(u32, rbyte, "$4");
-        FAKEMATCH_ASM_REG(u32, expanded, "$5");
-        FAKEMATCH_ASM_REG(u32, words, "$2");
-        FAKEMATCH_ASM_REG(u32, kind, "$5");
-        FAKEMATCH_ASM_REG(u32, address, "$2");
+        const u8 *base = (const u8 *)&datSkillTable;
+        u32 rbyte;
+        u32 expanded;
+        u32 words;
+        u32 kind;
+        u32 address;
         /* Use the real row stride and a fresh post-prune table address.
          * The two live comparison operands preserve the native setup order. */
         expanded = (u32)nskill << 4;
-        FAKEMATCH_ASM_LIVE_WITH_INPUT(base, expanded);
         words = expanded - (u32)nskill;
 
         kind = 1;
-        FAKEMATCH_ASM_LIVE_PAIR(words, kind);
         address = (words << 2) + (u32)base;
-        FAKEMATCH_ASM_LIVE(address);
         rbyte = ((const u8 *)address)[11];
-        FAKEMATCH_ASM_LIVE(rbyte);
         if (rbyte == kind) {
             {
-                FAKEMATCH_ASM_REG(u32, seed, "$4");
+                u32 seed;
                 count = 0;
                 i = 0;
                 seed = 1;
@@ -1395,16 +1390,15 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
             }
             {
                 typedef s8 (*Rows)[2];
-                FAKEMATCH_ASM_REG(Rows, append, "$17");
-                FAKEMATCH_ASM_REG(s32, usedRows, "$19");
-                FAKEMATCH_ASM_REG(s32, draw, "$18");
+                Rows append;
+                s32 usedRows;
+                s32 draw;
                 s32 single;
                 s32 adjustment = dds3GetRandIntA(NULL, 2);
                 watermark = -1;
 
                 limit = count + adjustment;
                 usedRows = 0;
-                FAKEMATCH_ASM_LIVE_MEM(limit);
 
                 draw = 0;
                 if (draw >= hits) {
@@ -1415,9 +1409,9 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
                 single = count < 2;
                 append = koukalist;
                 for (; draw < hits; draw++) {
-                    FAKEMATCH_ASM_REG(s32, j, "$16");
-                    FAKEMATCH_ASM_REG(u32, byteOffset, "$3");
-                    FAKEMATCH_ASM_REG(s8 *, usedHits, "$3");
+                    s32 j;
+                    u32 byteOffset;
+                    s8 *usedHits;
                     do {
                         index = dds3GetRandIntA(NULL, count);
                         byteOffset = (u32)index * sizeof(candidates[0]);
@@ -1426,23 +1420,20 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
                             break;
                         }
                         /* Compare the same signed ID on the retry path. */
-                        FAKEMATCH_ASM_LIVE(j);
                     } while (watermark == j);
                     watermark = j;
                     {
-                        FAKEMATCH_ASM_REG(s32, bound, "$5");
+                        s32 bound;
                         /* The adjacent byte records this candidate's accepted uses. */
                         byteOffset++;
-                        FAKEMATCH_ASM_LIVE(byteOffset);
                         bound = limit;
-                        FAKEMATCH_ASM_LIVE_WITH_INPUT(bound, byteOffset);
                         usedHits = (s8 *)((u32)&candidates + byteOffset);
                         if (*usedHits < bound) {
-                            FAKEMATCH_ASM_REG(s32, ordinal, "$5") = 0;
+                            s32 ordinal = 0;
                             *usedHits = (u8)*usedHits + 1;
                             /* Check row zero, then walk no further than the used prefix. */
                             if (usedRows > 0 && koukalist[0][0] != j) {
-                                FAKEMATCH_ASM_REG(Rows, scan, "$4") = koukalist;
+                                Rows scan = koukalist;
                                 do {
                                     ++ordinal;
                                     ++scan;
@@ -1454,7 +1445,7 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
                                 append++;
                                 usedRows++;
                             } else {
-                                FAKEMATCH_ASM_REG(u32, outputOffset, "$3") = (u32)ordinal << 1;
+                                u32 outputOffset = (u32)ordinal << 1;
                                 s8 *const usedHits = (s8 *)(outputOffset + (u32)koukalist) + 1;
                                 *usedHits = (u8)*usedHits + 1;
                             }
@@ -1466,20 +1457,20 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
         }
     }
     {
-        FAKEMATCH_ASM_REG(nbMainProcessData_t *, current, "$4");
+        nbMainProcessData_t *current;
         if ((u32)nskill - 0x9EU < 2U) {
             candidates[0][0] = 0;
             count = 0;
             for (i = 0; i < 16; i++) {
                 if (select & (1U << i)) {
-                    FAKEMATCH_ASM_REG(u32, base, "$3") = (u32)action->data->form;
-                    FAKEMATCH_ASM_REG(nbFormation_t *, form, "$4") = (nbFormation_t *)((u32)i * sizeof(*form) + base);
-                    FAKEMATCH_ASM_REG(u32, stat, "$3") = form->stat;
+                    u32 base = (u32)action->data->form;
+                    nbFormation_t *form = (nbFormation_t *)((u32)i * sizeof(*form) + base);
+                    u32 stat = form->stat;
                     if (!(stat & 1)) {
                         continue;
                     }
                     {
-                        FAKEMATCH_ASM_REG(u32, two, "$2") = stat & 0x40;
+                        u32 two = stat & 0x40;
                         if (!two) {
                             continue;
                         }
@@ -1509,7 +1500,7 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
         }
         {
             const u8 *base = &datSkillTable.visual[0].animetype;
-            FAKEMATCH_ASM_REG(u32, visOffset, "$3") = (u32)nskill << 2;
+            u32 visOffset = (u32)nskill << 2;
             animetype = *(const u8 *)((u32)base + visOffset);
         }
         current = action->data;
@@ -1530,7 +1521,7 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
     case 0: case 1: case 2: case 3:
     case 4: case 5: case 6: case 7: {
             typedef s8 (*Rows)[2];
-            FAKEMATCH_ASM_REG(Rows, sink, "$5") = koukalist;
+            Rows sink = koukalist;
             for (i = 0; i < 32; i++) {
                 if (select & (1U << i)) {
                     (*sink)[0] = i;
@@ -1542,7 +1533,7 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
         }
     case 8: case 9: case 10: case 11: {
             typedef s8 (*Rows)[2];
-            FAKEMATCH_ASM_REG(Rows, sink, "$5") = koukalist;
+            Rows sink = koukalist;
             for (i = 31; i >= 0; i--) {
                 if (select & (1U << i)) {
                     (*sink)[0] = i;
@@ -1554,7 +1545,7 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
         }
     case 12: case 13: case 14: case 15: {
             {
-                FAKEMATCH_ASM_REG(u32, seed, "$4");
+                u32 seed;
                 count = 0;
                 i = 0;
                 seed = 1;
@@ -1574,11 +1565,11 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
                     second = dds3GetRandIntA(NULL, count);
                     {
                         u32 base = (u32)&koukalist[0][0];
-                        FAKEMATCH_ASM_REG(u32, leftByteOffset, "$3") = (u32)first << 1;
-                        FAKEMATCH_ASM_REG(s8 *, left, "$7") = (s8 *)(leftByteOffset + base);
-                        FAKEMATCH_ASM_REG(s8 *, right, "$6") = (s8 *)(((u32)second << 1) + base);
-                        FAKEMATCH_ASM_REG(s32, j, "$18");
-                        FAKEMATCH_ASM_REG(s32, tmp, "$19");
+                        u32 leftByteOffset = (u32)first << 1;
+                        s8 *left = (s8 *)(leftByteOffset + base);
+                        s8 *right = (s8 *)(((u32)second << 1) + base);
+                        s32 j;
+                        s32 tmp;
                         for (j = 0; j < 2; j++) {
                             tmp = left[j];
                             left[j] = right[j];
@@ -1591,6 +1582,9 @@ void GetKoukaList(nbActionProcessData_t *a, s8 koukalist[32][2], u32 select, s32
         }
     }
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbActionProcess", GetKoukaList);
+#endif
 
 
 void SetTargetPlayer(nbActionProcessData_t *a)

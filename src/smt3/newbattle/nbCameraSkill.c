@@ -181,6 +181,7 @@ extern f32 nbCameraAngleWTable[8];
 extern f32 nbCameraHeightMinTable[];
 extern f32 nbCameraWidthMinTable[];
 
+#ifdef NON_MATCHING
 void nbCamera_SkillInfo_Set(nbCameraSkillInfo_t *pInfo, nbCameraSkillPtr_t *pPtr)
 {
     sdfVector4_t center;
@@ -188,8 +189,8 @@ void nbCamera_SkillInfo_Set(nbCameraSkillInfo_t *pInfo, nbCameraSkillPtr_t *pPtr
     nbFormation_t *invoke;
     nbMainProcessData_t *data;
     /* Keep the actual status and target group in their native live homes. */
-    FAKEMATCH_ASM_REG(u32, state, "$21");
-    FAKEMATCH_ASM_REG(u32, targetParty, "$20");
+    u32 state;
+    u32 targetParty;
     u32 invokeParty, shot, choice, side;
     u32 heightOffset;
     f32 radius;
@@ -236,7 +237,7 @@ void nbCamera_SkillInfo_Set(nbCameraSkillInfo_t *pInfo, nbCameraSkillPtr_t *pPtr
         printf("nbCamera: POISON!!!\n");
     } else {
         /* This mask is consumed only by the reflection decision. */
-        FAKEMATCH_ASM_REG(u32, reaction, "$2") = state & 0xC;
+        u32 reaction = state & 0xC;
         if (reaction == 0)
             goto choose_height;
 
@@ -365,7 +366,6 @@ choose_height:
         if (dds3GetRandA(dds3EffectBase) & 1) {
             u32 offset = side * sizeof(f32) + 2 * sizeof(f32);
             /* Keep the true scaled offset separate from the whole array base. */
-            FAKEMATCH_ASM_LIVE_VOLATILE(offset);
             pInfo->angleW = *(f32 *)((u8 *)&nbCameraAngleWTable + offset);
         } else {
             pInfo->angleW = (nbCameraAngleWTable + 6)[side];
@@ -402,7 +402,7 @@ choose_height:
     pInfo->WidthMin = nbCameraWidthMinTable[pPtr->ptr_W];
     if (pInfo->HeightMin <= nbCameraHeightMinTable[0]) {
         /* The converted diagnostic rereads the hardware-produced center. */
-        FAKEMATCH_ASM_REG(f32, height, "$f1");
+        f32 height;
         radius = effBTLModelGroupGetSphere(targetParty);
         SDF_VU0_STOREVECTOR_MEMOPS(center);
 
@@ -432,6 +432,9 @@ choose_height:
         pInfo->angleW = -pInfo->angleW;
     }
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbCameraSkill", nbCamera_SkillInfo_Set);
+#endif
 
 /* vu0 routine: project the camera ray to the floor and rebuild its direction. */
 void nbCameraShot_GroundCollision(nbCamera_t *pNbCamera)
@@ -1673,15 +1676,16 @@ void nbCameraState_Analyze_Set(nbCamera_t *pNbCamera)
 extern s32 effBTLModelGetID(nbFormation_t *pFormation);
 extern void effBTLModelInvokePartyHide(void);
 
+#ifdef NON_MATCHING
 void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
 {
     nbFormation_t *target = effBTLSkillGetTargetFormation(0);
     volatile sdfVector4_t scale;
     sdfVector4_t focus;
     s32 id = effBTLModelGetID(target);
-    FAKEMATCH_ASM_REG(f32, rate, "$f0");
-    FAKEMATCH_ASM_REG(f32, clampRate, "$f3");
-    FAKEMATCH_ASM_REG(f32, compareRate, "$f4");
+    f32 rate;
+    f32 clampRate;
+    f32 compareRate;
     f32 distance;
     f32 length;
     f32 base;
@@ -1697,7 +1701,6 @@ void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
     /* Target-specific allocation aid: keep the actual sum result separate
      * from its lower-bound test and upper-bound/publication copies. All
      * three values are consumed here, before any call or VU operation. */
-    FAKEMATCH_ASM_LIVE_F32(rate);
     clampRate = rate;
     compareRate = clampRate;
     if (compareRate > 0.215f) {
@@ -1731,7 +1734,7 @@ void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
     {
         /* The hardware length result has only this distance-store consumer;
          * its fixed binding ends before the later sdfAtan call. */
-        FAKEMATCH_ASM_REG(f32, vectorLength, "$f1");
+        f32 vectorLength;
         SDF_VU0_GETLENGTH(vectorLength);
         pNbCamera->distance = vectorLength;
     }
@@ -1754,6 +1757,9 @@ void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
     }
     nbCamera_Analyze_Frame++;
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbCameraSkill", nbCameraState_Analyze_Calc);
+#endif
 
 
 void nbCameraShot_All_Set(nbCamera_t *pNbCamera)

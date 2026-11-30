@@ -1027,17 +1027,16 @@ s32 Flow6_24(nbNegoProcessData_t *n)
      * These local bindings and the instruction-free input constraint preserve
      * native allocation; they are reconstruction aids, not original spelling. */
     {
-        FAKEMATCH_ASM_REG(datUnitWork_t *, playerWork, "$3") = n->pwork;
-        FAKEMATCH_ASM_REG(s32, enemyReload, "$18");
-        FAKEMATCH_ASM_REG(s32, playerReload, "$16");
+        datUnitWork_t *playerWork = n->pwork;
+        s32 enemyReload;
+        s32 playerReload;
         enemyReload = n->ework->level;
         playerReload = playerWork->level;
-        FAKEMATCH_ASM_READ_PAIR(playerReload, enemyReload);
         enemyLevel = enemyReload;
         playerLevel = playerReload;
     }
     {
-        FAKEMATCH_ASM_REG(s32, belowThreshold, "$2") = playerLevel - 17 < enemyLevel;
+        s32 belowThreshold = playerLevel - 17 < enemyLevel;
         if (!belowThreshold && dds3GetRandIntA(0, 100) < 4) {
             rate[2] += rate[3];
             rate[3] = 0;

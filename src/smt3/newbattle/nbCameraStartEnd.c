@@ -92,6 +92,7 @@ extern void SetRotateMatrixY(f32 angle);
 extern const volatile f32 nbCameraWidthLimit, nbCameraAngleWide, nbCameraAngleScale, nbCameraAngleMin;
 extern const volatile f32 nbCameraFovySingle, nbCameraFovyGroup, nbCameraSampleStepTarget, nbCameraSampleStepStart;
 
+#ifdef NON_MATCHING
 void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
 {
     nbFormation_t *form = nbGetMainProcessData()->form;
@@ -101,12 +102,12 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     typedef f32 CameraRow[3];
     f32 width = 0.0f;
     f32 maxHeight = 0.0f;
-    FAKEMATCH_ASM_REG(f32, angle, "$f24");
+    f32 angle;
     f32 fovy;
     f32 widthLimit;
     f32 minAngle;
     f32 projection;
-    FAKEMATCH_ASM_REG(f32, viewRange, "$f21");
+    f32 viewRange;
     f32 distance;
     f32 radius;
     f32 bossHalf;
@@ -140,11 +141,10 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     widthLimit = 0x1.1300000000000p+10f;
     angle = 0x1.921fb20000000p-1f;
     /* Keep the initialized angle separate from the conditional scaling. */
-    FAKEMATCH_ASM_LIVE_F32(angle);
     if (!(widthLimit <= width)) {
         /* Keep the real ratio and multiplier in the native operand order. */
-        FAKEMATCH_ASM_REG(f32, ratio, "$f1");
-        FAKEMATCH_ASM_REG(f32, scale, "$f0");
+        f32 ratio;
+        f32 scale;
         ratio = width / widthLimit;
         scale = 0x1.921fb20000000p-1f;
         angle = ratio * scale;
@@ -166,7 +166,6 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     if (viewRange < 400.0f) {
         viewRange = 400.0f;
     }
-    FAKEMATCH_ASM_LIVE_F32(viewRange);
     distance = viewRange / projection;
     target.x = 0.0f;
     target.y = -(maxHeight * 0.5f);
@@ -185,9 +184,8 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     offset.x = 0.0f;
     offset.y = 0.0f;
     {
-        FAKEMATCH_ASM_REG(f32, interpolated, "$f0");
+        f32 interpolated;
         interpolated = -(radius + (distance - radius) * 0.25f);
-        FAKEMATCH_ASM_LIVE_F32(interpolated);
         offset.z = interpolated;
     }
     SetRotateMatrixY(angle);
@@ -205,8 +203,8 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
         CameraRow *row;
 
         /* Keep the live sample and step in the retail VU hand-off registers. */
-        FAKEMATCH_ASM_REG(f32, t, "$f2");
-        FAKEMATCH_ASM_REG(f32, step, "$f3");
+        f32 t;
+        f32 step;
 
         /* Preserve the scalar read/store order of the VU scratch row. */
         t = 0.0f;
@@ -240,6 +238,9 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     nbCameraStartFrame = 0;
     nbCameraState_Start_Animation(pNbCamera);
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbCameraStartEnd", nbCameraState_Start_Set);
+#endif
 
 
 extern void effBTLModelAllShow(void);

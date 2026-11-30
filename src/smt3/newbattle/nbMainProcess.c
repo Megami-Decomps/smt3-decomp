@@ -613,13 +613,15 @@ void nbDebugMainProcess(nbMainProcessData_t *data)
 }
 
 
+extern char D_00551098[], nbDebugCharFmt[], D_005510A8[], D_005510B0[];
+
+#ifdef NON_MATCHING
 /* These padded arrays occupy the five original diagnostic string slots. */
 const char nbDebugCountFormat[16] = "P:%d E:%d A:%d";
 const char nbDebugSlotHeader[24] = "  0123456789ABCDEFGH";
 const char nbDebugEventTimeFormat[24] = "EVENT TIME   : %d";
 const char nbDebugEventSeqFormat[24] = "EVENT SEQ    : %d";
 const char nbDebugEventSeqTimeFormat[24] = "EVENT SEQTIME: %d";
-extern char D_00551098[], nbDebugCharFmt[], D_005510A8[], D_005510B0[];
 
 void DebugDisp2(nbMainProcessData_t *data)
 {
@@ -629,16 +631,16 @@ void DebugDisp2(nbMainProcessData_t *data)
     nbFormation_t *formAttr;
     nbFormation_t *formFilter;
     s32 formOffset;
-    FAKEMATCH_ASM_REG(s32, attrOffset, "$19");
-    FAKEMATCH_ASM_REG(s32, filterOffset, "$20");
+    s32 attrOffset;
+    s32 filterOffset;
     s32 xForm;
     s32 i;
     s32 glyph;
     s8 *orderCursor;
     s32 xOrder;
     s32 nextY;
-    FAKEMATCH_ASM_REG(s32, yOrder, "$20");
-    FAKEMATCH_ASM_REG(s32, selectedAttr, "$22");
+    s32 yOrder;
+    s32 selectedAttr;
     s32 attr;
     s32 fallbackShade;
     nbEventProcessData_t *event;
@@ -681,15 +683,14 @@ void DebugDisp2(nbMainProcessData_t *data)
     {
         /* Keep the real fallback shade in fp before the formation countdown.
          * The input constraint preserves the retail initializer order. */
-        FAKEMATCH_ASM_REG(s32, initialShade, "$30") = 2;
-        FAKEMATCH_ASM_READ(initialShade);
+        s32 initialShade = 2;
         fallbackShade = initialShade;
     }
     i = 15;
     do {
         /* This register carries the fresh base, then the first status read. */
-        FAKEMATCH_ASM_REG(nbFormation_t *, formBase, "$2") = data->form;
-        FAKEMATCH_ASM_REG(u32, stat, "$2");
+        nbFormation_t *formBase = data->form;
+        u32 stat;
         form = EE_ADDR_AS(nbFormation_t *, (u32)formOffset + EE_ADDR(formBase));
         formOffset += sizeof(nbFormation_t);
         formAttr = EE_ADDR_AS(nbFormation_t *, (u32)attrOffset + EE_ADDR(formBase));
@@ -724,7 +725,7 @@ void DebugDisp2(nbMainProcessData_t *data)
     xOrder = 0x7280;
     orderCursor = data->order;
     for (; i < 12; i++) {
-        FAKEMATCH_ASM_REG(s32, order, "$2") = *orderCursor++;
+        s32 order = *orderCursor++;
         s32 selected;
 
         glyph = '.';
@@ -756,6 +757,9 @@ void DebugDisp2(nbMainProcessData_t *data)
 
     D_002F67F8.regFunc(&D_002F67F8, tag);
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbMainProcess", DebugDisp2);
+#endif
 
 s32 CheckActionProcessEnd(nbMainProcessData_t *data)
 {

@@ -1185,18 +1185,19 @@ extern void nbPlaySe(s32 no);
  */
 #define VF(base, home, member) \
     (*(volatile s32 *)EE_ADDR_PTR((base) + EE_ADDR(&((nbCommSelProcessData_t *)0)->member) - EE_ADDR(&((nbCommSelProcessData_t *)0)->home)))
+#ifdef NON_MATCHING
 void SelectCommandList(nbCommSelProcessData_t *s)
 {
-    FAKEMATCH_ASM_REG(s32, shortList, "v1");
+    s32 shortList;
     u32 db;
     u32 tb;
     volatile nbCommSelProcessData_t *state = s;
-    FAKEMATCH_ASM_REG(s32, se, "s2");
-    FAKEMATCH_ASM_REG(s32, type, "t1");
-    FAKEMATCH_ASM_REG(s32, total, "a3");
-    FAKEMATCH_ASM_REG(s32, visible, "t0");
-    FAKEMATCH_ASM_REG(s32, cursor, "a1");
-    FAKEMATCH_ASM_REG(s32, scroll, "a0");
+    s32 se;
+    s32 type;
+    s32 total;
+    s32 visible;
+    s32 cursor;
+    s32 scroll;
 
     if ((s->data->stat & 0x200000) != 0) {
         return;
@@ -1208,31 +1209,23 @@ void SelectCommandList(nbCommSelProcessData_t *s)
         (dds3PadButtonState[0x26] < 0 || dds3PadButtonState[0x27] < 0 ||
          ((u8)dds3PadButtonState[0x26] & 2) != 0 ||
          ((u8)dds3PadButtonState[0x27] & 2) != 0) && s->cnt == 2) {
-        FAKEMATCH_ASM_REG(s32, delta, "a1");
-        FAKEMATCH_ASM_REG(u32, shift, "v0") = (u32)s->nowtype * sizeof(s32);
-        FAKEMATCH_ASM_REG(u32, axisRow, "a1");
-        FAKEMATCH_ASM_REG(u32, cursorRow, "v0");
-        FAKEMATCH_ASM_REG(s32, ypos, "v1");
-        FAKEMATCH_ASM_REG(s32, xpos, "a0");
-        FAKEMATCH_ASM_REG(s32, padSign, "a2") = dds3PadButtonState[0x26];
-        FAKEMATCH_ASM_REG(u32, padBits, "a3");
-        FAKEMATCH_ASM_LIVE(padSign);
-        FAKEMATCH_ASM_LIVE_VOLATILE(shift);
+        s32 delta;
+        u32 shift = (u32)s->nowtype * sizeof(s32);
+        u32 axisRow;
+        u32 cursorRow;
+        s32 ypos;
+        s32 xpos;
+        s32 padSign = dds3PadButtonState[0x26];
+        u32 padBits;
         padBits = (u8)dds3PadButtonState[0x26];
-        FAKEMATCH_ASM_LIVE_VOLATILE(padBits);
         axisRow = shift + EE_ADDR(s);
-        FAKEMATCH_ASM_LIVE(axisRow);
         cursorRow = axisRow;
-        FAKEMATCH_ASM_LIVE_PAIR(axisRow, cursorRow);
         ypos = *(s32 *)EE_ADDR_PTR(axisRow + EE_ADDR(&((nbCommSelProcessData_t *)0)->nowlisty));
-        FAKEMATCH_ASM_LIVE_WITH_INPUT(cursorRow, ypos);
         xpos = *(s32 *)EE_ADDR_PTR(cursorRow + EE_ADDR(&((nbCommSelProcessData_t *)0)->nowcursor));
-        FAKEMATCH_ASM_LIVE(xpos);
         delta = (s32)((u32)xpos - (u32)ypos);
         if (padSign < 0) goto gate_up;
         {
-            FAKEMATCH_ASM_REG(u32, pressed, "v0") = padBits & 2;
-            FAKEMATCH_ASM_LIVE(pressed);
+            u32 pressed = padBits & 2;
             if (pressed != 0) {
 gate_up:
                 if (delta == 0) goto gate_accepted;
@@ -1240,7 +1233,6 @@ gate_up:
         }
         if (dds3PadButtonState[0x27] < 0 ||
             ((u8)dds3PadButtonState[0x27] & 2) != 0) {
-            FAKEMATCH_ASM_LIVE(delta);
             if (delta != 1) goto gate_done;
 gate_accepted:
             s->cnt = 3;
@@ -1256,23 +1248,17 @@ gate_done:;
     tb = EE_ADDR(&s->stat);
     {
         s32 readVisible = GetCommListCnt(s, s->nowtype);
-        FAKEMATCH_ASM_REG(s32, firstType, "v1") = state->nowtype;
-        FAKEMATCH_ASM_LIVE(firstType);
+        s32 firstType = state->nowtype;
         visible = readVisible;
-        FAKEMATCH_ASM_LIVE(visible);
         type = firstType;
-        FAKEMATCH_ASM_LIVE(type);
     }
     {
-        FAKEMATCH_ASM_REG(u32, shift, "v0") = (u32)type * sizeof(s32);
-        FAKEMATCH_ASM_REG(u32, drow, "v1") = shift + db;
-        FAKEMATCH_ASM_REG(u32, trow, "a0") = shift + tb;
-        FAKEMATCH_ASM_LIVE(trow);
+        u32 shift = (u32)type * sizeof(s32);
+        u32 drow = shift + db;
+        u32 trow = shift + tb;
         total = VF(drow, data, commcnt);
         shift = drow;
-        FAKEMATCH_ASM_LIVE(shift);
         cursor = VF(trow, stat, nowcursor);
-        FAKEMATCH_ASM_LIVE(cursor);
         scroll = *(s32 *)EE_ADDR_PTR(shift + EE_ADDR(&((nbCommSelProcessData_t *)0)->nowlisty) - EE_ADDR(&((nbCommSelProcessData_t *)0)->data));
         shortList = total < 2;
     }
@@ -1280,7 +1266,7 @@ gate_done:;
     if (!shortList) {
         u8 up = dds3PadButtonState[0x26];
         u8 down;
-        FAKEMATCH_ASM_REG(u32, typeShift, "v0");
+        u32 typeShift;
 
         if (((u8)up & 2) != 0) {
             s32 margin = (s32)((u32)scroll + 1);
@@ -1301,9 +1287,8 @@ clamp_up:
                 scroll = scroll < 0 ? 0 : scroll;
                 goto end_up;
 adjust_up:
-                FAKEMATCH_ASM_LIVE_VOLATILE(cursor);
+                ;
                 se = 4;
-                FAKEMATCH_ASM_LIVE_VOLATILE(se);
                 scroll = (s32)((u32)scroll - (u32)(cursor < scroll));
             }
         }
@@ -1311,8 +1296,7 @@ end_up:
         down = dds3PadButtonState[0x27];
         if ((down & 2) != 0) {
             if (cursor == (s32)((u32)total - 1)) {
-                FAKEMATCH_ASM_REG(u32, phase, "v0") = (u32)down << 24;
-                FAKEMATCH_ASM_LIVE(phase);
+                u32 phase = (u32)down << 24;
                 if ((s32)phase >= 0) {
                     typeShift = (u32)type * sizeof(s32);
                     goto commit_cursor;
@@ -1323,9 +1307,8 @@ end_up:
                 typeShift = (u32)type * sizeof(s32);
                 goto commit_cursor;
             } else {
-                FAKEMATCH_ASM_REG(s32, margin, "a2") = (s32)((u32)scroll + (u32)visible);
-                FAKEMATCH_ASM_REG(s32, limited, "v0");
-                FAKEMATCH_ASM_LIVE(margin);
+                s32 margin = (s32)((u32)scroll + (u32)visible);
+                s32 limited;
                 limited = cursor < (s32)((u32)margin - 2);
                 cursor = (s32)((u32)cursor + 1);
                 if (limited) goto ordinary_down;
@@ -1334,14 +1317,10 @@ end_up:
                    instruction across the width edge. Keep the updated scroll
                    in its own phase so the two clamp calculations issue in
                    their retail order. These constraints emit no code. */
-                FAKEMATCH_ASM_LIVE_PAIR(total, visible);
                 scroll = (s32)((u32)scroll + 1);
-                FAKEMATCH_ASM_LIVE(scroll);
                 {
-                    FAKEMATCH_ASM_REG(s32, capped, "v1") = (s32)((u32)total - (u32)visible);
-                    FAKEMATCH_ASM_REG(s32, cap, "v0") = total < (s32)((u32)scroll + (u32)visible);
-                    FAKEMATCH_ASM_LIVE(capped);
-                    FAKEMATCH_ASM_LIVE(cap);
+                    s32 capped = (s32)((u32)total - (u32)visible);
+                    s32 cap = total < (s32)((u32)scroll + (u32)visible);
                     scroll = cap ? capped : scroll;
                     se = 4;
                 }
@@ -1350,16 +1329,11 @@ ordinary_down:
                 {
                     /* Use the shared block's actual scroll input. Sample the
                        updated cursor for its comparison after the increment. */
-                    FAKEMATCH_ASM_REG(s32, incremented, "v1");
-                    FAKEMATCH_ASM_REG(s32, beforeEnd, "v0");
-                    FAKEMATCH_ASM_LIVE(scroll);
+                    s32 incremented;
+                    s32 beforeEnd;
                     incremented = (s32)((u32)scroll + 1);
-                    FAKEMATCH_ASM_LIVE(cursor);
                     beforeEnd = cursor < margin;
-                    FAKEMATCH_ASM_LIVE(incremented);
-                    FAKEMATCH_ASM_LIVE(beforeEnd);
                     se = 4;
-                    FAKEMATCH_ASM_LIVE_WITH_INPUT(se, beforeEnd);
                     scroll = beforeEnd ? scroll : incremented;
                 }
             }
@@ -1369,20 +1343,17 @@ publish_rows:
 commit_cursor:
         {
             /* Reload the row tag between the real cursor/scroll word stores. */
-            FAKEMATCH_ASM_REG(u32, row, "v0") = typeShift + tb;
-            FAKEMATCH_ASM_LIVE(row);
+            u32 row = typeShift + tb;
             *(volatile s32 *)EE_ADDR_PTR(row + EE_ADDR(&((nbCommSelProcessData_t *)0)->nowcursor) - EE_ADDR(&((nbCommSelProcessData_t *)0)->stat)) = cursor;
         }
         {
             s32 afterCursor = state->nowtype;
-            FAKEMATCH_ASM_REG(u32, row, "v1") = (u32)afterCursor * sizeof(s32) + db;
-            FAKEMATCH_ASM_LIVE(row);
+            u32 row = (u32)afterCursor * sizeof(s32) + db;
             *(volatile s32 *)EE_ADDR_PTR(row + EE_ADDR(&((nbCommSelProcessData_t *)0)->nowlisty) - EE_ADDR(&((nbCommSelProcessData_t *)0)->data)) = scroll;
         }
         {
             s32 afterScroll = state->nowtype;
-            FAKEMATCH_ASM_REG(u32, row, "v0") = (u32)afterScroll * sizeof(s32) + db;
-            FAKEMATCH_ASM_LIVE(row);
+            u32 row = (u32)afterScroll * sizeof(s32) + db;
             *(s32 *)EE_ADDR_PTR(row + EE_ADDR(&((nbCommSelProcessData_t *)0)->commcnt) - EE_ADDR(&((nbCommSelProcessData_t *)0)->data)) = total;
         }
     }
@@ -1390,26 +1361,21 @@ commit_cursor:
     (void)nbGetUnitWorkPointer(s->data, s->my);
 
     if (((u8)dds3PadButtonState[0x24] & 2) != 0) {
-        FAKEMATCH_ASM_REG(s32, next, "a0") = GetNextCommType(s, 0);
-        FAKEMATCH_ASM_REG(s32, prior, "v1") = state->nowtype;
-        FAKEMATCH_ASM_LIVE(prior);
-        FAKEMATCH_ASM_LIVE_WITH_INPUT(next, prior);
+        s32 next = GetNextCommType(s, 0);
+        s32 prior = state->nowtype;
         if (next != prior) {
-            FAKEMATCH_ASM_REG(s32, ordinaryPrior, "a1") = prior;
+            s32 ordinaryPrior = prior;
             s8 fresh;
-            FAKEMATCH_ASM_LIVE(ordinaryPrior);
             fresh = dds3PadButtonState[0x24];
             if (fresh < 0) {
-                FAKEMATCH_ASM_REG(s32, wrapAccept, "v0") = next > prior;
-                FAKEMATCH_ASM_LIVE(wrapAccept);
+                s32 wrapAccept = next > prior;
                 if (wrapAccept) {
                     s->nowtype = next;
                     goto prev_cue;
                 }
             }
             {
-                FAKEMATCH_ASM_REG(s32, ordinaryAccept, "v0") = next < ordinaryPrior;
-                FAKEMATCH_ASM_LIVE(ordinaryAccept);
+                s32 ordinaryAccept = next < ordinaryPrior;
                 if (ordinaryAccept) goto prev_ordinary;
                 goto prev_done;
             }
@@ -1423,26 +1389,21 @@ prev_done:;
         }
     }
     if (((u8)dds3PadButtonState[0x25] & 2) != 0) {
-        FAKEMATCH_ASM_REG(s32, next, "a0") = GetNextCommType(s, 1);
-        FAKEMATCH_ASM_REG(s32, prior, "v1") = state->nowtype;
-        FAKEMATCH_ASM_LIVE(prior);
-        FAKEMATCH_ASM_LIVE_WITH_INPUT(next, prior);
+        s32 next = GetNextCommType(s, 1);
+        s32 prior = state->nowtype;
         if (next != prior) {
-            FAKEMATCH_ASM_REG(s32, ordinaryPrior, "a1") = prior;
+            s32 ordinaryPrior = prior;
             s8 fresh;
-            FAKEMATCH_ASM_LIVE(ordinaryPrior);
             fresh = dds3PadButtonState[0x25];
             if (fresh < 0) {
-                FAKEMATCH_ASM_REG(s32, wrapAccept, "v0") = next < prior;
-                FAKEMATCH_ASM_LIVE(wrapAccept);
+                s32 wrapAccept = next < prior;
                 if (wrapAccept) {
                     s->nowtype = next;
                     goto next_cue;
                 }
             }
             {
-                FAKEMATCH_ASM_REG(s32, ordinaryAccept, "v0") = next > ordinaryPrior;
-                FAKEMATCH_ASM_LIVE(ordinaryAccept);
+                s32 ordinaryAccept = next > ordinaryPrior;
                 if (ordinaryAccept) goto next_ordinary;
                 goto next_done;
             }
@@ -1475,38 +1436,31 @@ next_done:;
             s->nowtype = 0;
 cancel_reset:
             se = 0xA;
-            FAKEMATCH_ASM_LIVE_VOLATILE(se);
             state->nowcursor[0] = 0;
             {
-                FAKEMATCH_ASM_REG(u32, row, "v0") = (u32)state->nowtype * sizeof(s32) + db;
-                FAKEMATCH_ASM_LIVE(row);
+                u32 row = (u32)state->nowtype * sizeof(s32) + db;
                 *(s32 *)EE_ADDR_PTR(row + EE_ADDR(&((nbCommSelProcessData_t *)0)->nowlisty) - EE_ADDR(&((nbCommSelProcessData_t *)0)->data)) = 0;
             }
         }
     } else if (dds3PadButtonState[0x20] < 0) {
-        FAKEMATCH_ASM_REG(s32, count, "a2");
+        s32 count;
         s32 firstCount = state->commcnt[0];
-        FAKEMATCH_ASM_REG(s32, i, "a1") = 0;
+        s32 i = 0;
         s->nowtype = 0;
         if (firstCount > 0) {
-            FAKEMATCH_ASM_REG(const u16 *, entry, "a0");
-            FAKEMATCH_ASM_REG(u32, entryId, "v0");
-            FAKEMATCH_ASM_REG(u32, prayer, "a3");
-            FAKEMATCH_ASM_REG(u32, shortcutType, "v1");
-            FAKEMATCH_ASM_REG(u32, shortcutDb, "s3") = db;
-            FAKEMATCH_ASM_LIVE(shortcutDb);
+            const u16 *entry;
+            u32 entryId;
+            u32 prayer;
+            u32 shortcutType;
+            u32 shortcutDb = db;
             count = VF(shortcutDb, data, commcnt);
-            FAKEMATCH_ASM_LIVE_WITH_INPUT(shortcutDb, count);
             entry = (const u16 *)EE_ADDR_PTR(shortcutDb + EE_ADDR(&((nbCommSelProcessData_t *)0)->commlist) - EE_ADDR(&((nbCommSelProcessData_t *)0)->data));
-            FAKEMATCH_ASM_LIVE_VOLATILE(entry);
             shortcutType = 0;
-            FAKEMATCH_ASM_LIVE(shortcutType);
             prayer = 0x8002;
             do {
                 entryId = *entry;
                 if (entryId == prayer) {
-                    FAKEMATCH_ASM_REG(u32, rowOffset, "v0") = (u32)shortcutType * sizeof(s32);
-                    FAKEMATCH_ASM_LIVE(rowOffset);
+                    u32 rowOffset = (u32)shortcutType * sizeof(s32);
                     *(s32 *)EE_ADDR_PTR(rowOffset + tb + EE_ADDR(&((nbCommSelProcessData_t *)0)->nowcursor) - EE_ADDR(&((nbCommSelProcessData_t *)0)->stat)) = i;
                     break;
                 }
@@ -1531,6 +1485,9 @@ cancel_reset:
         nbPlaySe(se);
     }
 }
+#else
+INCLUDE_ASM(const s32, "newbattle/nbCommSelProcess", SelectCommandList);
+#endif
 #undef VF
 
 void SelectCommandListAuto(nbCommSelProcessData_t *s)
