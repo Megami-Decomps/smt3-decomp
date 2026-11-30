@@ -84,6 +84,49 @@ class Violations(unittest.TestCase):
         self.assertEqual(self.check('void f(void) { __as' + chr(92) + '\r\nm__("nop"); }'), [1])
 
 
+class FakematchBudget(unittest.TestCase):
+    def uses(self, body: str) -> dict[str, list[int]]:
+        with tempfile.TemporaryDirectory() as tmp:
+            unit = Path(tmp) / "unit.c"
+            unit.write_text(body)
+            return cia.fakematch_uses(unit)
+
+    def test_counts_by_function_not_comments(self):
+        body = ('extern s32 g FAKEMATCH_ASM_NAME("retail");\n'
+                '// FAKEMATCH_ASM_LIVE(x);\n'
+                'static void f(s32 x)\n'
+                '{\n'
+                '    FAKEMATCH_ASM_LIVE(x);\n'
+                '    if (x) { FAKEMATCH_ASM_LIVE_WITH_INPUT(x, y); }\n'
+                '}\n'
+                'static const s32 t[] = { 1, 2 };\n'
+                'void h(void (*cb)(s32))\n'
+                '{\n'
+                '    FAKEMATCH_ASM_LIVE(cb);\n'
+                '}\n')
+        self.assertEqual(self.uses(body), {cia.FILE_SCOPE: [1], "f": [5, 6], "h": [11]})
+
+    def test_no_function_is_over_budget(self):
+        budget = cia.load_budget()
+        for unit in sorted(ROOT.glob("src/**/*.c")):
+            path = unit.relative_to(ROOT)
+            for func, lines in cia.fakematch_uses(path).items():
+                with self.subTest(path=path, func=func):
+                    self.assertLessEqual(len(lines), max(budget.get((path, func), 0),
+                                                         cia.MAX_FAKEMATCH_PER_FUNCTION))
+
+    def test_budget_lists_only_functions_over_the_cap(self):
+        for (path, func), count in cia.load_budget().items():
+            with self.subTest(path=path, func=func):
+                self.assertGreater(count, cia.MAX_FAKEMATCH_PER_FUNCTION)
+
+    def test_every_budget_entry_is_tight(self):
+        for (path, func), count in cia.load_budget().items():
+            with self.subTest(path=path, func=func):
+                self.assertEqual(len(cia.fakematch_uses(path).get(func, [])), count,
+                                 "run tools/check_inline_asm.py --shrink")
+
+
 class Allowlist(unittest.TestCase):
     def test_every_listed_unit_still_has_inline_asm(self):
         listed = cia.load_allowlist()

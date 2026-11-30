@@ -716,7 +716,7 @@ def write_ninja(versions: list[str], args: argparse.Namespace) -> dict[str, list
                 # Instruction-emitting inline asm in the unit fails before it compiles.
                 asmcheck = Path("build") / version / "asmcheck" / src.with_suffix(".stamp")
                 n.build(str(asmcheck), "asmcheck", str(src),
-                        implicit=["tools/check_inline_asm.py", "config/inline_asm_allow.txt"])
+                        implicit=["tools/check_inline_asm.py", "config/inline_asm_allow.txt", "config/fakematch_budget.txt"])
                 n.build(str(obj), "cc", str(src),
                         implicit=eeasm + [str(asmcheck), "include/macro.inc", *configs,
                                           "tools/production_report.py"],

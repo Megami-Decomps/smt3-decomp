@@ -148,7 +148,8 @@ def write_ninja(args) -> None:
                 asmcheck = b / "asmcheck.stamp"
                 n.build(str(asmcheck), "asmcheck", [str(src)],
                         implicit=[str(TOOLS / "check_inline_asm.py"),
-                                  "config/inline_asm_allow.txt"])
+                                  "config/inline_asm_allow.txt",
+                                  "config/fakematch_budget.txt"])
                 n.build(str(b / "text.o"), "iopcc", [str(src)],
                         implicit=deps + headers + [str(asmcheck)])
             else:
