@@ -425,6 +425,10 @@ The viewer's frame dispatcher passes eight distinct zero-initialized
 lighting, fog, blur and filter output records to the existing interpolation
 helpers. They start at their original quadword boundaries from
 `0x56CE90` to `0x56CFC0`. The types account for 0x12C bytes; the other
-0x34 bytes in the 0x160-byte span are alignment. The stage script buffer
-before the span and the movie-frame outputs after it stay with their
-original owners. No instructions or initialized data change.
+0x34 bytes in the 0x160-byte span are alignment. The light provider
+writes three consecutive vectors through a float pointer, so its destination
+is one 12-float array, as in the adjacent movie-frame light path. The stage
+script path at `0x56CE50` is a separate 64-byte buffer. Even the longest path
+formed from a signed 32-bit event number uses only 53 bytes including the
+terminator. The movie-frame outputs and alignment gaps are unchanged. No
+instructions or initialized data change.

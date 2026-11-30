@@ -4,7 +4,7 @@
 #include "effect.h"
 #include "event.h"
 
-extern pmdSceneLightTable_t evtViewerLightParam;
+extern f32 evtViewerLightParam[12];
 extern evtBlendVecColor_t evtViewerFogParam;
 extern dds3Effect_Blur_t evtViewerBlurParam;
 extern dds3Effect_PartialMultiBlurParam_t evtViewerMultiBlurParam;

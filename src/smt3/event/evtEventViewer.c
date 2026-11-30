@@ -1123,11 +1123,11 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
             nextBias = 0.0f;
         }
         if (first != NULL || second != NULL) {
-            saved = &evtViewerLightParam;
-            evtHokanSceneLight(hokan, ratio, first, second, ((pmdSceneLightTable_t *)saved)->color);
-            dds3SetLightColor(0, 0, ((pmdSceneLightTable_t *)saved)->color);
-            dds3SetLightDir(0, 0, ((pmdSceneLightTable_t *)saved)->direction);
-            dds3SetAmbientColor(0, ((pmdSceneLightTable_t *)saved)->ambient);
+            saved = evtViewerLightParam;
+            evtHokanSceneLight(hokan, ratio, first, second, (f32 *)saved);
+            dds3SetLightColor(0, 0, (f32 *)saved);
+            dds3SetLightDir(0, 0, (f32 *)saved + 4);
+            dds3SetAmbientColor(0, (f32 *)saved + 8);
             sdfFaceDivSoften = evtHokanFloat(hokan, ratio, firstSoften, nextSoften);
             sdfFaceDivBias = evtHokanFloat(hokan, ratio, firstBias, nextBias);
         }
