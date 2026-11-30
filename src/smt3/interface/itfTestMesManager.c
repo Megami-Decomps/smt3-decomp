@@ -10,22 +10,10 @@
 #include "ps2asm.h"
 #include "pbDebugColorRows.h"
 #include "pbDebugColorState.h"
+#include "pbDebugPanelStorage.h"
 
-
-typedef struct { u8 unk00[8]; f32 degrees; u8 unk0C[4]; } pbFovWork_t;
-
-extern pbFovWork_t pbDebugFovWork;
 
 typedef struct { s32 x, y, z; u32 style; } pbPrintState_t;
-
-typedef struct
-{
-    s16 editing, selection;
-    u32 blink;
-    u8 unk08[8];
-} pbPanelEditor_t;
-
-extern pbPanelEditor_t pbDebugPanel2Pos, pbDebugPanel3X;
 
 extern sdf3DScreenParam_t dds3ScreenParam;
 

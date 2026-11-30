@@ -16,8 +16,16 @@ byte at 0x55DAB8 is a separate native symbol and remains assembly-owned.
 The font wrapper supplies the signed-byte help buffer at 0x56BD60
 (256 bytes) to its tag-copy and message-request paths. The message
 manager separately formats variable text through the 64-byte character
-buffer at 0x56C880. They are distinct objects. The debug work beginning
-at 0x56C8C0 remains assembly-owned.
+buffer at 0x56C880. They are distinct objects.
 
 Existing consumers, formatting behavior, array accesses and relocations
 are unchanged; only the existing storage now has typed C definitions.
+
+## Debug panel editor records (32 bytes)
+
+The FOV editor keeps its degrees value at offset 8 of the 16-byte work
+record at 0x56C8C0. Two independent panel editors at 0x56C8D0 and
+0x56C8E0 each use signed halfwords for editing and selection, and an
+unsigned word for the blink counter. The eight bytes after each editor
+are separate native gaps, not part of either record. All existing
+member accesses use the original offsets and widths.
