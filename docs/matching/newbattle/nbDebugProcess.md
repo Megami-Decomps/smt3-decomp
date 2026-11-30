@@ -99,42 +99,41 @@ Independent semantic review and an extracted-source host fixture cover
 526,890 cases, with seven behavior-changing negative controls rejected.
 The host fixture establishes logical behavior, not target allocation.
 
-### nbDebugStockSelect (0x00283760)
+### nbDebugStockSelect (retained draft, native 628 bytes)
 
-The stock selector matches all 157 instructions (628 bytes). It opens the
-panel tag, then draws twelve rows with separate status/empty-label and font
-coordinates before registering the result and calling the menu. Each row
-uses the canonical `unitwork` record at global work + 0xA54 + 0xEC * index.
-The stock base is ordinary RAM: the linked loop reloads it after the row
-callbacks in the loop branch delay slot, including the last iteration. The
-selected record pointer survives `DispBadStatus`; its full-word flags are
-read afterward, and its halfword ID is read only for an occupied,
-non-fallback name. The font name table access stays in the font call delay
-slot. The post-menu selection re-reads the current globals and rejects an
-unoccupied record.
+The retained ordinary reconstruction now emits 624 bytes and matches 60 of
+157 native words, versus 632 bytes and nine matching words in the inherited
+draft. It remains guarded with its assembly fallback; no matching credit is
+added.
 
-The placed row uses the real raw X column, current pixel Y, font depth,
-color, occupancy masks and empty formatter operands. Localized register
-and empty-operand constraints retain those phases on the configured EE
-compiler without emitting source assembly. The current pixel Y is still
-live for the font call when paired with the loop-carried Y immediately
-before the latter advances. The carried row ordinal is still live for
-the next loop test when paired with the current occupied font request
-before its final provider. The saved ordinal keeps its native home.
-Dropping the current-Y observation moves the null formatter operand
-earlier even though the derived Y shift stays in place; the qualified
-post-reload trace distinguishes those two producer schedules. The
-constraints neither carry a request beyond its last use nor add a memory
-access. No provider, signature, layout, flag, or translation-unit
-boundary changes.
+The native row loop keeps the current status/empty-label pixel Y and font Y
+separate from the next row Y. Expressing those real coordinate phases, with
+the consumed loop index and Y initialized before drawing, improves allocation.
+The canonical `unitwork` overlay addresses global + 0xA54 + 0xEC * index,
+identically to the former `akuma` field view; it directly names the flag,
+unsigned-halfword ID and status fields used by retail. No provider signature,
+layout, bound or call is changed.
 
-Complete-owner code and data checks preserve all existing typed peers and
-ordered relocations. The full linked image equals retail. Actual linked
-instruction replay covers 4,096 fixtures with provider mutations, menu
-outcomes, ordered reads and calls, and all 24,644 executed name-load delay
-slots. Additional sampled instruction-level checks isolate the native X,
-depth-high, depth-low and empty-label preparation points. These fixtures
-test the linked program with modeled providers, not PS2 hardware.
+The stock base is ordinary RAM. Its inherited volatile casts had no demonstrated
+hardware or asynchronous-writer justification and are removed. The source
+still reloads it across row drawing calls, and keeps the preselected unit
+pointer while observing flags after `DispBadStatus`. No new constraint or
+compiler promise is used. Remaining differences concern string-base allocation and argument scheduling.
+The ordinary draft retains the unconditional stock-base reload, including the
+last iteration, in the loop branch delay slot.
+
+Extracted-body host tests compare a native byte-offset/event-order oracle in
+92,160 scenarios each under optimization and address/undefined-behavior
+sanitizers. They cover both occupancy paths, all menu outcomes -2 through 2,
+valid base/cursor combinations, varying status/IDs, and callbacks that change
+the global-work backing, selected base/cursor and unit fields. Entire event
+streams and resulting state agree. These are not EE execution tests; valid
+stock and name indices remain caller preconditions.
+
+All 16 existing exact owner functions remain exact. The complete guarded owner
+passes, and full raw assembly/whole objects from plain versus diagnostic
+compiler runs agree in production, SKIP_ASM and retained-C contexts.
+
 
 ## SelectMot (newbattle/nbDebugProcess, 0x27C)
 
