@@ -124,6 +124,11 @@ Zero alignment words on either side remain outside the table.
 
 ## rcvDrawRowText (0x2E0)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 30 of 184 words differ. The notes below describe the constrained
+version.
+
 184 of 184 words match at 736 bytes and address 0x0020E620. Copy the two actual coordinate
 tables into native-width local arrays. The early sprite, font request,
 two icon rows and conditional status sprite keep native order and input

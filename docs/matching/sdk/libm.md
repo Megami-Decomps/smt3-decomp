@@ -2,6 +2,11 @@
 
 ## __ieee754_sqrtf (sdk/libm, 204 bytes)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 39 of 51 words differ. The notes below describe the constrained
+version.
+
 51 of 51 words match (204 bytes) at
 `0x002D0118`. The configured compiler for this unit is ee-gcc 2.96.
 This is SDK code, not game-code progress.

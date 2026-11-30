@@ -26,6 +26,11 @@ Assembly remains active; no exact-match credit is claimed.
 
 ## nmeDrawNameString (nme/Nme_Calc, 0x1E4)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 93 of 119 words differ (476 emitted bytes against 484 native). The
+notes below describe the constrained version.
+
 The native call to `nmeDrawSymbolRow` at 0x00298D9C explicitly passes a zero
 third word. The analogous `nmeDrawNameText` call to `nmeDrawCharRow` at
 0x002989B4 does the same. Both helpers ignore that argument. Their declarations
@@ -47,6 +52,11 @@ The function matches all 484 native bytes. The other 13 owner functions
 remain exact.
 
 ## nmeDrawNameText (nme/Nme_Calc, 0x3E4)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 214 of 243 words differ (972 emitted bytes against 996 native). The
+notes below describe the constrained version.
 
 The entire 996-byte function matches, together with all 14 previously
 matching functions in the unit. The two sprite strips each draw eight

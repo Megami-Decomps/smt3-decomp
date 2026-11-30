@@ -60,6 +60,11 @@ barrier, aliasing store or replacement volatile access is warranted.
 
 ## nbResultLoadTextures (newbattle/nbResultProcess, 0x1F4)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 85 of 123 words differ (492 emitted bytes against 500 native). The
+notes below describe the constrained version.
+
 125 of 125 words match at the native 500-byte size. The loader clears four
 0x34-byte score rows and 64 0x10-byte caption rows. It loads the three textures
 in order and clears the timer before publishing the third handle. A selected

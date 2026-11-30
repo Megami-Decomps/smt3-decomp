@@ -2,6 +2,11 @@
 
 ## fclDrawSpriteAngleCore (fclShare, 0x4A8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 207 of 292 words differ (1168 emitted bytes against 1192 native). The
+notes below describe the constrained version.
+
 209 of 298 words match, 89 of 298 differ, at the exact 1192-byte size. Builds the
 four-vertex rotated sprite packet: sets the texture filter, allocates the prim
 buffer, turns the rectangle into a centre plus half extents, calls
@@ -65,6 +70,11 @@ not a promotion or matching credit. The broader existing geometry arithmetic
 and input contracts are not newly qualified by this local lane proof.
 
 ## fclDrawSpriteCore (fclShare, 728 bytes)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 9 of 182 words differ. The notes below describe the constrained
+version.
 
 All 182 native words match. Four genuine unsigned halfword UV fields are
 read through their typed member addresses after packet setup. The widened
@@ -139,6 +149,11 @@ complete artifact identity before full repository gates.
 
 ## fclDrawSpriteAngleCore (facility/fclShare, 0x4A8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 207 of 292 words differ (1168 emitted bytes against 1192 native). The
+notes below describe the constrained version.
+
 All 298 words match at the original 1,192-byte extent (0x00214B30).
 The low-word wrapped coordinates and sign-aware half extents feed four
 separate rotation calls. The renderer reads the four texture halfwords
@@ -158,6 +173,10 @@ one live logical value at a time; none of the packet constraints span a
 call. The neighboring retained phase-header draft is unchanged.
 
 ## fclDrawPhaseHeader (facility/fclShare, 0x90)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 8 of 36 words differ. The notes below describe the constrained version.
 
 All 36 words match at the original 144-byte extent (0x00215528).
 The header draws sprite 0x33001, draws the phase value in the requested

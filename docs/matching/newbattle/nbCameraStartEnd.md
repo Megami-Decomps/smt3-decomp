@@ -2,6 +2,11 @@
 
 ## nbCameraState_Start_Set (newbattle/nbCameraStartEnd, 948 bytes)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 43 of 237 words differ. The notes below describe the constrained
+version.
+
 237 of 237 words match at 0x001B2378. Preserve the active-formation width and
 height scan, angle selection, provider calls and their delay slots, and both
 four-row camera paths. Each path advances a pointer to its own three-float

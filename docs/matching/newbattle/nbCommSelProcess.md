@@ -284,6 +284,11 @@ verification gives 38 matches, zero differences.
 
 ## SelectCommandList (newbattle/nbCommSelProcess, 0x4D8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 266 of 304 words differ (1216 emitted bytes against 1240 native). The
+notes below describe the constrained version.
+
 310 of 310 words match at the native 1,240-byte extent (0x25c368).
 The C uses 32-bit wrapping cursor/scroll arithmetic and the original signed
 comparisons. It preserves the type-three pad and coordinate gate, the Up and

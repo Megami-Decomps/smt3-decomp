@@ -324,6 +324,11 @@ initializer into C and does not change the copy or draw routine.
 
 ## nbPanelStockSelectInit (0x108)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 52 of 66 words differ (268 emitted bytes against 264 native). The notes
+below describe the constrained version.
+
 66 of 66 words match at the original 264-byte extent.
 
 `nbPanelStockSelectInit` samples global work after `nbGetMainProcessData`,

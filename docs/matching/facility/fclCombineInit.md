@@ -795,6 +795,11 @@ preserved. All existing C functions and owned data in the unit still match.
 
 ## cmbUpdateTimeTable (facility/fclCombineInit, 0x188)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 64 of 98 words differ. The notes below describe the constrained
+version.
+
 98 of 98 words match at the native 392-byte extent. The signed action mode
 selects one of the two tables (4 and 7 twelve-byte rows). The row index
 starts at zero and advances only if the next row exists and its frame is
@@ -814,6 +819,11 @@ remainder and the printed argument. The increment uses the fresh work
 pointer after either callback and retains the native low 32 bits.
 
 ## cmbGetModelMarkPos (facility/fclCombineInit, 0x238)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 13 of 142 words differ. The notes below describe the constrained
+version.
 
 142 of 142 words match at the native 568-byte extent. The three action
 slots advance independently through the action records, camera marks and
@@ -868,6 +878,11 @@ race bytes and its result byte. The following zero word is separate alignment.
 
 ## cmbGetRaceCombineResult (fclCombineInit, 0x1F8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 43 of 123 words differ (492 emitted bytes against 504 native). The
+notes below describe the constrained version.
+
 The race result search matches all 126 native words. It sorts the existing
 race-specific table, filters each matching row through the four original
 predicates in order, then scans the resulting halfword IDs. Eligibility
@@ -899,6 +914,11 @@ superseded by the vertex array have no references. The consumer, retail
 file, and initialized bytes are unchanged.
 
 ## cmbDrawResultHeader (0x201068)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 25 of 64 words differ. The notes below describe the constrained
+version.
 
 64 of 64 words match at 256 bytes. The opening panel sprite, three
 resource draws, and final tail-called panel sprite retain the native order
@@ -933,6 +953,11 @@ replacement, call arguments and callee-saved restoration, with a stale
 work control.
 
 ## cmbFindBirthResult (facility/fclCombineInit, 0x1DC)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 108 of 115 words differ (460 emitted bytes against 476 native). The
+notes below describe the constrained version.
 
 119 of 119 words match at the native 476-byte size. The routine sizes its
 temporary race list from the initial signed count, passes the count's low

@@ -32,6 +32,11 @@ last statement of both mode-1 arms, as in the sibling.
 
 ## dds3Particle_SparkBuffInit (effect/parManager, 0x800)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 22 of 512 words differ. The notes below describe the constrained
+version.
+
 512 of 512 words match at 2,048 bytes. Each initialized particle uses
 the native 0x40-byte physics record and the original mode 0, 1, or 2
 launch path. The mode-2 random step loop is a do/while: it executes at

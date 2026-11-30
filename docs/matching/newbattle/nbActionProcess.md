@@ -435,6 +435,11 @@ Integrated retail and regression checks remain separate publication gates.
 
 ## GetKoukaList (newbattle/nbActionProcess, 0x624)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 326 of 387 words differ (1548 emitted bytes against 1572 native). The
+notes below describe the constrained version.
+
 All 393 instruction words match at the native 1,572-byte size and address
 0x002518C8. The routine clears the complete output list before the error
 exit, picks the hit count from the original skill bytes, and filters the

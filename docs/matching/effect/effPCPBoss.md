@@ -262,6 +262,11 @@ use, the type is truthful, and no address escapes or artificial uses are added.
 
 ## effPCPBossONGYDraw (effect/effPCPBoss, 0x598)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 35 of 358 words differ. The notes below describe the constrained
+version.
+
 All 358 instruction words match at 1432 bytes. The complete owner, including
 the existing BED and METATO paths and owned data, remains exact.
 
@@ -403,6 +408,11 @@ hosted CI [41114522908](https://github.com/Megami-Decomps/smt3-decomp/actions/ru
 attempt 1, including build and Pages deployment.
 
 ## dds3EffectBlurDrawQuad (effect/effPCPBoss, 640 bytes)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 55 of 160 words differ. The notes below describe the constrained
+version.
 
 160 of 160 words match at the native 640-byte size. The four corner
 coordinates each contribute one normalized UV value to two vertices. Assign
@@ -565,6 +575,11 @@ StageLoad addition; this batch adds no exact matching credit.
 
 ## effPCPBossBUNSINDraw (effect/effPCPBoss, 0x504)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 302 of 314 words differ (1256 emitted bytes against 1284 native). The
+notes below describe the constrained version.
+
 All 321 words match at 1,284 bytes. The unmodified retail executable
 rebuilds byte-for-byte, including the retained DrawPoly routine. The
 reconstruction keeps the real short-strip animation phases, the texture
@@ -605,6 +620,11 @@ GP-relative operands at link time. Using the saved pointer for the
 initial C store leaves one difference in the linked function.
 
 ## effPCPBossBUNSINDrawPoly (effect/effPCPBoss, 772 bytes)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 65 of 193 words differ. The notes below describe the constrained
+version.
 
 193 of 193 words match at 0x00199120. The routine builds 100 four-vertex
 sections. It publishes each complete 32-vertex batch and emits the final

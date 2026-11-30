@@ -2,6 +2,11 @@
 
 ## fldSnowTask (1280 bytes)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 33 of 320 words differ. The notes below describe the constrained
+version.
+
 The snow task reproduces all 320 native instructions. A single ordinary
 local holds the actual spawn X coordinate across the Z RNG call in either
 mode, as in the sibling seed reset. The wide-area X origin is an initialized

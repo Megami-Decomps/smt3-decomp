@@ -87,6 +87,11 @@ retail's operand order rather than guessed.
 
 ## sceGsExecStoreImage (sdk/libgraph, 0x68C)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 356 of 417 words differ (1668 emitted bytes against 1676 native). The
+notes below describe the constrained version.
+
 419 of 419 words match at the 1,676-byte native extent. The following
 alignment word is outside the function. The 59-entry switch table and its
 four preceding diagnostic strings retain their retail offsets, including

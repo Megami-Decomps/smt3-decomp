@@ -595,6 +595,11 @@ and ordered relocations are unchanged from the assembly-backed object.
 
 ## CirculateDevilObject (facility/fclEncyc, 0x174)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 74 of 89 words differ (356 emitted bytes against 372 native). The notes
+below describe the constrained version.
+
 93 of 93 words match at 372 bytes. The routine initializes the full native
 cursor work before it calls the cursor mover. It selects one of the two
 signed-halfword cursor pairs, preserves the distinct count reads, then

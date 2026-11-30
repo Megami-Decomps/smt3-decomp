@@ -2,6 +2,11 @@
 
 ## fldSetupDoorScenes (field/fldWap, 0xBC8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 24 of 754 words differ. The notes below describe the constrained
+version.
+
 754 of 754 words match at 3016 bytes, including both generated eight-entry
 mode switches and their owned tables. Modes 1/2 produce opposite horizontal
 7.5 vectors; 5/6 use 3.75; 3/4 and 7/8 produce negative/positive vertical
@@ -63,6 +68,11 @@ Exact-source CI
 completed successfully, including every build/deploy step and retail checksum.
 
 ## fldDoor_Warp (field/fldWap, 0x5B8)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 332 of 366 words differ (1472 emitted bytes against 1464 native). The
+notes below describe the constrained version.
 
 366 of 366 words match at 1464 bytes, including the generated six-entry
 sequence jump table and the three original padded strings. The same owner

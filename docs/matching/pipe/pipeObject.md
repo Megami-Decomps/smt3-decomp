@@ -2,6 +2,11 @@
 
 ## objOption
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 53 of 152 words differ. The notes below describe the constrained
+version.
+
 78 of 152 instruction words match at the native 608-byte size. The frame
 and actual local extents match: one 32-byte object and a 16-byte way table.
 The default build retains assembly.
@@ -101,6 +106,11 @@ report and compiler-ownership gates pass. Game coverage gains one function and
 552 bytes; SDK coverage is unchanged.
 
 ## objOption exact match (0x260)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 53 of 152 words differ. The notes below describe the constrained
+version.
 
 All 152 retail instructions match. Action 0x1A takes precedence over
 ID dispatch. The three supported random cases preserve their individual

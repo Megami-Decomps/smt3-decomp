@@ -74,6 +74,11 @@ mask preserves the native size and the six-word scheduling residual.
 
 ## fclDrawPanelType0 (facility/fclPanel, 0x394)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 102 of 229 words differ. The notes below describe the constrained
+version.
+
 229 of 229 words match at the native 916-byte size. The opening width uses
 the first unsigned height sample. The timer sampled in the elapsed-time
 calculation also supplies the opening opacity product. The curve keeps its
@@ -171,6 +176,11 @@ result. Revisit the value ranges or compiler decision before repeating those
 source forms. The complete normal owner remains exact, including its data.
 
 ## fclDrawPanelType1 (facility/fclPanel, 0x1B4)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 76 of 108 words differ (432 emitted bytes against 436 native). The
+notes below describe the constrained version.
 
 109 of 109 words match at 436 bytes. The entry samples the panel flag,
 unsigned width and unscaled depth before the first sprite call. The flag

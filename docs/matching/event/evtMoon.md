@@ -2,6 +2,11 @@
 
 ## evtMoonProcess2 (event/evtMoon, 0x119C)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 132 of 1124 words differ (4496 emitted bytes against 4508 native). The
+notes below describe the constrained version.
+
 All 1,127 words match at 4,508 bytes, including all six generated 16-entry
 phase tables and their default edges. The owner's other fifteen functions and
 the original read-only and small-data layout are unchanged.

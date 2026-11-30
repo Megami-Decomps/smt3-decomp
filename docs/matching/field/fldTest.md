@@ -74,6 +74,11 @@ view are corroborated by `fldFindMapCell` and `fldRunAiCng`.
 
 ## fldRunEffTask (field/fldTest, 0x220)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 6 of 136 words differ. The notes below describe the constrained
+version.
+
 The two sentinel-terminated effect lists now match in C at the native
 544-byte extent. The remaining-list count is decremented only at a
 sentinel. Node effects use their current state; part effects delete on
@@ -130,6 +135,11 @@ are not part of the timing array. The original routine and its separate
 
 ## fldRunDanteSetModel (field/fldTest, 0x5CC)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 122 of 370 words differ (1480 emitted bytes against 1484 native). The
+notes below describe the constrained version.
+
 All 371 of 371 words match in the 1,484-byte production body. Using the
 existing aligned axis object and concrete VU0 load/store helpers preserves
 the native quaternion path. The short-lived motion and mark arguments
@@ -145,6 +155,11 @@ The empty operands constrain only the actual native values. They add
 no instructions and do not assert a general memory barrier.
 
 ## fldRunTamaSe (field/fldTest, 0x3C8)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 3 of 242 words differ. The notes below describe the constrained
+version.
 
 All 242 of 242 words match in the 968-byte production body. The first
 40-byte frame copy uses the compiler's block-copy builtin; ordinary typed
@@ -210,6 +225,11 @@ No game instructions, initialized data, or runtime initialization change.
 
 ## fldRunDanteGun2 (field/fldTest, 0x40C)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 235 of 256 words differ (1024 emitted bytes against 1036 native). The
+notes below describe the constrained version.
+
 **Matched: 259 words / 1,036 native bytes at 0x0011D938.** Copy the
 six-frame table and the six used marks as typed aggregates. Aggregate
 assignment of the frame table preserves the native counter load between
@@ -248,6 +268,11 @@ mutations, and shot windows; it does not substitute for EE code or
 the literal retail image check.
 
 ## fldRunDanteGun1 (field/fldTest, 0x45C)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 246 of 276 words differ (1104 emitted bytes against 1116 native). The
+notes below describe the constrained version.
 
 **Matched: 279 words / 1,116 native bytes at 0x0011D4D8.** Keep the
 two named four-word ROM tables in place and copy each as a typed

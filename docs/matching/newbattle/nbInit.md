@@ -2,6 +2,11 @@
 
 ## nbCallNewBattle (newbattle/nbInit, 0xA0)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 37 of 38 words differ (152 emitted bytes against 160 native). The notes
+below describe the constrained version.
+
 29 of 40 words differ, at the exact 160-byte size, and every instruction retail
 emits is present.
 

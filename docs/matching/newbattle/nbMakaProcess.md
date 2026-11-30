@@ -2,6 +2,11 @@
 
 ## nbDrawMakaNum (newbattle/nbMakaProcess, 0x2B4)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 38 of 173 words differ. The notes below describe the constrained
+version.
+
 All 173 of 173 words match in the 692-byte production body. The second
 sprite uses its actual translated X, original Y, signed width, and freshly
 loaded texture. The third takes the last original Y from its saved home

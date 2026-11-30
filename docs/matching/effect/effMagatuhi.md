@@ -2,6 +2,11 @@
 
 ## effDebugDrawRectLine (effect/effMagatuhi, 0x154)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 13 of 85 words differ. The notes below describe the constrained
+version.
+
 85 of 85 words match (340 bytes), with the complete owner at 80 match,
 0 differ. Separate `x1`/`y1` coordinate locals recover the native saved-register
 allocation. The final scheduling difference is resolved by localized register

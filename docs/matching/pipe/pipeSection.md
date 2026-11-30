@@ -160,6 +160,11 @@ completed successfully, with every actual step passing and none skipped.
 
 ## pipeOffset (pipe/pipeSection, 0x108)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 46 of 65 words differ (260 emitted bytes against 264 native). The notes
+below describe the constrained version.
+
 23 of 66 words match at the native 264-byte size. The guarded
 reconstruction remains assembly-backed. Its ordinary signed and
 unsigned offsetStepCount observations retain the native byte-load widths and
@@ -266,6 +271,11 @@ complete assembly and object parity. No source change or matching credit is
 claimed by this diagnostic.
 
 ## pipeOffset exact match (0x108)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 46 of 65 words differ (260 emitted bytes against 264 native). The notes
+below describe the constrained version.
 
 All 66 retail instruction words match. The routine traverses signed part
 IDs and keeps the selected link ID, with separate unsigned end-frame

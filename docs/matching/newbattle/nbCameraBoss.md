@@ -185,6 +185,11 @@ and field-of-view temporary were byte-inert and were not retained.
 
 ## nbCameraBoss_Kagu_MJINKO_Set (newbattle/nbCameraBoss, 0x31C)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 35 of 199 words differ. The notes below describe the constrained
+version.
+
 All 199 words match at 796 bytes. Model visibility is restored before reading
 the frame or selector. On frame zero, cut mode uses the existing effect RNG
 once and its low bit chooses type 1 or 2; otherwise the selector is zero.

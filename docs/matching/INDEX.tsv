@@ -4,12 +4,12 @@ Unit, Matter, Effect, Event, Light, Path and Model callback tables	basic	168 byt
 Type registry and camera callbacks	basic	96 bytes		docs/matching/basic/dds3BasicTables.md	38
 Mover callbacks and names				docs/matching/basic/dds3MoverBasic.md	3
 worldBasicTable data	basic/dds3WorldBasic	24 bytes		docs/matching/basic/dds3WorldBasic.md	3
-campDrawStockSlots	code_0022C578	1268 bytes	317 of 317 words match	docs/matching/camp/campDrawStockSlots.md	3
+campDrawStockSlots	code_0022C578	1268 bytes	58 of 317 words differ	docs/matching/camp/campDrawStockSlots.md	3
 Double-buffered view and light storage				docs/matching/camp/cmpViewPackets.md	3
 fldRunTamaFree	field/fldTest	188 bytes	47 of 47 words match	docs/matching/code_00116AD0.md	3
-fldRunEffTask	code_00116AD0	0x220	115 of 136 words differ	docs/matching/code_00116AD0.md	153
-fldRunTamaSe	code_00116AD0	0x3C8	165 of 230 words differ	docs/matching/code_00116AD0.md	170
-fldGbFlagClear	code_00116AD0	0x124	23 of 73 words differ	docs/matching/code_00116AD0.md	197
+fldRunEffTask	code_00116AD0	0x220	6 of 136 words differ	docs/matching/code_00116AD0.md	153
+fldRunTamaSe	code_00116AD0	0x3C8	3 of 242 words differ	docs/matching/code_00116AD0.md	175
+fldGbFlagClear	code_00116AD0	0x124	23 of 73 words differ	docs/matching/code_00116AD0.md	207
 slCopyNonZero	historical code_00144798	0x40	16 of 16 words now match	docs/matching/code_00144798.md	3
 fldCommand_DIR_HIT_CNTR	field/fldCommand	0xC0	10 of 42 words match	docs/matching/code_00144798.md	30
 fldSnowInit	code_00144798	0x1B4	28 of 110 words match	docs/matching/code_00144798.md	66
@@ -31,64 +31,64 @@ cmpClearStatusFlags	code_0022C578	0x30	1 of 10 words match	docs/matching/code_00
 cmpGetStockInfoIndex	code_0022C578	0x80	32 of 32 words match	docs/matching/code_0022C578.md	300
 cmpDisablePadBitStop	code_0022C578	0x80	32 of 32 words match	docs/matching/code_0022C578.md	347
 cmpReCalcStockCursorPos	code_0022C578	0x84	33 of 33 words match	docs/matching/code_0022C578.md	382
-cmpSetIniStockRecoverEff	code_0022C578	0x84		docs/matching/code_0022C578.md	438
-cmpUpdateCursorSlots	code_0022C578	0x84		docs/matching/code_0022C578.md	459
-cmpChkDoNotUseSkill	code_0022C578	0x98		docs/matching/code_0022C578.md	581
-cmpInitCursorLayout	code_0022C578	0x94	30 of 37 words match	docs/matching/code_0022C578.md	600
-campDhCheckTextures	code_0022C578	0x8C	35 of 35 words match	docs/matching/code_0022C578.md	615
-cmpItemIsUsable	code_0022C578	0x8C	35 of 35 words match	docs/matching/code_0022C578.md	651
-cmpSetStockRemoveEff	code_0022C578	0x8C	35 of 35 words match	docs/matching/code_0022C578.md	664
-cmpCursorSlotIsSelectable	code_0022C578	0x98	22 of 38 words match	docs/matching/code_0022C578.md	686
-cmpStartSkillMsg	code_0022C578	0xA0	40 of 40 words match	docs/matching/code_0022C578.md	710
-cmp_23C918	code_0022C578	0xA8		docs/matching/code_0022C578.md	798
-cmpGetKugatatiMsg	code_0022C578	0xA0	40 of 40 words match	docs/matching/code_0022C578.md	818
-campCheckStockRoom	0x0023E428	156 bytes		docs/matching/code_0022C578.md	862
-cmpAddQuePanelEff	code_0022C578	0xB8	46 of 46 words match	docs/matching/code_0022C578.md	895
-campDrawInfoText	code_0022C578	0xBC		docs/matching/code_0022C578.md	930
-cmpDrawItemListRow	code_0022C578	0xB8	2 of 46 words differ	docs/matching/code_0022C578.md	958
-campDhDrawHelpText	code_0022C578	0x158	82 of 86 words match	docs/matching/code_0022C578.md	975
-camp_draw_Process	code_0022C578	0x1A0	104 of 104 words match	docs/matching/code_0022C578.md	1010
-campDrawText	code_0022C578	0x170	92 of 92 words match	docs/matching/code_0022C578.md	1052
-campDrawStatusRow2	code_0022C578	0x134	77 of 77 words match	docs/matching/code_0022C578.md	1075
-campDebugRegistAll	code_0022C578	0x43C	271 of 271 words match	docs/matching/code_0022C578.md	1124
-cmpDrawPanelEffQuad	code_0022C578	0x20C		docs/matching/code_0022C578.md	1163
-campDhUpdateCursor	code_0022C578	0x248	146 of 146 words match	docs/matching/code_0022C578.md	1232
-campDrawStockRow1	code_0022C578	0x250		docs/matching/code_0022C578.md	1281
-campDrawStockRow2	code_0022C578	0x260	125 of 152 words match	docs/matching/code_0022C578.md	1301
-campDhDrawHeartsGauge (0x354)				docs/matching/code_0022C578.md	1325
-cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	1377
-cmpUpdateDestroyItemConfirm	code_0022C578	0xE0	56 of 56 words match	docs/matching/code_0022C578.md	1407
-cmpDrawStatusValue	code_0022C578	0xF4	61 of 61 words match	docs/matching/code_0022C578.md	1445
-campWaitSelMessage	code_0022C578	0x15C	87 of 87 words match	docs/matching/code_0022C578.md	1493
-cmpUpdateSkillSelect	code_0022C578	0x184	97 of 97 words match	docs/matching/code_0022C578.md	1530
-cmpDrawListItemText	code_0022C578	0x12C	75 of 75 words match	docs/matching/code_0022C578.md	1572
-cmpSetStatusStartEff	code_0022C578	0x174	93 of 93 words match	docs/matching/code_0022C578.md	1615
-cmpRecover	code_0022C578	0x164	89 of 89 words match	docs/matching/code_0022C578.md	1655
-cmpDrawListItemBox	code_0022C578	0x174		docs/matching/code_0022C578.md	1715
-cmpDrawStatusGauge	code_0022C578	0x130	42 of 76 words match	docs/matching/code_0022C578.md	1781
-campDhDrawBackground (0x00233B68)				docs/matching/code_0022C578.md	1955
-cmpDrawListRows	0x0023C170	500 bytes		docs/matching/code_0022C578.md	1989
-cmpDrawSkillListRow	code_0022C578	0x230		docs/matching/code_0022C578.md	2033
-cmpDrawSkillRowText (0x314)				docs/matching/code_0022C578.md	2050
-cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2066
-Camp item and skill message tables				docs/matching/code_0022C578.md	2088
-Parameter gauge row map				docs/matching/code_0022C578.md	2096
-Camp affinity and name text				docs/matching/code_0022C578.md	2104
-nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2113
-campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2129
-cmpChangeCursorListNums	code_0022C578	0x120	72 of 72 words match	docs/matching/code_0022C578.md	2146
-func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2168
-cmpDrawSkillIcons (0x1A8)				docs/matching/code_0022C578.md	2182
-campDhDrawBoxSprite	code_0022C578	0x134		docs/matching/code_0022C578.md	2208
-cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2231
-cmpDrawScrollBar (0x170)				docs/matching/code_0022C578.md	2259
-cmpDrawPanelEffBox (0x204)			129 of 129 words match	docs/matching/code_0022C578.md	2290
+cmpSetIniStockRecoverEff	code_0022C578	0x84	21 of 34 words differ	docs/matching/code_0022C578.md	438
+cmpUpdateCursorSlots	code_0022C578	0x84		docs/matching/code_0022C578.md	464
+cmpChkDoNotUseSkill	code_0022C578	0x98		docs/matching/code_0022C578.md	586
+cmpInitCursorLayout	code_0022C578	0x94	30 of 37 words match	docs/matching/code_0022C578.md	605
+campDhCheckTextures	code_0022C578	0x8C	35 of 35 words match	docs/matching/code_0022C578.md	620
+cmpItemIsUsable	code_0022C578	0x8C	35 of 35 words match	docs/matching/code_0022C578.md	656
+cmpSetStockRemoveEff	code_0022C578	0x8C	23 of 36 words differ	docs/matching/code_0022C578.md	669
+cmpCursorSlotIsSelectable	code_0022C578	0x98	22 of 38 words match	docs/matching/code_0022C578.md	696
+cmpStartSkillMsg	code_0022C578	0xA0	40 of 40 words match	docs/matching/code_0022C578.md	720
+cmp_23C918	code_0022C578	0xA8		docs/matching/code_0022C578.md	808
+cmpGetKugatatiMsg	code_0022C578	0xA0	40 of 40 words match	docs/matching/code_0022C578.md	828
+campCheckStockRoom	0x0023E428	156 bytes	23 of 38 words differ	docs/matching/code_0022C578.md	872
+cmpAddQuePanelEff	code_0022C578	0xB8	46 of 46 words match	docs/matching/code_0022C578.md	910
+campDrawInfoText	code_0022C578	0xBC		docs/matching/code_0022C578.md	945
+cmpDrawItemListRow	code_0022C578	0xB8	2 of 46 words differ	docs/matching/code_0022C578.md	973
+campDhDrawHelpText	code_0022C578	0x158	82 of 86 words match	docs/matching/code_0022C578.md	994
+camp_draw_Process	code_0022C578	0x1A0	104 of 104 words match	docs/matching/code_0022C578.md	1029
+campDrawText	code_0022C578	0x170	92 of 92 words match	docs/matching/code_0022C578.md	1071
+campDrawStatusRow2	code_0022C578	0x134	77 of 77 words match	docs/matching/code_0022C578.md	1094
+campDebugRegistAll	code_0022C578	0x43C	271 of 271 words match	docs/matching/code_0022C578.md	1143
+cmpDrawPanelEffQuad	code_0022C578	0x20C		docs/matching/code_0022C578.md	1182
+campDhUpdateCursor	code_0022C578	0x248	146 of 146 words match	docs/matching/code_0022C578.md	1251
+campDrawStockRow1	code_0022C578	0x250	9 of 148 words differ	docs/matching/code_0022C578.md	1300
+campDrawStockRow2	code_0022C578	0x260	21 of 152 words differ	docs/matching/code_0022C578.md	1325
+campDhDrawHeartsGauge (0x354)				docs/matching/code_0022C578.md	1354
+cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	1406
+cmpUpdateDestroyItemConfirm	code_0022C578	0xE0	56 of 56 words match	docs/matching/code_0022C578.md	1436
+cmpDrawStatusValue	code_0022C578	0xF4	61 of 61 words match	docs/matching/code_0022C578.md	1474
+campWaitSelMessage	code_0022C578	0x15C	87 of 87 words match	docs/matching/code_0022C578.md	1522
+cmpUpdateSkillSelect	code_0022C578	0x184	97 of 97 words match	docs/matching/code_0022C578.md	1559
+cmpDrawListItemText	code_0022C578	0x12C	75 of 75 words match	docs/matching/code_0022C578.md	1601
+cmpSetStatusStartEff	code_0022C578	0x174	93 of 93 words match	docs/matching/code_0022C578.md	1644
+cmpRecover	code_0022C578	0x164	89 of 89 words match	docs/matching/code_0022C578.md	1684
+cmpDrawListItemBox	code_0022C578	0x174		docs/matching/code_0022C578.md	1744
+cmpDrawStatusGauge	code_0022C578	0x130	42 of 76 words match	docs/matching/code_0022C578.md	1810
+campDhDrawBackground (0x00233B68)				docs/matching/code_0022C578.md	1984
+cmpDrawListRows	0x0023C170	500 bytes		docs/matching/code_0022C578.md	2018
+cmpDrawSkillListRow	code_0022C578	0x230	112 of 137 words differ	docs/matching/code_0022C578.md	2062
+cmpDrawSkillRowText (0x314)			141 of 194 words differ	docs/matching/code_0022C578.md	2084
+cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2105
+Camp item and skill message tables				docs/matching/code_0022C578.md	2127
+Parameter gauge row map				docs/matching/code_0022C578.md	2135
+Camp affinity and name text				docs/matching/code_0022C578.md	2143
+nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2152
+campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2168
+cmpChangeCursorListNums	code_0022C578	0x120	65 of 70 words differ	docs/matching/code_0022C578.md	2185
+func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2212
+cmpDrawSkillIcons (0x1A8)			20 of 106 words differ	docs/matching/code_0022C578.md	2226
+campDhDrawBoxSprite	code_0022C578	0x134	28 of 77 words differ	docs/matching/code_0022C578.md	2257
+cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2285
+cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2313
+cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2349
 pipeMakeNodeLink	code_0029B780	0x80	7 of 32 words differ	docs/matching/code_0029B780.md	3
-dds3DrawConfigText	code_0029B780	0x244		docs/matching/code_0029B780.md	30
-dds3DrawConfigPanel	code_0029B780	0x258		docs/matching/code_0029B780.md	60
-dds3DrawConfigBar	code_0029B780	0x1C4		docs/matching/code_0029B780.md	96
-dds3DrawConfigCursor	code_0029B780	0x2CC	179 of 179 words match	docs/matching/code_0029B780.md	113
-dds3DrawConfigSlider	code_0029B780	0xE4	57 of 57 words match	docs/matching/code_0029B780.md	188
+dds3DrawConfigText	code_0029B780	0x244	41 of 145 words differ	docs/matching/code_0029B780.md	30
+dds3DrawConfigPanel	code_0029B780	0x258		docs/matching/code_0029B780.md	65
+dds3DrawConfigBar	code_0029B780	0x1C4		docs/matching/code_0029B780.md	101
+dds3DrawConfigCursor	code_0029B780	0x2CC	179 of 179 words match	docs/matching/code_0029B780.md	118
+dds3DrawConfigSlider	code_0029B780	0xE4	57 of 57 words match	docs/matching/code_0029B780.md	193
 dds3BillboardManagerInit	effect/billManager	0xB8	46 of 46 words match	docs/matching/effect/billManager.md	3
 effBTLCutDraw	effect/effBattle	0x420	264 of 264 words match	docs/matching/effect/effBattle.md	3
 Cut-camera state mapping	effect	6 bytes		docs/matching/effect/effBattle.md	51
@@ -104,23 +104,23 @@ effBTLModelLook2	effect/effBattleMisc	0x110	2 of 68 words differ	docs/matching/e
 effBTLPartPtrModelGroupGetCenterAndHeight	effect/effBattleMisc	0x248	142 of 146 words match	docs/matching/effect/effBattleMisc.md	71
 Battle-effect position dispatch				docs/matching/effect/effBattleMisc.md	250
 Formation part center offsets				docs/matching/effect/effBattleMisc.md	265
-effBTLSys_Hansya_Draw	effect/effBattleSystem	0x2D0	180 of 180 words match	docs/matching/effect/effBattleSystem.md	3
-func_00174DC0 and eff_174E88	effect/effBattleSystem	0xC8 and 0x1A4		docs/matching/effect/effBattleSystem.md	80
-Shock, Bind, and Paralyze sphere parameters				docs/matching/effect/effBattleSystem.md	120
-Status and negotiation effect part records				docs/matching/effect/effBattleSystem.md	137
-Battle position provider table				docs/matching/effect/effBattleSystem.md	153
-Debug and field-state storage				docs/matching/effect/effBattleSystem.md	162
-Saved battle light work	effect/effBattleSavedLightStorage	100 bytes		docs/matching/effect/effBattleSystem.md	169
+effBTLSys_Hansya_Draw	effect/effBattleSystem	0x2D0	112 of 180 words differ	docs/matching/effect/effBattleSystem.md	3
+func_00174DC0 and eff_174E88	effect/effBattleSystem	0xC8 and 0x1A4	28 of 49 words differ	docs/matching/effect/effBattleSystem.md	85
+Shock, Bind, and Paralyze sphere parameters				docs/matching/effect/effBattleSystem.md	132
+Status and negotiation effect part records				docs/matching/effect/effBattleSystem.md	149
+Battle position provider table				docs/matching/effect/effBattleSystem.md	165
+Debug and field-state storage				docs/matching/effect/effBattleSystem.md	174
+Saved battle light work	effect/effBattleSavedLightStorage	100 bytes		docs/matching/effect/effBattleSystem.md	181
 dds3EffectFilterDrawTexQuad	effect/effBlur_Filter	0x1B8		docs/matching/effect/effBlur_Filter.md	3
 Rectangle blur source parameters				docs/matching/effect/effBlur_Filter.md	38
 Position work	effect/effDebugTriangleStorage	64 bytes		docs/matching/effect/effDebugTriangleStorage.md	3
 effEveBEDCutDraw	effect/effEvent	0x1DC	119 of 119 words match	docs/matching/effect/effEvent.md	3
 Rectangle blur editor descriptor				docs/matching/effect/effEvent.md	109
-effDebugDrawRectLine	effect/effMagatuhi	0x154	85 of 85 words match	docs/matching/effect/effMagatuhi.md	3
-effDebugMoveCamera	effect/effMagatuhi	0x628	394 of 394 words match	docs/matching/effect/effMagatuhi.md	24
-effDebugDrawMenu	effect/effMagatuhi	0x764	473 of 473 words match	docs/matching/effect/effMagatuhi.md	60
-Particle dispatch table				docs/matching/effect/effMagatuhi.md	96
-Debug and field-state storage				docs/matching/effect/effMagatuhi.md	111
+effDebugDrawRectLine	effect/effMagatuhi	0x154	13 of 85 words differ	docs/matching/effect/effMagatuhi.md	3
+effDebugMoveCamera	effect/effMagatuhi	0x628	394 of 394 words match	docs/matching/effect/effMagatuhi.md	29
+effDebugDrawMenu	effect/effMagatuhi	0x764	473 of 473 words match	docs/matching/effect/effMagatuhi.md	65
+Particle dispatch table				docs/matching/effect/effMagatuhi.md	101
+Debug and field-state storage				docs/matching/effect/effMagatuhi.md	116
 effPCPBossKAGUThunderboltCopy	effect/effPCPBoss	176 bytes	21 of 44 words match	docs/matching/effect/effPCPBoss.md	3
 effPCP_BED_Create	effect/effPCPBoss	0x100		docs/matching/effect/effPCPBoss.md	20
 effPCPDANTE_ShowTime_Draw	effect/effPCPBoss	300 bytes	75 of 75 words match	docs/matching/effect/effPCPBoss.md	62
@@ -128,20 +128,20 @@ effPCPBossMETATOBeamDraw	effect/effPCPBoss	0x25C		docs/matching/effect/effPCPBos
 effPCPDANTE_Damage_Create	effect/effPCPBoss	360 bytes	90 of 90 words match	docs/matching/effect/effPCPBoss.md	142
 effPCPBossBUNSINDrawPoly2	effect/effPCPBoss	468 bytes	108 of 117 words match	docs/matching/effect/effPCPBoss.md	189
 effPCPBossKAGUInvokeDraw	effect/effPCPBoss	0x2E0	181 of 184 words match	docs/matching/effect/effPCPBoss.md	228
-effPCPBossONGYDraw	effect/effPCPBoss	0x598		docs/matching/effect/effPCPBoss.md	263
-effPCPBossKAGU2AttackDraw	effect/effPCPBoss	0x424	265 of 265 words match	docs/matching/effect/effPCPBoss.md	299
-effPCPBossKAGUAttackDraw	effect/effPCPBoss	0x35C	215 of 215 words match	docs/matching/effect/effPCPBoss.md	328
-effPCPDANTE_ShowTime_ShowTime_Draw	effect/effPCPBoss	0x358	214 of 214 words match	docs/matching/effect/effPCPBoss.md	367
-dds3EffectBlurDrawQuad	effect/effPCPBoss	640 bytes	160 of 160 words match	docs/matching/effect/effPCPBoss.md	405
-effPCPScreenCrackModelCopy	effect/effPCPBoss	72 bytes	18 of 18 words match	docs/matching/effect/effPCPBoss.md	429
-effPCPDANTE_ShowTime_Bingo_Draw	effect/effPCPBoss	0x370		docs/matching/effect/effPCPBoss.md	466
-effPCPBossBUNSINDraw	effect/effPCPBoss	0x504		docs/matching/effect/effPCPBoss.md	566
-effPCPBossBUNSINDrawPoly	effect/effPCPBoss	772 bytes	193 of 193 words match	docs/matching/effect/effPCPBoss.md	607
+effPCPBossONGYDraw	effect/effPCPBoss	0x598	35 of 358 words differ	docs/matching/effect/effPCPBoss.md	263
+effPCPBossKAGU2AttackDraw	effect/effPCPBoss	0x424	265 of 265 words match	docs/matching/effect/effPCPBoss.md	304
+effPCPBossKAGUAttackDraw	effect/effPCPBoss	0x35C	215 of 215 words match	docs/matching/effect/effPCPBoss.md	333
+effPCPDANTE_ShowTime_ShowTime_Draw	effect/effPCPBoss	0x358	214 of 214 words match	docs/matching/effect/effPCPBoss.md	372
+dds3EffectBlurDrawQuad	effect/effPCPBoss	640 bytes	55 of 160 words differ	docs/matching/effect/effPCPBoss.md	410
+effPCPScreenCrackModelCopy	effect/effPCPBoss	72 bytes	18 of 18 words match	docs/matching/effect/effPCPBoss.md	439
+effPCPDANTE_ShowTime_Bingo_Draw	effect/effPCPBoss	0x370		docs/matching/effect/effPCPBoss.md	476
+effPCPBossBUNSINDraw	effect/effPCPBoss	0x504	302 of 314 words differ	docs/matching/effect/effPCPBoss.md	576
+effPCPBossBUNSINDrawPoly	effect/effPCPBoss	772 bytes	65 of 193 words differ	docs/matching/effect/effPCPBoss.md	622
 Effect face indices and Radiate axis				docs/matching/effect/effPCPMisc.md	3
 Sparkle sphere preset pointer	effect	4 bytes		docs/matching/effect/effPCPMisc.md	17
 Default packet triangle indices				docs/matching/effect/effPacket.md	3
 dds3Particle_SparkOffsetBuffInit	effect/parManager	0x790		docs/matching/effect/parManager.md	3
-dds3Particle_SparkBuffInit	effect/parManager	0x800	512 of 512 words match	docs/matching/effect/parManager.md	33
+dds3Particle_SparkBuffInit	effect/parManager	0x800	22 of 512 words differ	docs/matching/effect/parManager.md	33
 Track geometry and draw callbacks				docs/matching/effect/polyManager.md	3
 evtSceneDispRows data	event/evtDebug	0xCC		docs/matching/event/evtDebug.md	3
 No-scene prompt	event/evtDebug	9 bytes		docs/matching/event/evtDebug.md	24
@@ -154,15 +154,15 @@ evtEventViewerProcess4	event/evtEventViewer	0x280	160 of 160 words match	docs/ma
 EnterData	event/evtEventViewer	0x378		docs/matching/event/evtEventViewer.md	182
 evtAddFrameInfo	event/evtEventViewer	0x540	336 of 336 words match	docs/matching/event/evtEventViewer.md	207
 EnterBasicList	event/evtEventViewer	0x264	153 of 153 words match	docs/matching/event/evtEventViewer.md	308
-RunFrame2	event/evtEventViewer	0x850		docs/matching/event/evtEventViewer.md	369
-Viewer menu dispatch data				docs/matching/event/evtEventViewer.md	386
-EnterFrameList	event/evtEventViewer	0x828		docs/matching/event/evtEventViewer.md	398
-Interpolation output storage				docs/matching/event/evtEventViewer.md	422
+RunFrame2	event/evtEventViewer	0x850	516 of 528 words differ	docs/matching/event/evtEventViewer.md	369
+Viewer menu dispatch data				docs/matching/event/evtEventViewer.md	391
+EnterFrameList	event/evtEventViewer	0x828		docs/matching/event/evtEventViewer.md	403
+Interpolation output storage				docs/matching/event/evtEventViewer.md	427
 FrameVarProcess	event/evtEventViewerFrameVar	0x3D4	10 of 245 words match	docs/matching/event/evtEventViewerFrameVar.md	3
 evtPollEffectFrameControl	event/evtEventViewerMenu	0xE4	20 of 56 words differ	docs/matching/event/evtEventViewerMenu.md	3
 evtFrameListHead	event/evtEventViewerMenu	0x138	78 of 78 words match	docs/matching/event/evtEventViewerMenu.md	58
 evtSaveViewerHeader	event/evtEventViewerMenu	0x400	256 of 256 words match	docs/matching/event/evtEventViewerMenu.md	93
-evtMoonProcess2	event/evtMoon	0x119C		docs/matching/event/evtMoon.md	3
+evtMoonProcess2	event/evtMoon	0x119C	132 of 1124 words differ	docs/matching/event/evtMoon.md	3
 Viewer action dispatch data				docs/matching/event/evtViewerMenuTables.md	3
 Viewer frame-set menu labels				docs/matching/event/evtViewerMenuTables.md	12
 Action-model blend amounts	facility/cmbActionTargetModelStorage	12 bytes		docs/matching/facility/fclActionWorkStorage.md	3
@@ -187,16 +187,16 @@ cmbUpdateCameraZoom	facility/fclCombineInit	0xE8	58 of 58 words match	docs/match
 cmbDrawStockRow	facility/fclCombineInit	0x144		docs/matching/facility/fclCombineInit.md	671
 cmbDrawSequence	facility/fclCombineInit	0x27C		docs/matching/facility/fclCombineInit.md	722
 cmbRotateModelPanel	facility/fclCombineInit	0x27C	159 of 159 words match	docs/matching/facility/fclCombineInit.md	779
-cmbUpdateTimeTable	facility/fclCombineInit	0x188	98 of 98 words match	docs/matching/facility/fclCombineInit.md	796
-cmbGetModelMarkPos	facility/fclCombineInit	0x238	142 of 142 words match	docs/matching/facility/fclCombineInit.md	816
-Sacrifice fusion timeline				docs/matching/facility/fclCombineInit.md	836
-Fusion labels and model marks				docs/matching/facility/fclCombineInit.md	844
-Fusion sprite resources				docs/matching/facility/fclCombineInit.md	852
-Triple-race comparison row				docs/matching/facility/fclCombineInit.md	864
-cmbGetRaceCombineResult	fclCombineInit	0x1F8		docs/matching/facility/fclCombineInit.md	869
-Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	890
-cmbDrawResultHeader (0x201068)			64 of 64 words match	docs/matching/facility/fclCombineInit.md	901
-cmbFindBirthResult	facility/fclCombineInit	0x1DC	119 of 119 words match	docs/matching/facility/fclCombineInit.md	935
+cmbUpdateTimeTable	facility/fclCombineInit	0x188	64 of 98 words differ	docs/matching/facility/fclCombineInit.md	796
+cmbGetModelMarkPos	facility/fclCombineInit	0x238	13 of 142 words differ	docs/matching/facility/fclCombineInit.md	821
+Sacrifice fusion timeline				docs/matching/facility/fclCombineInit.md	846
+Fusion labels and model marks				docs/matching/facility/fclCombineInit.md	854
+Fusion sprite resources				docs/matching/facility/fclCombineInit.md	862
+Triple-race comparison row				docs/matching/facility/fclCombineInit.md	874
+cmbGetRaceCombineResult	fclCombineInit	0x1F8	43 of 123 words differ	docs/matching/facility/fclCombineInit.md	879
+Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	905
+cmbDrawResultHeader (0x201068)			25 of 64 words differ	docs/matching/facility/fclCombineInit.md	916
+cmbFindBirthResult	facility/fclCombineInit	0x1DC	108 of 115 words differ	docs/matching/facility/fclCombineInit.md	955
 trm_212CB8	facility/fclDraw	0x170	92 of 92 words match	docs/matching/facility/fclDraw.md	3
 DestPhaseRegistTop	facility/fclEncyc	byte-neutral		docs/matching/facility/fclEncyc-destroy.md	3
 ApplyChangeListIndex	facility/fclEncyc	0x128	74 of 74 words match	docs/matching/facility/fclEncyc.md	3
@@ -214,20 +214,20 @@ Encyclopedia title pointer pair				docs/matching/facility/fclEncyc.md	550
 Encyclopedia compare and rectangle index data				docs/matching/facility/fclEncyc.md	558
 Registration debug text				docs/matching/facility/fclEncyc.md	566
 DebugProcRegister	facility/fclEncyc	0x31C		docs/matching/facility/fclEncyc.md	574
-CirculateDevilObject	facility/fclEncyc	0x174	93 of 93 words match	docs/matching/facility/fclEncyc.md	596
+CirculateDevilObject	facility/fclEncyc	0x174	74 of 89 words differ	docs/matching/facility/fclEncyc.md	596
 fclDrawPanel	fclPanel	0x54	21 of 21 words match	docs/matching/facility/fclPanel.md	3
 fclDrawPanelType0Grad	facility/fclPanel	0x100	64 of 64 words match	docs/matching/facility/fclPanel.md	34
-fclDrawPanelType0	facility/fclPanel	0x394	229 of 229 words match	docs/matching/facility/fclPanel.md	75
-fclDrawPanelType1	facility/fclPanel	0x1B4	109 of 109 words match	docs/matching/facility/fclPanel.md	173
+fclDrawPanelType0	facility/fclPanel	0x394	102 of 229 words differ	docs/matching/facility/fclPanel.md	75
+fclDrawPanelType1	facility/fclPanel	0x1B4	76 of 108 words differ	docs/matching/facility/fclPanel.md	178
 ragDrawList2, ragDrawList3	fclRagCalc	0x150 each		docs/matching/facility/fclRagCalc.md	3
 ragDrawHeartsList	fclRagCalc	0x1D0	116 of 116 words match	docs/matching/facility/fclRagCalc.md	21
 ragDrawHeartsRows	fclRagCalc	0x21C	135 of 135 words match	docs/matching/facility/fclRagCalc.md	41
 Rag sprite resource page				docs/matching/facility/fclRagCalc.md	92
 Rag menu labels and exchange headings				docs/matching/facility/fclRagCalc.md	102
-ragBuildList2, ragBuildList3	fclRagInit	0x174 each	22 of 93 words differ	docs/matching/facility/fclRagInit.md	3
-ragGetListItem2, ragGetListItem3	fclRagInit	0xCC each	51 of 51 words matching	docs/matching/facility/fclRagInit.md	47
-ragBuildHeartsList	fclRagInit	0x124	73 of 73 words match	docs/matching/facility/fclRagInit.md	78
-Rag list command rows				docs/matching/facility/fclRagInit.md	111
+ragBuildList2, ragBuildList3	fclRagInit	0x174 each	30 of 91 words differ	docs/matching/facility/fclRagInit.md	3
+ragGetListItem2, ragGetListItem3	fclRagInit	0xCC each	51 of 51 words matching	docs/matching/facility/fclRagInit.md	53
+ragBuildHeartsList	fclRagInit	0x124	73 of 73 words match	docs/matching/facility/fclRagInit.md	84
+Rag list command rows				docs/matching/facility/fclRagInit.md	117
 ragCheckHeartsChoice	fclRagUpdate	0x80	32 of 32 words match	docs/matching/facility/fclRagUpdate.md	3
 ragUpdateSeqConfirm	facility/fclRagUpdate	0x208	130 of 130 words match	docs/matching/facility/fclRagUpdate.md	32
 rcvCreateLocalStock	facility/fclRecoverCalc	0x25C	151 of 151 words match	docs/matching/facility/fclRecoverCalc.md	3
@@ -235,14 +235,14 @@ rcvDrawPanelAt	facility/fclRecoverCalc	0x1AC	107 of 107 words match	docs/matchin
 rcvFullHeal	facility/fclRecoverCalc	160 bytes	40 of 40 words match	docs/matching/facility/fclRecoverCalc.md	65
 Recovery sprite resources				docs/matching/facility/fclRecoverCalc.md	110
 Recovery panel title pointers				docs/matching/facility/fclRecoverCalc.md	118
-rcvDrawRowText (0x2E0)			184 of 184 words match	docs/matching/facility/fclRecoverCalc.md	125
+rcvDrawRowText (0x2E0)			30 of 184 words differ	docs/matching/facility/fclRecoverCalc.md	125
 DrawElem	facility/fclRibbon	0x368	218 of 218 words match	docs/matching/facility/fclRibbon.md	3
 Qualified allocation evidence (2026-10-30)				docs/matching/facility/fclRibbon.md	33
-fclDrawSpriteAngleCore	fclShare	0x4A8	209 of 298 words match	docs/matching/facility/fclShare.md	3
-fclDrawSpriteCore	fclShare	728 bytes		docs/matching/facility/fclShare.md	67
-fclDrawPhaseValue	facility/fclShare	380 bytes	95 of 95 words match	docs/matching/facility/fclShare.md	88
-fclDrawSpriteAngleCore	facility/fclShare	0x4A8		docs/matching/facility/fclShare.md	140
-fclDrawPhaseHeader	facility/fclShare	0x90		docs/matching/facility/fclShare.md	160
+fclDrawSpriteAngleCore	fclShare	0x4A8	207 of 292 words differ	docs/matching/facility/fclShare.md	3
+fclDrawSpriteCore	fclShare	728 bytes	9 of 182 words differ	docs/matching/facility/fclShare.md	72
+fclDrawPhaseValue	facility/fclShare	380 bytes	95 of 95 words match	docs/matching/facility/fclShare.md	98
+fclDrawSpriteAngleCore	facility/fclShare	0x4A8	207 of 292 words differ	docs/matching/facility/fclShare.md	150
+fclDrawPhaseHeader	facility/fclShare	0x90	8 of 36 words differ	docs/matching/facility/fclShare.md	175
 shop_Process	facility/fclShopCalc	0x100	64 of 64 words match	docs/matching/facility/fclShopCalc.md	3
 shopDrawBuyRow	facility/fclShopCalc	0x20C	131 of 131 words match	docs/matching/facility/fclShopCalc.md	18
 Shop sprite page				docs/matching/facility/fclShopCalc.md	63
@@ -255,29 +255,29 @@ fclTerminalLoadTextures	fclTerminalInit	0x70	28 of 28 words match	docs/matching/
 trmStartSaveAct	fclTerminalUpdate	0x140	80 of 80 words match	docs/matching/facility/fclTerminalUpdate.md	3
 trmUpdateSeqRoot	facility/fclTerminalUpdate	0x290	164 of 164 words match	docs/matching/facility/fclTerminalUpdate.md	37
 Page-zero sprite resources				docs/matching/facility/fclTerminalUpdate.md	65
-ragBuildList2 and ragBuildList3 (372 bytes each)				docs/matching/fclRagInit.md	3
+ragBuildList2 and ragBuildList3 (372 bytes each)			30 of 91 words differ	docs/matching/fclRagInit.md	3
 fldAutoMapCloseBlock2	field/fldAutoMap	0xA8	42 of 42 words match	docs/matching/field/fldAutoMap.md	3
-fldAutoMapDrawIconOfsR	field/fldAutoMap	0x244		docs/matching/field/fldAutoMap.md	83
-fldAutoMapSeqStart	field/fldAutoMap	0x30C	148 of 195 words match	docs/matching/field/fldAutoMap.md	116
-fldAutoMapDrawIconOfsRF	field/fldAutoMap	0x33C	207 of 207 words match	docs/matching/field/fldAutoMap.md	156
-fldDrawAreaBlockFont	field/fldAutoMap	0x388	226 of 226 words match	docs/matching/field/fldAutoMap.md	215
-Area title table				docs/matching/field/fldAutoMap.md	360
-NPC resource paths				docs/matching/field/fldAutoMap.md	370
-Full-open diagnostic text				docs/matching/field/fldAutoMap.md	378
-Field model and blur slot storage				docs/matching/field/fldAutoMap.md	387
-Automap position storage				docs/matching/field/fldAutoMap.md	398
-Automap window texture handles				docs/matching/field/fldAutoMap.md	408
-Automap name-length storage				docs/matching/field/fldAutoMap.md	416
-resetCamNormal	field/fldCamera	0x374	208 of 219 words differ	docs/matching/field/fldCamera.md	3
-resetCamNormal2	field/fldCamera	0x360	207 of 215 words differ	docs/matching/field/fldCamera.md	33
-fldCamParamTable and fldFollowCameraControl (636 data bytes)				docs/matching/field/fldCamera.md	42
-Camera focus eye position				docs/matching/field/fldCamera.md	56
-fldPlayerCalcHasigo	field/fldDraw	0xE8	14 of 58 words differ	docs/matching/field/fldDraw.md	10
-fldEveHit_ChkDir2	field/fldDraw	0x264	121 of 153 words match	docs/matching/field/fldDraw.md	42
-fldEveHit_AddEveHitNpc	field/fldDraw	0x184	86 of 97 words match	docs/matching/field/fldDraw.md	84
-fldEveHit_AddEveHitItemBox	field/fldDraw	0x1F8	101 of 126 words match	docs/matching/field/fldDraw.md	133
-fldPlayerFastSet	field/fldDraw	0x24C	23 of 148 words match	docs/matching/field/fldDraw.md	160
-fldPlayerCalc	field/fldDraw	0x2A4		docs/matching/field/fldDraw.md	198
+fldAutoMapDrawIconOfsR	field/fldAutoMap	0x244	81 of 145 words differ	docs/matching/field/fldAutoMap.md	83
+fldAutoMapSeqStart	field/fldAutoMap	0x30C	148 of 195 words match	docs/matching/field/fldAutoMap.md	121
+fldAutoMapDrawIconOfsRF	field/fldAutoMap	0x33C	207 of 207 words match	docs/matching/field/fldAutoMap.md	161
+fldDrawAreaBlockFont	field/fldAutoMap	0x388	226 of 226 words match	docs/matching/field/fldAutoMap.md	220
+Area title table				docs/matching/field/fldAutoMap.md	365
+NPC resource paths				docs/matching/field/fldAutoMap.md	375
+Full-open diagnostic text				docs/matching/field/fldAutoMap.md	383
+Field model and blur slot storage				docs/matching/field/fldAutoMap.md	392
+Automap position storage				docs/matching/field/fldAutoMap.md	403
+Automap window texture handles				docs/matching/field/fldAutoMap.md	413
+Automap name-length storage				docs/matching/field/fldAutoMap.md	421
+resetCamNormal	field/fldCamera	0x374	204 of 216 words differ	docs/matching/field/fldCamera.md	3
+resetCamNormal2	field/fldCamera	0x360	207 of 215 words differ	docs/matching/field/fldCamera.md	38
+fldCamParamTable and fldFollowCameraControl (636 data bytes)				docs/matching/field/fldCamera.md	47
+Camera focus eye position				docs/matching/field/fldCamera.md	61
+fldPlayerCalcHasigo	field/fldDraw	0xE8	16 of 58 words differ	docs/matching/field/fldDraw.md	10
+fldEveHit_ChkDir2	field/fldDraw	0x264	121 of 153 words match	docs/matching/field/fldDraw.md	47
+fldEveHit_AddEveHitNpc	field/fldDraw	0x184	86 of 97 words match	docs/matching/field/fldDraw.md	89
+fldEveHit_AddEveHitItemBox	field/fldDraw	0x1F8	101 of 126 words match	docs/matching/field/fldDraw.md	138
+fldPlayerFastSet	field/fldDraw	0x24C	23 of 148 words match	docs/matching/field/fldDraw.md	165
+fldPlayerCalc	field/fldDraw	0x2A4		docs/matching/field/fldDraw.md	203
 fldEveHit_AddEveHit	field/fldEveHit	0x1868		docs/matching/field/fldEveHit.md	3
 fldEveHit_AddEveHitItemBox	field/fldEveHit	0x1F8	126 of 126 words match	docs/matching/field/fldEveHit.md	46
 fldStatusSet	field/fldEveHit	0xF8	62 of 62 words match	docs/matching/field/fldEveHit.md	86
@@ -286,18 +286,18 @@ Event-hit room records				docs/matching/field/fldEveHit.md	171
 fldEveHitTestRect	field/fldEveHit	0x108	66 of 66 words match	docs/matching/field/fldEveHit.md	183
 fldHitChkUnitDamage	field/fldHit	0x370	219 of 220 words match	docs/matching/field/fldHit.md	3
 fldHitWM_Mask	field/fldHit	0x2B8	174 of 174 words match	docs/matching/field/fldHit.md	127
-fldHitChkUnitVWM	field/fldHit	0xCB8		docs/matching/field/fldHit.md	209
-fldHitChkUnit	field/fldHit	0xC10	772 of 772 words match	docs/matching/field/fldHit.md	288
-Shared previous collision position				docs/matching/field/fldHit.md	308
+fldHitChkUnitVWM	field/fldHit	0xCB8	282 of 808 words differ	docs/matching/field/fldHit.md	209
+fldHitChkUnit	field/fldHit	0xC10	291 of 770 words differ	docs/matching/field/fldHit.md	293
+Shared previous collision position				docs/matching/field/fldHit.md	318
 fldAnaStart and fldWaveStart	field/fldMain	byte-neutral		docs/matching/field/fldMain-vectors.md	3
 fldReadyScene	field/fldMain	0x594	357 of 357 words match	docs/matching/field/fldMain.md	3
 fldAnahoriSelectInit	field/fldMain	0x7C	31 of 31 words match	docs/matching/field/fldMain.md	56
 fldSetUnit	field/fldMain	0x7F4	509 of 509 words match	docs/matching/field/fldMain.md	244
 fldPlayerMotionSe	field/fldPlayer	0x5B0		docs/matching/field/fldPlayer.md	1
 fldPlayerCalc	field/fldPlayer	0x2A4		docs/matching/field/fldPlayer.md	102
-fldPlayerCalcHasigo	field/fldPlayer	0xE8		docs/matching/field/fldPlayer.md	149
-World-map position data				docs/matching/field/fldPlayer.md	165
-fldPlayerCalc_WarpRun	field/fldPlayer	0x75C		docs/matching/field/fldPlayer.md	175
+fldPlayerCalcHasigo	field/fldPlayer	0xE8	16 of 58 words differ	docs/matching/field/fldPlayer.md	149
+World-map position data				docs/matching/field/fldPlayer.md	170
+fldPlayerCalc_WarpRun	field/fldPlayer	0x75C	225 of 465 words differ	docs/matching/field/fldPlayer.md	180
 fldBgmBitChk	field/fldSe	0x7C	31 of 31 words match	docs/matching/field/fldSe.md	3
 fldBgmPlay	field/fldSe	0x2D0	180 of 180 words match	docs/matching/field/fldSe.md	34
 fldBgmContinue	field/fldSe	0x294	165 of 165 words match	docs/matching/field/fldSe.md	84
@@ -309,25 +309,25 @@ fldSkyDrawFilter	field/fldSky	0xAD8		docs/matching/field/fldSky.md	3
 Field light and display initialization				docs/matching/field/fldSky.md	65
 fldSnowInit	field/fldSnow	0x1B4		docs/matching/field/fldSnow.md	3
 fldRunDantePatr	field/fldTest	0x2D0	180 of 180 words match	docs/matching/field/fldTest.md	3
-fldRunEffTask	field/fldTest	0x220		docs/matching/field/fldTest.md	75
-Elevator floor transition delays				docs/matching/field/fldTest.md	122
-fldRunDanteSetModel	field/fldTest	0x5CC	371 of 371 words match	docs/matching/field/fldTest.md	131
-fldRunTamaSe	field/fldTest	0x3C8	242 of 242 words match	docs/matching/field/fldTest.md	147
-Shadow-edge position storage				docs/matching/field/fldTest.md	163
-Shadow triangle and edge scratch storage				docs/matching/field/fldTest.md	173
-fldRun_Dante work storage	field/fldRunDanteStorage	116 bytes		docs/matching/field/fldTest.md	185
-Field effect resource storage	field/fldRunEffectResourceStorage	320 bytes		docs/matching/field/fldTest.md	198
-fldRunDanteGun2	field/fldTest	0x40C		docs/matching/field/fldTest.md	211
-fldRunDanteGun1	field/fldTest	0x45C		docs/matching/field/fldTest.md	250
-fldRunAiCng	field/fldTest	0x6D8		docs/matching/field/fldTest.md	274
-Dante movement collision inputs				docs/matching/field/fldTest.md	303
+fldRunEffTask	field/fldTest	0x220	6 of 136 words differ	docs/matching/field/fldTest.md	75
+Elevator floor transition delays				docs/matching/field/fldTest.md	127
+fldRunDanteSetModel	field/fldTest	0x5CC	122 of 370 words differ	docs/matching/field/fldTest.md	136
+fldRunTamaSe	field/fldTest	0x3C8	3 of 242 words differ	docs/matching/field/fldTest.md	157
+Shadow-edge position storage				docs/matching/field/fldTest.md	178
+Shadow triangle and edge scratch storage				docs/matching/field/fldTest.md	188
+fldRun_Dante work storage	field/fldRunDanteStorage	116 bytes		docs/matching/field/fldTest.md	200
+Field effect resource storage	field/fldRunEffectResourceStorage	320 bytes		docs/matching/field/fldTest.md	213
+fldRunDanteGun2	field/fldTest	0x40C	235 of 256 words differ	docs/matching/field/fldTest.md	226
+fldRunDanteGun1	field/fldTest	0x45C	246 of 276 words differ	docs/matching/field/fldTest.md	270
+fldRunAiCng	field/fldTest	0x6D8		docs/matching/field/fldTest.md	299
+Dante movement collision inputs				docs/matching/field/fldTest.md	328
 Shadow quad and triangle indices	field/fldTest	128 bytes		docs/matching/field/fldTestShadowData.md	3
 Shadow mesh vertices and faces	field/fldShadowMeshes	5088 bytes		docs/matching/field/fldTestShadowData.md	17
 fldTitle_Process	field/fldTitle	0xBD4	757 of 757 words match	docs/matching/field/fldTitle.md	3
-fldSetupDoorScenes	field/fldWap	0xBC8	754 of 754 words match	docs/matching/field/fldWap.md	3
-fldDoor_Warp	field/fldWap	0x5B8	366 of 366 words match	docs/matching/field/fldWap.md	65
-fldDoorParamTable (25,760 data bytes)				docs/matching/field/fldWap.md	91
-Runtime door movement storage				docs/matching/field/fldWap.md	106
+fldSetupDoorScenes	field/fldWap	0xBC8	24 of 754 words differ	docs/matching/field/fldWap.md	3
+fldDoor_Warp	field/fldWap	0x5B8	332 of 366 words differ	docs/matching/field/fldWap.md	70
+fldDoorParamTable (25,760 data bytes)				docs/matching/field/fldWap.md	101
+Runtime door movement storage				docs/matching/field/fldWap.md	116
 fldItemBoxAdd (0x680)			294 of 416 words differ	docs/matching/field/fld_Npc.md	3
 fldNpcCalc	field/fld_Npc	0x7B0		docs/matching/field/fld_Npc.md	35
 fldDrawEATexQuad	field/fld_Npc	0x340	143 of 208 words match	docs/matching/field/fld_Npc.md	59
@@ -335,26 +335,26 @@ fldSibukiStart	field/fld_Npc	0x98	28 of 38 words match	docs/matching/field/fld_N
 fldNpcDraw	field/fld_Npc	0x8DC	145 of 561 words match	docs/matching/field/fld_Npc.md	158
 Treasure-box object ID				docs/matching/field/fld_Npc.md	217
 NPC model resource banks (field BSS)				docs/matching/field/fld_Npc.md	226
-fldSnowTask (1280 bytes)				docs/matching/fldSnow.md	3
+fldSnowTask (1280 bytes)			33 of 320 words differ	docs/matching/fldSnow.md	3
 FL1 resource tables	field/fldResolverResourceStorage	48 bytes		docs/matching/interface/fieldAndMessageStorage.md	3
 Font help and message expansion buffers (320 bytes)				docs/matching/interface/fieldAndMessageStorage.md	14
 Debug panel editor records (32 bytes)				docs/matching/interface/fieldAndMessageStorage.md	24
 frPreCalcStrWidth	interface/frFont	0xF8	Fifty-six of sixty-two words match	docs/matching/interface/frFont.md	3
-frAnalyzeTag	interface/frFont	0x518	326 of 326 words match	docs/matching/interface/frFont.md	79
-frAnalyzeMessage	interface/frFont	0x200	128 of 128 words match	docs/matching/interface/frFont.md	100
-Font load-state slots				docs/matching/interface/frFont.md	119
-Font-dump packet storage				docs/matching/interface/frFont.md	125
-Font table and indexed text addresses				docs/matching/interface/frFont.md	173
+frAnalyzeTag	interface/frFont	0x518	78 of 326 words differ	docs/matching/interface/frFont.md	79
+frAnalyzeMessage	interface/frFont	0x200	128 of 128 words match	docs/matching/interface/frFont.md	105
+Font load-state slots				docs/matching/interface/frFont.md	127
+Font-dump packet storage				docs/matching/interface/frFont.md	133
+Font table and indexed text addresses				docs/matching/interface/frFont.md	181
 frRestoreNameImage	interface/frName	0xD8	54 of 54 words match	docs/matching/interface/frName.md	3
 frGetCNameFRQ	interface/frName	0x158	86 of 86 words match	docs/matching/interface/frName.md	52
 frSetNameData	interface/frName	0x1E8	122 of 122 words match	docs/matching/interface/frName.md	93
 frCreateNameHandle	interface/frName	0xC0	48 of 48 words match	docs/matching/interface/frName.md	154
 Name glyph storage				docs/matching/interface/frName.md	206
 DrawSelectCursor	interface/itfMesManager	0x2FC	191 of 191 words match	docs/matching/interface/itfMesManager.md	3
-itfMesMngGetVarLocalize	interface/itfMesManager	0xAC	One of thirty-four words matches	docs/matching/interface/itfMesManager.md	25
-Message selection rectangle indices				docs/matching/interface/itfMesManager.md	151
-Message inspector startup state	interface	12 bytes		docs/matching/interface/itfMesManager.md	156
-Message-manager pool storage				docs/matching/interface/itfMesManager.md	163
+itfMesMngGetVarLocalize	interface/itfMesManager	0xAC	41 of 41 words differ	docs/matching/interface/itfMesManager.md	25
+Message selection rectangle indices				docs/matching/interface/itfMesManager.md	156
+Message inspector startup state	interface	12 bytes		docs/matching/interface/itfMesManager.md	161
+Message-manager pool storage				docs/matching/interface/itfMesManager.md	168
 Gauge highlight strip indices				docs/matching/interface/itfMisc.md	3
 Plain full-color and normal quad index rows	interface	56 bytes		docs/matching/interface/itfPanel.md	3
 Panel draw callbacks	interface	36 bytes		docs/matching/interface/itfPanel.md	11
@@ -381,7 +381,7 @@ Zero-fill draw packets				docs/matching/kernel/dds3KernelDraw.md	106
 Current solid-filter parameters	kernel/dds3FilterBlurStorage	24 bytes		docs/matching/kernel/dds3KernelDraw.md	119
 dds3DrawFirstProcess	kernel/dds3KernelProcess	0x58C		docs/matching/kernel/dds3KernelProcess.md	3
 CallNewBattleTest	kernel/dds3SequenceList	0x4C		docs/matching/kernel/dds3SequenceList.md	3
-dds3Titlemain	kernel/dds3TitleMain	0xD20	840 of 840 words match	docs/matching/kernel/dds3TitleMain.md	3
+dds3Titlemain	kernel/dds3TitleMain	0xD20	32 of 840 words differ	docs/matching/kernel/dds3TitleMain.md	3
 slSaveData_writeFile	mc/slMain	0x238	94 of 142 words match	docs/matching/mc/slMain.md	3
 slFileSelCalc	mc/slMain	0x340	208 of 208 words match	docs/matching/mc/slMain.md	76
 slCopyNonZero	mc/slMain	0x40	16 of 16 words match	docs/matching/mc/slMain.md	139
@@ -416,7 +416,7 @@ SetAction_CHECK1	newbattle/nbActionProcess	0x34C	211 of 211 words match	docs/mat
 CheckAction_ESCAPE	newbattle/nbActionProcess	0xE4	57 of 57 words match	docs/matching/newbattle/nbActionProcess.md	249
 CheckKoketaNego	newbattle/nbActionProcess	0x1CC	115 of 115 words match	docs/matching/newbattle/nbActionProcess.md	295
 CheckInotiNego	newbattle/nbActionProcess	0x2B0	172 of 172 words match	docs/matching/newbattle/nbActionProcess.md	354
-GetKoukaList	newbattle/nbActionProcess	0x624		docs/matching/newbattle/nbActionProcess.md	436
+GetKoukaList	newbattle/nbActionProcess	0x624	326 of 387 words differ	docs/matching/newbattle/nbActionProcess.md	436
 SetKoudou	newbattle/nbAi	0x1C8	110 of 114 words match	docs/matching/newbattle/nbAi.md	3
 SetSingleTarget2	newbattle/nbAi	0x26C	155 of 155 words match	docs/matching/newbattle/nbAi.md	29
 Sel_AI	newbattle/nbAi	0x358	214 of 214 words match	docs/matching/newbattle/nbAi.md	50
@@ -437,15 +437,15 @@ nbCameraBoss_Lusi_Cut1_Set	newbattle/nbCameraBoss	0x1F4	125 of 125 words match	d
 nbCameraBoss_Cut2_Run	newbattle/nbCameraBoss	0x230	140 of 140 words match	docs/matching/newbattle/nbCameraBoss.md	89
 nbCameraBoss_BSMIZ_Command_Set	newbattle/nbCameraBoss	0x218	134 of 134 words match	docs/matching/newbattle/nbCameraBoss.md	116
 nbCameraBoss_Kagu_E909_Run	newbattle/nbCameraBoss	0x2D4	181 of 181 words match	docs/matching/newbattle/nbCameraBoss.md	167
-nbCameraBoss_Kagu_MJINKO_Set	newbattle/nbCameraBoss	0x31C		docs/matching/newbattle/nbCameraBoss.md	186
-nbCameraBoss_Cut2_Init	newbattle/nbCameraBoss	0x3A8	234 of 234 words match	docs/matching/newbattle/nbCameraBoss.md	216
-nbCameraBoss_BSARI_MASEHA_Run	newbattle/nbCameraBoss	0x440		docs/matching/newbattle/nbCameraBoss.md	236
-nbCameraBoss_BSKAGU_EP_IT_Set	newbattle/nbCameraBoss	0x144		docs/matching/newbattle/nbCameraBoss.md	287
-nbCameraBoss_Sp_MURET2_Set	newbattle/nbCameraBoss	0x460		docs/matching/newbattle/nbCameraBoss.md	505
-Boss camera curve and vector storage				docs/matching/newbattle/nbCameraBoss.md	537
-nbCameraHero_Cut2_Run	newbattle/nbCameraBoss	0xAA4		docs/matching/newbattle/nbCameraBoss.md	550
-nbCameraBoss_Cut2_Ptr_Init	newbattle/nbCameraBoss	0xE88		docs/matching/newbattle/nbCameraBoss.md	573
-nbCameraBoss_Sp_DOUTYO_Set	newbattle/nbCameraBoss	0x4D8		docs/matching/newbattle/nbCameraBoss.md	592
+nbCameraBoss_Kagu_MJINKO_Set	newbattle/nbCameraBoss	0x31C	35 of 199 words differ	docs/matching/newbattle/nbCameraBoss.md	186
+nbCameraBoss_Cut2_Init	newbattle/nbCameraBoss	0x3A8	234 of 234 words match	docs/matching/newbattle/nbCameraBoss.md	221
+nbCameraBoss_BSARI_MASEHA_Run	newbattle/nbCameraBoss	0x440		docs/matching/newbattle/nbCameraBoss.md	241
+nbCameraBoss_BSKAGU_EP_IT_Set	newbattle/nbCameraBoss	0x144		docs/matching/newbattle/nbCameraBoss.md	292
+nbCameraBoss_Sp_MURET2_Set	newbattle/nbCameraBoss	0x460		docs/matching/newbattle/nbCameraBoss.md	510
+Boss camera curve and vector storage				docs/matching/newbattle/nbCameraBoss.md	542
+nbCameraHero_Cut2_Run	newbattle/nbCameraBoss	0xAA4		docs/matching/newbattle/nbCameraBoss.md	555
+nbCameraBoss_Cut2_Ptr_Init	newbattle/nbCameraBoss	0xE88		docs/matching/newbattle/nbCameraBoss.md	578
+nbCameraBoss_Sp_DOUTYO_Set	newbattle/nbCameraBoss	0x4D8		docs/matching/newbattle/nbCameraBoss.md	597
 nbCameraPressProcessRun	newbattle/nbCameraPress	0xF4	2 of 61 words differ	docs/matching/newbattle/nbCameraPress.md	3
 nbCameraScriptSet	newbattle/nbCameraProcess	160 bytes	40 of 40 words match	docs/matching/newbattle/nbCameraProcess.md	3
 nbCameraProcess_nbCameraProcess	newbattle/nbCameraProcess	792 bytes	198 of 198 words match	docs/matching/newbattle/nbCameraProcess.md	52
@@ -458,7 +458,7 @@ Skill camera minimum-distance tables				docs/matching/newbattle/nbCameraSkill.md
 Skill camera angle presets				docs/matching/newbattle/nbCameraSkill.md	303
 Skill camera work storage	newbattle/nbCameraSkillStorage	80 bytes		docs/matching/newbattle/nbCameraSkill.md	320
 Enemy-status and negotiation camera snapshots	newbattle/nbCameraStatusStorage	48 bytes		docs/matching/newbattle/nbCameraSkill.md	328
-nbCameraState_Start_Set	newbattle/nbCameraStartEnd	948 bytes	237 of 237 words match	docs/matching/newbattle/nbCameraStartEnd.md	3
+nbCameraState_Start_Set	newbattle/nbCameraStartEnd	948 bytes	43 of 237 words differ	docs/matching/newbattle/nbCameraStartEnd.md	3
 DispComm1PanelComm	newbattle/nbCommSelProcess	0xE0	56 of 56 words match	docs/matching/newbattle/nbCommSelProcess.md	3
 DispCommCursor	newbattle/nbCommSelProcess	0x184	29 of 97 words differ	docs/matching/newbattle/nbCommSelProcess.md	33
 AnimeCommandList	newbattle/nbCommSelProcess	0x18C	99 of 99 words match	docs/matching/newbattle/nbCommSelProcess.md	58
@@ -466,11 +466,11 @@ DispCommandPanel	newbattle/nbCommSelProcess	0x33C	207 of 207 words match	docs/ma
 SetCommCursor2	newbattle/nbCommSelProcess	0x21C	135 of 135 words match	docs/matching/newbattle/nbCommSelProcess.md	156
 DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	198
 DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	262
-SelectCommandList	newbattle/nbCommSelProcess	0x4D8	310 of 310 words match	docs/matching/newbattle/nbCommSelProcess.md	285
+SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/matching/newbattle/nbCommSelProcess.md	285
 nbDebugProcess1	newbattle/nbDebugProcess	0x2A8	170 of 170 words match	docs/matching/newbattle/nbDebugProcess.md	3
-SelectDevil	newbattle/nbDebugProcess	0x218	134 of 134 words match	docs/matching/newbattle/nbDebugProcess.md	43
-SelectMotData	newbattle/nbDebugProcess	0x434	269 of 269 words match	docs/matching/newbattle/nbDebugProcess.md	65
-SelectMot	newbattle/nbDebugProcess	0x27C	159 of 159 words match	docs/matching/newbattle/nbDebugProcess.md	139
+SelectDevil	newbattle/nbDebugProcess	0x218	121 of 131 words differ	docs/matching/newbattle/nbDebugProcess.md	43
+SelectMotData	newbattle/nbDebugProcess	0x434	269 of 269 words match	docs/matching/newbattle/nbDebugProcess.md	70
+SelectMot	newbattle/nbDebugProcess	0x27C	115 of 157 words differ	docs/matching/newbattle/nbDebugProcess.md	144
 Effect2	newbattle/nbE911	456 bytes	94 of 114 words match	docs/matching/newbattle/nbE911.md	3
 nbApplyBadCurse	newbattle/nbEncProcess	0x174		docs/matching/newbattle/nbEncProcess.md	3
 nbFindBadCurseTarget	newbattle/nbEncProcess	0x18C		docs/matching/newbattle/nbEncProcess.md	17
@@ -479,12 +479,12 @@ Curse selection table	newbattle/nbBadCurseTableStorage	80 bytes		docs/matching/n
 nbGetEncountJoken	newbattle/nbEncount	0x174	24 of 66 words match	docs/matching/newbattle/nbEncount.md	3
 nbSetPartyFormation	newbattle/nbFormation	0x418		docs/matching/newbattle/nbFormation.md	3
 Formation rotation vector	newbattle/nbFormRotPoseStorage	16 bytes		docs/matching/newbattle/nbFormation.md	26
-nbCallNewBattle	newbattle/nbInit	0xA0	29 of 40 words differ	docs/matching/newbattle/nbInit.md	3
+nbCallNewBattle	newbattle/nbInit	0xA0	37 of 38 words differ	docs/matching/newbattle/nbInit.md	3
 RunNumEffectKouka	newbattle/nbKoukaProcess	0x144	81 of 81 words match	docs/matching/newbattle/nbKoukaProcess.md	3
 nbClipKoukaNum	newbattle/nbKoukaProcess	0x234	141 of 141 words match	docs/matching/newbattle/nbKoukaProcess.md	45
 nbMainProcess1	newbattle/nbMainProcess	0x420		docs/matching/newbattle/nbMainProcess.md	3
-DebugDisp2	newbattle/nbMainProcess	0x3DC	247 of 247 words match	docs/matching/newbattle/nbMainProcess.md	34
-nbDrawMakaNum	newbattle/nbMakaProcess	0x2B4	173 of 173 words match	docs/matching/newbattle/nbMakaProcess.md	3
+DebugDisp2	newbattle/nbMainProcess	0x3DC	94 of 246 words differ	docs/matching/newbattle/nbMainProcess.md	34
+nbDrawMakaNum	newbattle/nbMakaProcess	0x2B4	38 of 173 words differ	docs/matching/newbattle/nbMakaProcess.md	3
 Flow1_11	newbattle/NbNegoFlowOne	0xC8	50 of 50 words match	docs/matching/newbattle/nbMakePacket.md	3
 nbClearActionFlags	newbattle/nbMakePacket	0xE0	18 of 56 words match	docs/matching/newbattle/nbMakePacket.md	30
 Flow10_21	newbattle/NbNegoFlowNg	0x98		docs/matching/newbattle/nbMakePacket.md	51
@@ -524,11 +524,11 @@ nbPanelAuto (0x3A0)				docs/matching/newbattle/nbPanelProcess.md	173
 nbPanelPressGauge	newbattle/nbPanelProcess	0x1518	102 of 1330 words match	docs/matching/newbattle/nbPanelProcess.md	226
 nbPanelCursorDraw (0x168)				docs/matching/newbattle/nbPanelProcess.md	294
 Status-icon atlas coordinates				docs/matching/newbattle/nbPanelProcess.md	318
-nbPanelStockSelectInit (0x108)			66 of 66 words match	docs/matching/newbattle/nbPanelProcess.md	325
+nbPanelStockSelectInit (0x108)			52 of 66 words differ	docs/matching/newbattle/nbPanelProcess.md	325
 Texture paths and battle debug labels				docs/matching/newbattle/nbPanelReadOnlyData.md	3
 Result score and caption storage				docs/matching/newbattle/nbResultProcess.md	3
 nbFindTobiwarpLabel	newbattle/nbResultProcess	0xE78	788 of 926 words match	docs/matching/newbattle/nbResultProcess.md	24
-nbResultLoadTextures	newbattle/nbResultProcess	0x1F4	125 of 125 words match	docs/matching/newbattle/nbResultProcess.md	61
+nbResultLoadTextures	newbattle/nbResultProcess	0x1F4	85 of 123 words differ	docs/matching/newbattle/nbResultProcess.md	61
 nbCheckBattleSkillError3	newbattle/nbSkillError	0x184	97 of 97 words match	docs/matching/newbattle/nbSkillError.md	3
 nbCheckBattleSkillError1	newbattle/nbSkillError	0x48	18 of 18 words match	docs/matching/newbattle/nbSkillError.md	46
 nbLoadMotionByIndex	newbattle/nbSound	0x78		docs/matching/newbattle/nbSound.md	3
@@ -551,34 +551,34 @@ Debug boss AI 288				docs/matching/newbattle/nbTest.md	21
 Consecutive debug AI presets				docs/matching/newbattle/nbTest.md	30
 TestProcess8 roster boundaries				docs/matching/newbattle/nbTest.md	41
 UpdateFormAnime	newbattle/nbUnitProcess	0x260	152 of 152 words match	docs/matching/newbattle/nbUnitProcess.md	3
-nbAddUnitStock	newbattle/nbUnitProcess	0x370	220 of 220 words match	docs/matching/newbattle/nbUnitProcess.md	40
-RunSake	newbattle/nbUnitProcess	0x104	65 of 65 words match	docs/matching/newbattle/nbUnitProcess.md	88
-datGetPlayerParam	newdata/datCalc	0x50	13 of 20 words match	docs/matching/newdata/datCalc.md	3
-datGetSkillKouka	newdata/datCalc	0x3F8	254 of 254 words match	docs/matching/newdata/datCalc.md	102
-datBossRashGetRec	newdata/datCalc	0x108	66 of 66 words match	docs/matching/newdata/datCalc.md	118
-Unconditional forward declarations				docs/matching/newdata/datCalc.md	143
-datGetSkillBadKouka	newdata/datCalc	0x238		docs/matching/newdata/datCalc.md	171
-datSetAutoKaifukuSkill	newdata/datCalc	0x140		docs/matching/newdata/datCalc.md	253
+nbAddUnitStock	newbattle/nbUnitProcess	0x370	154 of 218 words differ	docs/matching/newbattle/nbUnitProcess.md	40
+RunSake	newbattle/nbUnitProcess	0x104	65 of 65 words match	docs/matching/newbattle/nbUnitProcess.md	93
+datGetPlayerParam	newdata/datCalc	0x50	13 of 19 words differ	docs/matching/newdata/datCalc.md	3
+datGetSkillKouka	newdata/datCalc	0x3F8	254 of 254 words match	docs/matching/newdata/datCalc.md	107
+datBossRashGetRec	newdata/datCalc	0x108	66 of 66 words match	docs/matching/newdata/datCalc.md	123
+Unconditional forward declarations				docs/matching/newdata/datCalc.md	148
+datGetSkillBadKouka	newdata/datCalc	0x238		docs/matching/newdata/datCalc.md	176
+datSetAutoKaifukuSkill	newdata/datCalc	0x140		docs/matching/newdata/datCalc.md	258
 nmeDrawCursorAt	nme/Nme_Calc	0x2B8	62 of 174 words match	docs/matching/nme/Nme_Calc.md	3
-nmeDrawNameString	nme/Nme_Calc	0x1E4		docs/matching/nme/Nme_Calc.md	27
-nmeDrawNameText	nme/Nme_Calc	0x3E4		docs/matching/nme/Nme_Calc.md	49
-Name glyph offsets				docs/matching/nme/Nme_Calc.md	68
-nmeMoveCursorBy	nme/Nme_Draw	268 bytes		docs/matching/nme/Nme_Draw.md	3
-nmeStartProcesses	nme/Nme_Init	0x11C	69 of 71 words match	docs/matching/nme/Nme_Init.md	3
-nmeInitNameRow	nme/Nme_Init	0x144	52 of 81 words match	docs/matching/nme/Nme_Init.md	46
-nmeBuildNameFont	nme/Nme_Init	0x348	1 of 206 words match	docs/matching/nme/Nme_Init.md	175
-Printable name encodings				docs/matching/nme/Nme_Init.md	192
+nmeDrawNameString	nme/Nme_Calc	0x1E4	93 of 119 words differ	docs/matching/nme/Nme_Calc.md	27
+nmeDrawNameText	nme/Nme_Calc	0x3E4	214 of 243 words differ	docs/matching/nme/Nme_Calc.md	54
+Name glyph offsets				docs/matching/nme/Nme_Calc.md	78
+nmeMoveCursorBy	nme/Nme_Draw	268 bytes	12 of 67 words differ	docs/matching/nme/Nme_Draw.md	3
+nmeStartProcesses	nme/Nme_Init	0x11C	20 of 71 words differ	docs/matching/nme/Nme_Init.md	3
+nmeInitNameRow	nme/Nme_Init	0x144	52 of 81 words match	docs/matching/nme/Nme_Init.md	51
+nmeBuildNameFont	nme/Nme_Init	0x348	1 of 206 words match	docs/matching/nme/Nme_Init.md	180
+Printable name encodings				docs/matching/nme/Nme_Init.md	197
 The first two texture-rectangle banks				docs/matching/nme/nmeSpriteResources.md	3
-deleteMoveBlock	pb/pbGame	0x144	46 of 77 words differ	docs/matching/pb/pbGame.md	3
-pbGetBlockAt	pb/pbGame	0x120	60 of 68 words differ	docs/matching/pb/pbGame.md	28
-roundBlock	pb/pbGame	0x8C	35 of 35 words match	docs/matching/pb/pbGame.md	48
-pbInitGame	pb/pbGame	0x290	164 of 164 words match	docs/matching/pb/pbGame.md	93
-roundDirCheck	pbGame	0x2B4	173 of 173 words match	docs/matching/pb/pbGame.md	142
-pb_draw_map_cursor_Process	pb/pbGame	0x268	154 of 154 words match	docs/matching/pb/pbGame.md	177
-viewModeCamera	pb/pbGame	0x114	69 of 69 words match	docs/matching/pb/pbGame.md	223
-moveBlock	pb/pbGame	0x8C	31 of 35 words match	docs/matching/pb/pbGame.md	280
-deleteMoveBlock (0x144)				docs/matching/pb/pbGame.md	396
-Level selection pointer table				docs/matching/pb/pbGame.md	412
+deleteMoveBlock	pb/pbGame	0x144	48 of 80 words differ	docs/matching/pb/pbGame.md	3
+pbGetBlockAt	pb/pbGame	0x120	60 of 68 words differ	docs/matching/pb/pbGame.md	33
+roundBlock	pb/pbGame	0x8C	35 of 35 words match	docs/matching/pb/pbGame.md	53
+pbInitGame	pb/pbGame	0x290	164 of 164 words match	docs/matching/pb/pbGame.md	98
+roundDirCheck	pbGame	0x2B4	173 of 173 words match	docs/matching/pb/pbGame.md	147
+pb_draw_map_cursor_Process	pb/pbGame	0x268	154 of 154 words match	docs/matching/pb/pbGame.md	182
+viewModeCamera	pb/pbGame	0x114	69 of 69 words match	docs/matching/pb/pbGame.md	228
+moveBlock	pb/pbGame	0x8C	31 of 35 words match	docs/matching/pb/pbGame.md	285
+deleteMoveBlock (0x144)			48 of 80 words differ	docs/matching/pb/pbGame.md	401
+Level selection pointer table				docs/matching/pb/pbGame.md	422
 pbRebuildOutline	pb/pbGameDraw	392 bytes	98 of 98 words match	docs/matching/pb/pbGameDraw.md	3
 Button rotation table				docs/matching/pb/pbKeyConv.md	3
 pb_draw_error_Process	pb/pbMCard	540 bytes	27 of 135 words	docs/matching/pb/pbMCard.md	3
@@ -601,16 +601,16 @@ makaDrawSingle	pipe/pipeMakaAnim	0x3D0	244 of 244 words match	docs/matching/pipe
 makaDrawNormalGauge	pipe/pipeMakaAnim	0x2E0	110 of 184 words match	docs/matching/pipe/pipeMakaAnim.md	50
 makaDrawBar	pipe/pipeMakaAnim	0x2F8	143 of 190 words match	docs/matching/pipe/pipeMakaAnim.md	106
 makaDrawNormal	pipe/pipeMakaAnim	0x23C	143 of 143 words match	docs/matching/pipe/pipeMakaAnim.md	138
-objOption				docs/matching/pipe/pipeObject.md	3
-objLoad				docs/matching/pipe/pipeObject.md	56
-objOption exact match (0x260)				docs/matching/pipe/pipeObject.md	103
+objOption			53 of 152 words differ	docs/matching/pipe/pipeObject.md	3
+objLoad				docs/matching/pipe/pipeObject.md	61
+objOption exact match (0x260)			53 of 152 words differ	docs/matching/pipe/pipeObject.md	108
 pipeFileLoad	pipe/pipePosTable	424 bytes	106 of 106 words match	docs/matching/pipe/pipePosTable.md	3
 ActionZMotion	pipe/pipeSection	0x140	74 of 80 words match	docs/matching/pipe/pipeSection.md	3
 EmTask	pipe/pipeSection	0x34C	211 of 211 words match	docs/matching/pipe/pipeSection.md	27
 MyAction	pipe/pipeSection	0x21C	135 of 135 words match	docs/matching/pipe/pipeSection.md	72
 ActionKey	pipe/pipeSection	0x5EC	379 of 379 words match	docs/matching/pipe/pipeSection.md	111
-pipeOffset	pipe/pipeSection	0x108	23 of 66 words match	docs/matching/pipe/pipeSection.md	161
-pipeOffset exact match (0x108)				docs/matching/pipe/pipeSection.md	268
+pipeOffset	pipe/pipeSection	0x108	46 of 65 words differ	docs/matching/pipe/pipeSection.md	161
+pipeOffset exact match (0x108)			46 of 65 words differ	docs/matching/pipe/pipeSection.md	273
 Puzzle Boy and event command data				docs/matching/readOnlyLinkerFill.md	3
 cmpFindKugatatiMsgEntry	rstcalc	0x60	24 of 24 words match	docs/matching/result/rstcalc.md	3
 cmbChkDevilEvo	rstcalc	0x74	29 of 29 words match	docs/matching/result/rstcalc.md	47
@@ -635,7 +635,7 @@ Evolution stat matrix	result/cmbEvoStatTable	442 bytes		docs/matching/result/rst
 datGetPlayerLNDList	result/rstcalc	0x1A0	104 of 104 words match	docs/matching/result/rstcalc.md	755
 rstRecalcHeartsSkill (0x168)				docs/matching/result/rstcalc.md	778
 rstCalcSkillPowerUpCore	result/rstcalc	0x11C		docs/matching/result/rstcalc.md	805
-cmbGetHeartsParamEx	result/rstcalc	0x84		docs/matching/result/rstcalc.md	823
+cmbGetHeartsParamEx	result/rstcalc	0x84	29 of 30 words differ	docs/matching/result/rstcalc.md	823
 rstDraw	result/rstdraw	0x1D0	116 of 116 words match	docs/matching/result/rstdraw.md	3
 Puzzle Boy records and billboard manager				docs/matching/rodata-fill-audit.md	30
 Needle model renderer				docs/matching/rodata-fill-audit.md	46
@@ -652,13 +652,13 @@ CD streaming sector buffer				docs/matching/sdf/sdfCd.md	3
 File RPC read staging buffer				docs/matching/sdf/sdfChipAndFileRpcStorage.md	15
 sdfCorePacketGen	sdf/sdfCoreDraw	0x944	70 of 583 words match	docs/matching/sdf/sdfCoreDraw.md	3
 sdfGrStdDrawEnvPredraw	sdf/sdfDraw	0x1B8	110 of 110 words match	docs/matching/sdf/sdfDraw.md	3
-sdfGrSetFrameSetMode	sdf/sdfGraph	0x58	22 of 22 words match	docs/matching/sdf/sdfGraph.md	3
+sdfGrSetFrameSetMode	sdf/sdfGraph	0x58	21 of 22 words differ	docs/matching/sdf/sdfGraph.md	3
 sdfIpuDecode	sdf/sdfIpu	0x1D0	18 of 114 words match	docs/matching/sdf/sdfIpu.md	3
 IPU output-mode data				docs/matching/sdf/sdfIpu.md	67
 sdfModelSetOneSkinDrawPacket	sdf/sdfModel	0x180	82 of 96 words match	docs/matching/sdf/sdfModel.md	3
 sdfModelLinkDrawPacket	sdf/sdfModel	0x208	Eighteen of 122 words match	docs/matching/sdf/sdfModel.md	72
-sdfModelLinkShapedDrawPacket	sdf/sdfModel	0x258	Sixty-three of 150 words match	docs/matching/sdf/sdfModel.md	107
-sdfModelTempPacketLinkOt	sdf/sdfModel	0x468	sixty-three of 282 words match	docs/matching/sdf/sdfModel.md	202
+sdfModelLinkShapedDrawPacket	sdf/sdfModel	0x258	109 of 150 words differ	docs/matching/sdf/sdfModel.md	107
+sdfModelTempPacketLinkOt	sdf/sdfModel	0x468	sixty-three of 282 words match	docs/matching/sdf/sdfModel.md	207
 movieWaitSema	sdf/sdfMovie	212 bytes	Thirty-nine of fifty-three words differ	docs/matching/sdf/sdfMovie.md	3
 Provider declarations	sdf/sdfSound	byte-neutral		docs/matching/sdf/sdfSound-declarations.md	3
 sdfSndVoiceMapInit	sdf/sdfSound	180 bytes	39 of 45 words match	docs/matching/sdf/sdfSound.md	3
@@ -689,18 +689,18 @@ corePktXfmLightClipUVPB	sdfVu1	0xD4		docs/matching/sdf/sdfVu1.md	144
 corePktRelightBackFaces	sdfVu1	0x8C		docs/matching/sdf/sdfVu1.md	149
 corePktApplyFaceDivColor	sdfVu1	0x98		docs/matching/sdf/sdfVu1.md	156
 _free_r			86 of 189 words match	docs/matching/sdk/libc.md	2
-malloc_extend_top			150 of 150 words match	docs/matching/sdk/libc.md	43
-_multiply			131 of 131 words match	docs/matching/sdk/libc.md	86
-gcc2_compiled__1			74 of 139 words match	docs/matching/sdk/libc.md	116
-vfprintf			8 of 29 words matching	docs/matching/sdk/libc.md	155
-_d2b				docs/matching/sdk/libc.md	170
-func_002D6678				docs/matching/sdk/libc.md	195
-_dtoa_r			109 of 1177 words matching	docs/matching/sdk/libc.md	303
-_b2d	sdk/libc	0x198	102 of 102 words match	docs/matching/sdk/libc.md	361
-strcasecmp				docs/matching/sdk/libc.md	409
-_calloc_r				docs/matching/sdk/libc.md	470
-dtoa zero-return string				docs/matching/sdk/libc.md	521
-Readonly C locale record				docs/matching/sdk/libc.md	539
+malloc_extend_top			61 of 148 words differ	docs/matching/sdk/libc.md	43
+_multiply			131 of 131 words match	docs/matching/sdk/libc.md	91
+gcc2_compiled__1			74 of 139 words match	docs/matching/sdk/libc.md	121
+vfprintf			8 of 29 words matching	docs/matching/sdk/libc.md	160
+_d2b				docs/matching/sdk/libc.md	175
+func_002D6678				docs/matching/sdk/libc.md	200
+_dtoa_r			109 of 1177 words matching	docs/matching/sdk/libc.md	308
+_b2d	sdk/libc	0x198	102 of 102 words match	docs/matching/sdk/libc.md	366
+strcasecmp				docs/matching/sdk/libc.md	414
+_calloc_r				docs/matching/sdk/libc.md	475
+dtoa zero-return string				docs/matching/sdk/libc.md	526
+Readonly C locale record				docs/matching/sdk/libc.md	544
 What cracked the scmd family				docs/matching/sdk/libcdvd.md	3
 The scmd template, for the next pass				docs/matching/sdk/libcdvd.md	24
 Completion callback contracts and remaining drafts				docs/matching/sdk/libcdvd.md	51
@@ -724,8 +724,8 @@ __errno_8	sdk/libgcc_longlong_tail	0xC	3 of 3 words match	docs/matching/sdk/libg
 sceGsResetPath	sdk/libgraph	0x68		docs/matching/sdk/libgraph.md	3
 sceGsSyncPath	sdk/libgraph	0x314		docs/matching/sdk/libgraph.md	23
 sceGsSetDefDispEnv (0x374)				docs/matching/sdk/libgraph.md	54
-sceGsExecStoreImage	sdk/libgraph	0x68C	419 of 419 words match	docs/matching/sdk/libgraph.md	88
-sdfGrDispEnv (SDK display environment)				docs/matching/sdk/libgraph.md	188
+sceGsExecStoreImage	sdk/libgraph	0x68C	356 of 417 words differ	docs/matching/sdk/libgraph.md	88
+sdfGrDispEnv (SDK display environment)				docs/matching/sdk/libgraph.md	193
 The IPU hazard wait				docs/matching/sdk/libipu.md	3
 sceIpuSync				docs/matching/sdk/libipu.md	43
 sceIpuRestartDMA			80 of 84 words	docs/matching/sdk/libipu.md	59
@@ -762,7 +762,7 @@ DIntr	sdk/libkernl	0x48	18 of 18 words match	docs/matching/sdk/libkernl.md	1054
 fsIobTable (sdk/libkernl)				docs/matching/sdk/libkernl.md	1071
 TLB handler pointer				docs/matching/sdk/libkernlDebugHandlers.md	15
 Startup table pointers and TLB entry pairs				docs/matching/sdk/libkernlStartupEntries.md	21
-__ieee754_sqrtf	sdk/libm	204 bytes	51 of 51 words match	docs/matching/sdk/libm.md	3
+__ieee754_sqrtf	sdk/libm	204 bytes	39 of 51 words differ	docs/matching/sdk/libm.md	3
 sceMcWrite			95 of 95 words match	docs/matching/sdk/libmc.md	29
 sceMcSync	sdk/libmc	0xE0	56 of 56 words (224 bytes) match	docs/matching/sdk/libmc.md	78
 sceMcSetFileInfo	sdk/libmc	0x1D8		docs/matching/sdk/libmc.md	89
@@ -776,4 +776,4 @@ dds3TitleUpdateFade	sound/sndManager	0x278	158 of 158 words match	docs/matching/
 titleAllocWork	sound/sndManager	0x110	68 of 68 words match	docs/matching/sound/sndManager.md	95
 sndInit packed MIDI ID				docs/matching/sound/sndManager.md	133
 stfMain2	staff/stfMain	0x2D4	155 of 181 words match	docs/matching/staff/stfMain.md	3
-ObjDispOff	staff/stfMain	0x504	321 of 321 words match	docs/matching/staff/stfMain.md	68
+ObjDispOff	staff/stfMain	0x504	15 of 321 words differ	docs/matching/staff/stfMain.md	68

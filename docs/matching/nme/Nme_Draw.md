@@ -2,6 +2,11 @@
 
 ## nmeMoveCursorBy (nme/Nme_Draw, 268 bytes)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 12 of 67 words differ. The notes below describe the constrained
+version.
+
 All 67 retail instruction words match, excluding the separate trailing
 alignment. The cursor advances by the signed input byte, publishes the
 low halfword, and compares the signed cursor against the visible range.

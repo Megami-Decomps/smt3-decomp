@@ -82,6 +82,11 @@ checks, truncation, input restrictions or matching credit were introduced.
 
 ## fldAutoMapDrawIconOfsR (field/fldAutoMap, 0x244)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 81 of 145 words differ. The notes below describe the constrained
+version.
+
 Exact, 580 bytes (145 words). The function appends one textured icon quad.
 It reserves a 0x20-byte tag, initializes it, links texture context 0, reads
 the signed halfword lookup row, and calls `sdfPrimLinkFt4` with color

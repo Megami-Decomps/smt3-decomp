@@ -78,6 +78,11 @@ Do not repeat binding, operand or setup-order variants without new evidence.
 
 ## frAnalyzeTag (interface/frFont, 0x518)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 78 of 326 words differ (1308 emitted bytes against 1304 native). The
+notes below describe the constrained version.
+
 326 of 326 words match at 1,304 bytes. The tag parser keeps the signed
 cursor, actual text pointer, option, and low-nibble argument count in
 their native phases. The four name tags read the glyph byte before
@@ -98,6 +103,9 @@ for the secondary lookup. Neither the key nor table is made volatile;
 both glyph emissions and their callback order are unchanged.
 
 ## frAnalyzeMessage (interface/frFont, 0x200)
+
+`frAnalyzeMessage` is not matched either: its C matches only with the
+`frAnalyzeTag` definition in the same unit, and that function is now asm.
 
 128 of 128 words match at 512 bytes. Making the independently exact tag
 body visible reproduces the native tag-continue branch. The message

@@ -24,6 +24,11 @@ not evidence of original source spelling.
 
 ## itfMesMngGetVarLocalize (interface/itfMesManager, 0xAC)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 41 of 41 words differ (164 emitted bytes against 172 native). The notes
+below describe the constrained version.
+
 **Matched (2026-11-17):** All 43 words match. The native initial unsigned-byte count is locally constrained to `$4` at its actual zero test; the existing loop still reloads the count. Complete-owner and retail-image checks pass. Earlier measurements below describe the historical draft.
 
 One of thirty-four words matches and the draft emits 136 bytes against

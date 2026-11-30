@@ -368,6 +368,11 @@ image is byte-identical to retail. Exact-commit CI is checked after publication.
 
 ## RunFrame2 (event/evtEventViewer, 0x850)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 516 of 528 words differ (2112 emitted bytes against 2128 native). The
+notes below describe the constrained version.
+
 The viewer's frame dispatch reproduces all 532 native instructions and its
 23-entry jump table. Camera interpolation preserves the initialized fraction,
 nearest-frame update, depth-of-field and sky phases. The fade branches keep

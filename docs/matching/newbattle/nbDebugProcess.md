@@ -42,6 +42,11 @@ completed successfully, including all build/deploy steps and actual retail verif
 
 ## SelectDevil (newbattle/nbDebugProcess, 0x218)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 121 of 131 words differ (524 emitted bytes against 536 native). The
+notes below describe the constrained version.
+
 134 of 134 words match at the native 536-byte size. The routine draws ten
 rows, reloads the page base between the two text calls, and checks the right
 page control before reading the left one. The active name-table row uses the
@@ -137,6 +142,11 @@ depth-high, depth-low and empty-label preparation points. These fixtures
 test the linked program with modeled providers, not PS2 hardware.
 
 ## SelectMot (newbattle/nbDebugProcess, 0x27C)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 115 of 157 words differ (628 emitted bytes against 636 native). The
+notes below describe the constrained version.
 
 159 of 159 words match at 636 bytes, beginning at 0x002848B8. The ten-row selector keeps the native
 index-printer and font coordinates separate. Each row reads the current

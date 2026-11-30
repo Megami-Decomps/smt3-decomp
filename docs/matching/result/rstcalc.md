@@ -822,6 +822,11 @@ halfword reload after the level and unit loads.
 
 ## cmbGetHeartsParamEx (result/rstcalc, 0x84)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 29 of 30 words differ (120 emitted bytes against 132 native). The notes
+below describe the constrained version.
+
 All 33 words match at 132 bytes. The wrapper tests only the low byte of
 the registration word and passes zero or one to the existing parameter
 provider. Its word-sized arguments are normalized to signed bytes at the

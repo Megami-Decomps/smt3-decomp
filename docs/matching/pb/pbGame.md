@@ -2,6 +2,11 @@
 
 ## deleteMoveBlock (pb/pbGame, 0x144)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 48 of 80 words differ (320 emitted bytes against 324 native). The notes
+below describe the constrained version.
+
 46 of 77 words differ, 308 bytes against retail's 324. The first 31 words, both
 record arms and the `pbStartMoveBlock` call are exact.
 
@@ -394,6 +399,11 @@ constraint-placement sweep. The guarded source is unchanged and receives no
 new matching credit.
 
 ## deleteMoveBlock (0x144)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 48 of 80 words differ (320 emitted bytes against 324 native). The notes
+below describe the constrained version.
 
 All 81 retail words match. Normal moves clear the group state, set the
 direction, and check the destination before starting the next move or

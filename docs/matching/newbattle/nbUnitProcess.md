@@ -39,6 +39,11 @@ attempt 1 passed build and Pages deployment.
 
 ## nbAddUnitStock (newbattle/nbUnitProcess, 0x370)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 154 of 218 words differ (872 emitted bytes against 880 native). The
+notes below describe the constrained version.
+
 220 of 220 words match at 880 bytes. Separate side switches retain the
 player 0..3 and enemy 4..13 scans, u16 flag masking and native exhausted-slot
 behavior. Entry stores precede descending count clears; counters remain

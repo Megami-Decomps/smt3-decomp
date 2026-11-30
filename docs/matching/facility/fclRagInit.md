@@ -2,6 +2,12 @@
 
 ## ragBuildList2, ragBuildList3 (fclRagInit, 0x174 each)
 
+Not matched: the build takes the asm. `ragBuildList2`, `ragBuildList3` matched
+only with more `FAKEMATCH_ASM_*` uses than the per-function limit of 4. The
+draft without them measures `ragBuildList2` 30 of 91 words differ (364 emitted
+bytes against 372 native); `ragBuildList3` 30 of 91 words differ (364 emitted
+bytes against 372 native). The notes below describe the constrained version.
+
 22 of 93 words differ, at the exact 372-byte size, for each of the pair. They
 differ only in the destination offset (`+0x3B` against `+0x44`), the weight
 table and which `ragGetListItem` they call, so one analysis covers both.

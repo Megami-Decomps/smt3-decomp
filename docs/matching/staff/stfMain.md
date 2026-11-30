@@ -67,6 +67,11 @@ these options are not production flags. The later `ObjDispOff` promotion below p
 
 ## ObjDispOff (staff/stfMain, 0x504)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 15 of 321 words differ. The notes below describe the constrained
+version.
+
 321 of 321 words match at the native 1284-byte size. The complete owner is
 6 match, 0 differ. The still-guarded stfMain2 retains exactly its original
 26 differences at 155 of 181 words and 724 bytes.

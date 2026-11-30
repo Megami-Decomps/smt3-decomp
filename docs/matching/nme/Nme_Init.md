@@ -2,6 +2,11 @@
 
 ## nmeStartProcesses (nme/Nme_Init, 0x11C)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 20 of 71 words differ. The notes below describe the constrained
+version.
+
 69 of 71 words match, at the exact 284-byte size. Allocates name-entry work
 unless it is already active, starts the calculation, draw and update processes,
 saves and clears the kernel debug sign, and begins a 30-frame fade. Event bit

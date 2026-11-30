@@ -2,6 +2,11 @@
 
 ## effBTLSys_Hansya_Draw (effect/effBattleSystem, 0x2D0)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 112 of 180 words differ. The notes below describe the constrained
+version.
+
 180 of 180 words match at the native 720-byte extent. The complete affected
 owner matches, and the rebuilt retail executable is byte-identical.
 
@@ -78,6 +83,13 @@ substitutions remain held because their asset-selected PCP consumer contracts
 are unresolved.
 
 ## func_00174DC0 and eff_174E88 (effect/effBattleSystem, 0xC8 and 0x1A4)
+
+Not matched: the build takes the asm. `func_00174DC0` matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures `func_00174DC0` 28 of 49 words differ (196 emitted bytes against 200
+native). The notes below describe the constrained version. `eff_174E88` is not
+matched either: its C matches only with the `func_00174DC0` definition in the
+same unit, and that function is now asm.
 
 The editor descriptor at D_0031CA50 uses func_00174DC0 as its create callback and eff_174E88 as its update callback. Their declarations now match the established menu contracts, void *(void *) and void(void *). The create dispatcher consumes a pointer result when a source object exists; this descriptor supplies NULL and ignores the result. Its update dispatcher likewise supplies NULL. The create body retains its null return on every path, and both existing direct calls still pass null.
 

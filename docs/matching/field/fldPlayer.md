@@ -148,6 +148,11 @@ and compiler-owned production-provenance gates pass on the publication base.
 
 ## fldPlayerCalcHasigo (field/fldPlayer, 0xE8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 16 of 58 words differ. The notes below describe the constrained
+version.
+
 The ladder update matches all 58 retail instruction words. It takes the
 signed direction after getting the player control, reads the selected
 model pose, and adjusts the Y lane by two without affecting W. The
@@ -173,6 +178,11 @@ at `0x002FCA50` stays in the raw data because it lacks the same consumer
 evidence.
 
 ## fldPlayerCalc_WarpRun (field/fldPlayer, 0x75C)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 225 of 465 words differ (1860 emitted bytes against 1884 native). The
+notes below describe the constrained version.
 
 All 471 instruction words match at the native 1,884-byte size and address
 0x00130B68. The opening snapshot copies the full warp axis before testing

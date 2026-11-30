@@ -2,6 +2,11 @@
 
 ## resetCamNormal (field/fldCamera, 0x374)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 204 of 216 words differ (864 emitted bytes against 884 native). The
+notes below describe the constrained version.
+
 208 of 219 words differ, at 876 bytes against 884, but every instruction after
 the head is identical: the body sits at a uniform 5-word shift, and the only
 real difference is that retail rematerialises three values inside the OOYDEG

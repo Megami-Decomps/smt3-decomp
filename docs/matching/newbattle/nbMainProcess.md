@@ -33,6 +33,11 @@ not a claim about the original source declaration.
 
 ## DebugDisp2 (newbattle/nbMainProcess, 0x3DC)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 94 of 246 words differ (984 emitted bytes against 988 native). The
+notes below describe the constrained version.
+
 247 of 247 words match at the native 988-byte extent. The formation row
 advances through sixteen entries. The separate real offsets retain the
 native first-status, active-entry attribute and filter reads; each row

@@ -42,6 +42,11 @@ is needed; types and output semantics do not justify pinning that pair.
 
 ## malloc_extend_top
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 61 of 148 words differ (592 emitted bytes against 600 native). The
+notes below describe the constrained version.
+
 Heap extension matches all 600 native instruction bytes: 150 of 150 words
 match. This contributes 600 SDK EE bytes and zero game-code bytes. The
 production build selects C; the four remaining libc drafts keep their guards.

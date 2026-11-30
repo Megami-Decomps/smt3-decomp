@@ -2,6 +2,11 @@
 
 ## datGetPlayerParam (newdata/datCalc, 0x50)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 13 of 19 words differ (76 emitted bytes against 80 native). The notes
+below describe the constrained version.
+
 13 of 20 words match at the native 80-byte size; the target remains guarded.
 The earlier ordinary trials highlighted the hearts-bonus register; the
 qualified controls below also expose a call-argument dependency. Retail puts

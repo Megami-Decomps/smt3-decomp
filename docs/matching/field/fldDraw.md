@@ -9,6 +9,11 @@ match and current-baseline accounting.
 
 ## fldPlayerCalcHasigo (field/fldDraw, 0xE8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 16 of 58 words differ. The notes below describe the constrained
+version.
+
 14 of 58 words differ, at the exact 232-byte size, and every instruction through the
 second arm's `add.s` is retail's.
 

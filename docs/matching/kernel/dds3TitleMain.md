@@ -2,6 +2,11 @@
 
 ## dds3Titlemain (kernel/dds3TitleMain, 0xD20)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 32 of 840 words differ. The notes below describe the constrained
+version.
+
 840 of 840 words match at 0x00227930. All 29 linked dispatch slots match,
 including the no-op mode 28. Separate mode 18 and mode 22 entries retain
 their own timer and mode continuations. Equivalent cases 11, 20 and 23 share

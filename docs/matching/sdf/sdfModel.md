@@ -106,6 +106,11 @@ has to recheck the whole unit, not just this line.
 
 ## sdfModelLinkShapedDrawPacket (sdf/sdfModel, 0x258)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 109 of 150 words differ (612 emitted bytes against 600 native). The
+notes below describe the constrained version.
+
 Sixty-three of 150 words match at the exact 600-byte size, and the mnemonic
 sequence is identical apart from two alignment `nop`s and one saved-register
 save/restore pair: `diff` over the opcodes alone leaves the prologue's

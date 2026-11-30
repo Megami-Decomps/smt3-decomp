@@ -2,6 +2,11 @@
 
 ## sdfGrSetFrameSetMode (sdf/sdfGraph, 0x58)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 21 of 22 words differ (92 emitted bytes against 88 native). The notes
+below describe the constrained version.
+
 22 of 22 words match at the native 88-byte size. Complete owner checking gives
 15 match, 0 differ, with all peers and owned data preserved.
 

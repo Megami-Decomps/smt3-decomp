@@ -208,6 +208,11 @@ intact: facility 197/0, recovery 391/0, music 27/0, Flow10 33/0 and status 24/0.
 
 ## fldHitChkUnitVWM (field/fldHit, 0xCB8)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 282 of 808 words differ (3232 emitted bytes against 3256 native). The
+notes below describe the constrained version.
+
 All 814 words match at 3,256 bytes. The two-pass collision traversal, callback
 order, table/count reloads, moving-matter translations and collision/trigger
 publication remain unchanged. This is a source reconstruction, not recovery
@@ -286,6 +291,11 @@ semantics, the two constraint-group ablations and finite peer/data exceptions
 have independent review. Exact-commit CI is verified separately after publication.
 
 ## fldHitChkUnit (field/fldHit, 0xC10)
+
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 291 of 770 words differ (3080 emitted bytes against 3088 native). The
+notes below describe the constrained version.
 
 772 of 772 words match at the native 3,088-byte extent. One initialized
 sentinel supplies both the no-floor store and the actual automap reset

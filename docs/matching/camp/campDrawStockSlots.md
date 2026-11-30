@@ -2,6 +2,11 @@
 
 ## campDrawStockSlots (code_0022C578, 1268 bytes)
 
+Not matched: the build takes the asm. It matched only with more
+`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
+measures 58 of 317 words differ. The notes below describe the constrained
+version.
+
 At 0x0023E4C8, 317 of 317 words match retail. The panel process passes
 a complete stock panel, not the first list row as a standalone object.
 Two 0x56-byte stock lists precede cursor work areas at +0xAC and +0x10E8.
