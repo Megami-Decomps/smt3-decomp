@@ -1,4 +1,5 @@
 #include "interface.h"
+#include "itfMesVariableTextStorage.h"
 #include "dds3PadButtonState.h"
 #include "fldTerminalNames.h"
 #include "newdata.h"
@@ -1021,7 +1022,6 @@ u8 *itfMesMngGetVar(s32 id, s32 index) {
 
 
 /* Localised name text, 0x40 bytes after the manager. */
-extern char itfMesMngVarText[];
 
 /* Target-specific live-value constraints retain native pretest saved-work
  * and output availability, plus separate tail induction registers. Count $6

@@ -281,3 +281,32 @@ The G4 declaration and all its calls in this owner now agree with
 the existing provider: signed EE addresses and colors, and a typed allocator
 callback. The other two callers retain their exact bytes. Complete owner
 verification gives 38 matches, zero differences.
+
+## SelectCommandList (newbattle/nbCommSelProcess, 0x4D8)
+
+310 of 310 words match at the native 1,240-byte extent (0x25c368).
+The C uses 32-bit wrapping cursor/scroll arithmetic and the original signed
+comparisons. It preserves the type-three pad and coordinate gate, the Up and
+Down row clamps, and the cursor/scroll/count writes with fresh row-tag reads
+between stores. The provider call, both tab paths and their fresh-input
+samples, confirm and cancel, shortcut list search, event-bit toggles and sound
+selection retain their native order.
+
+Empty register constraints on actual phase operands reproduce this target
+compiler’s allocation and scheduling. The A1 type-three row address is no
+longer live when A1 carries the actual cursor-minus-scroll delta. Retain the
+wide Down branch's true count and visible-row operands in the wide arm and
+observe its updated scroll before the bound comparison. The shared narrow arm
+observes its incoming scroll independently from the cursor sample used by its
+bound comparison. These constraints emit no instructions. No branch forces
+the result of a fabricated check, and no temporary constrained to a
+caller-clobbered register stays live over a call.
+
+In the earlier anchor, GCC's branch-delay pass copied the shared increment
+into the second Down branch's slot and advanced its destination past that
+increment. It also put the wide cue literal in the wide exit slot instead of
+the final conditional move. The paired native-extent output restores the
+second branch's NOP and real shared entry, both arms' ordered arithmetic, and
+the conditional scroll move in the wide exit slot. The chosen C variant
+preserves the 41 typed owner records and 317 ordered relocation rows outside
+the target and reproduces the complete retail image.

@@ -333,6 +333,8 @@ fldNpcDraw	field/fld_Npc	0x8DC	145 of 561 words match	docs/matching/field/fld_Np
 Treasure-box object ID				docs/matching/field/fld_Npc.md	217
 NPC model resource banks (field BSS)				docs/matching/field/fld_Npc.md	226
 fldSnowTask (1280 bytes)				docs/matching/fldSnow.md	3
+FL1 resource tables	field/fldResolverResourceStorage	48 bytes		docs/matching/interface/fieldAndMessageStorage.md	3
+Font help and message expansion buffers (320 bytes)				docs/matching/interface/fieldAndMessageStorage.md	12
 frPreCalcStrWidth	interface/frFont	0xF8	Fifty-six of sixty-two words match	docs/matching/interface/frFont.md	3
 frAnalyzeTag	interface/frFont	0x518	326 of 326 words match	docs/matching/interface/frFont.md	79
 frAnalyzeMessage	interface/frFont	0x200	128 of 128 words match	docs/matching/interface/frFont.md	100
@@ -460,6 +462,7 @@ DispCommandPanel	newbattle/nbCommSelProcess	0x33C	207 of 207 words match	docs/ma
 SetCommCursor2	newbattle/nbCommSelProcess	0x21C	135 of 135 words match	docs/matching/newbattle/nbCommSelProcess.md	156
 DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	198
 DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	262
+SelectCommandList	newbattle/nbCommSelProcess	0x4D8	310 of 310 words match	docs/matching/newbattle/nbCommSelProcess.md	285
 nbDebugProcess1	newbattle/nbDebugProcess	0x2A8	170 of 170 words match	docs/matching/newbattle/nbDebugProcess.md	3
 SelectDevil	newbattle/nbDebugProcess	0x218	134 of 134 words match	docs/matching/newbattle/nbDebugProcess.md	43
 SelectMotData	newbattle/nbDebugProcess	0x434	269 of 269 words match	docs/matching/newbattle/nbDebugProcess.md	65

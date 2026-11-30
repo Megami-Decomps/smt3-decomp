@@ -1,4 +1,5 @@
 #include "common.h"
+#include "frHelpTextStorage.h"
 #include "sdfFrame.h"
 #include "libsdf.h"
 #include "kernel.h"
@@ -318,7 +319,6 @@ frFontHandle_t *frwGetHelpFRQ(s32 x, s32 y, s32 priority, s8 bank, u16 index, s8
 }
 
 extern s32 frHelpLastIndex, D_0054F458, frHelpPosX, frHelpPosY;
-extern s8 frHelpText[];
 extern s32 frCalcStringHash(s8 *text);
 extern void frCopyTagArgs(s8 *text, s8 *destination, s32 line);
 

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fldResolverResourceStorage.h"
 #include "sdf_resource.h"
 
 #include "basic.h"
@@ -289,9 +290,7 @@ extern void fldClearModelSlots(void);
 
 extern s32 sdfTexListFree(s32 aList, s32 aReleaseItems);
 
-extern sdfMemHandle_t *fldD3pHandle[];
 
-extern void *fldD3pData[];
 
 extern addr_t fldScriptBufHandle;
 
@@ -339,7 +338,6 @@ typedef struct fldFileInfoHeaderFL1_t {
 
 extern void fldFileResolverFL1(fldFileInfoHeaderFL1_t *info);
 extern void fldSetFileResolverIdx(u32 index);
-extern char *fldResolverFL1Data[4];
 extern char fldFmtResPath[]; /* "%s%s", shared with fldMakeResouceBasicFL1. */
 extern void *memset(void *buffer, s32 value, size_t size);
 extern void fldMakeResouceBasicFL1(void *typeTable, u32 typeCount);

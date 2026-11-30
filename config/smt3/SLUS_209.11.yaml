@@ -1801,6 +1801,8 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x55D624, name: bss_after_field_shadow_tables }
       - { start: 0x452B54, type: .bss, vram: 0x55D628, name: field/fldRunEffectResourceStorage }
       - { start: 0x452B54, type: bss, vram: 0x55D768, name: bss_after_field_effect_resources }
+      - { start: 0x452B54, type: .bss, vram: 0x55DA88, name: field/fldResolverResourceStorage }
+      - { start: 0x452B54, type: bss, vram: 0x55DAB8, name: bss_after_resolver_resource_storage }
       - { start: 0x452B54, type: .bss, vram: 0x55DC30, name: field/fldEveHitStorage }
       - { start: 0x452B54, type: .bss, vram: 0x562830, name: field/fldDoorEventTable }
       - { start: 0x452B54, type: .bss, vram: 0x567C30, name: field/fldSe3DTable }
@@ -1835,9 +1837,10 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x56BBCC, name: bss_after_font_system }
       - { start: 0x452B54, type: .bss, vram: 0x56BBD0, name: interface/frFontVariableStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56BC50, name: interface/frNameGlyphStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56BD60, name: bss_after_name_glyphs }
+      - { start: 0x452B54, type: .bss, vram: 0x56BD60, name: interface/frHelpTextStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56BE60, name: interface/itfMesPoolStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56C880, name: bss_after_message_pool }
+      - { start: 0x452B54, type: .bss, vram: 0x56C880, name: interface/itfMesVariableTextStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56C8C0, name: bss_after_message_variable_text }
       - { start: 0x452B54, type: .bss, vram: 0x56C8F0, name: pb/pbMapBaseStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56CD70, name: pb/pbMapEditorStorage }
       - { start: 0x452B54, type: bss, vram: 0x56CD74, name: bss_pb_map_path_alignment }
