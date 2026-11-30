@@ -29,7 +29,7 @@ both native and emitted sizes when they differ.
 | 9 |  | [rodata-fill-audit.md](rodata-fill-audit.md) |
 | 9 | newbattle/nbStageProcess | [newbattle/nbStageProcess.md](newbattle/nbStageProcess.md) |
 | 9 |  | [newbattle/nbPanelProcess.md](newbattle/nbPanelProcess.md) |
-| 8 | newbattle/nbCameraSkill | [newbattle/nbCameraSkill.md](newbattle/nbCameraSkill.md) |
+| 9 | newbattle/nbCameraSkill | [newbattle/nbCameraSkill.md](newbattle/nbCameraSkill.md) |
 | 8 | newbattle/nbCalc | [newbattle/nbCalc.md](newbattle/nbCalc.md) |
 | 7 | sdk/libgcc_signed_divmod | [sdk/libgcc_longlong.md](sdk/libgcc_longlong.md) |
 | 7 |  | [sdk/libcdvd.md](sdk/libcdvd.md) |

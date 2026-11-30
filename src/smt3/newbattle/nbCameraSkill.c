@@ -52,9 +52,11 @@ extern sdfVector4_t nbCameraEnemyBadSaved;
 
 extern sdfVector4_t nbCameraEnemyBadFlag;
 
-extern f32 nbCameraEnemyBadFlagLanes[] FAKEMATCH_ASM_NAME("nbCameraEnemyBadFlag");
+/* These scalar views name the actual Y lanes, not separate objects.
+ * Keep their native symbol+4 relocations after the full-vector copies. */
+SYMBOL_AT_REGION(f32, nbCameraEnemyBadStartY, nbCameraEnemyBadFlag, 0x4);
 
-extern f32 D_0056B330Lanes[] FAKEMATCH_ASM_NAME("nbCameraEnemyBadSaved");
+SYMBOL_AT_REGION(f32, nbCameraEnemyBadSavedY, nbCameraEnemyBadSaved, 0x4);
 
 extern f32 nbCameraEnemyBadStep;
 
@@ -2648,7 +2650,7 @@ void nbCameraState_EnemyBad_Init(void)
     SDF_VU0_COPYVECTOR(&nbCameraEnemyBadFlag, pCamera);
     effBTLModelGetSphereCenter(&pData->form[pData->party[pData->order[pData->orderindex]].formindex]);
     SDF_VU0_STOREVECTOR(&nbCameraEnemyBadSaved);
-    D_0056B330Lanes[1] = nbCameraEnemyBadFlagLanes[1];
+    nbCameraEnemyBadSavedY[0] = nbCameraEnemyBadStartY[0];
     nbCameraEnemyBadTarget = pCamera->distance;
     nbCameraEnemyBadStep = 1.0f;
 }

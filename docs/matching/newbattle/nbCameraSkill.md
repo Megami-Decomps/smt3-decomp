@@ -324,3 +324,15 @@ vector. The 48-byte shot-parameter record between them is the existing
 `nbCamera_SkillInfo_Set` destination consumed by the cut-in camera routines.
 These three definitions occupy `0x0056B2D0..0x0056B320`. The adjoining
 enemy-status camera vectors remain in the original raw storage.
+
+## Enemy-status and negotiation camera snapshots (newbattle/nbCameraStatusStorage, 48 bytes)
+
+These three aligned vectors are the native copy and load destinations at
+`0x0056B320..0x0056B350`. The status initializer has one additional scalar
+transfer, from the first vector's Y lane into the second vector's Y lane.
+The existing offset-view macro names only those actual lanes: its zero-index
+load/store assemble to the original HI16/LO16 references with +4 addends.
+It defines no independent data or new relocation targets. In contrast,
+direct member spelling lets the compiler reuse the full-vector addresses,
+shortening the initializer by 12 bytes; a small scalar alias selects
+GP-relative references instead of the native HI16/LO16 pair.
