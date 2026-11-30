@@ -115,3 +115,16 @@ and leave the existing packet writes and links untouched. Without explicit
 alignment the stock EE object promises only eight-byte alignment, which
 is not the DMA header contract. The object owns
 zero-fill only; no code or initialized-data credit changes.
+
+## Current solid-filter parameters (kernel/dds3FilterBlurStorage, 24 bytes)
+
+The swap and fade paths publish the same six-word parameter record at
+`0x00556C50`. The shared type retains the native packed ABGR word and its
+unsigned alpha byte, signed blend word, and two signed XY corners. The
+rectangle helper writes those two rows directly before the existing
+filter-provider call. The old compiler requires positional braces for
+the union in the three existing initialized filter presets.
+
+Only this solid-filter record moves out of the raw zero-fill segment.
+The distortion and ripple/rectangle blur records, the latter's +0x30
+view, and the next raw alignment bytes keep their exact placement.

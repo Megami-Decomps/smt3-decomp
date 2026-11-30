@@ -41,6 +41,7 @@ both native and emitted sizes when they differ.
 | 6 | newdata/datCalc | [newdata/datCalc.md](newdata/datCalc.md) |
 | 6 | newbattle/nbNegoProcess | [newbattle/nbNegoProcess.md](newbattle/nbNegoProcess.md) |
 | 6 | mc/slMain | [mc/slMain.md](mc/slMain.md) |
+| 6 | kernel/dds3KernelDraw | [kernel/dds3KernelDraw.md](kernel/dds3KernelDraw.md) |
 | 6 | interface/frFont | [interface/frFont.md](interface/frFont.md) |
 | 6 | field/fldEveHit | [field/fldEveHit.md](field/fldEveHit.md) |
 | 6 | field/fldDraw | [field/fldDraw.md](field/fldDraw.md) |
@@ -53,7 +54,6 @@ both native and emitted sizes when they differ.
 | 5 | newbattle/nbTarSelProcess | [newbattle/nbTarSelProcess.md](newbattle/nbTarSelProcess.md) |
 | 5 | newbattle/nbMisc | [newbattle/nbMisc.md](newbattle/nbMisc.md) |
 | 5 | newbattle/NbNegoFlowTwo | [newbattle/NbNegoFlowTwo.md](newbattle/NbNegoFlowTwo.md) |
-| 5 | kernel/dds3KernelDraw | [kernel/dds3KernelDraw.md](kernel/dds3KernelDraw.md) |
 | 5 | interface/itfMesManager | [interface/itfMesManager.md](interface/itfMesManager.md) |
 | 5 | interface/frName | [interface/frName.md](interface/frName.md) |
 | 5 | field/fldPlayer | [field/fldPlayer.md](field/fldPlayer.md) |

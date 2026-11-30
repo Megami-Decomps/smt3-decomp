@@ -180,7 +180,8 @@ typedef struct {
 } dds3Effect_PartialMultiFilter_t;
 
 typedef struct dds3Effect_Filter_t {
-    u32 abgr;
+    /* Packed ABGR word and the native RGBA byte lanes. */
+    union { u32 abgr; u8 rgba[4]; };
     s32 blend;
     s32 xy[2][2];
 } dds3Effect_Filter_t;

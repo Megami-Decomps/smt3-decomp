@@ -2,6 +2,7 @@
 #include "draw.h"
 #include "draw3d.h"
 #include "effect.h"
+#include "kernel_blur_storage.h"
 #include "kernel_draw.h"
 #include "kernel_draw_packets.h"
 #include "ps2asm.h"
@@ -36,12 +37,6 @@ extern u8 fadergba[4];
 extern sdfFrameU16_t fadenow;
 extern sdfFrameU16_t fademax;
 
-typedef struct dds3Filter2Param {
-    /* 0x00 */ union { u8 rgba[4]; u32 color; };
-    /* 0x04 */ s32 blend;
-    /* 0x08 */ s32 rect[4];
-} dds3Filter2Param_t;
-
 typedef struct
 {
     f32 fogMax;
@@ -54,8 +49,8 @@ extern dds3LightState_t dds3LightParam;
 /* Native fog setters address the record at +0x20 as a separate base.
  * This typed view allocates no storage; the enclosing light state is unchanged. */
 SYMBOL_AT(sdf3DFogParam_t, dds3FogState, dds3LightParam, 0x20);
-extern dds3Filter2Param_t dds3Filter2Buf;
-extern dds3Filter2Param_t filter2target;
+extern dds3Effect_Filter_t dds3Filter2Buf;
+extern dds3Effect_Filter_t filter2target;
 extern u16 filter2now;
 extern u16 filter2max;
 extern u16 filter2abase;
@@ -76,7 +71,7 @@ typedef struct dds3Blur2Param {
     /* 0x08 */ f32 rotation;
     /* 0x0C */ f32 scale;
     /* 0x10 */ s32 area[2];
-    /* 0x18 */ s32 rect[4];
+    /* 0x18 */ s32 rect[2][2];
 } dds3Blur2Param_t;
 
 extern dds3MFilterParam_t dds3MFilterBuf;
@@ -190,7 +185,7 @@ void Eve_BlurSetParam(void *pParam);
 void Eve_BlurON(void);
 void Eve_BlurOFF(void);
 
-void setdraw_xy(s32 *xy);
+void setdraw_xy(s32 xy[2][2]);
 
 extern dds3FogRange_t dds3FogParam;
 extern dds3FogRange_t dds3FogColor;
@@ -210,8 +205,8 @@ sdfMat_t *sdfMatNew(void);
 void *frwGetSmallFontFRQ(s32 X, s32 Y, s32 Pri, s32 Color, const char *pStr, void *pFRQ);
 void frDrawFont(void *pFRQ);
 void frDestroyFontRequestAfter(void *pFRQ);
-void *Eve_FilterGetParams(void);
-void Eve_FilterSetParam(void *pParam);
+dds3Effect_Filter_t *Eve_FilterGetParams(void);
+void Eve_FilterSetParam(dds3Effect_Filter_t *pParam);
 void Eve_FilterON(void);
 void Eve_FilterOFF(void);
 void *memcpy(void *a, const void *b, size_t c);
@@ -290,7 +285,6 @@ extern dds3RipBlurParam_t dds3BlurState;
 /* The rectangular frame body follows the ripple body in the same storage.
  * Bind its typed view without defining or extending the imported BSS symbol. */
 SYMBOL_AT(dds3Blur2Param_t, dds3Blur2State, dds3BlurState, 0x30);
-extern dds3Filter2Param_t dds3BlurParam;
 extern dds3MFilterParam_t dds3MFilterCurrent;
 
 void *memset(void *a, s32 b, size_t c);
@@ -337,7 +331,7 @@ void evtHokanBlur2(s32 hokan, f32 ratio, dds3Blur2Param_t *key1, dds3Blur2Param_
 void evtHokanMultBlur(s32 hokan, f32 ratio, dds3MultiBlurParam_t *key1, dds3MultiBlurParam_t *key2, dds3MultiBlurParam_t *d);
 void evtHokanDistBlur(s32 hokan, f32 ratio, dds3DistBlurParam_t *key1, dds3DistBlurParam_t *key2, dds3DistBlurParam_t *d);
 void evtHokanRipBlur(s32 hokan, f32 ratio, dds3RipBlurBody_t *key1, dds3RipBlurBody_t *key2, dds3RipBlurBody_t *d);
-void evtHokanFilter(s32 hokan, f32 ratio, dds3Filter2Param_t *key1, dds3Filter2Param_t *key2, dds3Filter2Param_t *d);
+void evtHokanFilter(s32 hokan, f32 ratio, dds3Effect_Filter_t *key1, dds3Effect_Filter_t *key2, dds3Effect_Filter_t *d);
 void evtHokanMultFilter(s32 hokan, f32 ratio, dds3MFilterParam_t *key1, dds3MFilterParam_t *key2, dds3MFilterParam_t *d);
 
 void dds3InitDrawEnvSub(s32 i)
@@ -802,12 +796,12 @@ void dds3SetLight(void *light, s32 no)
     dds3LightParam.parallel[no] = light;
 }
 
-void setdraw_xy(s32 *xy)
+void setdraw_xy(s32 xy[2][2])
 {
-    xy[2] = 512;
-    xy[3] = 448;
-    xy[1] = 0;
-    xy[0] = 0;
+    xy[1][0] = 512;
+    xy[1][1] = 448;
+    xy[0][1] = 0;
+    xy[0][0] = 0;
 }
 
 void dds3SetFilter2Para(s32 blend)
@@ -817,7 +811,7 @@ void dds3SetFilter2Para(s32 blend)
 
 void dds3SetFilter2RGBA(u32 rgba)
 {
-    filter2target.color = rgba;
+    filter2target.abgr = rgba;
 }
 
 void dds3Filter2Swap(s32 frame)
@@ -827,7 +821,7 @@ void dds3Filter2Swap(s32 frame)
     filter2swapmax = SDF_FRAMES(frame);
     if (frame == 0) {
         dds3DrawFlag &= ~0x100000;
-        setdraw_xy(filter2target.rect);
+        setdraw_xy(filter2target.xy);
         Eve_FilterSetParam(&filter2target);
     } else {
         dds3DrawFlag |= 0x100000;
@@ -842,7 +836,7 @@ void dds3Filter2On(s32 frame)
     filter2max = SDF_FRAMES(frame);
     if (frame == 0) {
         dds3DrawFlag &= ~0x80000;
-        setdraw_xy(filter2target.rect);
+        setdraw_xy(filter2target.xy);
         Eve_FilterSetParam(&filter2target);
         Eve_FilterON();
     } else {
@@ -1393,7 +1387,7 @@ void dds3BlurUpdate(void)
         }
         evtHokanFilter(1, (f32)filter2swapnow / (f32)filter2swapmax, &dds3Filter2Buf,
                                         &filter2target, &dds3BlurParam);
-        setdraw_xy(dds3BlurParam.rect);
+        setdraw_xy(dds3BlurParam.xy);
         Eve_FilterSetParam(&dds3BlurParam);
         if (dds3BlurParam.rgba[3] != 0) {
             Eve_FilterON();
@@ -1413,8 +1407,8 @@ void dds3BlurUpdate(void)
         alpha = filter2abase + filter2now *
                 (filter2atarget - filter2abase) /
                 filter2max;
-        dds3BlurParam.color = (dds3BlurParam.color & 0xFFFFFF) | (alpha << 24);
-        setdraw_xy(dds3BlurParam.rect);
+        dds3BlurParam.abgr = (dds3BlurParam.abgr & 0xFFFFFF) | ((u32)alpha << 24);
+        setdraw_xy(dds3BlurParam.xy);
         Eve_FilterSetParam(&dds3BlurParam);
         if (alpha == 0) {
             Eve_FilterOFF();
