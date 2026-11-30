@@ -158,3 +158,10 @@ respective battle party instead. Both receive the same formation and
 request-pointer arguments as the model and world providers. The last
 two slots share the model-mark provider. All six native relocations and
 the providers' compiled code are unchanged.
+
+## Debug and field-state storage
+
+The debug formatter writes the player and enemy distance labels at
+`0x56A920` and `0x56A940` before publishing their pointers to menu entries
+3 and 4. Both are distinct zero-fill 32-byte buffers. The following
+storage begins at `0x56A960` and remains raw.

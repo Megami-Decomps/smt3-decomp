@@ -45,6 +45,7 @@ both native and emitted sizes when they differ.
 | 6 | field/fldEveHit | [field/fldEveHit.md](field/fldEveHit.md) |
 | 6 | field/fldDraw | [field/fldDraw.md](field/fldDraw.md) |
 | 6 | facility/fclRecoverCalc | [facility/fclRecoverCalc.md](facility/fclRecoverCalc.md) |
+| 6 | effect/effBattleSystem | [effect/effBattleSystem.md](effect/effBattleSystem.md) |
 | 6 | code_0029B780 | [code_0029B780.md](code_0029B780.md) |
 | 5 | sdk/libgraph | [sdk/libgraph.md](sdk/libgraph.md) |
 | 5 | sdk/libgcc | [sdk/libgcc.md](sdk/libgcc.md) |
@@ -59,7 +60,7 @@ both native and emitted sizes when they differ.
 | 5 | field/fldHit | [field/fldHit.md](field/fldHit.md) |
 | 5 | fclShare | [facility/fclShare.md](facility/fclShare.md) |
 | 5 | fclRagCalc | [facility/fclRagCalc.md](facility/fclRagCalc.md) |
-| 5 | effect/effBattleSystem | [effect/effBattleSystem.md](effect/effBattleSystem.md) |
+| 5 | effect/effMagatuhi | [effect/effMagatuhi.md](effect/effMagatuhi.md) |
 | 5 | effect/effBattleMisc | [effect/effBattleMisc.md](effect/effBattleMisc.md) |
 | 4 | sound/sndManager | [sound/sndManager.md](sound/sndManager.md) |
 | 4 |  | [sdk/libipu.md](sdk/libipu.md) |
@@ -76,7 +77,6 @@ both native and emitted sizes when they differ.
 | 4 | facility/fclShopCalc | [facility/fclShopCalc.md](facility/fclShopCalc.md) |
 | 4 | fclRagInit | [facility/fclRagInit.md](facility/fclRagInit.md) |
 | 4 | fclPanel | [facility/fclPanel.md](facility/fclPanel.md) |
-| 4 | effect/effMagatuhi | [effect/effMagatuhi.md](effect/effMagatuhi.md) |
 | 4 | field/fldTest | [code_00116AD0.md](code_00116AD0.md) |
 | 3 | sdk/libmrpc | [sdk/libmrpc.md](sdk/libmrpc.md) |
 | 3 |  | [sdk/libmc.md](sdk/libmc.md) |
@@ -93,6 +93,7 @@ both native and emitted sizes when they differ.
 | 3 | fclTerminalUpdate | [facility/fclTerminalUpdate.md](facility/fclTerminalUpdate.md) |
 | 3 | facility/fclShopUpdate | [facility/fclShopUpdate.md](facility/fclShopUpdate.md) |
 | 3 | event/evtEventViewerMenu | [event/evtEventViewerMenu.md](event/evtEventViewerMenu.md) |
+| 3 | effect/effBattle | [effect/effBattle.md](effect/effBattle.md) |
 | 3 | code_001D1470 | [code_001D1470.md](code_001D1470.md) |
 | 3 | historical code_00144798 | [code_00144798.md](code_00144798.md) |
 | 3 | basic | [basic/dds3BasicTables.md](basic/dds3BasicTables.md) |
@@ -119,7 +120,6 @@ both native and emitted sizes when they differ.
 | 2 |  | [effect/effPCPMisc.md](effect/effPCPMisc.md) |
 | 2 | effect/effEvent | [effect/effEvent.md](effect/effEvent.md) |
 | 2 | effect/effBlur_Filter | [effect/effBlur_Filter.md](effect/effBlur_Filter.md) |
-| 2 | effect/effBattle | [effect/effBattle.md](effect/effBattle.md) |
 | 2 | code_001B0858 | [code_001B0858.md](code_001B0858.md) |
 | 1 | sdk/libm | [sdk/libm.md](sdk/libm.md) |
 | 1 |  | [sdk/libkernlStartupEntries.md](sdk/libkernlStartupEntries.md) |

@@ -1810,11 +1810,15 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x567F90, name: field/fldModelSlotStorage }
       - { start: 0x452B54, type: .bss, vram: 0x568E90, name: field/fldModelResourceStorage }
       - { start: 0x452B54, type: bss, vram: 0x569090, name: bss_after_field_model_slots }
+      - { start: 0x452B54, type: .bss, vram: 0x569970, name: effect/effBattleFieldLightStorage }
+      - { start: 0x452B54, type: bss, vram: 0x569A00, name: bss_after_battle_field_light }
       - { start: 0x452B54, type: .bss, vram: 0x569A20, name: effect/effBattlePartCenterStorage }
       - { start: 0x452B54, type: .bss, vram: 0x569C20, name: effect/effBattleLightStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56A920, name: bss_after_battle_light_storage }
+      - { start: 0x452B54, type: .bss, vram: 0x56A920, name: effect/effBattleDistanceLabelStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56A960, name: bss_after_battle_distance_labels }
       - { start: 0x452B54, type: .bss, vram: 0x56AF30, name: effect/effMagaBillboardUvStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56B020, name: bss_after_maga_billboard_uv }
+      - { start: 0x452B54, type: .bss, vram: 0x56B020, name: effect/effMagaSavedViewStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56B050, name: bss_after_maga_saved_view }
       - { start: 0x452B54, type: .bss, vram: 0x56B350, name: newbattle/nbCameraBossCurveStorage }
       - { start: 0x452B54, type: bss, vram: 0x56B3F8, name: bss_camera_boss_curve_alignment }
       - { start: 0x452B54, type: .bss, vram: 0x56B400, name: newbattle/nbCameraBossVectorStorage }

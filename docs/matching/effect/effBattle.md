@@ -53,3 +53,12 @@ owner functions.
 The cut-camera path checks the unsigned kind against three and loads
 one halfword for each admitted kind. Values 7, 8 and 9 remain in their
 native order. The following two bytes are not used and remain raw.
+
+## Debug and field-state storage
+
+The field-color controller saves three four-float scene-light vectors,
+tracks its four-float field color and rotation axis, and passes the existing
+light-resource structure to the original consumer. The objects occupy
+`0x569970..0x569A00`; the 12 bytes between the light-resource record and
+the rotation axis are alignment, not fields. Adjacent model-show storage
+remains under its original raw owner.

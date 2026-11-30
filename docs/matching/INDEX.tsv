@@ -92,6 +92,7 @@ dds3DrawConfigSlider	code_0029B780	0xE4	57 of 57 words match	docs/matching/code_
 dds3BillboardManagerInit	effect/billManager	0xB8	46 of 46 words match	docs/matching/effect/billManager.md	3
 effBTLCutDraw	effect/effBattle	0x420	264 of 264 words match	docs/matching/effect/effBattle.md	3
 Cut-camera state mapping	effect	6 bytes		docs/matching/effect/effBattle.md	51
+Debug and field-state storage				docs/matching/effect/effBattle.md	57
 Effect editor menu flag				docs/matching/effect/effBattleFieldAndSystemEditMenus.md	14
 EFFECT editor items				docs/matching/effect/effBattleFilterAndHelper.md	24
 Formation point-light storage				docs/matching/effect/effBattleLight.md	3
@@ -105,6 +106,7 @@ func_00174DC0 and eff_174E88	effect/effBattleSystem	0xC8 and 0x1A4		docs/matchin
 Shock, Bind, and Paralyze sphere parameters				docs/matching/effect/effBattleSystem.md	120
 Status and negotiation effect part records				docs/matching/effect/effBattleSystem.md	137
 Battle position provider table				docs/matching/effect/effBattleSystem.md	153
+Debug and field-state storage				docs/matching/effect/effBattleSystem.md	162
 dds3EffectFilterDrawTexQuad	effect/effBlur_Filter	0x1B8		docs/matching/effect/effBlur_Filter.md	3
 Rectangle blur source parameters				docs/matching/effect/effBlur_Filter.md	38
 effEveBEDCutDraw	effect/effEvent	0x1DC	119 of 119 words match	docs/matching/effect/effEvent.md	3
@@ -113,6 +115,7 @@ effDebugDrawRectLine	effect/effMagatuhi	0x154	85 of 85 words match	docs/matching
 effDebugMoveCamera	effect/effMagatuhi	0x628	394 of 394 words match	docs/matching/effect/effMagatuhi.md	24
 effDebugDrawMenu	effect/effMagatuhi	0x764	473 of 473 words match	docs/matching/effect/effMagatuhi.md	60
 Particle dispatch table				docs/matching/effect/effMagatuhi.md	96
+Debug and field-state storage				docs/matching/effect/effMagatuhi.md	111
 effPCPBossKAGUThunderboltCopy	effect/effPCPBoss	176 bytes	21 of 44 words match	docs/matching/effect/effPCPBoss.md	3
 effPCP_BED_Create	effect/effPCPBoss	0x100		docs/matching/effect/effPCPBoss.md	20
 effPCPDANTE_ShowTime_Draw	effect/effPCPBoss	300 bytes	75 of 75 words match	docs/matching/effect/effPCPBoss.md	62

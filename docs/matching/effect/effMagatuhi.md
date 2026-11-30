@@ -107,3 +107,10 @@ The five old named field references now resolve through the table base
 and their original field offsets. No other linked input used those
 labels; the native comparison reference retains them. All resolved
 instructions and the final retail image are unchanged.
+
+## Debug and field-state storage
+
+The effect editor saves and restores three aligned camera vectors, each
+as a full quadword. They are the target, eye and down vectors at
+`0x56B020`, `0x56B030` and `0x56B040`. This does not claim the
+raw triangle scratch storage starting at `0x56B050`.
