@@ -37,6 +37,27 @@ prohibitions on fakematches, register pinning, artificial dependencies, false
 types, dummy uses and unsupported compiler flags.
 A close reconstruction remains `INCLUDE_ASM` with its best draft preserved.
 
+### How a match is counted
+
+The permissions above and the SMT3 allowances below decide what may land in
+the byte-identical build. Whether a landed function counts as **matched under
+the rules** is decided by the code rules in [AGENTS.md](../AGENTS.md#code-rules):
+its source must also pass the [match] rules R1, R2, R4, R17 and R18.
+
+- A function that uses a `FAKEMATCH_ASM_*` constraint or name view, a
+  `volatile` carrier, a `do { } while (0)` steering block, a unit-local
+  `extern` of a global, a byte-offset cast, or a `ps2asm.h` emitter that is
+  not an original `libsdf.h` macro is `MATCH-PENDING`. It stays in the build
+  (the bytes win) and is listed as open work; the lever that matched it is a
+  clue to the missing helper, type or declaration.
+- `tools/rules.sh` reports both numbers and each finding. Bytes matched
+  counts every C function the build compiles; matched under the rules counts
+  those with no [match] finding.
+
+A `MATCH-PENDING` function is fixed by recovering what the lever stands for:
+the original helper or macro, the real type, the separate variable, the
+header declaration. Not by hiding the lever.
+
 ### Localized compiler constraints (SMT3 only)
 
 A small target-specific compiler constraint may resolve a demonstrated
@@ -254,6 +275,13 @@ ninja     # fails unless the ELF is byte-identical to retail
 python3 tools/check_nonmatching.py
 python3 tools/check_irx_nonmatching.py
 python3 tools/check_generated_sources.py   # needs the retail ELF, runs configure twice
+```
+
+Then check the unit against the code rules. A function with a [match]
+finding still lands, as `MATCH-PENDING`:
+
+```sh
+tools/rules.sh --findings src/smt3/<dir>/<unit>.c
 ```
 
 On machines with spare CPU and memory, `tools/check_nonmatching.py --jobs 4`

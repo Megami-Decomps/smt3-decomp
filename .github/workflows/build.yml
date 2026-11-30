@@ -57,6 +57,23 @@ jobs:
             python3 "$test"
           done
 
+      # The code-rules checker and the HD evidence reader are C. Runs without
+      # the retail executable: it reads source only, reports both numbers and
+      # never fails on findings (MATCH-PENDING is open work, not an error).
+      - name: Code rules
+        run: |
+          mkdir -p build
+          cc -O2 -std=c99 -Wall -Wextra -Werror -o build/rules tools/rules.c
+          cc -O2 -std=c99 -Wall -Wextra -Werror -o build/hd_metadata tools/hd_metadata.c
+          build/rules --self-test
+          sh tools/rules.sh | tee build/rules-summary.txt
+          {
+            echo '### Code rules'
+            echo '```'
+            cat build/rules-summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # The build never defines NON_MATCHING, so a draft behind that guard is
       # not compiled by it: a struct rename elsewhere breaks drafts silently.
       # FIX_BUGS bodies are compiled too, with a dropped-brace control first.

@@ -6,7 +6,11 @@ quickstart.
 ## Code reconstruction
 
 - [Contributing](CONTRIBUTING.md): the matching workflow, matching rules, and
-  naming and type conventions.
+  naming and type conventions. The code rules that decide what counts as
+  matched, and the project profile, are in [AGENTS.md](../AGENTS.md#code-rules).
+- [Evidence from the SMT3HD code](hd-port-evidence.md): what the PC
+  remaster's C-to-C# translation proves about units, headers, statics, padding
+  and the VU0 macros, and the evidence lists `tools/hd_metadata.c` extracts.
 - [Toolchain](toolchain.md): the original compiler and assembler, the evidence
   for them, and the pinned 32-bit runtime.
 - [Names](names.md): where the function, variable and file names come from, and
