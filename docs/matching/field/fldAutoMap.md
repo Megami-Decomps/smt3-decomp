@@ -115,43 +115,32 @@ spelling.
 
 ## fldAutoMapSeqStart (field/fldAutoMap, 0x30C)
 
-148 of 195 words match, at the exact 780-byte size. Everything up to `+0x1A4` is
-identical; the rest is the closing block that fills three vectors.
+All 195 words match at the native 780-byte extent. After the last callback,
+the routine begins the world Z sum and copies the real up vector. It prepares
+world X and the camera's shared X/Z components before adding the remaining
+200.0f Z displacement. The position, field ID and two camera records then
+use those ordinary scalar values and one positive zero. The three adjacent
+stack vector homes and existing real quadword copies preserve the native
+aggregate and stack-lane behavior; the reconstruction does not synthesize
+values for the target or camera W lanes.
 
-Recovered along the way, and used by the matching `fldInitPacLoader`:
-`fldAreaWork_t.pacRes[10]` at `+0xD0` is the pac loader's handle and mapped
-pointer per entry, and this function reads the mapped pointers `pacRes[7]`,
-`[9]`, `[1]`, `[3]`, `[5]` straight into `sdfTexSet`. It also reads
-`amFloor` at `+0x64`.
+No register pinning, empty assembly, artificial operands or new hardware
+primitives are used. The compiled source naturally keeps world X in f3,
+world Z in f0 and the shared zero in f1. In the output-equivalent compiler
+trace, the destination Eye high half issues with the zero; its low half
+follows immediately before the camera address and the first FieldID store.
+This accounts for the previously divergent publication sequence without
+a compiler barrier.
 
-`D_00532230` is the `{0, 0, -1, 1}` up vector, assigned to a local
-`sdfVector4_t` (which gives the `ldl`/`ldr`/`sdl`/`sdr` run), and the three
-locals go out through `SDF_VU0_COPYVECTOR` to `D_002F5E00`, `fldAutoMapRect`
-and `D_002F5E10`. `D_0054C4C4` and `D_0054C4C8` are this unit's `.lit4`
-entries at file offsets `0x44D4C4` and `0x44D4C8`, holding `-24000.0f` and
-`20000.0f`; the other four constants in the block (200.0, 255.0, 1000.0,
-2048.0) have zero low halves and come out as `lui`/`mtc1`, so they add
-nothing to the pool.
+The complete linked retail image and every allocated byte outside the
+function agree. The complete owner retains 46 typed peer symbols and all
+909 ordered peer relocations. Actual linked fixture comparisons pass 4,096
+texture/callback/vector transfers, 3,072 entry/early-return/model cases
+(including 2,461 fresh model-position/count observations), and 2,048 fog,
+screen and epilogue journals. These are scoped instruction-replay comparisons
+with modeled providers, not a hardware run.
 
-Two things were needed to reach the exact size. `fldAreaWork_t`'s light block
-has to be addressed through a local pointer to `&dds3LightParam2[0x20]`, which
-is what folds the `0x20` into the `%hi`/`%lo` pair instead of leaving it in
-the store displacements. And the three `0.0f` stores have to go through one
-`f32` local: written as literals ee-gcc emits three `sw $0`, where retail
-materialises the zero once with `mtc1 $0` and stores it with `swc1`, which is
-one word more. Assigning `target.y` and then copying it into the other two
-works equally well (49 words out instead of 50 before the rest was ordered).
-
-What is left: retail holds the two world coordinates in `$f3` and `$f0` and
-the zero in `$f1`, the draft in `$f2`, `$f1` and `$f0`, and retail does the
-up-vector copy before the float arithmetic rather than after. All 720
-orderings of the six statement groups in that block were measured (the best
-six tie at 47 words), as were all 24 orderings of the four `D_00551CAC`
-through `D_00551CB8` stores. Nothing moves the register choice.
-
-A forward prototype for `fldAllIconDel` is required: the unit defines it below
-this function, and the implicit declaration makes ee-gcc treat it as returning
-`int`.
+The five texture calls consume mapped resource entries 7, 9, 1, 3 and 5, in that order. The up vector is {0, 0, -1, 1}; the two native pool literals for the closing block are -24000.0f and 20000.0f.
 
 ## fldAutoMapDrawIconOfsRF (field/fldAutoMap, 0x33C)
 
@@ -245,7 +234,7 @@ differences are their actual relocation immediates, not linked changes.
 The full retail executable and the owner's allocated data bytes are
 unchanged.
 
-### Ordinary sequence-start intermediate refinement
+### Ordinary sequence-start intermediate refinement (historical)
 
 The retained `fldAutoMapSeqStart` draft now has 165 of 195 words matching at the
 native 780-byte extent (previously 148). Splitting the same left-associated
@@ -259,7 +248,7 @@ byte-identical to baseline. Independent review and one million changed-block fin
 configuration pass at O0, O2 and with undefined-behavior sanitization. This tests
 the changed arithmetic/copy block, not an emulator of the whole function.
 
-### SeqStart live-zero allocation control (pass143)
+### SeqStart live-zero allocation control (pass143) (historical)
 
 The guarded draft now matches 172/195 words at the native 780-byte extent,
 up from 165/195. This is **not an exact match** and retains its assembly fallback.
@@ -281,7 +270,7 @@ arithmetic allocation and store scheduling still differ, as do the later light
 constant registers. This is measured emitted-output progress, not proof of the
 historical source or a finished decompilation.
 
-### SeqStart field-ID address materialization (pass144)
+### SeqStart field-ID address materialization (pass144) (historical)
 
 The guarded draft advances from 172 to 175/195 words at the native 780 bytes by
 materializing the real `fldAutoMapFieldId` address in a local, truthfully typed
@@ -293,7 +282,7 @@ within the same closing block does not improve 175. All 36 matched peers remain
 unchanged, and plain/dump-enabled assembly and object output agree in all three
 compilation modes. The assembly fallback remains; this is not an exact match.
 
-### SeqStart light-store ordering (pass145)
+### SeqStart light-store ordering (pass145) (historical)
 
 Writing the real light scale before its far field in the guarded draft advances
 175 to 180/195 matching words at the native 780-byte extent. These are distinct
@@ -334,7 +323,7 @@ preserved, and production, SKIP_ASM and NON_MATCHING+SKIP_ASM each have identica
 assembly and objects with and without compiler dumps. Ordinary pointer naming
 alone stays at 186/195; fixed binding adds no benefit over the immediate operand.
 
-### SeqStart ordinary field-ID pointer and dependency control (pass148)
+### SeqStart ordinary field-ID pointer and dependency control (pass148) (historical)
 
 With the current guarded draft, the ordinary `sdfVector4_t *fieldId` local now
 produces exactly the same complete-owner assembly and object as the prior `$3`

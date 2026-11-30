@@ -1394,13 +1394,8 @@ void fldAutoMapDrawWindow(void) {
     rsetAlpha(0);
 }
 
-/* NON_MATCHING: 186 of 195 words, exact size; the closing vector block is
- * scheduled differently. */
-#ifdef NON_MATCHING
 void fldAutoMapSeqStart(void) {
-    sdfVector4_t target;
-    sdfVector4_t camera;
-    sdfVector4_t up;
+    struct { sdfVector4_t target, camera, up; } vectors;
     sdfVector4_t *eye;
     f32 px;
     f32 pz;
@@ -1408,10 +1403,11 @@ void fldAutoMapSeqStart(void) {
     fldAmAreaData_t *rec;
     s32 i;
     sdfVector4_t *fieldId;
-    FAKEMATCH_ASM_REG(f32, zOffset, "$f2");
+    f32 zOffset;
     f32 wx;
     f32 wz;
-    FAKEMATCH_ASM_REG(f32, zero, "$f1");
+    f32 zero;
+    f32 cameraX, cameraZ;
 
     if (fldAutoMapSeqTestFlag(1) == 1) {
         return;
@@ -1450,35 +1446,29 @@ void fldAutoMapSeqStart(void) {
     fldAutoMapSeqSetFlag(1);
     fldReleaseUnitPad();
     evtDisableMoonDraw();
-    zero = 0.0f;
     wz = fldGlobalBase.z + pz;
-    up = fldAutoMapSeqUp;
-    /* Local binding of the real Z offset reproduces native allocation. */
+    vectors.up = fldAutoMapSeqUp;
+    fieldId = &fldAutoMapFieldId;
+    wx = fldGlobalBase.x + px;
+    cameraX = (f32)fldAutoMapCamX;
+    cameraZ = (f32)fldAutoMapCamZ;
     zOffset = 200.0f;
     wz += zOffset;
-    wx = fldGlobalBase.x + px;
-    /* Keep the native positive-zero scalar live for the three real Y stores. */
-    FAKEMATCH_ASM_LIVE_F32(zero);
-    /* Materialize the real field-ID base for its three component stores. */
-    fieldId = &fldAutoMapFieldId;
-    fldAutoMapPosX.x = wx;
-    fldAutoMapPosX.y = zero;
-    fldAutoMapPosX.z = wz;
-    fieldId->x = wx;
-    fieldId->y = zero;
-    fieldId->z = wz;
-    target.x = (f32)fldAutoMapCamX;
-    target.y = zero;
-    target.z = (f32)fldAutoMapCamZ;
-    camera.x = (f32)fldAutoMapCamX;
-    camera.y = -24000.0f;
-    camera.z = (f32)fldAutoMapCamZ;
-    /* Constrain the real destination only at its immediate VU-copy consumer. */
+    zero = 0.0f;
     eye = &fldAutoMapEye;
-    FAKEMATCH_ASM_LIVE(eye);
-    SDF_VU0_COPYVECTOR(eye, &camera);
-    SDF_VU0_COPYVECTOR(&fldAutoMapRect, &target);
-    SDF_VU0_COPYVECTOR(&fldAutoMapUp, &up);
+    fldAutoMapPosX.x = wx;
+    fieldId->x = fldAutoMapPosX.x;
+    fieldId->y = fldAutoMapPosX.y = zero;
+    fieldId->z = fldAutoMapPosX.z = wz;
+    vectors.target.x = cameraX;
+    vectors.target.y = zero;
+    vectors.target.z = cameraZ;
+    vectors.camera.x = cameraX;
+    vectors.camera.y = -24000.0f;
+    vectors.camera.z = cameraZ;
+    SDF_VU0_COPYVECTOR(eye, &vectors.camera);
+    SDF_VU0_COPYVECTOR(&fldAutoMapRect, &vectors.target);
+    SDF_VU0_COPYVECTOR(&fldAutoMapUp, &vectors.up);
     light = &dds3LightParam2.fog;
     light->fogMax = 255.0f;
     light->fogNear = 1000.0f;
@@ -1488,9 +1478,6 @@ void fldAutoMapSeqStart(void) {
     dds3ScreenParam2.ox = 2048.0f;
     dds3ScreenParam2.oy = 2048.0f;
 }
-#else
-INCLUDE_ASM(const s32, "field/fldAutoMap", fldAutoMapSeqStart);
-#endif
 
 void fldAutoMapFree(void) {
     s32 i;
