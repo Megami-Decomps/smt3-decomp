@@ -9249,23 +9249,16 @@ s32 campDrawStockIcon(s8 a, s8 b, s8 *rows, s8 *cols, s8 force)
 
 /* Draw the fixed background first. The cursor pass reads the current work
  * root at each callback boundary, not a snapshot from the background. */
-#ifdef NON_MATCHING
 void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
                        s8 force, cmpStockPanelWork_t *stock, s32 unused_ot)
 {
     s32 colors[4];
-    /* Keep the actual sprite order in its call-preserved slot for the
-     * first drawing loop. The local binding is a target allocation aid. */
-    s32 drawOrder = 0x47;
     s32 row;
     s32 rowUnits = 0;
     s32 separatorY = 0x1C8;
     s32 xScale;
     s32 color;
-    /* Retail preserves the stock address biased to +0xAC between phases.
-     * The first cursor slot is a further +0x3C into the complete object. */
-    u8 *stockBase = (u8 *)&stock->list.cursor[0];
-
+    cmpCursorFullWork_t *cursorWork = stock->list.cursor;
     for (row = 0; row < 4; row++) {
         s32 rowY = rowUnits << 6;
 
@@ -9276,61 +9269,32 @@ void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
         colors[2] = color;
         colors[3] = color;
         fclDrawSpriteRes(xScale, rowY, 0, colors, 0, 5, D_00345D88,
-                         fclSpriteTable, drawOrder);
+                         fclSpriteTable, 0x47);
         fclDrawSpriteRes(xScale, rowY, 0, colors, 0, 6, D_00345D88,
-                         fclSpriteTable, drawOrder);
+                         fclSpriteTable, 0x47);
         if (row < 3) {
             s32 extraX = (s32)((u32)xScale + 0xD40U);
             fclDrawSpriteRes(extraX, separatorY, 0, colors, 0, 0x12,
-                             D_00345D88, fclSpriteTable, drawOrder);
+                             D_00345D88, fclSpriteTable, 0x47);
             fclDrawSpriteRes(extraX, separatorY, 0, colors, 0, 0x13,
-                             D_00345D88, fclSpriteTable, drawOrder);
+                             D_00345D88, fclSpriteTable, 0x47);
         }
         rowUnits += 3;
         separatorY += 0xC0;
     }
 
-    {
-        campWork_t *work;
-        campWork_t *entryWork = campWork;
-        u32 entryAddress = 0x10000U;
-
-        /* The entry test reads the current work root after drawing. Keep its
-         * real pointer in the short-lived native operand for this load. */
-        row = 0;
-        if (*EE_ADDR_AS(s8 *, entryAddress + EE_ADDR(entryWork) - 0x7D52U) > 0) {
-            u8 *cursorBase = stockBase + 0x3C;
-
-            s32 count;
-
-            do {
-                /* Word-valued icon result is narrowed in the label callee. */
-                s32 cursorMode = campDrawStockIcon(1, (s8)row, rows, columns, force);
-                s8 slot;
-                s32 alpha;
-
-                work = campWork;
-                slot = work->drawStock.ListIdx[row];
-                alpha = campGetStockAlpha((s8)row, 0);
-                campDrawStockLabel(x, y, z, slot, (s8)row,
-                                   (cmpCursorSlot_t *)cursorBase, cursorMode, alpha);
-                cursorBase += 0x10;
-                {
-                    campWork_t *lastWork = campWork;
-                    u32 lastHigh = 0x10000U;
-
-                    /* Match the native large offset: 0x10000 - 0x7D52
-                     * is drawStock.PartyCnt at 0x82AE. Keep the temporary
-                     * bias numeric; it need not name a subobject. */
-                    count = *EE_ADDR_AS(s8 *, lastHigh + EE_ADDR(lastWork) - 0x7D52U);
-                }
-            } while (++row < count);
-        }
+    row = 0;
+    if (campWork->drawStock.PartyCnt > 0) {
+        cmpCursorSlot_t (*cursor)[2] = cursorWork->slots;
+        do {
+            s32 cursorMode = campDrawStockIcon(1, (s8)row, rows, columns, force);
+            s8 slot = campWork->drawStock.ListIdx[row];
+            s32 alpha = campGetStockAlpha((s8)row, 0);
+            campDrawStockLabel(x, y, z, slot, (s8)row, (*cursor), cursorMode, alpha);
+            cursor++;
+        } while (++row < campWork->drawStock.PartyCnt);
     }
 }
-#else
-INCLUDE_ASM(const s32, "code_0022C578", campDrawStockRow1);
-#endif
 
 /* Word-sized mode forwards the icon result; Label2 performs the native byte
  * normalization on entry. Phase-local pointer and call-coordinate bindings

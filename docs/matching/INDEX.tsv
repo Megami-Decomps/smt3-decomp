@@ -53,36 +53,36 @@ campDrawStatusRow2	code_0022C578	0x134	77 of 77 words match	docs/matching/code_0
 campDebugRegistAll	code_0022C578	0x43C	271 of 271 words match	docs/matching/code_0022C578.md	1143
 cmpDrawPanelEffQuad	code_0022C578	0x20C		docs/matching/code_0022C578.md	1182
 campDhUpdateCursor	code_0022C578	0x248	146 of 146 words match	docs/matching/code_0022C578.md	1251
-campDrawStockRow1	code_0022C578	0x250	9 of 148 words differ	docs/matching/code_0022C578.md	1300
-campDrawStockRow2	code_0022C578	0x260	21 of 152 words differ	docs/matching/code_0022C578.md	1325
-campDhDrawHeartsGauge (0x354)				docs/matching/code_0022C578.md	1354
-cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	1406
-cmpUpdateDestroyItemConfirm	code_0022C578	0xE0	56 of 56 words match	docs/matching/code_0022C578.md	1436
-cmpDrawStatusValue	code_0022C578	0xF4	61 of 61 words match	docs/matching/code_0022C578.md	1474
-campWaitSelMessage	code_0022C578	0x15C	87 of 87 words match	docs/matching/code_0022C578.md	1522
-cmpUpdateSkillSelect	code_0022C578	0x184	97 of 97 words match	docs/matching/code_0022C578.md	1559
-cmpDrawListItemText	code_0022C578	0x12C	75 of 75 words match	docs/matching/code_0022C578.md	1601
-cmpSetStatusStartEff	code_0022C578	0x174	93 of 93 words match	docs/matching/code_0022C578.md	1644
-cmpRecover	code_0022C578	0x164	89 of 89 words match	docs/matching/code_0022C578.md	1684
-cmpDrawListItemBox	code_0022C578	0x174		docs/matching/code_0022C578.md	1744
-cmpDrawStatusGauge	code_0022C578	0x130	42 of 76 words match	docs/matching/code_0022C578.md	1810
-campDhDrawBackground (0x00233B68)				docs/matching/code_0022C578.md	1984
-cmpDrawListRows	0x0023C170	500 bytes		docs/matching/code_0022C578.md	2018
-cmpDrawSkillListRow	code_0022C578	0x230	112 of 137 words differ	docs/matching/code_0022C578.md	2062
-cmpDrawSkillRowText (0x314)			141 of 194 words differ	docs/matching/code_0022C578.md	2084
-cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2105
-Camp item and skill message tables				docs/matching/code_0022C578.md	2127
-Parameter gauge row map				docs/matching/code_0022C578.md	2135
-Camp affinity and name text				docs/matching/code_0022C578.md	2143
-nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2152
-campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2168
-cmpChangeCursorListNums	code_0022C578	0x120	65 of 70 words differ	docs/matching/code_0022C578.md	2185
-func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2212
-cmpDrawSkillIcons (0x1A8)			20 of 106 words differ	docs/matching/code_0022C578.md	2226
-campDhDrawBoxSprite	code_0022C578	0x134	28 of 77 words differ	docs/matching/code_0022C578.md	2257
-cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2285
-cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2313
-cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2349
+campDrawStockRow1	code_0022C578	0x250		docs/matching/code_0022C578.md	1300
+campDrawStockRow2	code_0022C578	0x260	21 of 152 words differ	docs/matching/code_0022C578.md	1315
+campDhDrawHeartsGauge (0x354)				docs/matching/code_0022C578.md	1344
+cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	1396
+cmpUpdateDestroyItemConfirm	code_0022C578	0xE0	56 of 56 words match	docs/matching/code_0022C578.md	1426
+cmpDrawStatusValue	code_0022C578	0xF4	61 of 61 words match	docs/matching/code_0022C578.md	1464
+campWaitSelMessage	code_0022C578	0x15C	87 of 87 words match	docs/matching/code_0022C578.md	1512
+cmpUpdateSkillSelect	code_0022C578	0x184	97 of 97 words match	docs/matching/code_0022C578.md	1549
+cmpDrawListItemText	code_0022C578	0x12C	75 of 75 words match	docs/matching/code_0022C578.md	1591
+cmpSetStatusStartEff	code_0022C578	0x174	93 of 93 words match	docs/matching/code_0022C578.md	1634
+cmpRecover	code_0022C578	0x164	89 of 89 words match	docs/matching/code_0022C578.md	1674
+cmpDrawListItemBox	code_0022C578	0x174		docs/matching/code_0022C578.md	1734
+cmpDrawStatusGauge	code_0022C578	0x130	42 of 76 words match	docs/matching/code_0022C578.md	1800
+campDhDrawBackground (0x00233B68)				docs/matching/code_0022C578.md	1974
+cmpDrawListRows	0x0023C170	500 bytes		docs/matching/code_0022C578.md	2008
+cmpDrawSkillListRow	code_0022C578	0x230	112 of 137 words differ	docs/matching/code_0022C578.md	2052
+cmpDrawSkillRowText (0x314)			141 of 194 words differ	docs/matching/code_0022C578.md	2074
+cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2095
+Camp item and skill message tables				docs/matching/code_0022C578.md	2117
+Parameter gauge row map				docs/matching/code_0022C578.md	2125
+Camp affinity and name text				docs/matching/code_0022C578.md	2133
+nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2142
+campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2158
+cmpChangeCursorListNums	code_0022C578	0x120	65 of 70 words differ	docs/matching/code_0022C578.md	2175
+func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2202
+cmpDrawSkillIcons (0x1A8)			20 of 106 words differ	docs/matching/code_0022C578.md	2216
+campDhDrawBoxSprite	code_0022C578	0x134	28 of 77 words differ	docs/matching/code_0022C578.md	2247
+cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2275
+cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2303
+cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2339
 pipeMakeNodeLink	code_0029B780	0x80	7 of 32 words differ	docs/matching/code_0029B780.md	3
 dds3DrawConfigText	code_0029B780	0x244	41 of 145 words differ	docs/matching/code_0029B780.md	30
 dds3DrawConfigPanel	code_0029B780	0x258		docs/matching/code_0029B780.md	65
@@ -484,7 +484,7 @@ RunNumEffectKouka	newbattle/nbKoukaProcess	0x144	81 of 81 words match	docs/match
 nbClipKoukaNum	newbattle/nbKoukaProcess	0x234	141 of 141 words match	docs/matching/newbattle/nbKoukaProcess.md	45
 nbMainProcess1	newbattle/nbMainProcess	0x420		docs/matching/newbattle/nbMainProcess.md	3
 DebugDisp2	newbattle/nbMainProcess	0x3DC	94 of 246 words differ	docs/matching/newbattle/nbMainProcess.md	34
-nbDrawMakaNum	newbattle/nbMakaProcess	0x2B4	38 of 173 words differ	docs/matching/newbattle/nbMakaProcess.md	3
+nbDrawMakaNum	newbattle/nbMakaProcess	0x2B4		docs/matching/newbattle/nbMakaProcess.md	3
 Flow1_11	newbattle/NbNegoFlowOne	0xC8	50 of 50 words match	docs/matching/newbattle/nbMakePacket.md	3
 nbClearActionFlags	newbattle/nbMakePacket	0xE0	18 of 56 words match	docs/matching/newbattle/nbMakePacket.md	30
 Flow10_21	newbattle/NbNegoFlowNg	0x98		docs/matching/newbattle/nbMakePacket.md	51

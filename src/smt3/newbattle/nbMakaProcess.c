@@ -271,7 +271,7 @@ extern void nbPnl_rsetTest(s32 ate, s32 atst, s32 aref, s32 afail, s32 date, s32
 extern void nbPnl_rsetAlpha(s32 mode);
 
 extern void nbPnlSprite(s32 x, s32 y, s32 w, s32 h, s32 u, s32 v, s32 uw, s32 vh, s32 rgba,
-                        void *th);
+                        sdfTexHandle_t *th);
 
 extern frFontHandle_t *frwGetNumFontFRQ(s32 x, s32 y, s32 priority, u32 color,
                                       const char *text, frFontHandle_t *previous);
@@ -382,7 +382,6 @@ u32 nbPow10(u32 v, s32 n)
 
 extern void *memcpy(void *a, const void *b, size_t c);
 
-#ifdef NON_MATCHING
 void nbDrawMakaNum(nbMakaProcessData_t *w, s32 x, s32 y, u32 col, s32 alpha)
 {
     char *nums[10];
@@ -397,75 +396,41 @@ void nbDrawMakaNum(nbMakaProcessData_t *w, s32 x, s32 y, u32 col, s32 alpha)
 
     memcpy(nums, nbDigitStringTable, sizeof(nums));
     dx = (s32)((u32)x + 0x5D);
-    dy = (s32)((u32)y + 6);
     data = nbGetMainProcessData();
     nbPnl_setOt(0x48);
     nbPnl_rsetTest(1, 0, 0x80, 3, 0, 0, 1, 1);
     nbPnl_rsetAlpha(0);
     col = (col & 0xFFFFFF) | ((u32)alpha << 24);
     nbPnlSprite(x, y, 0x36, 0x21, 2, 0x5D, 0x36, 0x21, col, data->pnltex[3]);
-    /* These real outgoing values keep the panel geometry together while
-     * reloading the current texture from the preceding sprite's state. */
-    nbPnlSprite(
-        ({
-            s32 edgeX = (s32)((u32)x + 0xE1);
-            edgeX;
-        }),
-        ({
-            s32 edgeY = y;
-            edgeY;
-        }),
-        ({
-            s32 edgeWidth = -0x36;
-            edgeWidth;
-        }),
-        0x21, 2, 0x5D, 0x36, 0x21, col,
-        ({
-            void *edgeTexture = data->pnltex[3];
-            edgeTexture;
-        }));
+    nbPnlSprite((s32)((u32)x + 0xE1), y, -0x36, 0x21, 2, 0x5D,
+                0x36, 0x21, col, data->pnltex[3]);
+    nbPnlSprite((s32)((u32)x + 0x36), y, 0x75, 0x21, 0x37, 0x5D,
+                1, 0x21, col, data->pnltex[3]);
 
-    {
-        s32 rawY = y;
-        s32 callY;
-        void *texture;
-        s32 callX;
-
-        /* Transfer the final raw Y from its saved home before that home
-         * becomes the digit count. Stage the translated X with outgoing Y
-         * and reload the texture after the previous sprite. */
-
-        callY = rawY;
-        i = 6;
-        callX = (s32)((u32)x + 0x36);
-        nbPnlSprite(callX, callY,
-                    0x75, 0x21, 0x37, 0x5D, 1, 0x21, col,
-                    ({
-                        texture = data->pnltex[3];
-                        texture;
-                    }));
-    }
-    nbPnlSprite((s32)((u32)x + 0x2C), dy, 0x2F, 0x14, 0x86, 1, 0x2F, 0x14, col, data->pnltex[0]);
-    nbPnlSprite((s32)((u32)x + 0xBA), dy, 0xD, 0x14, 0xB6, 1, 0xD, 0x14, col, data->pnltex[0]);
+    /* The lower two sprites share their Y offset with the digits. */
+    dy = (s32)((u32)y + 6);
+    nbPnlSprite((s32)((u32)x + 0x2C), dy, 0x2F, 0x14, 0x86, 1,
+                0x2F, 0x14, col, data->pnltex[0]);
+    nbPnlSprite((s32)((u32)x + 0xBA), dy, 0xD, 0x14, 0xB6, 1,
+                0xD, 0x14, col, data->pnltex[0]);
     col = (col >> 24) | 0x89FEFF00;
     started = 0;
     base = 10;
+    i = 6;
     do {
         v = nbPow10(DDS3_GBWK->maka, i);
         if (v != 0 || i == 0) {
             started = 1;
         }
         if (started != 0) {
-            frq = frwGetNumFontFRQ((s32)((u32)dx << 4), (s32)((u32)dy << 3), 0xFF0051, col, nums[v % base], 0);
+            frq = frwGetNumFontFRQ((s32)((u32)dx << 4), (s32)((u32)dy << 3), 0xFF0051,
+                                 col, nums[v % base], NULL);
             frDrawFontOt(frq, 1, 0x48);
             frDestroyFontRequestAfter(frq);
         }
         dx = (s32)((u32)dx + 0xD);
     } while (--i >= 0);
 }
-#else
-INCLUDE_ASM(const s32, "newbattle/nbMakaProcess", nbDrawMakaNum);
-#endif
 
 
 void nbMakaStep(nbMakaProcessData_t *w)
