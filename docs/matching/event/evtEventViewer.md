@@ -418,3 +418,13 @@ the same named, typed read-only objects in both compile contexts. It
 requires a unique extent, the native address and identical payload bytes;
 ambiguous or relocated payloads do not qualify. The full owner and linked
 image independently check the actual symbols and pointer values.
+
+## Interpolation output storage
+
+The viewer's frame dispatcher passes eight distinct zero-initialized
+lighting, fog, blur and filter output records to the existing interpolation
+helpers. They start at their original quadword boundaries from
+`0x56CE90` to `0x56CFC0`. The types account for 0x12C bytes; the other
+0x34 bytes in the 0x160-byte span are alignment. The stage script buffer
+before the span and the movie-frame outputs after it stay with their
+original owners. No instructions or initialized data change.

@@ -3,6 +3,7 @@
 #include "basic.h"
 #include "event.h"
 #include "evtPolygonMovie.h"
+#include "evtViewerFrameStorage.h"
 #include "effect.h"
 #include "kernel_draw.h"
 #include "ps2asm.h"
@@ -952,14 +953,6 @@ extern s8 dds3ScreenBlurFlag;
 extern s16 dds3ScreenBlurAlpha, dds3ScreenBlurScale;
 extern dds3LightState_t dds3LightParam;
 extern f32 sdfFaceDivSoften, sdfFaceDivBias;
-extern pmdSceneLightTable_t evtViewerLightParam;
-extern evtBlendVecColor_t evtViewerFogParam;
-extern dds3Effect_Blur_t evtViewerBlurParam;
-extern dds3Effect_PartialMultiBlurParam_t evtViewerMultiBlurParam;
-extern dds3Effect_Filter_t evtViewerFilterParam;
-extern dds3Effect_PartialMultiFilterParam_t evtViewerMultiFilterParam;
-extern dds3Effect_DistortionBlurParam_t evtViewerDistBlurParam;
-extern dds3Effect_RippleBlurParam_t evtViewerRippleBlurParam;
 extern void evtSetBokasi(s32 enabled);
 extern void fldSkySetFilter(s32 index, s32 mode, s32 hokan);
 extern void evtSetSkyAlpha(s32 frame, s32 alpha);

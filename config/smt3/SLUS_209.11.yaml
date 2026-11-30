@@ -1838,6 +1838,8 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x56CE14, name: bss_model_debug_scale_alignment }
       - { start: 0x452B54, type: .bss, vram: 0x56CE18, name: model/mdlSoftenBiasStorage }
       - { start: 0x452B54, type: bss, vram: 0x56CE50, name: bss_after_model_debug_storage }
+      - { start: 0x452B54, type: .bss, vram: 0x56CE90, name: event/evtViewerFrameStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56CFEC, name: bss_after_event_viewer_frame_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56CFF0, name: event/evtMovieFrameStorage }
       - { start: 0x452B54, type: bss, vram: 0x56D148, name: bss_after_movie_frame_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56D190, name: facility/cmbPanelVertexStorage }
