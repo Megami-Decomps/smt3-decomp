@@ -6593,22 +6593,19 @@ extern volatile s32 cmpStatusAnimLive[] FAKEMATCH_ASM_NAME("cmpStatusAnimCount")
 
 extern s32 cmpStatusAnimCount[];
 
-#ifdef NON_MATCHING
 void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
 {
     s32 count;
     s32 start;
     s32 row;
-    s32 ox;
-    s32 oy;
+    s32 screenX;
+    s32 screenY;
     s8 column;
     s32 index;
     u32 indexBits;
     u8 i;
 
     /* Preserve the native short coordinate homes and low-byte index. */
-    ox = x;
-    oy = y;
     indexBits = (u32)input << 24;
     index = (s32)indexBits >> 24;
     if (cmpParamGaugeState[1] == 0) {
@@ -6616,11 +6613,11 @@ void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
     }
     row = index / 4;
     column = index % 4;
-    x = (s32)((u32)ox + (u32)row * 116);
-    y = (s32)((u32)oy + (u32)column * 22);
+    screenX = (s32)((u32)x + (u32)row * 116);
+    screenY = (s32)((u32)y + (u32)column * 22);
     if (index >= 8) {
-        x = (s32)((u32)x + 1);
-        y = (s32)((u32)y - 1);
+        screenX = (s32)((u32)screenX + 1);
+        screenY = (s32)((u32)screenY - 1);
     }
     /* The initial half-count and subsequent draw count are separate. */
     i = 0;
@@ -6634,8 +6631,7 @@ void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
         s32 colors[4];
         s32 ax;
         s32 ay;
-        s32 w;
-        s32 h;
+        s32 growth = i * 2;
         s32 color;
 
         count = cmpStatusAnimCount[1];
@@ -6643,17 +6639,15 @@ void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
         if (intensity < 0) {
             intensity = 0;
         }
-        ax = (s32)(((u32)x - i) * 16);
-        ay = (s32)(((u32)y - i) * 8);
-        w = i * 2 + 0x89;
-        h = i * 2 + 0x2B;
+        ax = (s32)(((u32)screenX - i) * 16);
+        ay = (s32)(((u32)screenY - i) * 8);
         color = (s32)((u32)intensity | 0x80808000u);
         if (intensity != 0) {
             colors[0] = color;
             colors[1] = color;
             colors[2] = color;
             colors[3] = color;
-            fclDrawSpriteSize(ax, ay, 0, w, h, colors,
+            fclDrawSpriteSize(ax, ay, 0, growth + 0x89, growth + 0x2B, colors,
                               6, 10, D_00345D88, fclSpriteTable, 0x47);
             /* The draw may update the animation count before the latch. */
             count = cmpStatusAnimCount[1];
@@ -6661,9 +6655,6 @@ void cmpDrawSkillIcons(s32 x, s32 y, s8 input)
         i++;
     } while (i < count / 2);
 }
-#else
-INCLUDE_ASM(const s32, "code_0022C578", cmpDrawSkillIcons);
-#endif
 
 extern s32 cmpFindSkillEntry(u16 skillId);
 extern char *text1[];
@@ -9302,13 +9293,12 @@ void campDrawStockRow1(s32 x, s32 y, s32 z, s8 *rows, s8 *columns,
 extern s32 campDrawStockLabel2(s32 x, s32 y, s32 z, s8 slot, s8 localSlot,
                                cmpCursorSlot_t *cursor, s32 mode, s32 alpha);
 
-#ifdef NON_MATCHING
 void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpStockPanelWork_t *work, s32 unused_ot)
 {
     s32 i = 0;
     s32 rowY;
     s32 visibleRow;
-    u8 *cursorBase = (u8 *)&work->list.cursor[1];
+    cmpCursorFullWork_t *cursorWork = &work->list.cursor[1];
 
     if (DDS3_GBWK->maxstock > 0) {
         s32 drawOrder = 0x47;
@@ -9338,8 +9328,8 @@ void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpSto
         i = drawWork->drawStock.PartyCnt;
         while (i < (s32)drawWork->drawStock.PartyCnt + drawWork->drawStock.StockCnt) {
             u8 partyCount = (u8)drawWork->drawStock.PartyCnt;
-            s32 iconResult = campDrawStockIcon(0, (s8)visibleRow, rows, cols, force);
             s8 localSlot = (s8)(i - partyCount);
+            s32 iconResult = campDrawStockIcon(0, (s8)visibleRow, rows, cols, force);
             s8 slot;
             u32 flag;
             s32 mode;
@@ -9365,7 +9355,7 @@ void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpSto
             alpha = campGetStockAlpha(localSlot, 1);
             callX = x;
             callY = y;
-            cursor = (cmpCursorSlot_t *)(cursorBase + 0x3C + 0x10 * visibleRow);
+            cursor = cursorWork->slots[visibleRow];
             visibleRow = (s8)(visibleRow + campDrawStockLabel2(callX, callY, z, slot, localSlot,
                                                                cursor, mode, alpha));
             drawWork = campWork;
@@ -9373,9 +9363,6 @@ void campDrawStockRow2(s32 x, s32 y, s32 z, s8 *rows, s8 *cols, s8 force, cmpSto
         }
     }
 }
-#else
-INCLUDE_ASM(const s32, "code_0022C578", campDrawStockRow2);
-#endif
 
 
 /* Callers forward word results; retail normalizes both bytes on entry. */
