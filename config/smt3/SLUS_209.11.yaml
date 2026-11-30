@@ -1822,6 +1822,8 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x56B020, name: effect/effMagaSavedViewStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56B050, name: effect/effDebugTriangleStorage }
       - { start: 0x452B54, type: bss, vram: 0x56B090, name: bss_after_debug_triangle }
+      - { start: 0x452B54, type: .bss, vram: 0x56B2D0, name: newbattle/nbCameraSkillStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56B320, name: bss_after_camera_skill_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56B350, name: newbattle/nbCameraBossCurveStorage }
       - { start: 0x452B54, type: bss, vram: 0x56B3F8, name: bss_camera_boss_curve_alignment }
       - { start: 0x452B54, type: .bss, vram: 0x56B400, name: newbattle/nbCameraBossVectorStorage }

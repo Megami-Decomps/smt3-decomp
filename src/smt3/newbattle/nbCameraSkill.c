@@ -7,6 +7,7 @@
 #include "ps2asm.h"
 #include "fpu.h"
 #include "nb.h"
+#include "nbCameraSkillStorage.h"
 #include "model.h"
 #include "motion.h"
 #include "event.h"
@@ -40,20 +41,7 @@ typedef struct nbCamera_t {
 /* 128-byte party records; this unit only reads the formation index. */
 
 
-/* The per-shot parameters the nbCameraShot_*_Set2 family reads; 0x30 on the
- * stack at every call site. */
-typedef struct nbCameraSkillInfo_t {
-    u32 shot_1;
-    u32 shot_23;
-    f32 angleH;
-    f32 angleW;
-    f32 HeightMin;
-    f32 WidthMin;
-    u32 ptr_1;
-    u32 ptr23;
-    u32 anim;
-    u8 pad24[0xC];
-} nbCameraSkillInfo_t;
+
 
 
 extern char nbCameraStartAnimWaitFormat[];
@@ -100,8 +88,6 @@ extern void nbCameraShot_All_Set(nbCamera_t *pNbCamera);
 
 extern void nbCameraShot_All_Set2(nbCamera_t *pNbCamera, void *pNBSInfo);
 
-extern u128 nbCameraAnalyzeVec;
-
 extern f32 nbCamera_Analyze_Distance;
 
 extern f32 nbCamera_Analyze_Rate;
@@ -137,7 +123,6 @@ extern void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera);
 extern void nbCameraState_SkillAttack_Init(void);
 
 extern nbCameraSkillPtr_t nbCameraSkillPtrTable[];
-extern nbCameraSkillInfo_t nbCameraSkillNBSInfo;
 extern void nbCamera_SkillInfo_Set(nbCameraSkillInfo_t *pInfo, nbCameraSkillPtr_t *pPtr);
 extern s32 effBTLSkillGetID(void);
 extern void nbCameraSetState(u16 state);
@@ -179,7 +164,6 @@ extern f32 effBTLModelGetRadius(nbFormation_t *pFormation);
 extern void effBTLModelGetDirection(nbFormation_t *pFormation, sdfVector4_t *pDirection);
 extern void nbCameraState_SkillAttack_Calc(void);
 extern void nbCameraShot_One_Calc(nbCamera_t *pNbCamera, nbFormation_t *pFormation);
-extern u128 nbCameraCut1EnemyVec;
 extern f32 nbCamera_Cut1Enemy_Distance;
 extern f32 nbCamera_Cut1Enemy_Rate;
 extern s32 nbCamera_Cut1Enemy_Frame;

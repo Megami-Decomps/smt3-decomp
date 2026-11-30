@@ -316,3 +316,11 @@ entry 1, and the width base reaches through width floor entry 5. The exact
 native EE addresses are computed before loading each real float, rather than
 using an out-of-bounds C array subscript. Both angle anchors keep their
 original relocations, and the prior minimum-distance tables are unchanged.
+
+## Skill camera work storage (newbattle/nbCameraSkillStorage, 80 bytes)
+
+The analysis camera and enemy cut-in each copy and load an aligned 16-byte
+vector. The 48-byte shot-parameter record between them is the existing
+`nbCamera_SkillInfo_Set` destination consumed by the cut-in camera routines.
+These three definitions occupy `0x0056B2D0..0x0056B320`. The adjoining
+enemy-status camera vectors remain in the original raw storage.
