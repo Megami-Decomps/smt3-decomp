@@ -334,7 +334,7 @@ Treasure-box object ID				docs/matching/field/fld_Npc.md	217
 NPC model resource banks (field BSS)				docs/matching/field/fld_Npc.md	226
 fldSnowTask (1280 bytes)				docs/matching/fldSnow.md	3
 FL1 resource tables	field/fldResolverResourceStorage	48 bytes		docs/matching/interface/fieldAndMessageStorage.md	3
-Font help and message expansion buffers (320 bytes)				docs/matching/interface/fieldAndMessageStorage.md	12
+Font help and message expansion buffers (320 bytes)				docs/matching/interface/fieldAndMessageStorage.md	14
 frPreCalcStrWidth	interface/frFont	0xF8	Fifty-six of sixty-two words match	docs/matching/interface/frFont.md	3
 frAnalyzeTag	interface/frFont	0x518	326 of 326 words match	docs/matching/interface/frFont.md	79
 frAnalyzeMessage	interface/frFont	0x200	128 of 128 words match	docs/matching/interface/frFont.md	100

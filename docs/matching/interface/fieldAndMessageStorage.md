@@ -2,11 +2,13 @@
 
 ## FL1 resource tables (field/fldResolverResourceStorage, 48 bytes)
 
-Three consecutive four-pointer arrays start at 0x55DA88, 0x55DA98
+Three consecutive four-slot arrays start at 0x55DA88, 0x55DA98
 and 0x55DAA8. FL1 setup records four filename pointers, clears the
 four associated D3P handle and payload slots, then requests non-null
 resources. The load API writes to the corresponding payload slot, and
-teardown frees non-null handles and clears the same slots. The single
+teardown frees non-null handles and clears the same slots. The loader writes
+a 32-bit EE address through its `u32 *` output parameter; the effect
+constructor converts that stored word back to a pointer. The single
 byte at 0x55DAB8 is a separate native symbol and remains assembly-owned.
 
 ## Font help and message expansion buffers (320 bytes)

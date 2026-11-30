@@ -620,8 +620,9 @@ void fldMakeResouceBasicFL1(void *typeTable, u32 batchCount) {
                     }
                     break;
                 case 2:
-                    if (fldD3pData[config->resourceIndex] != NULL) {
-                        spawnedObject = dds3AddD3PEffectObjectBasic2(fldD3pData[config->resourceIndex], &position, &rotation);
+                    if (fldD3pData[config->resourceIndex] != 0) {
+                        spawnedObject = dds3AddD3PEffectObjectBasic2(
+                            EE_ADDR_PTR(fldD3pData[config->resourceIndex]), &position, &rotation);
                         dds3EffectObjectBasicStatOn(spawnedObject, 1);
                         dds3EffectObjectBasicSetFldEx(spawnedObject, resource->data);
                     }
@@ -1087,14 +1088,14 @@ void fldFileResolverFL1(fldFileInfoHeaderFL1_t *info)
     }
     for (i = 0; i < 4; i++) {
         fldD3pHandle[i] = NULL;
-        fldD3pData[i] = NULL;
+        fldD3pData[i] = 0;
     }
     if (fldGlobalBase.area < 500) {
         for (i = 0; i < 4; i++) {
             if (fldResolverFL1Data[i] != NULL) {
                 fldMakeFilePath(directory, fldGlobalBase.area, fldGlobalBase.floor + 1);
                 sprintf(path, fldFmtResPath, directory, fldResolverFL1Data[i]);
-                fldD3pHandle[i] = sdfDevLoadFileEx(path, (u32 *)&fldD3pData[i], NULL);
+                fldD3pHandle[i] = sdfDevLoadFileEx(path, &fldD3pData[i], NULL);
             }
         }
     }
@@ -1625,7 +1626,7 @@ void fldFreeFile(void) {
         if (fldD3pHandle[i] != NULL) {
             sdfMemFreeDelayedDirect(fldD3pHandle[i]);
             fldD3pHandle[i] = NULL;
-            fldD3pData[i] = NULL;
+            fldD3pData[i] = 0;
         }
     }
     if (gFldFileResetMode != 0) {
