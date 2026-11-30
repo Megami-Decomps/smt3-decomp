@@ -544,12 +544,12 @@ deleteMoveBlock	pb/pbGame	0x144	46 of 77 words differ	docs/matching/pb/pbGame.md
 pbGetBlockAt	pb/pbGame	0x120	60 of 68 words differ	docs/matching/pb/pbGame.md	28
 roundBlock	pb/pbGame	0x8C	35 of 35 words match	docs/matching/pb/pbGame.md	48
 pbInitGame	pb/pbGame	0x290	164 of 164 words match	docs/matching/pb/pbGame.md	93
-roundDirCheck	pbGame	0x2B4	173 of 173 words match	docs/matching/pb/pbGame.md	135
-pb_draw_map_cursor_Process	pb/pbGame	0x268	154 of 154 words match	docs/matching/pb/pbGame.md	170
-viewModeCamera	pb/pbGame	0x114	69 of 69 words match	docs/matching/pb/pbGame.md	216
-moveBlock	pb/pbGame	0x8C	31 of 35 words match	docs/matching/pb/pbGame.md	273
-deleteMoveBlock (0x144)				docs/matching/pb/pbGame.md	389
-Level selection pointer table				docs/matching/pb/pbGame.md	405
+roundDirCheck	pbGame	0x2B4	173 of 173 words match	docs/matching/pb/pbGame.md	142
+pb_draw_map_cursor_Process	pb/pbGame	0x268	154 of 154 words match	docs/matching/pb/pbGame.md	177
+viewModeCamera	pb/pbGame	0x114	69 of 69 words match	docs/matching/pb/pbGame.md	223
+moveBlock	pb/pbGame	0x8C	31 of 35 words match	docs/matching/pb/pbGame.md	280
+deleteMoveBlock (0x144)				docs/matching/pb/pbGame.md	396
+Level selection pointer table				docs/matching/pb/pbGame.md	412
 pbRebuildOutline	pb/pbGameDraw	392 bytes	98 of 98 words match	docs/matching/pb/pbGameDraw.md	3
 pb_draw_error_Process	pb/pbMCard	540 bytes	27 of 135 words	docs/matching/pb/pbMCard.md	3
 Memory card messages and move directions				docs/matching/pb/pbMCard.md	32

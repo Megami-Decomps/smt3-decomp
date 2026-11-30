@@ -107,6 +107,13 @@ after callbacks remain present. The cursor's assigned register is callee-
 preserved, so its genuine cross-call lifetime is ABI-safe. The source comment
 describes a reconstruction aid, not original spelling.
 
+The separate zero-fill owner preserves four character pointers at
+`0x0056CDC0` and two aligned camera vectors at `0x0056CDD0`. The native
+initializers visit four handle slots, and `gameKey1` saves and restores
+both full camera vectors. All 48 NOBITS bytes retain their addresses and
+order; `pbMapPathBuf` and the following `keyAct` remain in the raw neighbors.
+This changes no executable instructions or initialized data.
+
 Ordinary fixed-base control still differs in 12 of 164 words. Binding the cursor
 while leaving mychar[i] spelled directly gives 11 differences and hoists cursor
 address formation. The fixed-base source plus cursor binding matches all 164

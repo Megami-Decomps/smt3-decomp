@@ -1829,6 +1829,8 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x56C880, name: bss_after_message_pool }
       - { start: 0x452B54, type: .bss, vram: 0x56C8F0, name: pb/pbMapBaseStorage }
       - { start: 0x452B54, type: bss, vram: 0x56CD70, name: bss_after_pb_map_base }
+      - { start: 0x452B54, type: .bss, vram: 0x56CDC0, name: pb/pbGameStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56CDF0, name: bss_after_pb_game_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56CFF0, name: event/evtMovieFrameStorage }
       - { start: 0x452B54, type: bss, vram: 0x56D148, name: bss_after_movie_frame_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56D190, name: facility/cmbPanelVertexStorage }
