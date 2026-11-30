@@ -1,4 +1,5 @@
 #include "common.h"
+#include "pbKeyStorage.h"
 #include "kernel.h"
 #include "libsdf.h"
 #include "scr.h"
@@ -8,14 +9,12 @@
 
 extern u8 keyActMode;
 
-extern u8 keyAct[];
-
 extern u8 pbRotLKeyAct(void);
 
 extern u8 pbRotRKeyAct(void);
 
 u8 pbGetKeyAction(u8 press) {
-    return keyAct[press + (s8)keyActMode * 5];
+    return keyAct[press + (s8)keyActMode * PB_KEY_ACTION_COUNT];
 }
 
 u8 pbGetKeyMode(void) {

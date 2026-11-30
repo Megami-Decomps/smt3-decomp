@@ -370,6 +370,7 @@ slCopyNonZero	mc/slMain	0x40	16 of 16 words match	docs/matching/mc/slMain.md	139
 Memory-card completion and loading messages				docs/matching/mc/slMain.md	178
 Card warnings and selection prompts				docs/matching/mc/slMain.md	185
 New Cycle explanation and return prompt				docs/matching/mc/slMain.md	197
+Model debug storage				docs/matching/model/mdlEffect.md	3
 Model file and kind registries				docs/matching/model/mdlManager.md	3
 Flow2_6	newbattle/NbNegoFlowFullMoon	0x278	158 of 158 words match	docs/matching/newbattle/NbNegoFlowFullMoon.md	3
 Flow5_6 and Flow5_18 (0xD8 each)				docs/matching/newbattle/NbNegoFlowInnen.md	3
@@ -551,6 +552,7 @@ moveBlock	pb/pbGame	0x8C	31 of 35 words match	docs/matching/pb/pbGame.md	280
 deleteMoveBlock (0x144)				docs/matching/pb/pbGame.md	396
 Level selection pointer table				docs/matching/pb/pbGame.md	412
 pbRebuildOutline	pb/pbGameDraw	392 bytes	98 of 98 words match	docs/matching/pb/pbGameDraw.md	3
+Button rotation table				docs/matching/pb/pbKeyConv.md	3
 pb_draw_error_Process	pb/pbMCard	540 bytes	27 of 135 words	docs/matching/pb/pbMCard.md	3
 Memory card messages and move directions				docs/matching/pb/pbMCard.md	32
 pbEditInitProc	pb/pbMain	0x148	82 of 82 words match	docs/matching/pb/pbMain.md	3

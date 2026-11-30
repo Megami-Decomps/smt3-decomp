@@ -1832,7 +1832,12 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x56CD74, name: bss_pb_map_path_alignment }
       - { start: 0x452B54, type: .bss, vram: 0x56CD80, name: pb/pbMapPathStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56CDC0, name: pb/pbGameStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56CDF0, name: bss_after_pb_game_storage }
+      - { start: 0x452B54, type: .bss, vram: 0x56CDF0, name: pb/pbKeyStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56CE04, name: bss_pb_key_alignment }
+      - { start: 0x452B54, type: .bss, vram: 0x56CE08, name: model/mdlDebugScaleStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56CE14, name: bss_model_debug_scale_alignment }
+      - { start: 0x452B54, type: .bss, vram: 0x56CE18, name: model/mdlSoftenBiasStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56CE50, name: bss_after_model_debug_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56CFF0, name: event/evtMovieFrameStorage }
       - { start: 0x452B54, type: bss, vram: 0x56D148, name: bss_after_movie_frame_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56D190, name: facility/cmbPanelVertexStorage }

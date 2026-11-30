@@ -119,14 +119,6 @@ enum {
     MDL_PAD_STEP_UP_B = 7,
 };
 
-typedef struct mdlDebugScale_t {
-    s8 *pad;
-    u8 editing;
-    u8 blinkTick;
-    s16 selection;
-    sdfDrawTag_t *packetList;
-} mdlDebugScale_t;
-
 typedef struct mdlDebugEntry_t {
     s32 y;
     f32 *target;   /* 0x04 */
@@ -135,25 +127,6 @@ typedef struct mdlDebugEntry_t {
     const char *label;  /* 0x10 */
     const char *format; /* 0x14 */
 } mdlDebugEntry_t;
-
-typedef union mdlDebugOptionCtrl_t {
-    u32 packed;
-    struct {
-        u8 active;
-        u8 blink;
-        s16 cursor;
-    } fields;
-} mdlDebugOptionCtrl_t;
-
-typedef struct mdlDebugOption_t {
-    s8 *pad;
-    mdlDebugOptionCtrl_t control;
-    u8 pad08[0x20];
-    f32 value;
-    f32 adjustment;
-    sdfDrawTag_t *packetList;
-    u8 pad34[4];
-} mdlDebugOption_t;
 
 typedef struct { u8 hasAudio, stereo, loopMode, playbackCadenceStep; } mdlIpuParams_t;
 
@@ -195,11 +168,7 @@ extern dds3LightState_t dds3LightParam;
 
 extern mdlDebugLight_t mdlDebugLightWork;
 
-extern mdlDebugScale_t mdlDebugScaleWork;
-
 extern mdlDebugEntry_t mdlDebugEntryTable[];
-
-extern mdlDebugOption_t softenBiasWork;
 
 extern mdlDebugLabel_t mdlDebugLightLabels[4], mdlDebugScaleFogLabel, softenBiasLabels[4];
 extern u16 mdlDebugLightCursorY[15], softenBiasCursorY[3] __attribute__((section(".data")));

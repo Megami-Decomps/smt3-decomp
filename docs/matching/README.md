@@ -139,6 +139,7 @@ both native and emitted sizes when they differ.
 | 1 | result/rstdraw | [result/rstdraw.md](result/rstdraw.md) |
 | 1 |  | [readOnlyLinkerFill.md](readOnlyLinkerFill.md) |
 | 1 | pipe/pipePosTable | [pipe/pipePosTable.md](pipe/pipePosTable.md) |
+| 1 |  | [pb/pbKeyConv.md](pb/pbKeyConv.md) |
 | 1 | pb/pbGameDraw | [pb/pbGameDraw.md](pb/pbGameDraw.md) |
 | 1 |  | [nme/nmeSpriteResources.md](nme/nmeSpriteResources.md) |
 | 1 | nme/Nme_Draw | [nme/Nme_Draw.md](nme/Nme_Draw.md) |
@@ -156,6 +157,7 @@ both native and emitted sizes when they differ.
 | 1 | newbattle/NbNegoFlowInoti | [newbattle/NbNegoFlowInoti.md](newbattle/NbNegoFlowInoti.md) |
 | 1 | newbattle/NbNegoFlowFullMoon | [newbattle/NbNegoFlowFullMoon.md](newbattle/NbNegoFlowFullMoon.md) |
 | 1 |  | [model/mdlManager.md](model/mdlManager.md) |
+| 1 |  | [model/mdlEffect.md](model/mdlEffect.md) |
 | 1 | kernel/dds3TitleMain | [kernel/dds3TitleMain.md](kernel/dds3TitleMain.md) |
 | 1 | kernel/dds3SequenceList | [kernel/dds3SequenceList.md](kernel/dds3SequenceList.md) |
 | 1 | kernel/dds3KernelProcess | [kernel/dds3KernelProcess.md](kernel/dds3KernelProcess.md) |
