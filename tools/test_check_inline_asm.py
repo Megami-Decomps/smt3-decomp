@@ -112,13 +112,7 @@ class FakematchBudget(unittest.TestCase):
             path = unit.relative_to(ROOT)
             for func, lines in cia.fakematch_uses(path).items():
                 with self.subTest(path=path, func=func):
-                    self.assertLessEqual(len(lines), max(budget.get((path, func), 0),
-                                                         cia.MAX_FAKEMATCH_PER_FUNCTION))
-
-    def test_budget_lists_only_functions_over_the_cap(self):
-        for (path, func), count in cia.load_budget().items():
-            with self.subTest(path=path, func=func):
-                self.assertGreater(count, cia.MAX_FAKEMATCH_PER_FUNCTION)
+                    self.assertLessEqual(len(lines), budget.get((path, func), 0))
 
     def test_every_budget_entry_is_tight(self):
         for (path, func), count in cia.load_budget().items():

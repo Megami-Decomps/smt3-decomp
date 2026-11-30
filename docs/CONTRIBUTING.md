@@ -113,15 +113,12 @@ home, so a unit carries no opcode, register name or assembler label of its own:
 - A declaration whose symbol keeps its retail name:
   `FAKEMATCH_ASM_NAME("retailName")`, also in `include/common.h`.
 
-`FAKEMATCH_ASM_*` macros are a last resort, for a function that otherwise
-matches and needs a few localized constraints on live values, as in the
-allowance above. They never substitute for working out the C. A function may use
-at most 4 (`MAX_FAKEMATCH_PER_FUNCTION` in the checker) and fails the check
-beyond that. `config/fakematch_budget.txt` freezes the older functions that
-already exceed 4 at their count; `tools/check_inline_asm.py --shrink` lowers an
-entry after you remove uses. Do not raise the cap or the file without the
-maintainer's approval; restructure the C instead, or leave the function
-`INCLUDE_ASM`.
+`FAKEMATCH_ASM_*` macros are fake matches, and the goal is to have none (see
+[the cleanup plan](cleanup-plan.md)). A new function may not use them.
+`config/fakematch_budget.txt` lists the functions that already do, frozen at
+their count; `tools/check_inline_asm.py --shrink` lowers an entry after you
+remove uses. Do not add to the file or raise a count without the maintainer's
+approval. Write the function in ordinary C or leave it `INCLUDE_ASM`.
 
 Add a macro to the right header when the form is missing. A macro defined in
 the unit itself is the same violation with one more step.

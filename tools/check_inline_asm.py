@@ -8,12 +8,11 @@ compiler constraint or a symbol name in a FAKEMATCH_ASM_* macro in
 include/common.h. Only C units are checked, since headers are where the macros
 live; config/inline_asm_allow.txt grandfathers the units that predate the rule.
 
-FAKEMATCH_ASM_* macros are a last resort for a function that otherwise matches:
-a few localized constraints on live values, never a rewrite in macros. A function
-may use MAX_FAKEMATCH_PER_FUNCTION of them. config/fakematch_budget.txt freezes
-the older functions that already use more; a listed function fails if it grows. The budget
-only goes down: `--shrink` lowers entries to the current count and never raises
-one. Raising a budget, or adding a function, needs the maintainer's approval.
+FAKEMATCH_ASM_* macros are fake matches, to be removed. A function may not use
+them unless config/fakematch_budget.txt lists it, and a listed function may not
+use more than its count. `--shrink` lowers entries to the current count and
+never raises one. Adding a function or raising a count needs the maintainer's
+approval.
 """
 import argparse
 import re
@@ -40,7 +39,6 @@ def load_allowlist() -> set[Path]:
     return paths
 
 
-MAX_FAKEMATCH_PER_FUNCTION = 4
 Budget = dict[tuple[Path, str], int]
 FILE_SCOPE = "<file>"
 NOT_A_NAME = {"__attribute__", "if", "while", "for", "switch", "sizeof", "defined"}
@@ -61,8 +59,7 @@ def write_budget(budget: Budget) -> None:
     header = [line for line in BUDGET_FILE.read_text().splitlines()
               if line.startswith("#")] if BUDGET_FILE.exists() else []
     rows = [f"{path} {func} {count}"
-            for (path, func), count in sorted(budget.items())
-            if count > MAX_FAKEMATCH_PER_FUNCTION]
+            for (path, func), count in sorted(budget.items()) if count > 0]
     BUDGET_FILE.write_text("\n".join(header + rows) + "\n")
 
 
@@ -197,7 +194,7 @@ def main() -> None:
                   f"(docs/CONTRIBUTING.md)", file=sys.stderr)
             failed = True
         for func, lines in fakematch_uses(path).items():
-            limit = max(budget.get((path, func), 0), MAX_FAKEMATCH_PER_FUNCTION)
+            limit = budget.get((path, func), 0)
             if len(lines) > limit:
                 print(f"{path}:{lines[0]}: {func} has {len(lines)} FAKEMATCH_ASM_* uses, "
                       f"limit {limit}. These macros are a last resort, only for a "
