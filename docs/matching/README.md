@@ -109,6 +109,7 @@ both native and emitted sizes when they differ.
 | 2 | newbattle/nbKoukaProcess | [newbattle/nbKoukaProcess.md](newbattle/nbKoukaProcess.md) |
 | 2 | newbattle/nbFormation | [newbattle/nbFormation.md](newbattle/nbFormation.md) |
 | 2 | newbattle/nbCameraProcess | [newbattle/nbCameraProcess.md](newbattle/nbCameraProcess.md) |
+| 2 | newbattle/nbActionMidiPathStorage and newbattle/nbSoundMidiPathStorage | [newbattle/nbBattlePathStorage.md](newbattle/nbBattlePathStorage.md) |
 | 2 | newbattle/NbNegoFlowOne | [newbattle/NbNegoFlowOne.md](newbattle/NbNegoFlowOne.md) |
 | 2 |  | [newbattle/NbNegoFlowInnen.md](newbattle/NbNegoFlowInnen.md) |
 | 2 | field/fldTest | [field/fldTestShadowData.md](field/fldTestShadowData.md) |
@@ -178,8 +179,10 @@ both native and emitted sizes when they differ.
 | 1 | facility/fclDraw | [facility/fclDraw.md](facility/fclDraw.md) |
 | 1 | event/evtMoon | [event/evtMoon.md](event/evtMoon.md) |
 | 1 | event/evtEventViewerFrameVar | [event/evtEventViewerFrameVar.md](event/evtEventViewerFrameVar.md) |
+| 1 | event/evtEventPackPathStorage | [event/evtEventPackPathStorage.md](event/evtEventPackPathStorage.md) |
 | 1 |  | [effect/polyManager.md](effect/polyManager.md) |
 | 1 |  | [effect/effPacket.md](effect/effPacket.md) |
+| 1 | effect/effDebugTriangleStorage | [effect/effDebugTriangleStorage.md](effect/effDebugTriangleStorage.md) |
 | 1 |  | [effect/effBattleLight.md](effect/effBattleLight.md) |
 | 1 |  | [effect/effBattleFilterAndHelper.md](effect/effBattleFilterAndHelper.md) |
 | 1 |  | [effect/effBattleFieldAndSystemEditMenus.md](effect/effBattleFieldAndSystemEditMenus.md) |

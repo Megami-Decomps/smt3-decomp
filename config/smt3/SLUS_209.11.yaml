@@ -1820,7 +1820,8 @@ segments:
       - { start: 0x452B54, type: bss, vram: 0x56A960, name: bss_after_battle_distance_labels }
       - { start: 0x452B54, type: .bss, vram: 0x56AF30, name: effect/effMagaBillboardUvStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56B020, name: effect/effMagaSavedViewStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56B050, name: bss_after_maga_saved_view }
+      - { start: 0x452B54, type: .bss, vram: 0x56B050, name: effect/effDebugTriangleStorage }
+      - { start: 0x452B54, type: bss, vram: 0x56B090, name: bss_after_debug_triangle }
       - { start: 0x452B54, type: .bss, vram: 0x56B350, name: newbattle/nbCameraBossCurveStorage }
       - { start: 0x452B54, type: bss, vram: 0x56B3F8, name: bss_camera_boss_curve_alignment }
       - { start: 0x452B54, type: .bss, vram: 0x56B400, name: newbattle/nbCameraBossVectorStorage }
@@ -1847,7 +1848,7 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x56CE90, name: event/evtViewerFrameStorage }
       - { start: 0x452B54, type: bss, vram: 0x56CFEC, name: bss_after_event_viewer_frame_storage }
       - { start: 0x452B54, type: .bss, vram: 0x56CFF0, name: event/evtMovieFrameStorage }
-      - { start: 0x452B54, type: bss, vram: 0x56D148, name: bss_after_movie_frame_storage }
+      - { start: 0x452B54, type: .bss, vram: 0x56D148, name: event/evtEventPackPathStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56D190, name: facility/cmbPanelVertexStorage }
       - { start: 0x452B54, type: bss, vram: 0x570190, name: bss_after_panel_vertices }
       - { start: 0x452B54, type: .bss, vram: 0x573190, name: facility/cmbPanelColorStorage }
@@ -1860,10 +1861,13 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x574E80, name: newbattle/nbResultWork }
       - { start: 0x452B54, type: .bss, vram: 0x575350, name: newbattle/nbStageStateStorage }
       - { start: 0x452B54, type: bss, vram: 0x57535C, name: bss_battle_after_stage_state }
+      - { start: 0x452B54, type: .bss, vram: 0x575360, name: newbattle/nbActionMidiPathStorage }
+      - { start: 0x452B54, type: bss, vram: 0x5753A0, name: bss_battle_after_action_midi_path }
       - { start: 0x452B54, type: .bss, vram: 0x575440, name: newbattle/nbFormRotPoseStorage }
-      - { start: 0x452B54, type: bss, vram: 0x575450, name: bss_battle_midi_path }
+      - { start: 0x452B54, type: .bss, vram: 0x575450, name: newbattle/nbSoundMidiPathStorage }
       - { start: 0x452B54, type: .bss, vram: 0x575490, name: newbattle/nbBadCurseTableStorage }
-      - { start: 0x452B54, type: bss, vram: 0x5754E0, name: bss_battle_after_curse_table }
+      - { start: 0x452B54, type: .bss, vram: 0x5754E0, name: newbattle/nbBossModelSwapStorage }
+      - { start: 0x452B54, type: bss, vram: 0x575618, name: bss_battle_after_boss_model_swaps }
       - { start: 0x452B54, type: .bss, vram: 0x5756C0, name: sdf/sdfSystemThreadStackStorage }
       - { start: 0x452B54, type: .bss, vram: 0x5776C0, name: sdf/sdfVblankThreadStackStorage }
       - { start: 0x452B54, type: .bss, vram: 0x577EC0, name: sdf/sdfChipControlStorage }

@@ -109,6 +109,7 @@ Battle position provider table				docs/matching/effect/effBattleSystem.md	153
 Debug and field-state storage				docs/matching/effect/effBattleSystem.md	162
 dds3EffectFilterDrawTexQuad	effect/effBlur_Filter	0x1B8		docs/matching/effect/effBlur_Filter.md	3
 Rectangle blur source parameters				docs/matching/effect/effBlur_Filter.md	38
+Position work	effect/effDebugTriangleStorage	64 bytes		docs/matching/effect/effDebugTriangleStorage.md	3
 effEveBEDCutDraw	effect/effEvent	0x1DC	119 of 119 words match	docs/matching/effect/effEvent.md	3
 Rectangle blur editor descriptor				docs/matching/effect/effEvent.md	109
 effDebugDrawRectLine	effect/effMagatuhi	0x154	85 of 85 words match	docs/matching/effect/effMagatuhi.md	3
@@ -140,6 +141,7 @@ dds3Particle_SparkBuffInit	effect/parManager	0x800	512 of 512 words match	docs/m
 Track geometry and draw callbacks				docs/matching/effect/polyManager.md	3
 evtSceneDispRows data	event/evtDebug	0xCC		docs/matching/event/evtDebug.md	3
 No-scene prompt	event/evtDebug	9 bytes		docs/matching/event/evtDebug.md	24
+Script path buffer	event/evtEventPackPathStorage	72 bytes		docs/matching/event/evtEventPackPathStorage.md	3
 evtEventViewerProcess3	event/evtEventViewer	0x16C	91 of 91 words match	docs/matching/event/evtEventViewer.md	3
 RunFrameUnit	event/evtEventViewer	0x94	37 of 37 words match	docs/matching/event/evtEventViewer.md	30
 evtRunFrame	event/evtEventViewer	0x2BC	175 of 175 words match	docs/matching/event/evtEventViewer.md	66
@@ -408,6 +410,8 @@ SetKoudou	newbattle/nbAi	0x1C8	110 of 114 words match	docs/matching/newbattle/nb
 SetSingleTarget2	newbattle/nbAi	0x26C	155 of 155 words match	docs/matching/newbattle/nbAi.md	29
 Sel_AI	newbattle/nbAi	0x358	214 of 214 words match	docs/matching/newbattle/nbAi.md	50
 AI condition predicates				docs/matching/newbattle/nbAi.md	89
+Action and sound MIDI paths	newbattle/nbActionMidiPathStorage and newbattle/nbSoundMidiPathStorage	64 bytes each		docs/matching/newbattle/nbBattlePathStorage.md	3
+Model swaps	newbattle/nbBossModelSwapStorage	312 bytes		docs/matching/newbattle/nbBattlePathStorage.md	9
 nbGetVirtualAisyo	newbattle/nbCalc	0xAC	43 of 43 words match	docs/matching/newbattle/nbCalc.md	3
 nbCheckBackAttack	newbattle/nbCalc	0x178	94 of 94 words match	docs/matching/newbattle/nbCalc.md	28
 nbGetKoukaType	newbattle/nbCalc	0x774	477 of 477 words match	docs/matching/newbattle/nbCalc.md	61
