@@ -432,50 +432,42 @@ extern u32 dds3GetRandA(void *state);
 extern void objOptionInc(tagPipeObject *objPtr, u8 op);
 extern u16 myStatus;
 
-#ifdef NON_MATCHING
 void objOption(tagPipeObject *objPtr, u8 option)
 {
     tagPipeObject object;
     u8 ways[16];
-    u8 action = objPtr->action;
     u8 *way;
-    u8 id;
 
     memcpy(ways, objOptionWays, sizeof(ways));
     way = ways;
-    if (action == 0x1A) {
+    if (objPtr->action == 0x1A) {
         objCopy2(objPtr->offset, objPtr->pos[0], objPtr->pos[1], 5, 0, 0, 5, 100);
         return;
     }
-    id = (u8)objPtr->id;
-    if (id & 0xF0) {
+    if (objPtr->id & 0xF0) {
         return;
     }
-    if (id == 10) {
+    if (objPtr->id == 10) {
         s32 status = (myStatus & 0xF00) >> 8;
-        u32 randomValue;
-        u32 threshold = option;
+        s32 reject;
 
         switch (status) {
-        case 0:
-            threshold += 0x80;
-            randomValue = dds3GetRandA(NULL);
-            /* Keep the actual widened threshold through this RNG phase. */
-            randomValue = (u8)randomValue;
+        case 0: {
+            u32 threshold = (u32)option + 128;
+            reject = (u8)dds3GetRandA(NULL) < threshold;
             break;
+        }
         case 1:
-            randomValue = dds3GetRandA(NULL) & 0xFF;
+            reject = (dds3GetRandA(NULL) & 255) < (u32)option;
             break;
         case 2:
-            randomValue = dds3GetRandA(NULL) & 0x1FF;
+            reject = (dds3GetRandA(NULL) & 511) < (u32)option;
             break;
         default:
             return;
         }
-        {
-            s32 reject;
-            reject = randomValue < threshold;
-            if (reject) return;
+        if (reject) {
+            return;
         }
         objAdd(objPtr);
         return;
@@ -495,13 +487,7 @@ void objOption(tagPipeObject *objPtr, u8 option)
     if (option == 100) {
         u8 remaining = 15;
         for (; remaining != 0xFF; remaining--) {
-            u8 wayCode = *way++;
-            s32 currentOffset = objPtr->offset;
-            tagPipeObject *dst = &object;
-            u8 currentId;
-            /* The constructor consumes this real source and destination. */
-            currentId = objPtr->id;
-            objMake(dst, currentOffset, currentId, wayCode, objPtr->action, 0);
+            objMake(&object, objPtr->offset, objPtr->id, *way++, objPtr->action, 0);
             objAdd(&object);
         }
         return;
@@ -511,9 +497,7 @@ void objOption(tagPipeObject *objPtr, u8 option)
         objAdd(objPtr);
     }
 }
-#else
-INCLUDE_ASM(const s32, "pipe/pipeObject", objOption);
-#endif
+
 
 
 void objOptionInc(tagPipeObject *objPtr, u8 op)

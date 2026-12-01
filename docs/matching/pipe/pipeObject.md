@@ -2,10 +2,30 @@
 
 ## objOption
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 53 of 152 words differ. The notes below describe the constrained
-version.
+All 152 of 152 words match in ordinary C at the retail size of 608 bytes, with
+42 matches and zero differences in the complete owner. It needs no compiler
+constraints, hidden dependencies, or new ABI declarations.
+
+Action 0x1A takes precedence over ID and option dispatch. For ID 10, each of
+the supported status cases makes its own RNG call and compares the masked
+value with that case's threshold. Status zero alone adds 128 to the widened
+threshold; equality is accepted. Keeping the actual comparisons in their
+respective cases prevents GCC from combining the two byte-masked draws.
+Direct field tests also preserve the retail dispatch register choice and a
+single-entry construction loop with fresh ID and action reads.
+
+Option 100 constructs and adds sixteen objects using the copied way table
+and one 32-byte temporary. Each construction reads the current parent
+offset, ID, and action; it consumes exactly one copied way. Other paths
+retain the option boundary loop and the flag update before insertion. The
+complete linked image is byte-identical to retail. Host checks with mocked
+providers cover dispatch, thresholds, and callback-sensitive read order.
+
+### Earlier rejected approaches
+
+An earlier exact used more compiler constraints than the per-function
+budget and was reverted. The subsequent guarded draft differed in 53 of
+152 words in its recorded comparison.
 
 78 of 152 instruction words match at the native 608-byte size. The frame
 and actual local extents match: one 32-byte object and a 16-byte way table.
@@ -105,12 +125,10 @@ Full retail checksum, generated-source, 569 regression tests, guarded-source,
 report and compiler-ownership gates pass. Game coverage gains one function and
 552 bytes; SDK coverage is unchanged.
 
-## objOption exact match (0x260)
+## Historical constrained objOption comparison (0x260)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 53 of 152 words differ. The notes below describe the constrained
-version.
+The comparison below refers to the old constrained version, not the
+ordinary C now used by the build.
 
 All 152 retail instructions match. Action 0x1A takes precedence over
 ID dispatch. The three supported random cases preserve their individual
