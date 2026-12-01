@@ -31,18 +31,11 @@ parity checks passing, plus same-path plain/dump assembly and object
 agreement and agreement with the checker target. There is no hidden
 call-crossing value that explains those register choices.
 
-Two localized register bindings, each with an empty read/write operand
-constraint, preserve the native homes of the actual initialized store
-destinations. The first pointer is
-assigned after either script call, then consumed at the common state-byte
-store; no value of it is live across a call. Placing its constraint at this
-common publication point preserves retail's merged store, unlike separate
-constraints inside each arm. The second pointer is loaded after that store
-and consumed immediately. The actual output retains `lw $4`, the common
-`sb` at offset 1, an independent `lw $3`, and `sb` at offset 4. An empty
-constraint is not assumed to be a memory barrier: the native loads, stores,
-widths and ordering were checked in the object. This is a target-specific
-allocation aid, not evidence of the original source spelling.
+The two retained register bindings still select the initialized store
+destinations. The empty read/write constraints are redundant and have been
+removed. After either script call the state-byte store uses the fresh work
+pointer, then the script-state store uses an independent reload. No ordering,
+width, destination, or binary output changes.
 
 ## shpGetItemFromItemBox (facility/fclShopUpdate, 0x148)
 

@@ -388,7 +388,6 @@ s32 datGetSkillBadKouka(s32 nskill, datUnitWork_t *source, datUnitWork_t *target
         FAKEMATCH_ASM_LIVE_MEM(datSkillTable.normal[nskill].badlevel);
         level = datSkillTable.normal[nskill].badlevel;
         rate = (f32)level;
-        FAKEMATCH_ASM_LIVE_F32(rate);
         if (flags & 0x20) {
             chance = rate / 100.0f * affinity * 100.0f * 0.7f;
         } else {

@@ -30,8 +30,8 @@ both native and emitted sizes when they differ.
 | 9 | newbattle/nbStageProcess | [newbattle/nbStageProcess.md](newbattle/nbStageProcess.md) |
 | 9 |  | [newbattle/nbPanelProcess.md](newbattle/nbPanelProcess.md) |
 | 9 | newbattle/nbCameraSkill | [newbattle/nbCameraSkill.md](newbattle/nbCameraSkill.md) |
+| 9 | newbattle/nbCalc | [newbattle/nbCalc.md](newbattle/nbCalc.md) |
 | 8 | newbattle/nbCommSelProcess | [newbattle/nbCommSelProcess.md](newbattle/nbCommSelProcess.md) |
-| 8 | newbattle/nbCalc | [newbattle/nbCalc.md](newbattle/nbCalc.md) |
 | 7 | sdk/libgcc_signed_divmod | [sdk/libgcc_longlong.md](sdk/libgcc_longlong.md) |
 | 7 |  | [sdk/libcdvd.md](sdk/libcdvd.md) |
 | 7 |  | [field/fld_Npc.md](field/fld_Npc.md) |

@@ -1389,7 +1389,6 @@ s32 nbCheckBadKaifuku(datUnitWork_t *work, s32 type)
     f32 base = 0.0f;
     s32 chance;
 
-    FAKEMATCH_ASM_LIVE(inactive);
     if (work == NULL || !(work->flag & 1)) return inactive;
     status = work->badstatus & 0xFFF;
     switch (type) {

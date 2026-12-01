@@ -249,12 +249,12 @@ Shop sprite page				docs/matching/facility/fclShopCalc.md	63
 Shop panel title pointers				docs/matching/facility/fclShopCalc.md	72
 Shop item unlock rows				docs/matching/facility/fclShopInit.md	3
 shpUpdateSeqConfirm	facility/fclShopUpdate	0xFC	63 of 63 words match	docs/matching/facility/fclShopUpdate.md	3
-shpGetItemFromItemBox	facility/fclShopUpdate	0x148	82 of 82 words match	docs/matching/facility/fclShopUpdate.md	47
-shpUpdateSeqPay	facility/fclShopUpdate	0x218	134 of 134 words match	docs/matching/facility/fclShopUpdate.md	84
+shpGetItemFromItemBox	facility/fclShopUpdate	0x148	82 of 82 words match	docs/matching/facility/fclShopUpdate.md	40
+shpUpdateSeqPay	facility/fclShopUpdate	0x218	134 of 134 words match	docs/matching/facility/fclShopUpdate.md	77
 fclTerminalLoadTextures	fclTerminalInit	0x70	28 of 28 words match	docs/matching/facility/fclTerminalInit.md	3
 trmStartSaveAct	fclTerminalUpdate	0x140	80 of 80 words match	docs/matching/facility/fclTerminalUpdate.md	3
 trmUpdateSeqRoot	facility/fclTerminalUpdate	0x290	164 of 164 words match	docs/matching/facility/fclTerminalUpdate.md	37
-Page-zero sprite resources				docs/matching/facility/fclTerminalUpdate.md	65
+Page-zero sprite resources				docs/matching/facility/fclTerminalUpdate.md	58
 ragBuildList2 and ragBuildList3 (372 bytes each)			30 of 91 words differ	docs/matching/fclRagInit.md	3
 fldAutoMapCloseBlock2	field/fldAutoMap	0xA8	42 of 42 words match	docs/matching/field/fldAutoMap.md	3
 fldAutoMapDrawIconOfsR	field/fldAutoMap	0x244	81 of 145 words differ	docs/matching/field/fldAutoMap.md	83
@@ -431,6 +431,7 @@ nbGetKoukaBadKaifuku	newbattle/nbCalc	0x1EC		docs/matching/newbattle/nbCalc.md	2
 nbGetKoukaBadDamage	newbattle/nbCalc	0x41C	263 of 263 words match	docs/matching/newbattle/nbCalc.md	404
 nbGetMagicAttack	newbattle/nbCalc	0x38C	227 of 227 words match	docs/matching/newbattle/nbCalc.md	478
 nbGetMakaBaramaki	newbattle/nbCalc	0x1D4	117 of 117 words match	docs/matching/newbattle/nbCalc.md	571
+nbCheckBadKaifuku	newbattle/nbCalc	0x258	150 of 150 words match	docs/matching/newbattle/nbCalc.md	645
 nbCameraBoss_Sp_DOUTYO_TPFix_Set	newbattle/nbCameraBoss	0x64		docs/matching/newbattle/nbCameraBoss.md	3
 nbCameraBoss_Cut1_Run	newbattle/nbCameraBoss	0x1DC		docs/matching/newbattle/nbCameraBoss.md	36
 nbCameraBoss_Lusi_Cut1_Set	newbattle/nbCameraBoss	0x1F4	125 of 125 words match	docs/matching/newbattle/nbCameraBoss.md	44

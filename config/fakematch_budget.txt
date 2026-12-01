@@ -49,7 +49,7 @@ src/smt3/facility/fclCombineInit.c cmbRotateModelPanel 2
 src/smt3/facility/fclCombineInit.c func_00206308 3
 src/smt3/facility/fclCombineInit.c func_002065C8 3
 src/smt3/facility/fclCombineInit.c shop_206A38 1
-src/smt3/facility/fclDraw.c trm_212CB8 2
+src/smt3/facility/fclDraw.c trm_212CB8 1
 src/smt3/facility/fclEncyc.c DebugProcMenu_fclEncyc 2
 src/smt3/facility/fclEncyc.c DebugProcRegister 4
 src/smt3/facility/fclEncyc.c DrawRegistListwinElem 1
@@ -58,10 +58,10 @@ src/smt3/facility/fclPanel.c fclDrawPanel 2
 src/smt3/facility/fclRagCalc.c ragDrawHeartsRows 1
 src/smt3/facility/fclRecoverCalc.c rcvFullHeal 1
 src/smt3/facility/fclShopCalc.c shopDrawBuyRow 1
-src/smt3/facility/fclShopUpdate.c shpUpdateSeqConfirm 4
+src/smt3/facility/fclShopUpdate.c shpUpdateSeqConfirm 2
 src/smt3/facility/fclShopUpdate.c shpUpdateSeqPay 1
 src/smt3/facility/fclTerminalInit.c fclTerminalLoadTextures 1
-src/smt3/facility/fclTerminalUpdate.c trmUpdateSeqRoot 2
+src/smt3/facility/fclTerminalUpdate.c trmUpdateSeqRoot 1
 src/smt3/field/fldAutoMap.c fldAutoMapCloseBlock2 1
 src/smt3/field/fldAutoMap.c fldAutoMapDrawIconOfsRF 2
 src/smt3/field/fldAutoMap.c fldDrawAreaBlockFont 1
@@ -76,7 +76,6 @@ src/smt3/field/fldPlayer.c fldPlayerFastSet 1
 src/smt3/field/fldPlayer.c fldPlayerMotionSe 1
 src/smt3/field/fldProcess.c ProcRandomEncountCheck 3
 src/smt3/field/fldSe.c fldBgmPlay 2
-src/smt3/field/fldSnow.c fldSnowInit 1
 src/smt3/field/fldTest.c fldElvDrawFloorNum 1
 src/smt3/field/fldTest.c fldRunAiCng 4
 src/smt3/field/fldTest.c fldRunDantePatr 2
@@ -108,7 +107,7 @@ src/smt3/newbattle/nbActionProcess.c CheckSenseiNego 1
 src/smt3/newbattle/nbActionProcess.c SetAction_CHECK1 3
 src/smt3/newbattle/nbActionProcess.c SetAllPacket 1
 src/smt3/newbattle/nbCalc.c nbCheckBackAttack 1
-src/smt3/newbattle/nbCalc.c nbCheckBadKaifuku 2
+src/smt3/newbattle/nbCalc.c nbCheckBadKaifuku 1
 src/smt3/newbattle/nbCalc.c nbGetKoukaBadDamage 1
 src/smt3/newbattle/nbCalc.c nbGetKoukaBadKaifuku 2
 src/smt3/newbattle/nbCameraBoss.c nbCameraBoss_BSKAGU_EP_IT_Set 2
@@ -146,7 +145,7 @@ src/smt3/newbattle/nbTarSelProcess.c OnOffTargetCursor 1
 src/smt3/newbattle/nbTarSelProcess.c UpdateSelect 2
 src/smt3/newbattle/nbUnitProcess.c RunSake 4
 src/smt3/newbattle/nbUnitProcess.c UpdateFormAnime 2
-src/smt3/newdata/datCalc.c datGetSkillBadKouka 2
+src/smt3/newdata/datCalc.c datGetSkillBadKouka 1
 src/smt3/newdata/datCalc.c datGetSkillKouka 2
 src/smt3/newdata/datCalc.c datSetAutoKaifukuSkill 1
 src/smt3/nme/Nme_Init.c nmeInitNameRow 2

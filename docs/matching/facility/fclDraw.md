@@ -25,24 +25,10 @@ Reversing the addition operands changed load order; splitting the spacing
 value into an ordinary local and using an exact same-symbol ABI declaration
 did not resolve the swap.
 
-Two localized `FAKEMATCH_ASM_REG` declarations express the measured allocation
-requirement: the actual spacing-element address occupies v0 and the signed
-byte loaded through it occupies v1. The address is defined after the text
-call and consumed once by the byte load. The byte value feeds the real
-horizontal advance and dies before the next call. Neither binding crosses
-a call, carries an uninitialized value, changes an access width or introduces
-a dummy consumer. No empty assembly template or instruction-emitting assembly
-is needed. Binding the byte value alone leaves three differing address-chain
-words; binding both real values reproduces all 368 bytes. This is a
-target-specific reconstruction aid, not a claim about original source spelling.
-
-Pinned ee-gcc 2.96 RTL dumps corroborate the allocation scope. In the ordinary
-body, scheduler RTL has post-call address UID 197, signed-byte load UID 203,
-width reload UID 211, addition UID 213 and shift UID 217. The final body has
-an explicit v0 address followed by the v1 signed-byte load (UID 210), then
-width reload UID 219. Global-allocation RTL and final assembly show the
-correct address/value registers and the unchanged post-call ordering.
-These are ordinary compiler dumps, not a hooked debugger decision trace.
+Only the spacing-element address still uses a fixed register for the
+post-call byte load. The signed gap value is an ordinary `s32` local.
+The gap, width and horizontal advance still occur after the renderer call;
+removing the redundant value binding leaves the complete object identical.
 
 ### Provider declarations and qualification
 

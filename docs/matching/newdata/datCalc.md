@@ -94,10 +94,10 @@ localized constraints and evidence-backed live array capacity.
 
 ### Rate/chance phases and live array capacity
 
-The composition separates the initialized `rate` converted from the reobserved
-`badlevel` byte from the resulting `chance`. The existing
-`FAKEMATCH_ASM_LIVE_F32(rate)` constrains a real initialized input consumed by
-both probability arms. Division by 100, affinity multiplication, multiplication
+The code separates the initialized `rate` converted from the reobserved
+`badlevel` byte from the resulting `chance`. Both probability arms use the
+ordinary converted rate; its redundant empty floating-point operand is gone.
+Division by 100, affinity multiplication, multiplication
 by 100, and the flagged arm's optional 0.7 remain in native order; they are not
 algebraically simplified. The existing `FAKEMATCH_ASM_LIVE_MEM` is a volatile
 empty `+m` operand on the actual initialized badlevel byte, not an input-only

@@ -641,3 +641,9 @@ plain/dump parity. The integrated owner with Magic attack passes 63 matches /
 0 differences and preserves owned data. Final combined parity and full retail,
 test, layout, guard and IRX qualification passed as recorded above. The two
 new matches add 1376 bytes; the remaining two owner drafts stay guarded.
+
+## nbCheckBadKaifuku (newbattle/nbCalc, 0x258)
+
+150 of 150 words match. The inactive return value remains the ordinary
+initialized local; removing its empty operand does not change any status or
+chance path. The separate existing probability operand is unchanged.

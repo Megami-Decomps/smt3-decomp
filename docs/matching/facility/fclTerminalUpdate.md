@@ -43,18 +43,11 @@ confirmed button supplies the publication flag. No dummy comparison or consumer
 is introduced. The existing button narrowing, selection narrowing, default arms
 and callback-dependent global reloads remain intact, without new cursor bounds.
 
-The ordinary shared-publication form reaches 161/164 words at the correct size.
-Its remaining three words use register two rather than native three for the
-fresh work pointer after the forced-end callback. One localized empty operand
-constraint binds that initialized pointer to `$3`, consumed by the actual state
-and ScriptPID stores before any further call. A generic pointer constraint is
-inert. The common publication label bypasses both pointer initialization and its
-uses on the other path, so it does not consume an uninitialized pointer.
-
-This is a target-specific allocation aid, not historical source evidence or an
-unmeasured allocator claim. Complete-owner plain/stock-dump assembly, text and
-relocation parity is qualified for the diagnostic source and ordinary control;
-the final publication-shaped source is independently exact. Normal owned-data
+The wholly unconstrained form reached 161/164 words. The retained binding
+selects `$3` for the initialized work pointer after the forced-end callback.
+The separate empty operand is redundant and has been removed. Both state and
+ScriptPID stores precede common publication; the other path bypasses them.
+Normal owned-data
 checking gives 16 match, 0 differ, including the earlier `trmStartSaveAct`.
 Final-source retail, all 149 guarded owners / 592 drafts, seven IRX owners,
 26 tooling files / 427 cases, shell mocks and documentation checks pass.

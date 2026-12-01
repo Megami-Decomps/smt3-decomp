@@ -409,11 +409,9 @@ s32 shpUpdateSeqConfirm(s8 mode)
             work = shopUpdateWork;
             nextState = 6;
         }
-        FAKEMATCH_ASM_LIVE(work);
         work->unk_0001 = nextState;
         {
             FAKEMATCH_ASM_REG(shpUpdateWork_t *, scriptWork, "$3") = shopUpdateWork;
-            FAKEMATCH_ASM_LIVE(scriptWork);
             scriptWork->unk_0004 = scriptState;
         }
         break;

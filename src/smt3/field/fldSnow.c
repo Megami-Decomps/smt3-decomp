@@ -140,12 +140,13 @@ void fldSnowInit(void) {
             return;
         }
         {
-            /* Keep the actual speed in its native FPU home across mode publication. */
-            FAKEMATCH_ASM_REG(f32, speed, "$f0") = -3.0f;
+            f32 heightLimit = 10000.0f;
+            f32 speed = -3.0f;
+
             gFldSnowMode = 1;
+            gFldSnowYD = heightLimit;
             gFldSnowSpd = speed;
         }
-        gFldSnowYD = 10000.0f;
         life = 0xF0;
         width = 25.0f;
         if (floor == 5) {

@@ -262,11 +262,8 @@ void trm_212CB8(fclPanelPos_t *panel, s8 count, s32 xOffset, s32 yOffset,
         fclDrawStrCenterTarget(x, y, panel->unk_08, widths[i], heights[i],
                                0xA09DC380, text[i], ot);
         {
-            /* Local allocation aid: keep the post-call spacing address and its
-             * signed byte value in separate native registers. Both lifetimes
-             * end in this advance, before the next callback. */
             FAKEMATCH_ASM_REG(s8 *, gapAddress, "v0") = &spacing[i];
-            FAKEMATCH_ASM_REG(s32, gap, "v1") = *gapAddress;
+            s32 gap = *gapAddress;
             x += (gap + widths[i]) * 16;
         }
     }
