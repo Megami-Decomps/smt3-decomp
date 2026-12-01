@@ -439,9 +439,9 @@ SYMBOL_AT(sdfGrOt_t, sdfDebugGrOt, sdfGrOtTable, 0xA60);
 
 extern struct sdfDrawTag_t *effDebugDrawTag;
 
-extern void *dds3PrimFrameRect(s32 aX, s32 aY, u32 aZ, s32 aW, s32 aH, u32 aBgCol, u32 aFrameCol);
+extern u64 *dds3PrimFrameRect(s32 aX, s32 aY, s32 aZ, s32 aW, s32 aH, u32 aBgCol, u32 aFrameCol);
 
-extern void *dds3PrimLine(s32 aX0, s32 aY0, u32 aZ0, u32 aColor0, s32 aX1, s32 aY1, u32 aZ1, u32 aColor1, s32 aMode);
+extern u64 *dds3PrimLine(s32 aX0, s32 aY0, s32 aZ0, s32 aColor0, s32 aX1, s32 aY1, s32 aZ1, s32 aColor1, s32 aMode);
 
 
 extern s32 effDebugPosX;
@@ -2598,46 +2598,26 @@ void effDebugDrawRect2(s32 x, s32 y) {
                    EE_ADDR(dds3PrimFrameRect(x * 16 + 0x8000, y * 8 + 0x8000, 0xFF0000, 0x60, 0x30, 0x80008080, 0x80000000)));
 }
 
-#ifdef NON_MATCHING
 void effDebugDrawRectLine(s32 x, s32 y, s32 radius, s32 drawCross) {
-    s32 left = x - radius + 0x100;
-    s32 top = y - radius + 0xE0;
-    s32 x0 = left * 16 + 0x7000;
-    s32 y0 = top * 8 + 0x7900;
-    s32 x1;
-    s32 y1;
+    /* The primitive coordinates wrap at the EE word size. */
+    u32 left = (u32)x - radius + 0x100;
+    u32 top = (u32)y - radius + 0xE0;
+    s32 x0 = (s32)(left * 16 + 0x7000);
+    s32 y0 = (s32)(top * 8 + 0x7900);
 
     sdfDrawTagLink(effDebugDrawTag,
-                   EE_ADDR(dds3PrimFrameRect(x0, y0, 0xFF0000, radius * 32, radius * 16, 0, 0x60008080)));
-    radius *= 2;
-    left += radius;
-    top += radius;
-    x1 = left * 16 + 0x7000;
-    y1 = top * 8 + 0x7900;
-    {
-        /* Target-specific reconstruction aid: keep the first line's genuine
-           argument setup in its native order across the drawCross branch.
-           These initialized bindings end at their first call; none carries a
-           live value across a call. This does not imply original spelling. */
-        u32 firstColor = 0x60008080;
-        u32 firstDepth = 0xFF0000;
-        s32 secondX = x1;
-        s32 secondY = y1;
-        u32 secondDepth = 0xFF0000;
-        u32 secondColor = 0x60008080;
-        s32 firstX = x0;
-        s32 firstY = y0;
-        if (drawCross != 0) {
-            sdfDrawTagLink(effDebugDrawTag,
-                           EE_ADDR(dds3PrimLine(firstX, firstY, firstDepth, firstColor, secondX, secondY, secondDepth, secondColor, 0)));
-            sdfDrawTagLink(effDebugDrawTag,
-                           EE_ADDR(dds3PrimLine(x1, y0, 0xFF0000, 0x60008080, x0, y1, 0xFF0000, 0x60008080, 0)));
-        }
+                   EE_ADDR(dds3PrimFrameRect(x0, y0, 0xFF0000, (s32)((u32)radius * 32),
+                                            (s32)((u32)radius * 16), 0, 0x60008080)));
+    if (drawCross != 0) {
+        u32 diameter = (u32)radius * 2;
+        s32 x1 = (s32)((left + diameter) * 16 + 0x7000);
+        s32 y1 = (s32)((top + diameter) * 8 + 0x7900);
+        sdfDrawTagLink(effDebugDrawTag,
+                       EE_ADDR(dds3PrimLine(x0, y0, 0xFF0000, 0x60008080, x1, y1, 0xFF0000, 0x60008080, 0)));
+        sdfDrawTagLink(effDebugDrawTag,
+                       EE_ADDR(dds3PrimLine(x1, y0, 0xFF0000, 0x60008080, x0, y1, 0xFF0000, 0x60008080, 0)));
     }
 }
-#else
-INCLUDE_ASM(const s32, "effect/effMagatuhi", effDebugDrawRectLine);
-#endif
 
 extern u32 effDebugStopTimer, effDebugRunTimer;
 extern char effDebugTitleFormat[], effDebugLabelFormat[], effDebugTrueText[], effDebugFalseText[], effDebugHeaderFormat[];

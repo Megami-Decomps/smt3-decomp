@@ -1,29 +1,17 @@
 # Matching notes: effect/effMagatuhi
 
-## effDebugDrawRectLine (effect/effMagatuhi, 0x154)
+## effDebugDrawRectLine (effect/effMagatuhi, 340 bytes)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 13 of 85 words differ. The notes below describe the constrained
-version.
+All 85 retail words match in ordinary C. Draw and link the frame first.
+Only when the cross is requested, compute the opposite corner and draw and
+link both diagonals. The second diagonal retains the native ordering of
+the draw-tag load and line call. The depth, color, and extra primitive
+arguments are unchanged.
 
-85 of 85 words match (340 bytes), with the complete owner at 80 match,
-0 differ. Separate `x1`/`y1` coordinate locals recover the native saved-register
-allocation. The final scheduling difference is resolved by localized register
-bindings for the eight genuine arguments to the first `dds3PrimLine` call.
-
-The initialized values are color0, depth0, x1, y1, depth1, color1, x0 and y0,
-in that source order. Each binding names its actual argument register and is
-consumed by the first call only; none is live across another call. Computing
-the scalar copies and constants before the drawCross branch introduces no
-memory access or side effect. The coordinates, branch, call order and second
-line are unchanged. This is a compiler-specific allocation aid, not a claim
-about the original source spelling.
-
-Fifty initialization-order controls and nine binding-removal controls isolate
-the resolution. Removing any one binding or making all eight ordinary locals
-regresses; all-ordinary native-order initialization returns to 72/85. This
-establishes local necessity among those controls, not global minimality.
+Use the native 32-bit wrapping coordinate and span arithmetic, then pass
+the resulting signed words to the primitive providers. The declarations
+agree with the provider definitions. No compiler constraints or synthetic
+argument temporaries are needed.
 
 
 ## effDebugMoveCamera (effect/effMagatuhi, 0x628)

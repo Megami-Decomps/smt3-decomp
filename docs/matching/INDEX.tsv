@@ -116,11 +116,11 @@ Rectangle blur source parameters				docs/matching/effect/effBlur_Filter.md	38
 Position work	effect/effDebugTriangleStorage	64 bytes		docs/matching/effect/effDebugTriangleStorage.md	3
 effEveBEDCutDraw	effect/effEvent	0x1DC	119 of 119 words match	docs/matching/effect/effEvent.md	3
 Rectangle blur editor descriptor				docs/matching/effect/effEvent.md	109
-effDebugDrawRectLine	effect/effMagatuhi	0x154	13 of 85 words differ	docs/matching/effect/effMagatuhi.md	3
-effDebugMoveCamera	effect/effMagatuhi	0x628	394 of 394 words match	docs/matching/effect/effMagatuhi.md	29
-effDebugDrawMenu	effect/effMagatuhi	0x764	473 of 473 words match	docs/matching/effect/effMagatuhi.md	65
-Particle dispatch table				docs/matching/effect/effMagatuhi.md	101
-Debug and field-state storage				docs/matching/effect/effMagatuhi.md	116
+effDebugDrawRectLine	effect/effMagatuhi	340 bytes		docs/matching/effect/effMagatuhi.md	3
+effDebugMoveCamera	effect/effMagatuhi	0x628	394 of 394 words match	docs/matching/effect/effMagatuhi.md	17
+effDebugDrawMenu	effect/effMagatuhi	0x764	473 of 473 words match	docs/matching/effect/effMagatuhi.md	53
+Particle dispatch table				docs/matching/effect/effMagatuhi.md	89
+Debug and field-state storage				docs/matching/effect/effMagatuhi.md	104
 effPCPBossKAGUThunderboltCopy	effect/effPCPBoss	176 bytes	21 of 44 words match	docs/matching/effect/effPCPBoss.md	3
 effPCP_BED_Create	effect/effPCPBoss	0x100		docs/matching/effect/effPCPBoss.md	20
 effPCPDANTE_ShowTime_Draw	effect/effPCPBoss	300 bytes	75 of 75 words match	docs/matching/effect/effPCPBoss.md	62
