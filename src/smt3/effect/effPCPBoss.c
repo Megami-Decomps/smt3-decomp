@@ -4156,8 +4156,6 @@ void effPCPDANTE_Thunder_SetRotateMatrix(effPCPDANTE_Thunder_tag *hData, const v
     SDF_VU0_STOREMATRIX(hData->matrix);
 }
 
-/* The local held-byte register declaration reconstructs native allocation;
- * a target-specific compiler aid, not evidence of original source spelling. */
 effPCPDANTE_Damage_tag *effPCPDANTE_Damage_Create(void *pParam, void *pBED)
 {
     const effPCPDANTE_Damage_Param_t *param = pParam;
@@ -4197,10 +4195,10 @@ effPCPDANTE_Damage_tag *effPCPDANTE_Damage_Create(void *pParam, void *pBED)
     for (i = 0; i < swaps; i++) {
         u32 a = dds3GetRandIntA(NULL, count);
         u32 b = dds3GetRandIntA(NULL, count);
-        FAKEMATCH_ASM_REG(u8, held, "$19") = work->delay[a];
+        delay = work->delay[a];
 
         work->delay[a] = work->delay[b];
-        work->delay[b] = held;
+        work->delay[b] = delay;
     }
     return work;
 }

@@ -4858,12 +4858,6 @@ void campDhDrawHelpTextAlt(s32 x, s32 y, s32 z, s32 alpha)
     cmpDrawBoxGDefault(x + 0x1710, y + 0xAF8, 0, 52, 5, colors, 0x47);
 }
 
-/* The captured font X coordinate uses its native saved register. At the
- * draw-position consumer, the short-lived font argument binding preserves
- * native argument ordering; $4 is not live across any preceding call.
- * These SMT3-only allocation/scheduling aids emit no instructions and do
- * not establish historical source spelling. The ordinary control swaps
- * four coordinate words; coordinate-only control rotates three arguments. */
 extern u8 frEnableMode(s32 flag);
 extern u8 frDisableMode(u8 flag);
 extern frFontHandle_t *frLinkFontString(u8 *text, s8 style, s8 color, s8 type,
@@ -4886,24 +4880,21 @@ void campDhDrawHelpText(s32 x, s32 y, s32 z, s32 alpha, s8 index)
 {
     fclPanelPos_t panel;
     frFontHandle_t *font;
-    FAKEMATCH_ASM_REG(u32, fontX, "$19") = x + 0x2A0;
-    u32 fontY = y + 0x7F0;
-
     if (index != 0) {
+        u32 fontX = (u32)x + 0x2A0;
+        u32 fontY = (u32)y + 0x7F0;
+
         frEnableMode(1);
         font = frLinkFontString((u8 *)pstr[index], 0, 0, 0, NULL);
         frDisableMode(1);
         frSetFontSpace(font, 3);
-        {
-            FAKEMATCH_ASM_REG(frFontHandle_t *, drawFont, "$4") = font;
-            FAKEMATCH_ASM_READ(fontX);
-            frSetDrawPosition(drawFont, fontX, fontY);
-        }
+        frSetDrawPosition(font, fontX, fontY);
         frSetPriority(font, 0);
         frSetFontColor(font, fclBlendColor(0x7475FF80, 0x7475FF00, alpha));
         frDrawFontOt(font, 1, 0x47);
         frDestroyFontRequestAfter(font);
-        fclInitPanelPos(x + 0xA00, y + 0x990, 0, 0, 0, 0, (fclPanel_t *)&panel);
+        fclInitPanelPos((s32)((u32)x + 0xA00), (s32)((u32)y + 0x990),
+            0, 0, 0, 0, (fclPanel_t *)&panel);
         frSetMessageStepY(22);
         cmpDrawHelp(&panel, (u16)index, 2, 1, alpha, 0x47);
         frSetMessageDefStepY();

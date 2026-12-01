@@ -46,43 +46,43 @@ campCheckStockRoom	0x0023E428	156 bytes	23 of 38 words differ	docs/matching/code
 cmpAddQuePanelEff	code_0022C578	0xB8	46 of 46 words match	docs/matching/code_0022C578.md	888
 campDrawInfoText	code_0022C578	0xBC		docs/matching/code_0022C578.md	923
 cmpDrawItemListRow	code_0022C578	0xB8	2 of 46 words differ	docs/matching/code_0022C578.md	951
-campDhDrawHelpText	code_0022C578	0x158	82 of 86 words match	docs/matching/code_0022C578.md	972
-camp_draw_Process	code_0022C578	0x1A0	104 of 104 words match	docs/matching/code_0022C578.md	1007
-campDrawText	code_0022C578	0x170	92 of 92 words match	docs/matching/code_0022C578.md	1049
-campDrawStatusRow2	code_0022C578	0x134	77 of 77 words match	docs/matching/code_0022C578.md	1072
-campDebugRegistAll	code_0022C578	0x43C	271 of 271 words match	docs/matching/code_0022C578.md	1121
-cmpDrawPanelEffQuad	code_0022C578	0x20C		docs/matching/code_0022C578.md	1160
-campDhUpdateCursor	code_0022C578	0x248	146 of 146 words match	docs/matching/code_0022C578.md	1229
-campDrawStockRow1	code_0022C578	0x250		docs/matching/code_0022C578.md	1278
-campDrawStockRow2	code_0022C578	0x260		docs/matching/code_0022C578.md	1293
-campDhDrawHeartsGauge (0x354)				docs/matching/code_0022C578.md	1310
-cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	1362
-cmpUpdateDestroyItemConfirm	code_0022C578	0xE0	56 of 56 words match	docs/matching/code_0022C578.md	1392
-cmpDrawStatusValue	code_0022C578	0xF4	61 of 61 words match	docs/matching/code_0022C578.md	1430
-campWaitSelMessage	code_0022C578	0x15C	87 of 87 words match	docs/matching/code_0022C578.md	1478
-cmpUpdateSkillSelect	code_0022C578	0x184	97 of 97 words match	docs/matching/code_0022C578.md	1515
-cmpDrawListItemText	code_0022C578	0x12C	75 of 75 words match	docs/matching/code_0022C578.md	1557
-cmpSetStatusStartEff	code_0022C578	0x174	93 of 93 words match	docs/matching/code_0022C578.md	1600
-cmpRecover	code_0022C578	0x164	89 of 89 words match	docs/matching/code_0022C578.md	1640
-cmpDrawListItemBox	code_0022C578	0x174		docs/matching/code_0022C578.md	1700
-cmpDrawStatusGauge	code_0022C578	0x130	42 of 76 words match	docs/matching/code_0022C578.md	1766
-campDhDrawBackground (0x00233B68)				docs/matching/code_0022C578.md	1933
-cmpDrawListRows	0x0023C170	500 bytes		docs/matching/code_0022C578.md	1967
-cmpDrawSkillListRow	code_0022C578	0x230	112 of 137 words differ	docs/matching/code_0022C578.md	2011
-cmpDrawSkillRowText (0x314)			141 of 194 words differ	docs/matching/code_0022C578.md	2033
-cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2054
-Camp item and skill message tables				docs/matching/code_0022C578.md	2076
-Parameter gauge row map				docs/matching/code_0022C578.md	2084
-Camp affinity and name text				docs/matching/code_0022C578.md	2092
-nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2101
-campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2117
-cmpChangeCursorListNums	code_0022C578	0x120	65 of 70 words differ	docs/matching/code_0022C578.md	2134
-func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2161
-cmpDrawSkillIcons (0x1A8)				docs/matching/code_0022C578.md	2175
-campDhDrawBoxSprite	code_0022C578	0x134	28 of 77 words differ	docs/matching/code_0022C578.md	2191
-cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2219
-cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2247
-cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2283
+campDhDrawHelpText	code_0022C578	0x158	86 of 86 words match	docs/matching/code_0022C578.md	972
+camp_draw_Process	code_0022C578	0x1A0	104 of 104 words match	docs/matching/code_0022C578.md	996
+campDrawText	code_0022C578	0x170	92 of 92 words match	docs/matching/code_0022C578.md	1038
+campDrawStatusRow2	code_0022C578	0x134	77 of 77 words match	docs/matching/code_0022C578.md	1061
+campDebugRegistAll	code_0022C578	0x43C	271 of 271 words match	docs/matching/code_0022C578.md	1110
+cmpDrawPanelEffQuad	code_0022C578	0x20C		docs/matching/code_0022C578.md	1149
+campDhUpdateCursor	code_0022C578	0x248	146 of 146 words match	docs/matching/code_0022C578.md	1218
+campDrawStockRow1	code_0022C578	0x250		docs/matching/code_0022C578.md	1267
+campDrawStockRow2	code_0022C578	0x260		docs/matching/code_0022C578.md	1282
+campDhDrawHeartsGauge (0x354)				docs/matching/code_0022C578.md	1299
+cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	1351
+cmpUpdateDestroyItemConfirm	code_0022C578	0xE0	56 of 56 words match	docs/matching/code_0022C578.md	1381
+cmpDrawStatusValue	code_0022C578	0xF4	61 of 61 words match	docs/matching/code_0022C578.md	1419
+campWaitSelMessage	code_0022C578	0x15C	87 of 87 words match	docs/matching/code_0022C578.md	1467
+cmpUpdateSkillSelect	code_0022C578	0x184	97 of 97 words match	docs/matching/code_0022C578.md	1504
+cmpDrawListItemText	code_0022C578	0x12C	75 of 75 words match	docs/matching/code_0022C578.md	1546
+cmpSetStatusStartEff	code_0022C578	0x174	93 of 93 words match	docs/matching/code_0022C578.md	1589
+cmpRecover	code_0022C578	0x164	89 of 89 words match	docs/matching/code_0022C578.md	1629
+cmpDrawListItemBox	code_0022C578	0x174		docs/matching/code_0022C578.md	1689
+cmpDrawStatusGauge	code_0022C578	0x130	42 of 76 words match	docs/matching/code_0022C578.md	1755
+campDhDrawBackground (0x00233B68)				docs/matching/code_0022C578.md	1922
+cmpDrawListRows	0x0023C170	500 bytes		docs/matching/code_0022C578.md	1956
+cmpDrawSkillListRow	code_0022C578	0x230	112 of 137 words differ	docs/matching/code_0022C578.md	2000
+cmpDrawSkillRowText (0x314)			141 of 194 words differ	docs/matching/code_0022C578.md	2022
+cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2043
+Camp item and skill message tables				docs/matching/code_0022C578.md	2065
+Parameter gauge row map				docs/matching/code_0022C578.md	2073
+Camp affinity and name text				docs/matching/code_0022C578.md	2081
+nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2090
+campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2106
+cmpChangeCursorListNums	code_0022C578	0x120	65 of 70 words differ	docs/matching/code_0022C578.md	2123
+func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2150
+cmpDrawSkillIcons (0x1A8)				docs/matching/code_0022C578.md	2164
+campDhDrawBoxSprite	code_0022C578	0x134	28 of 77 words differ	docs/matching/code_0022C578.md	2180
+cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2208
+cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2236
+cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2272
 pipeMakeNodeLink	code_0029B780	0x80	7 of 32 words differ	docs/matching/code_0029B780.md	3
 dds3DrawConfigText	code_0029B780	580 bytes	145 of 145 words match	docs/matching/code_0029B780.md	30
 dds3DrawConfigPanel	code_0029B780	0x258		docs/matching/code_0029B780.md	46
@@ -126,17 +126,17 @@ effPCP_BED_Create	effect/effPCPBoss	0x100		docs/matching/effect/effPCPBoss.md	20
 effPCPDANTE_ShowTime_Draw	effect/effPCPBoss	300 bytes	75 of 75 words match	docs/matching/effect/effPCPBoss.md	62
 effPCPBossMETATOBeamDraw	effect/effPCPBoss	0x25C		docs/matching/effect/effPCPBoss.md	107
 effPCPDANTE_Damage_Create	effect/effPCPBoss	360 bytes	90 of 90 words match	docs/matching/effect/effPCPBoss.md	142
-effPCPBossBUNSINDrawPoly2	effect/effPCPBoss	468 bytes	108 of 117 words match	docs/matching/effect/effPCPBoss.md	189
-effPCPBossKAGUInvokeDraw	effect/effPCPBoss	0x2E0	181 of 184 words match	docs/matching/effect/effPCPBoss.md	228
-effPCPBossONGYDraw	effect/effPCPBoss	0x598	35 of 358 words differ	docs/matching/effect/effPCPBoss.md	263
-effPCPBossKAGU2AttackDraw	effect/effPCPBoss	0x424	265 of 265 words match	docs/matching/effect/effPCPBoss.md	304
-effPCPBossKAGUAttackDraw	effect/effPCPBoss	0x35C	215 of 215 words match	docs/matching/effect/effPCPBoss.md	333
-effPCPDANTE_ShowTime_ShowTime_Draw	effect/effPCPBoss	0x358	214 of 214 words match	docs/matching/effect/effPCPBoss.md	372
-dds3EffectBlurDrawQuad	effect/effPCPBoss	640 bytes	55 of 160 words differ	docs/matching/effect/effPCPBoss.md	410
-effPCPScreenCrackModelCopy	effect/effPCPBoss	72 bytes	18 of 18 words match	docs/matching/effect/effPCPBoss.md	439
-effPCPDANTE_ShowTime_Bingo_Draw	effect/effPCPBoss	0x370		docs/matching/effect/effPCPBoss.md	476
-effPCPBossBUNSINDraw	effect/effPCPBoss	0x504	302 of 314 words differ	docs/matching/effect/effPCPBoss.md	576
-effPCPBossBUNSINDrawPoly	effect/effPCPBoss	772 bytes	65 of 193 words differ	docs/matching/effect/effPCPBoss.md	622
+effPCPBossBUNSINDrawPoly2	effect/effPCPBoss	468 bytes	108 of 117 words match	docs/matching/effect/effPCPBoss.md	192
+effPCPBossKAGUInvokeDraw	effect/effPCPBoss	0x2E0	181 of 184 words match	docs/matching/effect/effPCPBoss.md	231
+effPCPBossONGYDraw	effect/effPCPBoss	0x598	35 of 358 words differ	docs/matching/effect/effPCPBoss.md	266
+effPCPBossKAGU2AttackDraw	effect/effPCPBoss	0x424	265 of 265 words match	docs/matching/effect/effPCPBoss.md	307
+effPCPBossKAGUAttackDraw	effect/effPCPBoss	0x35C	215 of 215 words match	docs/matching/effect/effPCPBoss.md	336
+effPCPDANTE_ShowTime_ShowTime_Draw	effect/effPCPBoss	0x358	214 of 214 words match	docs/matching/effect/effPCPBoss.md	375
+dds3EffectBlurDrawQuad	effect/effPCPBoss	640 bytes	55 of 160 words differ	docs/matching/effect/effPCPBoss.md	413
+effPCPScreenCrackModelCopy	effect/effPCPBoss	72 bytes	18 of 18 words match	docs/matching/effect/effPCPBoss.md	442
+effPCPDANTE_ShowTime_Bingo_Draw	effect/effPCPBoss	0x370		docs/matching/effect/effPCPBoss.md	479
+effPCPBossBUNSINDraw	effect/effPCPBoss	0x504	302 of 314 words differ	docs/matching/effect/effPCPBoss.md	579
+effPCPBossBUNSINDrawPoly	effect/effPCPBoss	772 bytes	65 of 193 words differ	docs/matching/effect/effPCPBoss.md	625
 Effect face indices and Radiate axis				docs/matching/effect/effPCPMisc.md	3
 Sparkle sphere preset pointer	effect	4 bytes		docs/matching/effect/effPCPMisc.md	17
 Default packet triangle indices				docs/matching/effect/effPacket.md	3

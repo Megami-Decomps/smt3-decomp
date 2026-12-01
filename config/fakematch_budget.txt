@@ -3,7 +3,6 @@
 # --shrink). Do not add a function or raise a count without the maintainer's approval.
 src/smt3/code_0022C578.c campDhCheckTextures 2
 src/smt3/code_0022C578.c campDhDrawHeartsGauge 1
-src/smt3/code_0022C578.c campDhDrawHelpText 3
 src/smt3/code_0022C578.c campDrawInfoText 4
 src/smt3/code_0022C578.c campDrawStatusRow2 1
 src/smt3/code_0022C578.c campDrawStockLabel2 3
@@ -34,7 +33,6 @@ src/smt3/effect/effMagatuhi.c effDebugMoveCamera 2
 src/smt3/effect/effPCPBoss.c effPCPBossBUNSINDrawPoly2 1
 src/smt3/effect/effPCPBoss.c effPCPBossKAGUAttackDraw 2
 src/smt3/effect/effPCPBoss.c effPCPBossKAGUInvokeDraw 1
-src/smt3/effect/effPCPBoss.c effPCPDANTE_Damage_Create 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Bingo_Draw 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Draw 1
 src/smt3/effect/effPCPBoss.c effPCP_BED_Create 3

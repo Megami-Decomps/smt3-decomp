@@ -141,17 +141,20 @@ registers the fade chain needs); and `found` declared first rather than last.
 
 ## effPCPDANTE_Damage_Create (effect/effPCPBoss, 360 bytes)
 
-90 of 90 words match, at the native 360-byte size (2026-10-30).
+90 of 90 words match in ordinary C at the native 360-byte size. The
+legacy register binding is gone; this is not additional matching credit.
 
-Only the truthful `u8` held-byte local is bound to native `$19`, a localized
-target-specific compiler reconstruction aid, not evidence of historical source
-spelling. No empty asm is needed. Count is an ordinary `u32` local: it
-initializes after setup callbacks and has real increment/range/multiply
-consumers. Its native `$21` allocation is preserved across both RNG providers.
-Held initializes from the real unsigned-byte load after both
-calls and dies in its byte store before the next iteration's calls. The old
-delay value in `$19` and parameter pointer in `$20` are dead in this phase;
-the overlapping live swap bound naturally occupies `$20`.
+The shuffle now reuses the ordinary `u32 delay` local for the held byte:
+the formation-delay accumulation is already finished before the first RNG
+call. After each pair of calls, the unsigned-byte load overwrites that local;
+only the next byte store consumes it. This reproduces native `$19` in both
+phases without the former explicit register binding. Using a separate ordinary
+held byte still emits 73 of 90 native words. Reusing the real local preserves
+the complete stock owner and exact retail image.
+
+Count remains an ordinary `u32` local with real increment, range and multiply
+consumers. Its native `$21` home spans both RNG calls, and the live swap bound
+naturally occupies `$20` once the parameter pointer is dead.
 
 An ordinary `u32 shiftBase = 1u` value, assigned after count initialization and
 before slot formation, supplies the actual mask-shift operand. It preserves
@@ -173,7 +176,7 @@ Qualified plain/`-da` assembly and allocated/relocation sections agree. The
 complete owner checks at 158 match / 0 differ; no ABI, layout, access width,
 call sequence or extra consumer is introduced.
 
-Retained negative controls explain the minimal final form: count-only reached
+Earlier negative controls explain the formerly bound form: count-only reached
 83/90; held with nonvolatile empty `+r` reached 85/90 but reordered three loop
 instructions; volatile reached 76/90. Removing the empty asm while retaining
 the held declaration reached 88/90, leaving only setup order. The ordinary
