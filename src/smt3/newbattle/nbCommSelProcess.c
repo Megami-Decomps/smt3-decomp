@@ -413,8 +413,6 @@ void DispComm1PanelComm(nbCommSelProcessData_t *s, u16 d, s32 ox, s32 oy, s32 oz
 
     if (no <= 0x8003) {
         s32 threshold = 0x8000;
-        /* Keep the real native signed comparison endpoint local to its use. */
-        FAKEMATCH_ASM_LIVE(threshold);
         if (no >= threshold) {
             return;
         }

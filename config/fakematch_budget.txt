@@ -29,7 +29,6 @@ src/smt3/effect/effBattleMisc.c effBTLModelGroupGetSphereExp 2
 src/smt3/effect/effBattleMisc.c effBTLModelLook2 1
 src/smt3/effect/effBattleMisc.c effBTLPartPtrModelGroupGetCenterAndHeight 2
 src/smt3/effect/effEvent.c effEveBEDCutDraw 1
-src/smt3/effect/effMagatuhi.c effDebugMoveCamera 2
 src/smt3/effect/effPCPBoss.c effPCPBossBUNSINDrawPoly2 1
 src/smt3/effect/effPCPBoss.c effPCPBossKAGUAttackDraw 2
 src/smt3/effect/effPCPBoss.c effPCPBossKAGUInvokeDraw 1
@@ -68,7 +67,6 @@ src/smt3/field/fldAutoMap.c fldAutoMapDrawIconOfsRF 2
 src/smt3/field/fldAutoMap.c fldDrawAreaBlockFont 1
 src/smt3/field/fldCamera.c resetCamNormal2 4
 src/smt3/field/fldEveHit.c fldStatusSet 1
-src/smt3/field/fldGlobal.c fldGbFlagClear 1
 src/smt3/field/fldHit.c fldHitWM_Mask 3
 src/smt3/field/fldMain.c fldAnahoriSelectInit 1
 src/smt3/field/fldMain.c fldReadyScene 3
@@ -128,7 +126,6 @@ src/smt3/newbattle/nbCameraSkill.c nbCameraShot_InvokeTargetParty_Set2 3
 src/smt3/newbattle/nbCameraSkill.c nbCameraShot_PullOne_Init 1
 src/smt3/newbattle/nbCameraSkill.c nbCameraState_SkillStart_Init 1
 src/smt3/newbattle/nbCommSelProcess.c AnimeCommandList 1
-src/smt3/newbattle/nbCommSelProcess.c DispComm1PanelComm 1
 src/smt3/newbattle/nbCommSelProcess.c DispCommandPanel 1
 src/smt3/newbattle/nbCommSelProcess.c DispSummonCursor 3
 src/smt3/newbattle/nbCommSelProcess.c SetCommCursor2 1
@@ -165,9 +162,7 @@ src/smt3/pb/pbRecord.c pbAddRecord_blk 2
 src/smt3/pb/pbRecord.c pbAddRecord_char 1
 src/smt3/pipe/mnMyLink.c LoadLinkData 1
 src/smt3/pipe/pipeMakaAnim.c makaDrawBar 2
-src/smt3/pipe/pipeMakaAnim.c makaDrawMulti 1
 src/smt3/pipe/pipeMakaAnim.c makaDrawNormalGauge 2
-src/smt3/pipe/pipeMakaAnim.c makaDrawSingle 1
 src/smt3/pipe/pipeSection.c ActionZMotion 1
 src/smt3/result/rstcalc.c cmbGetHeartsParamByIndex 2
 src/smt3/result/rstcalc.c cmbGetLevelUpCount 1

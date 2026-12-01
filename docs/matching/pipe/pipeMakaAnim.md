@@ -7,15 +7,9 @@ with data checks. The actual published commit rebuilt the exact retail image;
 a second `ninja` reported no work, with a clean tracked tree and validated link
 inputs.
 
-The ordinary reconstruction had two residual words: it materialized ghost-fade
-zero directly in `$f20` instead of using `$f4` and a branch-delay-slot copy.
-Reusing the finished easing scratch for the real zero endpoint, with one local
-nonvolatile empty `"+f"` operand constraint, preserves the native sequence. The
-value is initialized after `eglLinkAlpha(1)`, consumed by alpha when phase is
-below seven, and overwritten before the multi-gauge stage. There is no hard
-register binding or constrained call-crossing lifetime. This is an SMT3
-reconstruction aid, not original-source evidence; the qualified stock diagnostic
-run preserved production code/data output.
+The real ghost-fade easing value is zero before the low-phase branch.
+The former empty FPU operand is unnecessary: the plain endpoint preserves
+all 293 linked words and the native register and delay-slot sequence.
 
 The seven easing samples are copied from native `D_00548FF8` into a typed local
 aggregate. Retaining the imported table preserves its exact values and padding;
@@ -37,15 +31,9 @@ positions are read again for each bar; subsequent gauge origins are fixed.
 checks; the actual published commit rebuilt the exact retail image and a second
 `ninja` reported no work, with a clean tracked tree and validated link inputs.
 
-The ordinary reconstruction had five differing words: it assigned ghost
-alpha zero directly to `$f20` and hoisted the phase comparison. Reusing the
-finished easing scratch for the real zero endpoint, with a local nonvolatile
-empty `"+f"` operand constraint, retains the native `mtc1` to `$f4` and `mov.s`
-to `$f20` in the branch delay slot. The value is initialized after the first-bar
-calls, consumed by alpha when phase is below seven, and overwritten before the
-later gauge stage. There is no hard register binding or constrained call-crossing
-lifetime. This is an SMT3 reconstruction aid, not original-source evidence;
-the qualified stock diagnostic run preserved production code/data output.
+The real ghost-fade easing value is zero after the first bar and before the
+phase branch. The former empty FPU operand is unnecessary. The ordinary
+source preserves all 244 linked words and the native draw sequence.
 
 ## makaDrawNormalGauge (pipe/pipeMakaAnim, 0x2E0)
 

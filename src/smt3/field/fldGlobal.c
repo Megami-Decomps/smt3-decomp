@@ -73,12 +73,10 @@ void fldGbFlagClear(void)
         DDS3_GBWK->takaraOpen[i] = 0;
     }
     for (i = 0; i < 8; i++) {
-        /* Preserve the native biased byte-offset phase on this live index.
-         * The whole-object byte view stays within takaraOpenEx[0..7]; this
-         * target-only constraint is not evidence of original source spelling. */
-        s32 offset = 0x11A70 + i;
-        FAKEMATCH_ASM_LIVE(offset);
-        ((u8 *)DDS3_GBWK)[offset + 0x10] = 0;
+        /* Only the first eight bytes belong to this reset. */
+        dds3GlobalWork_t *work = DDS3_GBWK;
+        s32 offset = (s32)(EE_ADDR(work->takaraOpenEx) - EE_ADDR(work)) + i - 0x10;
+        ((u8 *)work)[offset + 0x10] = 0;
     }
     for (i = 0; i < 0x28; i++) {
         for (j = 0; j < 0x20; j++) {

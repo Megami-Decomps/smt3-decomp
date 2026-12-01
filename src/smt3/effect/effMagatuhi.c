@@ -2982,8 +2982,7 @@ s32 effDebugClearPad(void) {
 extern u8 sdfPadAnalogSticks[8];
 extern void SetRotateMatrixAxis(f32 angle, const sdfVector3_t *axis);
 
-/* The inline byte reader retains the pad-relative access without obscuring
- * the base's address from the scheduler. */
+/* Read one channel from the shared analog-stick buffer. */
 static __inline__ u8 effDebugStickSample(const u8 *sample)
 {
     return *sample;
@@ -3002,12 +3001,8 @@ void effDebugMoveCamera(void)
     f32 angle;
     f32 step;
     const u8 *stick = &sdfPadAnalogSticks[2];
-    /* Keep the first sampled Y and its widened dead-zone sum in the
-     * native prologue schedule without making pad memory volatile. */
     y = effDebugStickSample(stick + 1);
-    FAKEMATCH_ASM_LIVE(y);
     deadZone = y + 0xC0;
-    FAKEMATCH_ASM_LIVE_VOLATILE(deadZone);
     x = stick[0];
 
     if ((u8)deadZone > 0x80) {

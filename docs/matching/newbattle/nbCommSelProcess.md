@@ -10,20 +10,10 @@ parameter and uses two signed comparisons, rejecting exactly 0x8000..0x8003
 before the skill-table access. Other inputs retain the original lookup and
 sprite-call behavior.
 
-The ordinary literal lower bound was 53/56 words: `li 0x7FFF`, reversed
-`slt`, and `bnez`, rather than retail's `li 0x8000`, `slt no, threshold`,
-and `beqz`. Paired full-owner compiler output shows this complementary
-endpoint already in initial RTL; this does not identify an instrumented
-internal folding pass.
-
-An initialized `s32 threshold = 0x8000` inside the existing outer branch,
-with one nonvolatile empty `+r` constraint immediately before its genuine
-comparison, preserves the native endpoint. This is a localized target-specific
-compiler reconstruction aid, not evidence of original source spelling. There
-is no dummy consumer, fixed register, call crossed, memory clobber, or ABI,
-type, layout, access-width or call-order change. Plain and `-da` builds agree
-on normalized assembly and allocated/relocation sections. The promoted owner
-checks at 31 match / 0 differ.
+The ordinary initialized local `s32 threshold = 0x8000` keeps both real
+comparison endpoints. Removing the former empty operand preserves all
+56 linked words and the complete owner. The select-command-list fallback
+is unchanged.
 
 Earlier ordinary forms ruled out: both nesting orders; complement `||` and
 range `&&`; a forward `goto`; `else return`; `!(no < 0x8000)`;

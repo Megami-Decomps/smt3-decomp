@@ -9,7 +9,7 @@ Double-buffered view and light storage				docs/matching/camp/cmpViewPackets.md	3
 fldRunTamaFree	field/fldTest	188 bytes	47 of 47 words match	docs/matching/code_00116AD0.md	3
 fldRunEffTask	code_00116AD0	0x220	6 of 136 words differ	docs/matching/code_00116AD0.md	153
 fldRunTamaSe	code_00116AD0	0x3C8	3 of 242 words differ	docs/matching/code_00116AD0.md	175
-fldGbFlagClear	code_00116AD0	0x124	23 of 73 words differ	docs/matching/code_00116AD0.md	207
+fldGbFlagClear	code_00116AD0	0x124	73 of 73 words match	docs/matching/code_00116AD0.md	207
 slCopyNonZero	historical code_00144798	0x40	16 of 16 words now match	docs/matching/code_00144798.md	3
 fldCommand_DIR_HIT_CNTR	field/fldCommand	0xC0	10 of 42 words match	docs/matching/code_00144798.md	30
 fldSnowInit	code_00144798	0x1B4	28 of 110 words match	docs/matching/code_00144798.md	66
@@ -118,9 +118,9 @@ effEveBEDCutDraw	effect/effEvent	0x1DC	119 of 119 words match	docs/matching/effe
 Rectangle blur editor descriptor				docs/matching/effect/effEvent.md	109
 effDebugDrawRectLine	effect/effMagatuhi	340 bytes		docs/matching/effect/effMagatuhi.md	3
 effDebugMoveCamera	effect/effMagatuhi	0x628	394 of 394 words match	docs/matching/effect/effMagatuhi.md	17
-effDebugDrawMenu	effect/effMagatuhi	0x764	473 of 473 words match	docs/matching/effect/effMagatuhi.md	53
-Particle dispatch table				docs/matching/effect/effMagatuhi.md	89
-Debug and field-state storage				docs/matching/effect/effMagatuhi.md	104
+effDebugDrawMenu	effect/effMagatuhi	0x764	473 of 473 words match	docs/matching/effect/effMagatuhi.md	45
+Particle dispatch table				docs/matching/effect/effMagatuhi.md	81
+Debug and field-state storage				docs/matching/effect/effMagatuhi.md	96
 effPCPBossKAGUThunderboltCopy	effect/effPCPBoss	176 bytes	21 of 44 words match	docs/matching/effect/effPCPBoss.md	3
 effPCP_BED_Create	effect/effPCPBoss	0x100		docs/matching/effect/effPCPBoss.md	20
 effPCPDANTE_ShowTime_Draw	effect/effPCPBoss	300 bytes	75 of 75 words match	docs/matching/effect/effPCPBoss.md	62
@@ -460,13 +460,13 @@ Skill camera work storage	newbattle/nbCameraSkillStorage	80 bytes		docs/matching
 Enemy-status and negotiation camera snapshots	newbattle/nbCameraStatusStorage	48 bytes		docs/matching/newbattle/nbCameraSkill.md	328
 nbCameraState_Start_Set	newbattle/nbCameraStartEnd	948 bytes		docs/matching/newbattle/nbCameraStartEnd.md	3
 DispComm1PanelComm	newbattle/nbCommSelProcess	0xE0	56 of 56 words match	docs/matching/newbattle/nbCommSelProcess.md	3
-DispCommCursor	newbattle/nbCommSelProcess	0x184	29 of 97 words differ	docs/matching/newbattle/nbCommSelProcess.md	33
-AnimeCommandList	newbattle/nbCommSelProcess	0x18C	99 of 99 words match	docs/matching/newbattle/nbCommSelProcess.md	58
-DispCommandPanel	newbattle/nbCommSelProcess	0x33C	207 of 207 words match	docs/matching/newbattle/nbCommSelProcess.md	91
-SetCommCursor2	newbattle/nbCommSelProcess	0x21C	135 of 135 words match	docs/matching/newbattle/nbCommSelProcess.md	156
-DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	198
-DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	262
-SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/matching/newbattle/nbCommSelProcess.md	285
+DispCommCursor	newbattle/nbCommSelProcess	0x184	29 of 97 words differ	docs/matching/newbattle/nbCommSelProcess.md	23
+AnimeCommandList	newbattle/nbCommSelProcess	0x18C	99 of 99 words match	docs/matching/newbattle/nbCommSelProcess.md	48
+DispCommandPanel	newbattle/nbCommSelProcess	0x33C	207 of 207 words match	docs/matching/newbattle/nbCommSelProcess.md	81
+SetCommCursor2	newbattle/nbCommSelProcess	0x21C	135 of 135 words match	docs/matching/newbattle/nbCommSelProcess.md	146
+DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	188
+DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	252
+SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/matching/newbattle/nbCommSelProcess.md	275
 nbDebugProcess1	newbattle/nbDebugProcess	0x2A8	170 of 170 words match	docs/matching/newbattle/nbDebugProcess.md	3
 SelectDevil	newbattle/nbDebugProcess	0x218	121 of 131 words differ	docs/matching/newbattle/nbDebugProcess.md	43
 SelectMotData	newbattle/nbDebugProcess	0x434	269 of 269 words match	docs/matching/newbattle/nbDebugProcess.md	70
@@ -597,10 +597,10 @@ pbPopRecord	pb/pbRecord	0x2F0	188 of 188 words match	docs/matching/pb/pbRecord.m
 pipeMakeNodeLink	pipe/mnMyLink	128 bytes	32 of 32 words match	docs/matching/pipe/mnMyLink.md	3
 LoadLinkData	pipe/mnMyLink	404 bytes	101 of 101 words match	docs/matching/pipe/mnMyLink.md	55
 makaDrawMulti	pipe/pipeMakaAnim	0x494	293 of 293 words match	docs/matching/pipe/pipeMakaAnim.md	3
-makaDrawSingle	pipe/pipeMakaAnim	0x3D0	244 of 244 words match	docs/matching/pipe/pipeMakaAnim.md	34
-makaDrawNormalGauge	pipe/pipeMakaAnim	0x2E0	110 of 184 words match	docs/matching/pipe/pipeMakaAnim.md	50
-makaDrawBar	pipe/pipeMakaAnim	0x2F8	143 of 190 words match	docs/matching/pipe/pipeMakaAnim.md	106
-makaDrawNormal	pipe/pipeMakaAnim	0x23C	143 of 143 words match	docs/matching/pipe/pipeMakaAnim.md	138
+makaDrawSingle	pipe/pipeMakaAnim	0x3D0	244 of 244 words match	docs/matching/pipe/pipeMakaAnim.md	28
+makaDrawNormalGauge	pipe/pipeMakaAnim	0x2E0	110 of 184 words match	docs/matching/pipe/pipeMakaAnim.md	38
+makaDrawBar	pipe/pipeMakaAnim	0x2F8	143 of 190 words match	docs/matching/pipe/pipeMakaAnim.md	94
+makaDrawNormal	pipe/pipeMakaAnim	0x23C	143 of 143 words match	docs/matching/pipe/pipeMakaAnim.md	126
 objOption			152 of 152 words match	docs/matching/pipe/pipeObject.md	3
 objLoad				docs/matching/pipe/pipeObject.md	81
 Historical constrained objOption comparison (0x260)				docs/matching/pipe/pipeObject.md	128

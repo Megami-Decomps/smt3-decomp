@@ -192,12 +192,7 @@ void makaDrawSingle(tagMakaObject_t *object)
                     (u32)(alpha * 128.0f), 1.3f, 1.3f);
     }
 
-    /* SMT3 matching constraint: reuse the finished easing scratch for the
-     * live ghost-fade zero endpoint. The empty operand keeps its FPU value
-     * distinct until alpha consumes it; no fixed register or call lifetime.
-     * This is a reconstruction aid, not original-source evidence. */
     easing = 0.0f;
-    FAKEMATCH_ASM_LIVE_F32(easing);
     if (phase < 7) {
         alpha = easing;
     } else if (phase < 8) {
@@ -274,12 +269,7 @@ void makaDrawMulti(tagMakaObject_t *object)
     }
 
     eglLinkAlpha(1);
-    /* SMT3 matching constraint: reuse the finished easing scratch for the
-     * live ghost-fade zero endpoint. The empty operand keeps its FPU value
-     * distinct until alpha consumes it; no fixed register or call lifetime.
-     * This is a reconstruction aid, not original-source evidence. */
     easing = 0.0f;
-    FAKEMATCH_ASM_LIVE_F32(easing);
     if (phase < 7) {
         alpha = easing;
     } else if (phase < 8) {

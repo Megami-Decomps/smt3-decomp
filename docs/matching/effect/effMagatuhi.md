@@ -27,15 +27,10 @@ The last left channel stays cached across later calls. The inclusive
 dead zone covers input bytes 64 through 192, excluding both endpoints
 from motion. Arithmetic keeps the native binary32 multiplication order.
 
-An inline one-byte reader lets EE GCC retain the relative load without
-making the pad object opaque or volatile. The real base allocates
-naturally to saved register $17. Two localized empty operands keep
-the actual first byte and its widened dead-zone sum in native order.
-The narrowing to u8
-still happens before the comparison. These are target-specific compiler
-aids, not evidence of historical source spelling; they do not synchronize
-the pad buffer. The real pad provider initializes eight bytes and copies
-four bytes per pad.
+An ordinary inline one-byte reader expresses the relative loads from the
+bounded pad buffer. The two empty constraints formerly on the first sampled
+byte and widened dead-zone sum are no longer needed. The native narrowing
+and sample order are unchanged.
 
 The native scale scratch writes XYZ and leaves W as the raw stack lane.
 This is the existing address-only VU0 hand-off: the quadword load and
@@ -44,11 +39,8 @@ unobservability is added. The rotation axis is stored as a complete,
 native-aligned vector; the unchanged rotation provider consumes the
 quadword by address and uses the normalized XYZ components.
 
-The earlier guarded operand on the pointer is not needed. The byte and
-sum operands have actual downstream consumers and neither pins a register.
-All other candidate holds and the temporary base binding were removed.
-Whole-owner checking verifies 81 functions, with all 80 prior peers and
-owned data unchanged.
+All 394 words remain exact after removing both constraints. The complete
+owner retains 81 matches, with all peers and owned data unchanged.
 
 ## effDebugDrawMenu (effect/effMagatuhi, 0x764)
 
