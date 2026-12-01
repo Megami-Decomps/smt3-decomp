@@ -5047,30 +5047,25 @@ void effPadVibeFadeIN(u32 mode, u8 power, s32 frame)
 
 extern f32 sdfCos(f32 angle);
 
-#ifdef NON_MATCHING
 void dds3EffectBlurDrawQuad(const dds3Effect_Blur_t *source, effBlurPrimTriStrip_t *quad)
 {
     const u8 *color = (const u8 *)&source->abgr;
     s32 x0, y0, x1, y1;
-    /* Carry the converted center inputs and their biases in the native
-     * pre-call calculation homes. Neither value crosses a callback. */
     f32 centerInputX;
     f32 centerInputY;
     f32 xBias = 256.0f;
     f32 yBias = 224.0f;
-    f32 translatedX;
-    f32 translatedY;
-    /* The two normalized centers and one scale snapshot stay live across
-     * both trig calls, in saved FPRs. */
-    f32 finalX;
-    f32 finalY;
     f32 scale;
-    f32 uvScale, yCenterScale;
+    f32 sAxis, tAxis;
+    f32 left;
+    f32 top;
+    f32 bottom;
+    f32 right;
     f32 cosine, sine;
     f32 u0, v0, u1, v1, u2, v2, u3, v3, su, sv, y, x;
 
-    uvScale = 1.0f / 512.0f;
-    yCenterScale = 1.0f / 448.0f;
+    sAxis = 1.0f / 512.0f;
+    tAxis = 1.0f / 448.0f;
     quad->r = color[0];
     quad->g = color[1];
     quad->b = color[2];
@@ -5087,71 +5082,73 @@ void dds3EffectBlurDrawQuad(const dds3Effect_Blur_t *source, effBlurPrimTriStrip
     quad->vtx[3].y = y1;
     quad->vtx[2].x = x1;
     quad->vtx[3].x = x1;
-    /* Two vertices share each edge coordinate. ee-gcc forwards the
-     * four computed UV values into their paired stores. */
-    quad->vtx[0].s = (f32)source->xy[0][0] * uvScale;
-    quad->vtx[1].s = quad->vtx[0].s;
-    quad->vtx[0].t = (f32)source->xy[0][1] * uvScale;
-    quad->vtx[2].t = quad->vtx[0].t;
-    quad->vtx[1].t = (f32)source->xy[1][1] * uvScale;
-    quad->vtx[3].t = quad->vtx[1].t;
-    quad->vtx[2].s = (f32)source->xy[1][0] * uvScale;
-    quad->vtx[3].s = quad->vtx[2].s;
+    /* Convert the four signed rectangle edges once, then share each
+     * normalized edge between its two vertices. */
+    left = (f32)source->xy[0][0];
+    top = (f32)source->xy[0][1];
+    bottom = (f32)source->xy[1][1];
+    right = (f32)source->xy[1][0];
     quad->vtx[0].z = 0;
+    quad->vtx[0].s = left * sAxis;
+    quad->vtx[1].s = quad->vtx[0].s;
+    quad->vtx[0].t = top * sAxis;
+    quad->vtx[2].t = quad->vtx[0].t;
+    quad->vtx[1].t = bottom * sAxis;
+    quad->vtx[3].t = quad->vtx[1].t;
+    quad->vtx[2].s = right * sAxis;
+    quad->vtx[3].s = quad->vtx[2].s;
+    scale = source->scale;
     quad->vtx[1].z = 0;
     quad->vtx[2].z = 0;
     quad->vtx[3].z = 0;
     centerInputX = (f32)source->center[0];
     centerInputY = (f32)source->center[1];
-    translatedX = centerInputX + xBias;
-    translatedY = centerInputY + yBias;
+    x = centerInputX + xBias;
+    y = centerInputY + yBias;
     quad->vtx[0].adc = 0;
     quad->vtx[1].adc = 0;
     quad->vtx[2].adc = 0;
     quad->vtx[3].adc = 0;
-    finalX = translatedX * uvScale;
-    finalY = translatedY * yCenterScale;
-    scale = source->scale;
+    /* The factors become the translated sampling origin for rotation. */
+    sAxis = x * sAxis;
+    tAxis = y * tAxis;
     cosine = sdfCos(source->rotate);
     sine = sdfSin(source->rotate);
     /* Read the vertex deltas after both callbacks. Scale each pair just
      * before its rotation, rather than keeping four scaled pairs live. */
-    u0 = quad->vtx[0].s - finalX;
-    v0 = quad->vtx[0].t - finalY;
-    u1 = quad->vtx[1].s - finalX;
-    v1 = quad->vtx[1].t - finalY;
-    u2 = quad->vtx[2].s - finalX;
-    v2 = quad->vtx[2].t - finalY;
-    u3 = quad->vtx[3].s - finalX;
-    v3 = quad->vtx[3].t - finalY;
+    u0 = quad->vtx[0].s - sAxis;
+    v0 = quad->vtx[0].t - tAxis;
+    u1 = quad->vtx[1].s - sAxis;
+    v1 = quad->vtx[1].t - tAxis;
+    u2 = quad->vtx[2].s - sAxis;
+    v2 = quad->vtx[2].t - tAxis;
+    u3 = quad->vtx[3].s - sAxis;
+    v3 = quad->vtx[3].t - tAxis;
     su = u0 * scale;
     sv = v0 * scale;
     x = su * cosine - sv * sine;
     y = su * sine + sv * cosine;
-    quad->vtx[0].s = x + finalX;
-    quad->vtx[0].t = y + finalY;
+    quad->vtx[0].s = x + sAxis;
+    quad->vtx[0].t = y + tAxis;
     su = u1 * scale;
     sv = v1 * scale;
     x = su * cosine - sv * sine;
     y = su * sine + sv * cosine;
-    quad->vtx[1].s = x + finalX;
-    quad->vtx[1].t = y + finalY;
+    quad->vtx[1].s = x + sAxis;
+    quad->vtx[1].t = y + tAxis;
     su = u2 * scale;
     sv = v2 * scale;
     x = su * cosine - sv * sine;
     y = su * sine + sv * cosine;
-    quad->vtx[2].s = x + finalX;
-    quad->vtx[2].t = y + finalY;
+    quad->vtx[2].s = x + sAxis;
+    quad->vtx[2].t = y + tAxis;
     su = u3 * scale;
     sv = v3 * scale;
     x = su * cosine - sv * sine;
     y = su * sine + sv * cosine;
-    quad->vtx[3].t = y + finalY;
-    quad->vtx[3].s = x + finalX;
+    quad->vtx[3].t = y + tAxis;
+    quad->vtx[3].s = x + sAxis;
 }
-#else
-INCLUDE_ASM(const s32, "effect/effPCPBoss", dds3EffectBlurDrawQuad);
-#endif
 
 const effPCPBossVector_t D_00533DA0 = { .f = { 0.0f, 1.0f, 0.0f, 0.0f } };
 

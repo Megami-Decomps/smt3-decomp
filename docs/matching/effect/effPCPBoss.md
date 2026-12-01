@@ -412,32 +412,18 @@ attempt 1, including build and Pages deployment.
 
 ## dds3EffectBlurDrawQuad (effect/effPCPBoss, 640 bytes)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 55 of 160 words differ. The notes below describe the constrained
-version.
+160 of 160 words match in ordinary C at the native 640-byte size. Snapshot
+the four signed rectangle edges as floats before clearing the first vertex
+depth. Each edge produces one normalized UV coordinate shared by two
+vertices. DDS1 and DDS2 use the same paired stores in their pixel-coordinate
+blur path; their fixed-point and camera-scale paths do not apply here.
 
-160 of 160 words match at the native 640-byte size. The four corner
-coordinates each contribute one normalized UV value to two vertices. Assign
-the computed values directly to their first packet members, then copy those
-members into their paired stores. This ordinary C shape comes from DDS1
-`effBuildBlurTransformedQuad` at `0x186048` and DDS2's twin at `0x18DC80`.
-Only the pixel-coordinate arm applies to SMT3; do not import the later
-fixed-point branch or either game's independent camera-scale placement.
-ee-gcc forwards these member values without extra loads. This restores the
-native save, depth, and center-add schedule without an empty asm or
-volatile packet field.
-
-The signed corner-to-UV conversions and independent integer coordinate
-shifts retain their widths. Center X shares the UV normalization factor;
-center Y uses its separate factor. The narrowed register bindings carry
-only real intermediate center inputs, their biases and the translated
-values before the trig calls, and the two normalized centers across them.
-The compiler places the ordinary scale snapshot in a third saved FPR.
-Scale is captured before
-cosine, the angle is read again for sine, and vertex UVs are reloaded after
-both calls. Rotation keeps the native multiply/add/subtract order and writes
-the fourth T before its S. Whole owner: 166 matches, zero differences.
+The two axis factors first normalize coordinates, then become the translated
+sampling origin for rotation. Snapshot scale before the trig calls. Read the
+current angle again for sine and read all four vertex UV pairs after both
+calls. The rotation retains native floating-point operation order and writes
+the fourth T before its S. No fixed registers or empty operands are used.
+Complete owner, literal data, and linked retail checked.
 
 ## effPCPScreenCrackModelCopy (effect/effPCPBoss, 72 bytes)
 
