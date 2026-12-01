@@ -84,50 +84,38 @@ are unresolved.
 
 ## func_00174DC0 and eff_174E88 (effect/effBattleSystem, 0xC8 and 0x1A4)
 
-Not matched: the build takes the asm. `func_00174DC0` matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures `func_00174DC0` 28 of 49 words differ (196 emitted bytes against 200
-native). The notes below describe the constrained version. `eff_174E88` is not
-matched either: its C matches only with the `func_00174DC0` definition in the
-same unit, and that function is now asm.
 
-The editor descriptor at D_0031CA50 uses func_00174DC0 as its create callback and eff_174E88 as its update callback. Their declarations now match the established menu contracts, void *(void *) and void(void *). The create dispatcher consumes a pointer result when a source object exists; this descriptor supplies NULL and ignores the result. Its update dispatcher likewise supplies NULL. The create body retains its null return on every path, and both existing direct calls still pass null.
+50 of 50 words match for the create callback `func_00174DC0`. It checks the
+active party and formation before asking for the model color, then reloads
+the formation's current unit for the ambient and light RGB. It applies the
+native high bit to those two colors, keeps the model getter's original
+result unmodified, and clears exactly the scale, aim, and direction bytes
+of the selector. The next selector byte and range override are untouched.
+The callback always returns NULL.
 
-The local effDebugWireframeCylinderDraw declaration now matches the provider's const f32 * parameter. Both owner callers pass &center.x from the unchanged aligned vector object. The cylinder consumes the address only through its actual VU vector loads, with no scalar C indexing across struct fields.
+Assigning the three actual selector members directly in declaration order
+lets the compiler use their object base instead of a biased address. The
+compiler schedules the direction store ahead of the light-color writes as
+in retail. No register binding, alternate alias or compiler constraint
+is needed.
 
-That earlier type-only repair preserved literal complete assembly and ELF
-objects in production, SKIP_ASM, and NON_MATCHING/SKIP_ASM. At that
-point the retained fallbacks and body gave 290 matching functions; strict
-implicit-declaration checks passed in all three modes. The repair itself
-did not change runtime behavior or earn matching credit.
+105 of 105 words match for the update callback `eff_174E88`. Its scan
+checks the current index before wrapping at 13, advances when needed,
+and reloads the published index after each create call. The formation
+table is captured before this scan, while the live party table is read
+after it. With the ordinary create body visible, the existing update
+logic compiles without the historical scalar constraints.
 
-Fresh complete-source plain/dump and wrapper/direct comparisons qualify all
-three before/after contexts with 21,227 unchanged actual-runtime input files.
-The native descriptor and actual callback dispatchers were independently
-reviewed. The nearby branch/VU and allocation experiments remain private and
-are not part of this contract repair.
+Lighting uses the native per-call unit reads, on/off paths, VU direction
+load and position copy. For the debug cylinder, the sphere provider leaves
+the computed center in VU register vf10. The existing SDK bare-address
+store saves it to the aligned local vector and passes the real address to
+the renderer, whose only consumers of that vector are VU loads. This use
+has no C observation of the scratch contents.
 
-**Exact compiler reconstruction (2026-11-19).** Both functions now compile
-as ordinary C with localized constraints on the actual light state. The
-create path checks the party and formation flags before calling
-`mdlGetColor`, then reloads the selected formation's unit after the call.
-It packs that unit's ambient and light RGB lanes with the native alpha bit,
-clears the three owned selector bytes in native order, and publishes the
-model callback's unmodified return value. Its public callback result is
-still NULL on every path.
-
-The update path snapshots the formation array before reselection and reads
-the live party array afterward. The scan tests the old index before the
-explicitly wrapping increment, publishes the next index, and reloads it after
-the call. The native lighting callbacks, direction VU load and formation
-position copy retain their order. The temporary sphere center goes directly
-to the cylinder renderer's VU load rather than a scalar C observer.
-
-Both entry points match all 155 native words, with 292 matching functions
-and zero differences in the affected owner. Independent host fixtures
-exercise replaced units, party/formation snapshots, both light branches,
-selector-byte canaries, and VU handoff values. The narrow constraints
-reconstruct compiler behavior, not original source spelling.
+The editor descriptor at D_0031CA50 uses the unchanged `void *(void *)`
+create and `void(void *)` update signatures and passes NULL. Both functions
+are exact in the complete owner and byte-identical retail link.
 
 ## Shock, Bind, and Paralyze sphere parameters
 

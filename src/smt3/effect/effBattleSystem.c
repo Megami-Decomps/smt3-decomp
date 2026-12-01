@@ -3347,7 +3347,6 @@ extern u32 effBTLUnitAmbientColor;
 extern effBTLAimParams_t effBTLAimParams;
 extern u32 mdlGetColor(mdlObj_t *model);
 
-#ifdef NON_MATCHING
 void *func_00174DC0(void *unused)
 {
     nbMainProcessData_t *data = nbGetMainProcessData();
@@ -3358,12 +3357,15 @@ void *func_00174DC0(void *unused)
     u32 color;
     void *result = NULL;
 
-    if (!(party->flag & 1))
+    u16 active = party->flag & 1;
+    if (!active)
         return result;
     {
         s32 index = party->formindex;
         formation = &formations[index];
-        if (formation->stat & 2) {
+        if (!(formation->stat & 2))
+            return result;
+        {
             color = mdlGetColor(formation->hunit->owner);
             {
                 evtUnit_t *unit = formation->hunit;
@@ -3372,20 +3374,20 @@ void *func_00174DC0(void *unused)
                 u32 lightWord;
                 u32 mask = 0x00FFFFFF;
                 u32 alpha = 0x80000000;
-                effBTLAimParams_t *aim = &effBTLAimParams;
-                ambient = unit->color50;
+
                 lightWord = unit->color;
+                ambient = unit->color50;
                 ambient &= mask;
-                /* Materialize the real selector address and keep its initialized
-                 * direction byte at the native store before the RGB packing. */
-                aim->directionMode = 0;
+                /* Reset the aim selector modes for this model, preserving
+                 * the other selector fields. */
+                effBTLAimParams.scaleKind = 0;
                 mask = lightWord & mask;
                 ambient |= alpha;
                 mask |= alpha;
                 effBTLUnitAmbientColor = ambient;
                 effBTLUnitLightColor = mask;
-                aim->aimMode = 0;
-                aim->scaleKind = 0;
+                effBTLAimParams.aimMode = 0;
+                effBTLAimParams.directionMode = 0;
             }
             effBTLUnitColor = color;
             result = NULL;
@@ -3393,9 +3395,6 @@ void *func_00174DC0(void *unused)
     }
     return result;
 }
-#else
-INCLUDE_ASM(const s32, "effect/effBattleSystem", func_00174DC0);
-#endif
 
 extern void *func_00174DC0(void *unused);
 extern s8 dds3PadBitTable[] __attribute__((section(".data")));
@@ -3408,7 +3407,6 @@ extern void evtSetUnitLightDir(evtUnit_t *unit, s32 frame);
 extern void effBTLPartGetPointLightPtr(nbFormation_t *formation, effBTLAimParams_t *params,
                                       sdfVector4_t *direction);
 
-#ifdef NON_MATCHING
 void eff_174E88(void *unused)
 {
     nbMainProcessData_t *data = nbGetMainProcessData();
@@ -3454,8 +3452,8 @@ void eff_174E88(void *unused)
             effDebugPointDraw(&formation->pos);
             if (effBTLDebugSphereOn != 0) {
                 effBTLModelGetSphereCenter(formation);
-                /* This scratch vector is handed directly to the cylinder
-                 * provider, whose VU loads are its only consumers. */
+                /* The SDK VU store hands the center directly to the cylinder
+                 * renderer. Its VU loads are the only consumers. */
                 SDF_VU0_STOREVECTOR_NOMEM(&center);
                 effDebugWireframeCylinderDraw(&center.x, 0x80802020,
                                               formation->r * formation->scl,
@@ -3464,9 +3462,6 @@ void eff_174E88(void *unused)
         }
     }
 }
-#else
-INCLUDE_ASM(const s32, "effect/effBattleSystem", eff_174E88);
-#endif
 
 extern dds3LightState_t dds3LightParam;
 SYMBOL_AT(sdfVector4_t, dds3AmbientColor, dds3LightParam, 0x10);

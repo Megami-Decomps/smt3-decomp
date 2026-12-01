@@ -105,12 +105,12 @@ effBTLPartPtrModelGroupGetCenterAndHeight	effect/effBattleMisc	0x248	142 of 146 
 Battle-effect position dispatch				docs/matching/effect/effBattleMisc.md	250
 Formation part center offsets				docs/matching/effect/effBattleMisc.md	265
 effBTLSys_Hansya_Draw	effect/effBattleSystem	0x2D0	112 of 180 words differ	docs/matching/effect/effBattleSystem.md	3
-func_00174DC0 and eff_174E88	effect/effBattleSystem	0xC8 and 0x1A4	28 of 49 words differ	docs/matching/effect/effBattleSystem.md	85
-Shock, Bind, and Paralyze sphere parameters				docs/matching/effect/effBattleSystem.md	132
-Status and negotiation effect part records				docs/matching/effect/effBattleSystem.md	149
-Battle position provider table				docs/matching/effect/effBattleSystem.md	165
-Debug and field-state storage				docs/matching/effect/effBattleSystem.md	174
-Saved battle light work	effect/effBattleSavedLightStorage	100 bytes		docs/matching/effect/effBattleSystem.md	181
+func_00174DC0 and eff_174E88	effect/effBattleSystem	0xC8 and 0x1A4	50 of 50 words match	docs/matching/effect/effBattleSystem.md	85
+Shock, Bind, and Paralyze sphere parameters				docs/matching/effect/effBattleSystem.md	120
+Status and negotiation effect part records				docs/matching/effect/effBattleSystem.md	137
+Battle position provider table				docs/matching/effect/effBattleSystem.md	153
+Debug and field-state storage				docs/matching/effect/effBattleSystem.md	162
+Saved battle light work	effect/effBattleSavedLightStorage	100 bytes		docs/matching/effect/effBattleSystem.md	169
 dds3EffectFilterDrawTexQuad	effect/effBlur_Filter	0x1B8		docs/matching/effect/effBlur_Filter.md	3
 Rectangle blur source parameters				docs/matching/effect/effBlur_Filter.md	38
 Position work	effect/effDebugTriangleStorage	64 bytes		docs/matching/effect/effDebugTriangleStorage.md	3
