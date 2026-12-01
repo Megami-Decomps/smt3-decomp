@@ -974,73 +974,38 @@ u8 cmpGetLoadState(void)
 extern s32 cmpFindFreeStockSlot(s32 index, s32 room);
 extern s32 cmpStockHasRoom(cmpStockPanelWork_t *work, s8 index);
 
-/* Target-specific reconstruction aids retain genuine index/result phases and
- * the selected-row offset; these do not establish original source spelling. */
-#ifdef NON_MATCHING
 s32 cmpSetStockRemoveEff(u8 *work)
 {
-    s32 index = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
-    s32 raw = cmpStockHasRoom((cmpStockPanelWork_t *)work, 0);
-    s32 room;
-    s32 arg;
-    s32 slot;
-    s32 offset;
-    u8 *target;
-    work += 0xAC;
-    arg = index;
-    room = raw;
-    slot = cmpFindFreeStockSlot(arg, room);
-    offset = slot * 16;
-    target = work + offset;
-    target += 0x1078;
-    if (room != 0) {
-        /* Keep the real row offset separate from the default-row pointer. */
-        target = work + offset + 0x3C;
-    }
-    return cmpGetCursorSlotValue(0, (cmpCursorSlot_t *)target) != 0x100;
+    cmpStockPanelWork_t *stock = (cmpStockPanelWork_t *)work;
+    s32 index = cmpGetStockInfoIndex(stock->stock, 0, 1);
+    s32 room = cmpStockHasRoom(stock, 0);
+    s32 slot = cmpFindFreeStockSlot(index, room);
+    /* A lookup of -1 still selects an address inside the cursor header. */
+    cmpCursorSlot_t *target = (cmpCursorSlot_t *)
+        ((u8 *)&stock->list.cursor[room != 0 ? 0 : 1] + (0x3C + 16 * slot));
+    return cmpGetCursorSlotValue(0, target) != 0x100;
 }
-#else
-INCLUDE_ASM(const s32, "code_0022C578", cmpSetStockRemoveEff);
-#endif
 
 
 extern s32 cmpFindFreeStockSlot(s32 index, s32 room);
 
-/* Target-specific reconstruction aids preserve real operand scheduling;
- * the register bindings and phase constraints are not original source spelling. */
 /* Called above its definition, where ee-gcc assumed int. */
 s32 cmpStockHasRoom(cmpStockPanelWork_t *work, s8 index);
 
 extern void cmpSetCursorSlot(s8 index, s8 state, u8 param, cmpCursorSlot_t *slot);
 
-#ifdef NON_MATCHING
 void cmpSetIniStockRecoverEff(u8 *work)
 {
-    s32 index = cmpGetStockInfoIndex((cmpLocalStock_t *)work, 0, 1);
-    s32 raw = cmpStockHasRoom((cmpStockPanelWork_t *)work, 0);
-    s32 room;
-    s32 arg;
-    s32 slot;
-    s32 offset;
-    u8 *target;
-
-    work += 0xAC;
-    arg = index;
-    /* Materialize the real $4 argument before capturing the room result. */
-    room = raw;
-    slot = cmpFindFreeStockSlot(arg, room);
-    offset = slot * 16;
-    target = work + offset;
-    target += 0x1078;
-    if (room != 0) {
-        /* Keep the real selected-row offset as a distinct consumed phase. */
-        target = work + offset + 0x3C;
-    }
-    cmpSetCursorSlot(0, 4, 0x10, (cmpCursorSlot_t *)target);
+    cmpStockPanelWork_t *stock = (cmpStockPanelWork_t *)work;
+    s32 index = cmpGetStockInfoIndex(stock->stock, 0, 1);
+    s32 room = cmpStockHasRoom(stock, 0);
+    s32 slot = cmpFindFreeStockSlot(index, room);
+    /* The slot lookup can return -1. In that case retail passes the cursor
+     * header address one row before the slots, still inside the cursor block. */
+    cmpCursorSlot_t *target = (cmpCursorSlot_t *)
+        ((u8 *)&stock->list.cursor[room != 0 ? 0 : 1] + (0x3C + 16 * slot));
+    cmpSetCursorSlot(0, 4, 0x10, target);
 }
-#else
-INCLUDE_ASM(const s32, "code_0022C578", cmpSetIniStockRecoverEff);
-#endif
 
 
 #ifdef NON_MATCHING
