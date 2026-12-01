@@ -89,10 +89,7 @@ extern void *memcpy(void *dst, const void *src, size_t size);
 extern dds3Bezier4PPart_t nbCameraStartTable[2];
 extern f32 effBTLModelGetRadius(nbFormation_t *pFormation);
 extern void SetRotateMatrixY(f32 angle);
-extern const volatile f32 nbCameraWidthLimit, nbCameraAngleWide, nbCameraAngleScale, nbCameraAngleMin;
-extern const volatile f32 nbCameraFovySingle, nbCameraFovyGroup, nbCameraSampleStepTarget, nbCameraSampleStepStart;
 
-#ifdef NON_MATCHING
 void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
 {
     nbFormation_t *form = nbGetMainProcessData()->form;
@@ -107,11 +104,10 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     f32 widthLimit;
     f32 minAngle;
     f32 projection;
-    f32 viewRange;
     f32 distance;
     f32 radius;
     f32 bossHalf;
-    /* These native VU loads use only XYZ; W remains an unread C scratch lane. */
+    /* VU scratch with 16-byte homes; the sampled table stores only XYZ. */
     volatile sdfVector4_t point;
     sdfVector4_t offset;
     volatile sdfVector4_t start;
@@ -139,15 +135,11 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     }
     width += nbGetEnemyInterval() * (f32)(count - 1);
     widthLimit = 0x1.1300000000000p+10f;
-    angle = 0x1.921fb20000000p-1f;
-    /* Keep the initialized angle separate from the conditional scaling. */
-    if (!(widthLimit <= width)) {
-        /* Keep the real ratio and multiplier in the native operand order. */
-        f32 ratio;
-        f32 scale;
-        ratio = width / widthLimit;
-        scale = 0x1.921fb20000000p-1f;
-        angle = ratio * scale;
+    if (widthLimit <= width) {
+        angle = 0x1.921fb20000000p-1f;
+    } else {
+        f32 ratio = width / widthLimit;
+        angle = ratio * 0x1.921fb20000000p-1f;
     }
     minAngle = 0x1.becde20000000p-2f;
     if (angle < minAngle) {
@@ -158,21 +150,22 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
         fovy = 0x1.dc97560000000p-1f;
     }
     projection = sdfAtan(fovy * 0.5f);
+    /* Half the larger dimension gives the minimum camera distance before projection. */
     if (width < maxHeight) {
-        viewRange = maxHeight * 0.5f;
+        distance = maxHeight * 0.5f;
     } else {
-        viewRange = width * 0.5f;
+        distance = width * 0.5f;
     }
-    if (viewRange < 400.0f) {
-        viewRange = 400.0f;
+    if (distance < 400.0f) {
+        distance = 400.0f;
     }
-    distance = viewRange / projection;
+    distance /= projection;
     target.x = 0.0f;
     target.y = -(maxHeight * 0.5f);
     bossHalf = nbCameraGetBossDistance() * 0.5f;
     target.z = bossHalf;
-    destination.x = *(volatile f32 *)&target.x;
-    destination.y = *(volatile f32 *)&target.y;
+    destination.x = target.x;
+    destination.y = target.y;
     destination.z = (bossHalf - distance);
     effBTLModelGetSphereCenter(first);
     SDF_VU0_STOREVECTOR(&center);
@@ -202,11 +195,10 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
     {
         CameraRow *row;
 
-        /* Keep the live sample and step in the retail VU hand-off registers. */
         f32 t;
         f32 step;
 
-        /* Preserve the scalar read/store order of the VU scratch row. */
+        /* Sample each camera path into its four packed XYZ rows. */
         t = 0.0f;
         row = nbCameraStartTable[0].controlPoints;
         SDF_VU0_LOADVECTOR_B_BARRIER(&target);
@@ -216,9 +208,9 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
             SDF_VU0_INTERPOLATE(t);
             SDF_VU0_STOREVECTOR(&point);
             t += step;
-            *(volatile f32 *)&(*row)[0] = point.x;
-            *(volatile f32 *)&(*row)[1] = point.y;
-            *(volatile f32 *)&(*row)[2] = point.z;
+            (*row)[0] = point.x;
+            (*row)[1] = point.y;
+            (*row)[2] = point.z;
         }
         t = 0.0f;
         row = nbCameraStartTable[1].controlPoints;
@@ -229,18 +221,16 @@ void nbCameraState_Start_Set(nbCamera_t *pNbCamera)
             SDF_VU0_INTERPOLATE(t);
             SDF_VU0_STOREVECTOR(&point);
             t += step;
-            *(volatile f32 *)&(*row)[0] = point.x;
-            *(volatile f32 *)&(*row)[1] = point.y;
-            *(volatile f32 *)&(*row)[2] = point.z;
+            (*row)[0] = point.x;
+            (*row)[1] = point.y;
+            (*row)[2] = point.z;
         }
     }
     nbCameraStartState = 0;
     nbCameraStartFrame = 0;
     nbCameraState_Start_Animation(pNbCamera);
 }
-#else
-INCLUDE_ASM(const s32, "newbattle/nbCameraStartEnd", nbCameraState_Start_Set);
-#endif
+
 
 
 extern void effBTLModelAllShow(void);
