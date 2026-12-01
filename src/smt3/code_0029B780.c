@@ -7,6 +7,7 @@
 #include "motion.h"
 #include "font.h"
 #include "dds3Config.h"
+#include "camp.h"
 
 extern void (*sdfTickCallback)(void);
 
@@ -25,7 +26,7 @@ typedef struct dds3ConfigWork_t {
     void *memHandle;
     s8 mode;
     u8 reserved19[3];
-    u8 cursorAndItems[0x103C];
+    cmpCursorFullWork_t cursorWork;
     fclPanelAnim_t panels[2];
     s32 animationPhase;
     void *textureHandle;
@@ -448,12 +449,11 @@ void dds3DrawConfigValue(s32 x, s32 y, s32 z, s32 index, s32 selected, s32 ot)
     frDestroyFontRequestAfter((frFontHandle_t *)font);
 }
 
-#ifdef NON_MATCHING
 void dds3DrawConfigText(s32 inputX, s32 y, s32 z, s32 count, s32 index, s32 inputValue, s32 ot)
 {
     s32 x = inputX;
     s32 value = inputValue;
-    const u8 *work = GBWK;
+    const dds3ConfigWork_t *work = (const dds3ConfigWork_t *)GBWK;
     s32 row = index;
     s32 drawOptions;
     s32 selected;
@@ -462,19 +462,9 @@ void dds3DrawConfigText(s32 inputX, s32 y, s32 z, s32 count, s32 index, s32 inpu
     s32 startY;
     s32 i;
 
-    {
-        s32 valueRow;
-        u32 difference;
-        s32 valueOt = ot;
-        /* The first value draw consumes the GBWK cursor, the saved row and
-         * its ordering-table argument together. Keep those real operands in
-         * one handoff so ee-gcc issues the OT move before the cursor reloads. */
-        valueRow = row;
-        drawOptions = valueRow < 3;
-        difference = (u32)valueRow ^ (u32)(*(const s16 *)(work + 0x3E) + work[0x40]);
-        selected = difference == 0;
-        dds3DrawConfigValue(x, y, z, valueRow, selected, valueOt);
-    }
+    selected = row == work->cursorWork.cursor.unk_22 + (u8)work->cursorWork.cursor.unk_24;
+    dds3DrawConfigValue(x, y, z, row, selected, ot);
+    drawOptions = row < 3;
     if (drawOptions && value >= 0)
         dds3DrawConfigBar(x, y, z, row, value, ot);
     color = dds3GetConfigFadeAlpha() | 0x80808000;
@@ -498,9 +488,6 @@ void dds3DrawConfigText(s32 inputX, s32 y, s32 z, s32 count, s32 index, s32 inpu
         fclDrawSpriteRes(0, y, (s32)((u32)z << 4), colors, 0, 12, D_00345D88, dds3ConfigLayoutTable, ot);
     }
 }
-#else
-INCLUDE_ASM(const s32, "code_0029B780", dds3DrawConfigText);
-#endif
 
 s32 dds3DrawConfigBackground(s32 flags)
 {
@@ -580,8 +567,8 @@ void *dds3AllocConfigWork(s32 mode)
     work->memHandle = handle;
     cmpInitSeqInfo(work, 0);
     work->mode = mode;
-    cmpInitCursorLayout(work->cursorAndItems, 0, 0, 0, 0, 0);
-    cmpInitCursorRange(work->cursorAndItems, 4, 4, 0);
+    cmpInitCursorLayout(&work->cursorWork, 0, 0, 0, 0, 0);
+    cmpInitCursorRange(&work->cursorWork, 4, 4, 0);
     dds3InitConfigItems((u8 *)work);
     work->animationPhase = 0;
     if (mode == 1) {

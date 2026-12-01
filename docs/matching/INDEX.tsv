@@ -84,11 +84,11 @@ cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2248
 cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2276
 cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2312
 pipeMakeNodeLink	code_0029B780	0x80	7 of 32 words differ	docs/matching/code_0029B780.md	3
-dds3DrawConfigText	code_0029B780	0x244	41 of 145 words differ	docs/matching/code_0029B780.md	30
-dds3DrawConfigPanel	code_0029B780	0x258		docs/matching/code_0029B780.md	65
-dds3DrawConfigBar	code_0029B780	0x1C4		docs/matching/code_0029B780.md	101
-dds3DrawConfigCursor	code_0029B780	0x2CC	179 of 179 words match	docs/matching/code_0029B780.md	118
-dds3DrawConfigSlider	code_0029B780	0xE4	57 of 57 words match	docs/matching/code_0029B780.md	193
+dds3DrawConfigText	code_0029B780	580 bytes	145 of 145 words match	docs/matching/code_0029B780.md	30
+dds3DrawConfigPanel	code_0029B780	0x258		docs/matching/code_0029B780.md	46
+dds3DrawConfigBar	code_0029B780	0x1C4		docs/matching/code_0029B780.md	82
+dds3DrawConfigCursor	code_0029B780	0x2CC	179 of 179 words match	docs/matching/code_0029B780.md	99
+dds3DrawConfigSlider	code_0029B780	0xE4	57 of 57 words match	docs/matching/code_0029B780.md	174
 dds3BillboardManagerInit	effect/billManager	0xB8	46 of 46 words match	docs/matching/effect/billManager.md	3
 effBTLCutDraw	effect/effBattle	0x420	264 of 264 words match	docs/matching/effect/effBattle.md	3
 Cut-camera state mapping	effect	6 bytes		docs/matching/effect/effBattle.md	51
