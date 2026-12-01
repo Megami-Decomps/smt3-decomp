@@ -368,25 +368,23 @@ image is byte-identical to retail. Exact-commit CI is checked after publication.
 
 ## RunFrame2 (event/evtEventViewer, 0x850)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 516 of 528 words differ (2112 emitted bytes against 2128 native). The
-notes below describe the constrained version.
+532 of 532 words match at `0x001ED320` in ordinary C, with the native
+23-entry dispatch table. The frame selector and nearest-camera update keep
+their original signed comparisons. The fade path clears without a key.
+For a valid key its default weight is 1.0; the signed mode is read on the
+zero-duration or completed edge, or after the real interpolation on the
+active edge. Putting the default outside the valid-key scope produces
+the same result but moves it over the null check and duration read,
+leaving five retail instructions out of order at the same extent.
 
-The viewer's frame dispatch reproduces all 532 native instructions and its
-23-entry jump table. Camera interpolation preserves the initialized fraction,
-nearest-frame update, depth-of-field and sky phases. The fade branches keep
-their real black, full-weight and interpolated endpoints. The effect branches
-prepare the next and previous data only where the corresponding frame
-exists. The screen-blur branch preserves the fixed fallback halfwords and
-the two interpolated values through their original publication.
+Fog, blur and filter use their actual output type: each interpolator
+fills the object subsequently consumed by its setter. Fog samples its
+four inputs in native order and takes the color after the setter.
+The existing screen-blur logic retains its own signed-halfword outputs.
 
-The local register constraints track actual inputs, scratch state and
-outputs. Each retained binding was independently necessary with the pinned
-compiler. All 31 direct calls retain their native locations and targets.
-The complete owner includes this function and the previously matched
-EnterData. The inherited SKIP_ASM camera-name lookup diagnostics are
-unchanged; the linked image verifies the actual pointers and strings.
+The complete owner and linked retail image verify the callbacks, dispatch
+destinations, data and surrounding code. No compiler constraint is needed
+for this function.
 
 ## Viewer menu dispatch data
 

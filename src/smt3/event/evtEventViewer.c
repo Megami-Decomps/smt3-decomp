@@ -980,12 +980,9 @@ extern void dds3SetLightDir(s32 frame, s32 light, f32 *direction);
 extern void dds3SetAmbientColor(s32 frame, f32 *color);
 extern void dds3SetFogPara(s32 frame, f32 max, f32 min, f32 near, f32 far);
 
-#ifdef NON_MATCHING
 void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *previous,
                s32 nowFrame, s32 *nearestFrame)
 {
-    /* These local EE homes preserve the native fade arguments and the
-     * disjoint time/selector and previous-frame/output work phases. */
     s32 color = 0;
     s32 alpha = 0;
     s32 hokan = 1;
@@ -1050,24 +1047,27 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         }
         break;
     case 6: {
-        f32 fade;
-        if (((evtFrameInfo_t *)saved) != NULL) {
-            if (((evtFrameInfo_t *)saved)->index == 0) {
-                fade = 1.0f;
+        s16 selector;
+        evtFrameInfo_t *fadeKey = saved;
+
+        if (fadeKey != NULL) {
+            f32 fade = 1.0f;
+
+            /* Select the fade mode at the endpoint or after interpolation. */
+            if (fadeKey->index == 0) {
+                selector = fadeKey->body.shorts[0];
             } else {
-                /* Keep the active start frame through the fade comparison. */
-                s32 begin = ((evtFrameInfo_t *)saved)->frame;
-                s32 length = ((evtFrameInfo_t *)saved)->index;
-                s32 limit = begin + length;
-                if (current < limit) {
-                    limit = (s32)((u32)current - (u32)begin);
-                    fade = (f32)limit / (f32)length;
+                s32 begin = fadeKey->frame;
+                s32 length = fadeKey->index;
+                if (current < begin + length) {
+                    s32 position = (s32)((u32)current - (u32)begin);
+                    fade = (f32)position / (f32)length;
+                    selector = fadeKey->body.shorts[0];
                 } else {
-                    fade = 1.0f;
+                    selector = fadeKey->body.shorts[0];
                 }
             }
-            current = (s16)((evtFrameInfo_t *)saved)->param.sh[0];
-            switch (current) {
+            switch (selector) {
             case 0:
                 color = 0xFF;
                 alpha = 0;
@@ -1151,10 +1151,18 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         if (previousWork == NULL && nextWork == NULL) {
             break;
         }
-        saved = &evtViewerFogParam;
-        evtHokanSceneFog(hokan, ratio, previousWork, nextWork, (evtBlendVecColor_t *)saved);
-        dds3SetFogPara(0, ((evtBlendVecColor_t *)saved)->vec[1], ((evtBlendVecColor_t *)saved)->vec[0], ((evtBlendVecColor_t *)saved)->vec[2], ((evtBlendVecColor_t *)saved)->vec[3]);
-        dds3LightParam.fog.color = ((evtBlendVecColor_t *)saved)->color;
+        {
+            evtBlendVecColor_t *fog = &evtViewerFogParam;
+            f32 fogMax, fogMin, fogNear, fogFar;
+
+            evtHokanSceneFog(hokan, ratio, previousWork, nextWork, fog);
+            fogMax = fog->vec[1];
+            fogMin = fog->vec[0];
+            fogNear = fog->vec[2];
+            fogFar = fog->vec[3];
+            dds3SetFogPara(0, fogMax, fogMin, fogNear, fogFar);
+            dds3LightParam.fog.color = fog->color;
+        }
         break;
     }
     case 13: {
@@ -1175,9 +1183,11 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         if (previousWork == NULL && nextWork == NULL) {
             break;
         }
-        saved = &evtViewerBlurParam;
-        evtHokanBlur2(hokan, ratio, previousWork, nextWork, (dds3Effect_Blur_t *)saved);
-        evtSetUnityCalcArea((dds3Effect_Blur_t *)saved);
+        {
+            dds3Effect_Blur_t *output = &evtViewerBlurParam;
+            evtHokanBlur2(hokan, ratio, previousWork, nextWork, output);
+            evtSetUnityCalcArea(output);
+        }
         viewerinfo->drawblur2 = 1;
         break;
     }
@@ -1199,9 +1209,11 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         if (previousWork == NULL && nextWork == NULL) {
             break;
         }
-        saved = &evtViewerMultiBlurParam;
-        evtHokanMultBlur(hokan, ratio, previousWork, nextWork, (dds3Effect_PartialMultiBlurParam_t *)saved);
-        Eve_PartialMultiBlurSetParam((dds3Effect_PartialMultiBlurParam_t *)saved);
+        {
+            dds3Effect_PartialMultiBlurParam_t *output = &evtViewerMultiBlurParam;
+            evtHokanMultBlur(hokan, ratio, previousWork, nextWork, output);
+            Eve_PartialMultiBlurSetParam(output);
+        }
         viewerinfo->drawmblur = 1;
         break;
     }
@@ -1223,9 +1235,11 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         if (previousWork == NULL && nextWork == NULL) {
             break;
         }
-        saved = &evtViewerDistBlurParam;
-        evtHokanDistBlur(hokan, ratio, previousWork, nextWork, (dds3Effect_DistortionBlurParam_t *)saved);
-        Eve_DistortionBlurSetParam((dds3Effect_DistortionBlurParam_t *)saved);
+        {
+            dds3Effect_DistortionBlurParam_t *output = &evtViewerDistBlurParam;
+            evtHokanDistBlur(hokan, ratio, previousWork, nextWork, output);
+            Eve_DistortionBlurSetParam(output);
+        }
         viewerinfo->drawdblur = 1;
         break;
     }
@@ -1247,9 +1261,11 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         if (previousWork == NULL && nextWork == NULL) {
             break;
         }
-        saved = &evtViewerRippleBlurParam;
-        evtHokanRipBlur(hokan, ratio, previousWork, nextWork, (dds3Effect_RippleBlurParam_t *)saved);
-        Eve_RippleBlurSetParam((dds3Effect_RippleBlurParam_t *)saved);
+        {
+            dds3Effect_RippleBlurParam_t *output = &evtViewerRippleBlurParam;
+            evtHokanRipBlur(hokan, ratio, previousWork, nextWork, output);
+            Eve_RippleBlurSetParam(output);
+        }
         viewerinfo->drawrblur = 1;
         break;
     }
@@ -1271,9 +1287,11 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         if (previousWork == NULL && nextWork == NULL) {
             break;
         }
-        saved = &evtViewerFilterParam;
-        evtHokanFilter(hokan, ratio, previousWork, nextWork, (dds3Effect_Filter_t *)saved);
-        Eve_FilterSetParam((dds3Effect_Filter_t *)saved);
+        {
+            dds3Effect_Filter_t *output = &evtViewerFilterParam;
+            evtHokanFilter(hokan, ratio, previousWork, nextWork, output);
+            Eve_FilterSetParam(output);
+        }
         viewerinfo->filter = 1;
         break;
     }
@@ -1295,9 +1313,11 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         if (previousWork == NULL && nextWork == NULL) {
             break;
         }
-        saved = &evtViewerMultiFilterParam;
-        evtHokanMultFilter(hokan, ratio, previousWork, nextWork, (dds3Effect_PartialMultiFilterParam_t *)saved);
-        Eve_PartialMultiFilterSetParam((dds3Effect_PartialMultiFilterParam_t *)saved);
+        {
+            dds3Effect_PartialMultiFilterParam_t *output = &evtViewerMultiFilterParam;
+            evtHokanMultFilter(hokan, ratio, previousWork, nextWork, output);
+            Eve_PartialMultiFilterSetParam(output);
+        }
         viewerinfo->drawmfilter = 1;
         break;
     }
@@ -1334,9 +1354,6 @@ void RunFrame2(evtViewerObject_s *track, evtFrameInfo_t *next, evtFrameInfo_t *p
         break;
     }
 }
-#else
-INCLUDE_ASM(const s32, "event/evtEventViewer", RunFrame2);
-#endif
 
 extern evtUnit_t *evtGetUnitHandle2(dds3Basic_t *basic);
 extern void evtLinkLightObjectBasic(evtUnit_t *unit, dds3Basic_t *light,
