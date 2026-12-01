@@ -6,9 +6,9 @@
 once and the native -1 sentinel returns before allocating a draw tag.
 The row terms use the captured index and line count. The first plane
 uses two actual position records and four initialized color words.
-Making the first plane's actual blue value available in its native
-temporary reproduces the two color phases around its store. The binding
-ends at that store and does not cross a provider call.
+The first plane is built in ordinary C: initialize its two corner records,
+then its four RGBA components. The first draw reads the completed geometry
+and color records. No compiler constraint is needed.
 
 The first textured sprite uses the actual coordinate snapshots and
 typed UV/color buffers. The overlay consumes the positions after the

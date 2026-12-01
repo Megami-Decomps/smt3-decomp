@@ -2424,9 +2424,6 @@ void DrawSelectCursor(instanceMes_tag *pinst) {
     s32 index;
     s32 rowOfs;
     s32 lx, ly, rx, ry;
-    u32 red, alpha;
-    /* The first plane consumes blue in its native scratch register before the call. */
-    FAKEMATCH_ASM_REG(u32, blue, "$3");
 
     index = sel->select_imm;
     if (index == -1) {
@@ -2442,18 +2439,15 @@ void DrawSelectCursor(instanceMes_tag *pinst) {
     ly = (s32)((u32)y - 8u);
     rx = itfMesSelectRectVerts[0].x;
     ry = (s32)((u32)y + 0xA8u);
-    red = 0x57;
-    blue = 0x10;
-    alpha = 0x26;
 
-    color.components[2] = blue;
-    rect[1].x = rx;
-    color.components[0] = red;
-    color.components[3] = alpha;
     rect[0].x = lx;
     rect[0].y = ly;
+    rect[1].x = rx;
     rect[1].y = ry;
+    color.components[0] = 0x57;
     color.components[1] = 0;
+    color.components[2] = 0x10;
+    color.components[3] = 0x26;
     itfMiscDrawSpritePlanePrim(rect, &color, pinst->z, 0, list);
     itfMesSelectRectVerts[0].y = (s32)((u32)y - 8u);
     itfMesSelectRectVerts[1].y = (s32)((u32)y - 8u);
