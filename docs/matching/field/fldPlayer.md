@@ -148,24 +148,17 @@ and compiler-owned production-provenance gates pass on the publication base.
 
 ## fldPlayerCalcHasigo (field/fldPlayer, 0xE8)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 16 of 58 words differ. The notes below describe the constrained
-version.
+All 58 retail instruction words match at 232 bytes in ordinary C. The
+two signed direction arms follow the Digital Devil Saga field routine's
+structure: take the actual model pose, save the previous world coordinates,
+publish the adjusted position, and pass its full vector to the current
+control handle. The compiler shares the identical end of both arms.
 
-The ladder update matches all 58 retail instruction words. It takes the
-signed direction after getting the player control, reads the selected
-model pose, and adjusts the Y lane by two without affecting W. The
-shared commit captures the three old position coordinates before
-publication and passes the updated vector to the current control handle.
-The shadow and SVS disables occur only on a nonzero direction.
-
-The localized operands keep the actual outgoing Y/Z and last-use model
-pointer in their native schedule; they do not introduce additional
-loads, writes or calls. The old position and new X use their distinct
-existing floating-point lanes. Complete owner: 26 matches, zero
-differences. Callback mutation checks cover replacements of the control
-handle and old position across the pose-provider call.
+The VU0 store writes the aligned four-component vector before C reads it.
+Each nonzero direction adjusts only Y by two and preserves the fourth
+component of the model pose. Both shadow and SVS disables occur after the
+setter, and a zero direction does not call them. No matching constraint
+is used.
 
 ## World-map position data
 

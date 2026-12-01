@@ -272,12 +272,11 @@ resetCamNormal	field/fldCamera	0x374	204 of 216 words differ	docs/matching/field
 resetCamNormal2	field/fldCamera	0x360	207 of 215 words differ	docs/matching/field/fldCamera.md	38
 fldCamParamTable and fldFollowCameraControl (636 data bytes)				docs/matching/field/fldCamera.md	47
 Camera focus eye position				docs/matching/field/fldCamera.md	61
-fldPlayerCalcHasigo	field/fldDraw	0xE8	16 of 58 words differ	docs/matching/field/fldDraw.md	10
-fldEveHit_ChkDir2	field/fldDraw	0x264	121 of 153 words match	docs/matching/field/fldDraw.md	47
-fldEveHit_AddEveHitNpc	field/fldDraw	0x184	86 of 97 words match	docs/matching/field/fldDraw.md	89
-fldEveHit_AddEveHitItemBox	field/fldDraw	0x1F8	101 of 126 words match	docs/matching/field/fldDraw.md	138
-fldPlayerFastSet	field/fldDraw	0x24C	23 of 148 words match	docs/matching/field/fldDraw.md	165
-fldPlayerCalc	field/fldDraw	0x2A4		docs/matching/field/fldDraw.md	203
+fldEveHit_ChkDir2	field/fldDraw	0x264	121 of 153 words match	docs/matching/field/fldDraw.md	13
+fldEveHit_AddEveHitNpc	field/fldDraw	0x184	86 of 97 words match	docs/matching/field/fldDraw.md	55
+fldEveHit_AddEveHitItemBox	field/fldDraw	0x1F8	101 of 126 words match	docs/matching/field/fldDraw.md	104
+fldPlayerFastSet	field/fldDraw	0x24C	23 of 148 words match	docs/matching/field/fldDraw.md	131
+fldPlayerCalc	field/fldDraw	0x2A4		docs/matching/field/fldDraw.md	169
 fldEveHit_AddEveHit	field/fldEveHit	0x1868		docs/matching/field/fldEveHit.md	3
 fldEveHit_AddEveHitItemBox	field/fldEveHit	0x1F8	126 of 126 words match	docs/matching/field/fldEveHit.md	46
 fldStatusSet	field/fldEveHit	0xF8	62 of 62 words match	docs/matching/field/fldEveHit.md	86
@@ -295,9 +294,9 @@ fldAnahoriSelectInit	field/fldMain	0x7C	31 of 31 words match	docs/matching/field
 fldSetUnit	field/fldMain	0x7F4	509 of 509 words match	docs/matching/field/fldMain.md	244
 fldPlayerMotionSe	field/fldPlayer	0x5B0		docs/matching/field/fldPlayer.md	1
 fldPlayerCalc	field/fldPlayer	0x2A4		docs/matching/field/fldPlayer.md	102
-fldPlayerCalcHasigo	field/fldPlayer	0xE8	16 of 58 words differ	docs/matching/field/fldPlayer.md	149
-World-map position data				docs/matching/field/fldPlayer.md	170
-fldPlayerCalc_WarpRun	field/fldPlayer	0x75C	225 of 465 words differ	docs/matching/field/fldPlayer.md	180
+fldPlayerCalcHasigo	field/fldPlayer	0xE8		docs/matching/field/fldPlayer.md	149
+World-map position data				docs/matching/field/fldPlayer.md	163
+fldPlayerCalc_WarpRun	field/fldPlayer	0x75C	225 of 465 words differ	docs/matching/field/fldPlayer.md	173
 fldBgmBitChk	field/fldSe	0x7C	31 of 31 words match	docs/matching/field/fldSe.md	3
 fldBgmPlay	field/fldSe	0x2D0	180 of 180 words match	docs/matching/field/fldSe.md	34
 fldBgmContinue	field/fldSe	0x294	165 of 165 words match	docs/matching/field/fldSe.md	84

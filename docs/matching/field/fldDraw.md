@@ -7,42 +7,8 @@ The historical fldStatusSet experiments moved to its current owner,
 [field/fldEveHit](fldEveHit.md#fldstatusset-fieldfldevehit-0xf8), with the final
 match and current-baseline accounting.
 
-## fldPlayerCalcHasigo (field/fldDraw, 0xE8)
-
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 16 of 58 words differ. The notes below describe the constrained
-version.
-
-14 of 58 words differ, at the exact 232-byte size, and every instruction through the
-second arm's `add.s` is retail's.
-
-The whole tail (the three `prev` saves, the three position stores, the two
-write-backs into `pos` and `dds3SetPosPoseSet`) is written out in both arms, so
-ee-gcc cross-jumps it and leaves the `fldGlobalBase` address, the `&pos`
-argument and the `pos[2]` load duplicated into each arm, which is what retail
-has. The remainder is which float register each value takes in the shared tail:
-retail numbers them `$f1` `fldGlobalBase.x`, `$f5` `pos[0]`, `$f2` `y`, `$f3`
-`z`, `$f4` `pos[2]`, and the draft gives `pos[0]` the lowest of the five and
-pushes `pos[2]` to `$f5`. The scheduler then reads `pos[0]` ahead of
-`fldGlobalBase.x` rather than between it and `y`.
-
-Confirmed on the way: the vector is a 4-float stack local at `0x0` filled with
-`SDF_VU0_STOREVECTOR` after `dds3GetPosPoseSet`; the sign test is
-`if (cnt > 0) ... else if (cnt < 0) ... else return 0;`, which is what retail's
-`blez` plus `bgezl` pair is; `fldAreaWork_t + 0x10C` is the previous position,
-named `prevX`/`prevY`/`prevZ`; and retail writes `pos[1]` and `pos[2]` back out
-of `fldGlobalBase.y` and `.z` after storing them, which is where the two
-otherwise unexplained stack stores in the shared tail come from.
-
-Ruled out: a shared tail after the `if` (54 words, three words short, and the
-address setup stays in the merge); duplicating only the `prev` block, only
-`prev` plus the position stores, or the whole tail including both `Off` calls;
-`y` and `z` locals for the two components, with and without `y = pos[1]; y -=
-2.0f;` split in two; `SDF_VU0_STOREVECTOR_NOMEM`; a `handle` local for
-`ctl->handle` at three positions; and all six orders of the three position
-stores crossed with both orders of the write-back pair and six arrangements of
-the three statement blocks.
+The ladder update now matches in ordinary C under its current owner,
+[field/fldPlayer](fldPlayer.md#fldplayercalchasigo-fieldfldplayer-0xe8).
 
 ## fldEveHit_ChkDir2 (field/fldDraw, 0x264)
 

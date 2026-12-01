@@ -794,61 +794,46 @@ void fldPlayerCalc_WarpRun(void)
 INCLUDE_ASM(const s32, "field/fldPlayer", fldPlayerCalc_WarpRun);
 #endif
 
-#ifdef NON_MATCHING
 s32 fldPlayerCalcHasigo(void) {
     fldUnitControl_t *ctl = fldGetUnitControl();
     sdfVector4_t pos;
-    /* The signed arms share the updated Y/Z pair in their native FPRs. */
-    f32 y;
-    f32 x;
-    f32 z;
-    f32 prevX;
-    f32 prevY, prevZ;
-    fldAreaWork_t *global;
-    const sdfVector4_t *next;
-    dds3Basic_t *target;
     if (gfldPlayerDamegeCnt > 0) {
         dds3GetPosPoseSet(ctl->handle);
-        SDF_VU0_STOREVECTOR(&pos);
-        global = &fldGlobalBase;
-        next = &pos;
-        y = pos.y - 2.0f;
-        z = pos.z;
-    } else if (gfldPlayerDamegeCnt < 0) {
-        dds3GetPosPoseSet(ctl->handle);
-        SDF_VU0_STOREVECTOR(&pos);
-        global = &fldGlobalBase;
-        next = &pos;
-        y = pos.y + 2.0f;
-        z = pos.z;
-    } else {
+        SDF_VU0_STOREVECTOR_MEMOPS(pos);
+        fldGlobalBase.prevX = fldGlobalBase.x;
+        fldGlobalBase.prevY = fldGlobalBase.y;
+        fldGlobalBase.prevZ = fldGlobalBase.z;
+        fldGlobalBase.x = pos.x;
+        fldGlobalBase.y = pos.y - 2.0f;
+        fldGlobalBase.z = pos.z;
+        pos.x = fldGlobalBase.x;
+        pos.y = fldGlobalBase.y;
+        pos.z = fldGlobalBase.z;
+        dds3SetPosPoseSet(ctl->handle, &pos);
+        fldPlayerSdwOff();
+        fldPlayerSvsOff();
         return 0;
     }
-    /* Keep old and outgoing X together at the head of the commit. */
-    prevX = global->x;
-    x = pos.x;
-    prevY = global->y;
-    prevZ = global->z;
-    target = ctl->handle;
-    /* The local Y write precedes Z; the setter consumes the completed pose. */
-    pos.y = y;
-    pos.z = z;
-    global->prevX = prevX;
-    /* Publish the previous X before the other previous coordinates. */
-    global->prevY = prevY;
-    global->prevZ = prevZ;
-    global->z = z;
-    global->x = x;
-    /* Keep the real setter argument ready for the native Y delay slot. */
-    global->y = y;
-    dds3SetPosPoseSet(target, next);
-    fldPlayerSdwOff();
-    fldPlayerSvsOff();
+    if (gfldPlayerDamegeCnt < 0) {
+        dds3GetPosPoseSet(ctl->handle);
+        SDF_VU0_STOREVECTOR_MEMOPS(pos);
+        fldGlobalBase.prevX = fldGlobalBase.x;
+        fldGlobalBase.prevY = fldGlobalBase.y;
+        fldGlobalBase.prevZ = fldGlobalBase.z;
+        fldGlobalBase.x = pos.x;
+        fldGlobalBase.y = pos.y + 2.0f;
+        fldGlobalBase.z = pos.z;
+        pos.x = fldGlobalBase.x;
+        pos.y = fldGlobalBase.y;
+        pos.z = fldGlobalBase.z;
+        dds3SetPosPoseSet(ctl->handle, &pos);
+        fldPlayerSdwOff();
+        fldPlayerSvsOff();
+        return 0;
+    }
     return 0;
 }
-#else
-INCLUDE_ASM(const s32, "field/fldPlayer", fldPlayerCalcHasigo);
-#endif
+
 
 const sdfVector4_t fldWarpRunAxis = {0.0f, 1.0f, 0.0f, 1.0f};
 
