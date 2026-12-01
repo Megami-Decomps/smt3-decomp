@@ -876,30 +876,13 @@ s32 datCheckPlayerDead(void)
     return (((datUnitWork_t *)((u8 *)DDS3_GBWK + 0xA54))->badstatus & 0xFFF) == 0x800;
 }
 
-/* EE32 byte-address arithmetic retains the native signed-index address wrap.
- * Local constraints retain the actual base/address and narrowing intermediates;
- * the live parameter pairs with the shift so its load precedes that shift.
- * These are target allocation/scheduling aids, not original source spelling. */
-#ifdef NON_MATCHING
 s32 datGetPlayerParam(s32 id)
 {
-    u32 base = EE_ADDR(DDS3_GBWK);
-    u32 hearts = ((dds3GlobalWork_t *)base)->heartsequip;
-    u32 addr = (u32)id + base;
-    s32 param = *(s8 *)(addr + 0xA6Au);
-    s8 signedId = id;
-    s8 signedHearts;
-    u32 shiftedHearts;
-    s32 bonus;
-    shiftedHearts = hearts << 24;
-    signedHearts = ((s32)shiftedHearts) >> 24;
-    if (hearts) bonus = cmbGetHeartsParam(signedHearts, signedId);
-    else bonus = 0;
+    s32 param = *EE_ADDR_AS(const s8 *, (u32)id + EE_ADDR(DDS3_GBWK) + 0xA6Au);
+    s32 hearts = DDS3_GBWK->heartsequip;
+    s32 bonus = hearts ? cmbGetHeartsParam(hearts, id) : 0;
     return param - bonus;
 }
-#else
-INCLUDE_ASM(const s32, "newdata/datCalc", datGetPlayerParam);
-#endif
 
 void datAddPlayerParam(s32 id, s32 add)
 {

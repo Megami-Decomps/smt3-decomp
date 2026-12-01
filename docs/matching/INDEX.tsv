@@ -553,12 +553,12 @@ TestProcess8 roster boundaries				docs/matching/newbattle/nbTest.md	41
 UpdateFormAnime	newbattle/nbUnitProcess	0x260	152 of 152 words match	docs/matching/newbattle/nbUnitProcess.md	3
 nbAddUnitStock	newbattle/nbUnitProcess	0x370	154 of 218 words differ	docs/matching/newbattle/nbUnitProcess.md	40
 RunSake	newbattle/nbUnitProcess	0x104	65 of 65 words match	docs/matching/newbattle/nbUnitProcess.md	93
-datGetPlayerParam	newdata/datCalc	0x50	13 of 19 words differ	docs/matching/newdata/datCalc.md	3
-datGetSkillKouka	newdata/datCalc	0x3F8	254 of 254 words match	docs/matching/newdata/datCalc.md	107
-datBossRashGetRec	newdata/datCalc	0x108	66 of 66 words match	docs/matching/newdata/datCalc.md	123
-Unconditional forward declarations				docs/matching/newdata/datCalc.md	148
-datGetSkillBadKouka	newdata/datCalc	0x238		docs/matching/newdata/datCalc.md	176
-datSetAutoKaifukuSkill	newdata/datCalc	0x140		docs/matching/newdata/datCalc.md	258
+datGetPlayerParam	newdata/datCalc	0x50	20 of 20 words match	docs/matching/newdata/datCalc.md	3
+datGetSkillKouka	newdata/datCalc	0x3F8	254 of 254 words match	docs/matching/newdata/datCalc.md	20
+datBossRashGetRec	newdata/datCalc	0x108	66 of 66 words match	docs/matching/newdata/datCalc.md	36
+Unconditional forward declarations				docs/matching/newdata/datCalc.md	61
+datGetSkillBadKouka	newdata/datCalc	0x238		docs/matching/newdata/datCalc.md	89
+datSetAutoKaifukuSkill	newdata/datCalc	0x140		docs/matching/newdata/datCalc.md	171
 nmeDrawCursorAt	nme/Nme_Calc	0x2B8	62 of 174 words match	docs/matching/nme/Nme_Calc.md	3
 nmeDrawNameString	nme/Nme_Calc	0x1E4	93 of 119 words differ	docs/matching/nme/Nme_Calc.md	27
 nmeDrawNameText	nme/Nme_Calc	0x3E4	214 of 243 words differ	docs/matching/nme/Nme_Calc.md	54
