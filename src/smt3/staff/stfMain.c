@@ -93,9 +93,7 @@ s32 stfMain2(dds3ProcessID_t *id)
                     sprintf(buf, stfTextFormat, stfStaffRollTable[i].text0);
                     w = stfDrawText(1, 0x80808080, buf);
                     {
-                        /* Keep the half-width through the centered coordinate
-                         * calculation; the final float argument is its consumer. */
-                        FAKEMATCH_ASM_REG(s32, centeredX, "$3");
+                        s32 centeredX;
                         centeredX = w / 2;
                         centeredX = 0x100 - centeredX;
                         stfDrawStaffText(centeredX, y, stfStaffRollTable[i].style0, 0x80808080, buf);

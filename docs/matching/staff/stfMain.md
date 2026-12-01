@@ -2,6 +2,17 @@
 
 ## stfMain2 (staff/stfMain, 0x2D4)
 
+181 of 181 words match at the native 724-byte size in production. Centered
+credits use the measured signed text width: truncate its half toward zero,
+subtract from the horizontal midpoint, and pass the result to the existing
+float-coordinate draw call. The separate assignments already select the
+native register without an explicit binding. Dropping that binding changes
+no assembler output except debug source location. Fusing those assignments
+into one initializer instead swaps four words in the coordinate calculation.
+The unrelated reset-store and terminal-row aids remain unchanged.
+
+### Historical unbound reconstruction
+
 155 of 181 words match at the native 724-byte size in the guarded draft.
 The target remains assembly-backed; this is not exact-match credit.
 
