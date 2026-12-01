@@ -143,6 +143,7 @@ both native and emitted sizes when they differ.
 | 1 |  | [sdf/sdfCd.md](sdf/sdfCd.md) |
 | 1 |  | [sdf/sdf3DPrim.md](sdf/sdf3DPrim.md) |
 | 1 |  | [script/scrTraceCode.md](script/scrTraceCode.md) |
+| 1 | result/rstupdate | [result/rstupdate.md](result/rstupdate.md) |
 | 1 | result/rstdraw | [result/rstdraw.md](result/rstdraw.md) |
 | 1 |  | [readOnlyLinkerFill.md](readOnlyLinkerFill.md) |
 | 1 | pipe/pipePosTable | [pipe/pipePosTable.md](pipe/pipePosTable.md) |

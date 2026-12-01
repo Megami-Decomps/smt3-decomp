@@ -2,10 +2,16 @@
 
 ## nmeStartProcesses (nme/Nme_Init, 0x11C)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 20 of 71 words differ. The notes below describe the constrained
-version.
+71 of 71 words match in ordinary C at the native 284-byte size. The
+startup preserves the active-process guard, the calculation, draw and
+update order, and the kernel debug-sign save before the fade. When event
+bit 0x12 is clear, red is set to white and supplies the common grayscale
+value for green and blue. When set, all three channels are cleared. The
+fourth byte stays untouched. The fade call reads the shared channels and
+uses 30 frames. This uses the real RGB array and no compiler constraints.
+The complete owner checks 22 match, zero differ.
+
+### Earlier guarded scheduling baseline
 
 69 of 71 words match, at the exact 284-byte size. Allocates name-entry work
 unless it is already active, starts the calculation, draw and update processes,
@@ -43,10 +49,9 @@ C peers and reports the three existing guarded nonmatches honestly; the target
 remains 69/71 at 284 bytes. This qualifies the baseline observation only, not an
 untested source variant or blanket observer neutrality.
 
-No new truthful source/lifetime control follows from this measurement alone.
-The ordinary permutations above remain closed. Do not add a dummy consumer or
-artificial lifetime extension merely to change the last-use scheduling weight;
-a further control needs a real consumer and preserved native memory accesses.
+The old permutation controls did not recover this order. The ordinary-C
+solution above instead uses the initialized red channel as the real grayscale
+source for both remaining channels.
 
 ## nmeInitNameRow (nme/Nme_Init, 0x144)
 

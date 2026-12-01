@@ -564,10 +564,10 @@ nmeDrawNameString	nme/Nme_Calc	0x1E4	93 of 119 words differ	docs/matching/nme/Nm
 nmeDrawNameText	nme/Nme_Calc	0x3E4	214 of 243 words differ	docs/matching/nme/Nme_Calc.md	54
 Name glyph offsets				docs/matching/nme/Nme_Calc.md	78
 nmeMoveCursorBy	nme/Nme_Draw	268 bytes	12 of 67 words differ	docs/matching/nme/Nme_Draw.md	3
-nmeStartProcesses	nme/Nme_Init	0x11C	20 of 71 words differ	docs/matching/nme/Nme_Init.md	3
-nmeInitNameRow	nme/Nme_Init	0x144	52 of 81 words match	docs/matching/nme/Nme_Init.md	51
-nmeBuildNameFont	nme/Nme_Init	0x348	1 of 206 words match	docs/matching/nme/Nme_Init.md	180
-Printable name encodings				docs/matching/nme/Nme_Init.md	197
+nmeStartProcesses	nme/Nme_Init	0x11C	71 of 71 words match	docs/matching/nme/Nme_Init.md	3
+nmeInitNameRow	nme/Nme_Init	0x144	52 of 81 words match	docs/matching/nme/Nme_Init.md	56
+nmeBuildNameFont	nme/Nme_Init	0x348	1 of 206 words match	docs/matching/nme/Nme_Init.md	185
+Printable name encodings				docs/matching/nme/Nme_Init.md	202
 The first two texture-rectangle banks				docs/matching/nme/nmeSpriteResources.md	3
 deleteMoveBlock	pb/pbGame	0x144	48 of 80 words differ	docs/matching/pb/pbGame.md	3
 pbGetBlockAt	pb/pbGame	0x120	60 of 68 words differ	docs/matching/pb/pbGame.md	33
@@ -637,6 +637,7 @@ rstRecalcHeartsSkill (0x168)				docs/matching/result/rstcalc.md	778
 rstCalcSkillPowerUpCore	result/rstcalc	0x11C		docs/matching/result/rstcalc.md	805
 cmbGetHeartsParamEx	result/rstcalc	0x84	29 of 30 words differ	docs/matching/result/rstcalc.md	823
 rstDraw	result/rstdraw	0x1D0	116 of 116 words match	docs/matching/result/rstdraw.md	3
+rstUpdateSeqAsignPlayerParam	result/rstupdate	0x284	161 of 161 words match	docs/matching/result/rstupdate.md	3
 Puzzle Boy records and billboard manager				docs/matching/rodata-fill-audit.md	30
 Needle model renderer				docs/matching/rodata-fill-audit.md	46
 Kernel startup and Rag initialization				docs/matching/rodata-fill-audit.md	54

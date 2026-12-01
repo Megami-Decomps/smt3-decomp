@@ -159,7 +159,6 @@ extern s32 cmpChkPadPressUpDown(void);
 extern s32 cmpDisablePadBitStop(cmpPadStopWork_t *work, s32 bits, s32 stop);
 extern void cmpPlayCursorSE(u32 button);
 
-#ifdef NON_MATCHING
 void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
 {
     s32 values[6];
@@ -171,7 +170,7 @@ void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
     s32 parameter = cmpGetParamGaugeColor(cursor);
     rstData_t *work;
 
-    /* The five-row parameter cursor excludes compatibility parameter slot 1. */
+    /* The five cursor rows map to parameters 0, 2, 3, 4 and 5. */
     for (i = 0; i < 6; i++) {
         if (i != 1) {
             values[i] = cmbGetParamBase(unit, i) + (s8)startPos->unk_129F[i];
@@ -199,7 +198,6 @@ void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
                 startPos->unk_129F[parameter]++;
                 {
                     s32 next = (s32)startPos->AsignParam - 1;
-                    /* Keep the actual subtraction at word width before the native byte store. */
                     startPos->AsignParam = next;
                 }
             }
@@ -220,43 +218,23 @@ void rstUpdateSeqAsignPlayerParam(datUnitWork_t *unit)
         cmpMoveCursor(&startPos->paramCursor.cursor, -1);
         break;
     case 0x20:
-        /* Keep this cursor pointer load in the right-move arm. */
-        work = startPos;
-        {
-            s8 dir = 1;
-            /* The real direction operand stays live before address setup. */
-            cmpMoveCursor(&work->paramCursor.cursor, dir);
-        }
+        cmpMoveCursor(&startPos->paramCursor.cursor, 1);
         break;
     }
-    {
-        /* Local operand placement preserves the shared HP/MP call and its
-         * path-specific setup. These constraints emit no instructions. */
-        s8 mode;
-        datUnitWork_t *arg;
-        arg = unit;
-        mode = 0;
-        rstSetMaxHpMp(mode, arg);
+    rstSetMaxHpMp(0, unit);
+    if (cmpChkPadPressUpDown() == 0) {
+        cmpMoveCursor(&startPos->paramCursor.cursor, 0);
     }
-    i = cmpChkPadPressUpDown();
     work = startPos;
-    if (i == 0) {
-        /* The idle cursor uses the saved work pointer; reacquire it after the call. */
-        cmpMoveCursor(&work->paramCursor.cursor, 0);
-        work = startPos;
-    }
     {
         s32 selected;
 
-        /* Keep the actual pad mask before the final cursor address setup. */
         selected = button;
 
         cmpPlayCursorSE((u16)cmpDisablePadBitStop(&work->paramCursor, selected, 0x30));
     }
 }
-#else
-INCLUDE_ASM(const s32, "result/rstupdate", rstUpdateSeqAsignPlayerParam);
-#endif
+
 
 void rstUpdateSeqPlayerLevelUpOnly(void)
 {
