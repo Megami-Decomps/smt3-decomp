@@ -606,7 +606,6 @@ extern void dds3AdminiCallSequence(s32 sequence, void *data, u32 size, s32 resto
 #define TITLE_BUTTON_PRESSED() (dds3PadButtonState[0x21] < 0 || dds3PadButtonState[0x23] < 0 || \
     dds3PadButtonState[0x22] < 0 || dds3PadButtonState[0x20] < 0 || dds3PadButtonState[0x2C] < 0)
 
-#ifdef NON_MATCHING
 extern void p2sdLoadSMGFile(s32 MidiNo);
 
 s32 dds3Titlemain(dds3ProcessID_t *id)
@@ -621,7 +620,6 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
     s32 stageScalar;
     dds3TitleWork_t *callbackTimerWork;
     s32 callbackPriorTimer;
-    s32 callbackUpdatedTimer;
 
     rsetOtOfs(0x48);
     rsetAlpha(0);
@@ -643,7 +641,6 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
     case 1:
         if (p2sdLoadCheckMidi(0x3A0000) != 0) {
             advanceWork = titleWork;
-            stageScalar = advanceWork->mode;
             goto advance_mode;
         }
         break;
@@ -671,7 +668,6 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
             s32 updated = (s32)((u32)counter + SDF_FRAME_DUE());
             advanceWork->unk_20 = updated;
         } else {
-            stageScalar = advanceWork->mode;
             goto advance_mode;
         }
         break;
@@ -714,23 +710,16 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         break;
     case 7:
         DrwSprite2D(0xA4, 0x5E, 0xB8, 0x104, 0, 0, 0x7B, 0xAE, 0x80808080, titleWork->texHandle[0]);
-        if (TITLE_BUTTON_ACTIVE()) titleWork->unk_20 = 50;
+        if (TITLE_BUTTON_ACTIVE()) {
+            titleWork->unk_20 = 50;
+        }
         callbackTimerWork = titleWork;
         callbackPriorTimer = callbackTimerWork->unk_20;
-        {
-        s32 timerActive;
-        timerActive = callbackPriorTimer < 50;
-        if (timerActive) {
-            callbackUpdatedTimer = (s32)((u32)callbackPriorTimer + SDF_FRAME_DUE());
+        if (callbackPriorTimer < 50)
             goto store_callback_timer;
-        }
-        else {
-            dds3FadeOut(0, 0, 0, 20);
-            advanceWork = titleWork;
-            goto read_advance_mode;
-        }
-        }
-        break;
+        dds3FadeOut(0, 0, 0, 20);
+        advanceWork = titleWork;
+        goto read_advance_mode;
     case 8:
         if (titleWork->unk_20 < 22) {
             DrwSprite2D(0xA4, 0x5E, 0xB8, 0x104, 0, 0, 0x7B, 0xAE, 0x80808080, titleWork->texHandle[0]);
@@ -797,29 +786,24 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
             dds3FadeIn2(15);
             dds3PlayMovieByIndex(13);
             work = titleWork;
-            work->mode = 18;
             work->unk_24 = 0;
             work->unk_2C = 0;
             work->cursor = 0;
             work->unk_20 = 0;
+            work->mode = 18;
         }
         break;
     case 13:
         dds3TitleUpdateFade();
         callbackTimerWork = titleWork;
         callbackPriorTimer = callbackTimerWork->unk_20;
-        {
-        s32 timerActive;
-        timerActive = callbackPriorTimer < 15;
-        if (timerActive) {
-            callbackUpdatedTimer = (s32)((u32)callbackPriorTimer + SDF_FRAME_DUE());
+        if (callbackPriorTimer < 15) {
             goto store_callback_timer;
         }
-        else if (dds3WaitMovieEnd() != 0) {
+        if (dds3WaitMovieEnd() != 0) {
             movieStop();
             titleWork->mode = 2;
             titleWork->unk_20 = 0;
-        }
         }
         break;
     case 14:
@@ -969,10 +953,9 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
             movieStop();
             advanceWork = titleWork;
         read_advance_mode:
-            stageScalar = advanceWork->mode;
         advance_mode:
             advanceWork->unk_20 = 0;
-            advanceWork->mode = (s32)((u32)stageScalar + 1);
+            advanceWork->mode = (s32)((u32)advanceWork->mode + 1);
         }
         break;
     case 24:
@@ -992,9 +975,8 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
         callbackTimerWork = titleWork;
         callbackPriorTimer = callbackTimerWork->unk_20;
         if (callbackPriorTimer < 15) {
-            callbackUpdatedTimer = (s32)((u32)callbackPriorTimer + SDF_FRAME_DUE());
         store_callback_timer:
-            callbackTimerWork->unk_20 = callbackUpdatedTimer;
+            callbackTimerWork->unk_20 = (s32)((u32)callbackPriorTimer + SDF_FRAME_DUE());
         }
         else {
             movieStop();
@@ -1045,9 +1027,6 @@ s32 dds3Titlemain(dds3ProcessID_t *id)
     }
     return 0;
 }
-#else
-INCLUDE_ASM(const s32, "kernel/dds3TitleMain", dds3Titlemain);
-#endif
 #undef TITLE_BUTTON_ACTIVE
 #undef TITLE_BUTTON_PRESSED
 

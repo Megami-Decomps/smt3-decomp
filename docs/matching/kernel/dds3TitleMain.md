@@ -2,22 +2,19 @@
 
 ## dds3Titlemain (kernel/dds3TitleMain, 0xD20)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 32 of 840 words differ. The notes below describe the constrained
-version.
+840 of 840 words match in ordinary C at 0x00227930 (3,360 bytes).
+All 29 linked dispatch entries are unchanged, including mode 28's no-op.
+Movie and fade providers can replace the title work. Sample the pad after
+drawing in mode 7, then read the current work and its timer. Modes 7, 13
+and 25 share the timer increment and store after their distinct providers
+and threshold checks.
 
-840 of 840 words match at 0x00227930. All 29 linked dispatch slots match,
-including the no-op mode 28. Separate mode 18 and mode 22 entries retain
-their own timer and mode continuations. Equivalent cases 11, 20 and 23 share
-a native target. Timer, mode and fade transitions use the current title
-work when a real callback can change it.
-
-The source reconstructs the native register and store phases with three
-localized operands on real values: the case 12 increment and work output,
-and the shared phase scalar paired with the real timer clear. These operands
-emit no instructions. Removing each changes native output. Callback-mutating
-ASan and UBSan models passed 200,000 cases each at O0 and O2.
+Mode 12 updates the post-movie work: reset the timer, cursor and other
+fields and enter mode 18 with no intervening callback. The emitted store
+order remains native. Modes 11, 20 and 23 stop the movie and share
+the timer reset and next-mode update on current work. Mode 18 and mode 22
+retain separate main-menu entry/continuation behavior. No alternate provider
+declaration, fixed register, or empty compiler operand is used.
 
 ### Recovering the title owner
 
