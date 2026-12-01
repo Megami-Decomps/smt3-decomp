@@ -2,6 +2,16 @@
 
 ## frPreCalcStrWidth (interface/frFont, 0xF8)
 
+All 62 native words now match in ordinary C without the former fixed
+register. Read the current lead byte, consume a second byte only for a
+wide code, and then select the width-table index from that combined code.
+The byte cursor, glyph state, provider calls and modulo-32-bit advance
+accumulator are unchanged. The complete owner and linked retail image
+are unchanged; this removes one grandfathered constraint, not an
+additional matched function.
+
+### Historical compiler investigation
+
 Fifty-six of sixty-two words match, at the exact 248-byte size. The
 reconstruction is structurally right: the stack `frTextHandle_t`, the
 two-byte lead-byte combine, the `code - 0x8080` index formula and every

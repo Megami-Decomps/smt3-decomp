@@ -1628,20 +1628,11 @@ u32 frPreCalcStrWidth(s8 *pStr, s32 Style, s32 Mode) {
         do {
             u32 code = (u8)pStr[i];
             s32 shiftIndex;
-            /* Local target allocation aid for the live range predicate. Keep
-             * the narrow-path result; only combining a wide code changes it.
-             * This value dies before frGetXShiftLev reuses the argument register. */
-            FAKEMATCH_ASM_REG(s32, singleByte, "a0");
-
-            singleByte = code < 0x80;
-            if (!singleByte) {
-                shiftIndex = code << FR_FONT_BYTE_SHIFT;
-                i++;
-                code = shiftIndex | (u8)pStr[i];
-                singleByte = code < 0x80;
+            if (code >= 0x80) {
+                code = (code << FR_FONT_BYTE_SHIFT) | (u8)pStr[++i];
             }
             glyph.glyphCodeOrContext.glyphCode = code;
-            if (singleByte) {
+            if (code < 0x80) {
                 shiftIndex = code - 0x20;
             } else {
                 u32 relative = code - 0x8080;
