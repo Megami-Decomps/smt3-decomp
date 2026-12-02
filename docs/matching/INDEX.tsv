@@ -289,6 +289,7 @@ fldHitChkUnitVWM	field/fldHit	0xCB8	282 of 808 words differ	docs/matching/field/
 fldHitChkUnit	field/fldHit	0xC10	291 of 770 words differ	docs/matching/field/fldHit.md	293
 Shared previous collision position				docs/matching/field/fldHit.md	318
 Plane vertex input rows				docs/matching/field/fldHit.md	325
+Collision projection input				docs/matching/field/fldHit.md	338
 fldAnaStart and fldWaveStart	field/fldMain	byte-neutral		docs/matching/field/fldMain-vectors.md	3
 fldReadyScene	field/fldMain	0x594	357 of 357 words match	docs/matching/field/fldMain.md	3
 fldAnahoriSelectInit	field/fldMain	0x7C	31 of 31 words match	docs/matching/field/fldMain.md	57

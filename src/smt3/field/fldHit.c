@@ -772,7 +772,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
 }
 
 
-s32 HitPositionInside2(f32 *fret, s32 mode2D, s32 numE, f32 *pos, collision_s *r, f32 collision) {
+s32 HitPositionInside2(f32 *fret, s32 mode2D, s32 numE, const sdfVector4_t *pos, collision_s *r, f32 collision) {
     f32 probe[3] QWORD_ALIGNED;
     f32 planar[2];
     f32 dist;
@@ -783,22 +783,22 @@ s32 HitPositionInside2(f32 *fret, s32 mode2D, s32 numE, f32 *pos, collision_s *r
 
     if (mode2D == 0) {
         probe[0] = 0.0f;
-        probe[1] = pos[1];
-        probe[2] = pos[2];
-        planar[0] = pos[1];
-        planar[1] = pos[2];
+        probe[1] = pos->y;
+        probe[2] = pos->z;
+        planar[0] = pos->y;
+        planar[1] = pos->z;
     } else if (mode2D == 1) {
-        probe[0] = pos[0];
+        probe[0] = pos->x;
         probe[1] = 0.0f;
-        probe[2] = pos[2];
-        planar[0] = pos[0];
-        planar[1] = pos[2];
+        probe[2] = pos->z;
+        planar[0] = pos->x;
+        planar[1] = pos->z;
     } else {
-        probe[0] = pos[0];
-        probe[1] = pos[1];
+        probe[0] = pos->x;
+        probe[1] = pos->y;
         probe[2] = 0.0f;
-        planar[0] = pos[0];
-        planar[1] = pos[1];
+        planar[0] = pos->x;
+        planar[1] = pos->y;
     }
     for (planeIndex = 0; planeIndex < numE; planeIndex++) {
         dist = fldVecDot((sdfVector4_t *)probe, (sdfVector4_t *)r->e_normal[planeIndex]) - r->e_num[planeIndex];
@@ -900,7 +900,7 @@ void fldHitChkUnitElvOnly(f32 *phys_pos) {
                                  ((collision_s *)fldMatterTable)[index].num);
         if (distance < radius) {
             HitPositionInside2(&clearance, ((collision_s *)fldMatterTable)[index].mode2D,
-                               ((collision_s *)fldMatterTable)[index].numedges, &current.x,
+                               ((collision_s *)fldMatterTable)[index].numedges, &current,
                                &((collision_s *)fldMatterTable)[index], radius);
             if (clearance < 0.0f) {
                 inside = 0;
@@ -1076,7 +1076,7 @@ void fldHitChkUnitDamage(f32 *phys_pos)
                 inside = 0;
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (!(clearance < 0.0f)) {
                         inside = 1;
@@ -1255,7 +1255,7 @@ void fldHitChkUnit(f32 *position)
             if (attributes & 0x40) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1270,7 +1270,7 @@ void fldHitChkUnit(f32 *position)
             } else if (attributes & 0x1000) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1284,7 +1284,7 @@ void fldHitChkUnit(f32 *position)
             } else if (attributes & 0x2000) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1298,7 +1298,7 @@ void fldHitChkUnit(f32 *position)
             } else if (attributes & 0x200) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1315,7 +1315,7 @@ void fldHitChkUnit(f32 *position)
             } else if (attributes & 0x8000) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1341,7 +1341,7 @@ void fldHitChkUnit(f32 *position)
             } else if (attributes & 0x800) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1359,7 +1359,7 @@ void fldHitChkUnit(f32 *position)
             } else if (attributes & 0x100) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1377,7 +1377,7 @@ void fldHitChkUnit(f32 *position)
                     f32 initial;
                     f32 effective;
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     effective = clearance;
                     initial = effective;
@@ -1645,7 +1645,7 @@ void fldHitChkUnitVWM(f32 *position)
             if (attributes & 0x40) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1660,7 +1660,7 @@ void fldHitChkUnitVWM(f32 *position)
             } else if (attributes & 0x1000) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1674,7 +1674,7 @@ void fldHitChkUnitVWM(f32 *position)
             } else if (attributes & 0x2000) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1688,7 +1688,7 @@ void fldHitChkUnitVWM(f32 *position)
             } else if (attributes & 0x200) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1705,7 +1705,7 @@ void fldHitChkUnitVWM(f32 *position)
             } else if (attributes & 0x8000) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1731,7 +1731,7 @@ void fldHitChkUnitVWM(f32 *position)
             } else if (attributes & 0x800) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1749,7 +1749,7 @@ void fldHitChkUnitVWM(f32 *position)
             } else if (attributes & 0x100) {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;
@@ -1763,7 +1763,7 @@ void fldHitChkUnitVWM(f32 *position)
             } else {
                 if (distance < radius) {
                     HitPositionInside2(&clearance, fldMatterTable[index].mode2D,
-                                       fldMatterTable[index].numedges, &current.x,
+                                       fldMatterTable[index].numedges, &current,
                                        &fldMatterTable[index], radius);
                     if (clearance < 0.0f) {
                         inside = 0;

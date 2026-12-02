@@ -334,3 +334,15 @@ pointers still write one float each.
 The native caller census and all three complete owners preserve the
 existing call and load instructions. Both guarded draft modes compile,
 and the complete retail image is unchanged. This adds no matching credit.
+
+## Collision projection input
+
+`HitPositionInside2` receives the complete current position at all 18
+native call sites. It reads only XYZ and writes the result through a
+separate clearance pointer. Pass the actual vector and use its named
+components rather than indexing past the first float. The provider's
+3-float local projection and all call arguments are unchanged.
+
+Production and both guarded-draft modes produce identical complete
+owner objects. The activated Unit and VWM drafts still require their
+assembly fallbacks; this change adds no matching credit.
