@@ -2069,13 +2069,11 @@ extern void fldDrawAddressPanel(s32 width, s32 x, s32 y);
 extern void fldKanjiDraw(s32 x, s32 y, u32 rgba, const u8 *moji);
 
 void fldDrawAreaBlockFont(void) {
-    /* Keep the actual text address in its native callee-saved register. */
-    FAKEMATCH_ASM_REG(char *, str, "$16");
     s32 direction;
     s32 fadeDirection;
     u32 mode;
-    /* The request ends at destruction; the measured width begins there. */
-    union { struct frFontHandle_t *request; u32 width; } phase;
+    struct frFontHandle_t *request;
+    u32 width;
     u32 measured;
     s32 x;
     s32 y;
@@ -2161,19 +2159,21 @@ draw:
     x = (s32)(v * 0.0f + (1.0f - v) * 250.0f);
     y = (s32)(v * 0.0f + (1.0f - v) * 0.0f);
     if (fldGlobalBase.nameD != -1) {
+        char *str;
         if ((s16)fldAutoMapPlaceNameLen[fldGlobalBase.nameD] < 2) {
             return;
         }
         str = fldAutoMapPlaceTable[fldAutoMapFindPlace(fldGlobalBase.area % 100, fldGlobalBase.nameD)];
         frPreCalcStrWidth((s8 *)str, 1, 0);
-        phase.request = frwGetSmallFontFRQ(0, 0, 0, 0, str, 0);
-        measured = frGetStrWidth2(phase.request);
-        frDestroyFontRequestAfter(phase.request);
-        phase.width = measured + 8U;
-        fldDrawAddressPanel((s32)phase.width, x, y);
-        room = 0x1ECU - phase.width;
+        request = frwGetSmallFontFRQ(0, 0, 0, 0, str, 0);
+        measured = frGetStrWidth2(request);
+        frDestroyFontRequestAfter(request);
+        width = measured + 8U;
+        fldDrawAddressPanel((s32)width, x, y);
+        room = 0x1ECU - width;
         fldKanjiDraw((s32)((u32)x + room), (y + 0x18) / 2, 0xF0DC6480, (const u8 *)str);
     } else {
+        char *str;
         if (fldGlobalBase.nameU == -1) {
             return;
         }
@@ -2182,12 +2182,12 @@ draw:
         }
         str = fldAutoMapAreaTable[fldAutoMapFindArea(fldGlobalBase.area % 100, fldGlobalBase.nameU)];
         frPreCalcStrWidth((s8 *)str, 1, 0);
-        phase.request = frwGetSmallFontFRQ(0, 0, 0, 0, str, 0);
-        measured = frGetStrWidth2(phase.request);
-        frDestroyFontRequestAfter(phase.request);
-        phase.width = measured + 8U;
-        fldDrawAddressPanel((s32)phase.width, x, y);
-        room = 0x1ECU - phase.width;
+        request = frwGetSmallFontFRQ(0, 0, 0, 0, str, 0);
+        measured = frGetStrWidth2(request);
+        frDestroyFontRequestAfter(request);
+        width = measured + 8U;
+        fldDrawAddressPanel((s32)width, x, y);
+        room = 0x1ECU - width;
         fldKanjiDraw((s32)((u32)x + room), (y + 0x18) / 2, 0xA09DC380, (const u8 *)str);
     }
 }

@@ -98,7 +98,7 @@ typedef struct
         sdfVector4_t rotation;
         struct { f32 rotationX, rot, rotationZ; u8 reservedC0[4]; };
     };
-    f32 x, y, z;
+    sdfVector3_t position;
     u8 reservedD0[4];
     u32 colors[8];
     u8 reservedF4[0xC];
@@ -1114,9 +1114,9 @@ s32 moveBlock(dds3ProcessID_t *id) {
     if (step < SDF_FRAMES(4)) {
         s32 index = work->index;
         pbGroupData_t *obj = work->block;
-        obj->x = obj->x + SDF_FRAME_STEP(pbDirVectorTable[index][0]);
-        obj->y = obj->y + SDF_FRAME_STEP(pbDirVectorTable[index][1]);
-        obj->z = obj->z + SDF_FRAME_STEP(pbDirVectorTable[index][2]);
+        obj->position.x = obj->position.x + SDF_FRAME_STEP(pbDirVectorTable[index][0]);
+        obj->position.y = obj->position.y + SDF_FRAME_STEP(pbDirVectorTable[index][1]);
+        obj->position.z = obj->position.z + SDF_FRAME_STEP(pbDirVectorTable[index][2]);
     } else {
         return -1;
     }
@@ -1901,12 +1901,12 @@ void pbAddGroupEntry(pbBlockDB_t *db)
                                 (pbMapWork->area.map.blk[index][column] & 0x1FFF) | 0x4000;
                         }
                         group->grpID = id;
-                        group->z = (s16)index * 40 - 380;
-                        group->y = -20.0f;
+                        group->position.z = (s16)index * 40 - 380;
+                        group->position.y = -20.0f;
                         group->kind = kind;
                         group->cellX = column;
                         group->cellY = index;
-                        group->x = (s16)column * 40 - 380;
+                        group->position.x = (s16)column * 40 - 380;
                         if (kind == 2) {
                             for (i = 0; i < 8; i++) group->colors[i] = 0x80D0D0D0;
                         } else {
@@ -2002,9 +2002,9 @@ extern void pbAddGroupEntry(pbBlockDB_t *db);
 extern s32 sdfGrAllocPacketBuff(s32 size);
 extern void sdfDrawTagInit(sdfDrawTag_t *tag);
 extern void sdf3DPrimLinkMat(sdfDrawTag_t *tag, sdfMat_t *material, s32 (*allocator)(s32));
-extern void pbSetPrimMatrix(sdfVector4_t *rotation, f32 *position, void *tag);
+extern void pbSetPrimMatrix(sdfVector4_t *rotation, const sdfVector3_t *position, void *tag);
 extern u8 pbFindBlockSlot(s16 x, s16 y, s32 mode);
-extern s32 pbDrawMapPolyTransformed(sdfVector4_t *position, u8 slot, u32 kind,
+extern s32 pbDrawMapPolyTransformed(sdfVector4_t *position, u8 slot, s32 kind,
                                    sdfDrawTag_t *tag);
 extern void SetRotateMatrixXYZ(const sdfVector3_t *rotation);
 extern void StoreMatrix(void *matrix);
@@ -2050,7 +2050,7 @@ s32 pb_proc_block_DB_Process(dds3ProcessID_t *id)
     sdf3DPrimLinkMat(mapTag, db->mat, NULL);
     for (i = 0; i < db->count; i++) {
         group = (pbGroupData_t *)db->entry[i];
-        pbSetPrimMatrix(&group->rotation, &group->x, mapTag);
+        pbSetPrimMatrix(&group->rotation, &group->position, mapTag);
         memset(&position, 0, sizeof(position));
         for (j = 0; j < group->num; j++) {
             slot = 31;
@@ -2065,9 +2065,9 @@ s32 pb_proc_block_DB_Process(dds3ProcessID_t *id)
             pbMapWork->drawCount += drawn;
             SetRotateMatrixXYZ((const sdfVector3_t *)&group->rotation);
             StoreMatrix(&matrix);
-            matrix.v[3].x = group->x;
-            matrix.v[3].y = group->y * 2.0 - 2.0;
-            matrix.v[3].z = group->z;
+            matrix.v[3].x = group->position.x;
+            matrix.v[3].y = group->position.y * 2.0 - 2.0;
+            matrix.v[3].z = group->position.z;
             LoadMatrix(&matrix);
             if (group->blk[j].outline_num != 0) {
                 sdfDrawTagLink(outlineTag, EE_ADDR(sdfDrawRotatedModel(group->blk[j].outlineVertices,

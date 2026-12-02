@@ -64,6 +64,7 @@ typedef struct { s32 value; u8 unk04[0xC0]; f32 x, y, z; } pbGroupData_t;
 typedef struct { s16 index; u16 step; u8 unk04[4]; pbGroupData_t *block; } pbRoundBlock_t;
 
 typedef struct { sdfVector4_t v[4]; } pbMatrix_t;
+typedef struct QWORD_ALIGNED { sdfVector3_t xyz; f32 w; } pbPosition4_t;
 
 typedef struct { u32 count; pbGroupEntry_t *entry[0x40]; sdfMat_t *mat; } pbBlockDB_t;
 
@@ -318,7 +319,7 @@ void pbSetPanelModel(pbProcHandle_t *panel, s32 index) {
 extern sdfVector4Unaligned_t pbExitRotation;
 extern const f64 D_00535C80[];
 extern f32 D_0054E2AC, D_0054E2B0, D_0054E2B4, D_0054E2B8;
-extern void pbSetPrimMatrix(sdfVector4_t *rotation, f32 *position, void *packet);
+extern void pbSetPrimMatrix(sdfVector4_t *rotation, const sdfVector3_t *position, void *packet);
 extern s32 pbDrawMapPolyTransformed(sdfVector4_t *base, u8 drawFlags,
                                     s32 special, sdfDrawTag_t *tag);
 
@@ -326,7 +327,7 @@ s32 pb_draw_exit_Process(dds3ProcessID_t *id)
 {
     pbProcHandle_t *panel = id->workdata;
     pbExit_t *work = panel->data.mat;
-    sdfVector4_t position;
+    pbPosition4_t position;
     sdfVector4_t vertices;
     sdfDrawTag_t *tag;
     sdfGrOt_t *ot;
@@ -354,10 +355,10 @@ s32 pb_draw_exit_Process(dds3ProcessID_t *id)
         } else if (angle < -3.141592503f) {
             pbExitRotation.y = angle + 6.28318500518798828125f;
         }
-        position.x = panel->x * 40 - 380;
-        position.y = -20.0f;
-        position.z = panel->y * 40 - 380;
-        pbSetPrimMatrix(&pbExitRotation, &position.x, tag);
+        position.xyz.x = panel->x * 40 - 380;
+        position.xyz.y = -20.0f;
+        position.xyz.z = panel->y * 40 - 380;
+        pbSetPrimMatrix(&pbExitRotation, &position.xyz, tag);
         pbDrawMapPolyTransformed(&vertices, 0x1F, 6, tag);
         ot = &sdfGrOtTable[40];
         ot->regFunc(ot, tag);
@@ -469,13 +470,13 @@ void pbBuildMapBaseVerts(pbProcHandle_t *panel) {
     }
 }
 
-void pbSetPrimMatrix(sdfVector4_t *rot, f32 *pos, void *prim) {
+void pbSetPrimMatrix(sdfVector4_t *rot, const sdfVector3_t *pos, void *prim) {
     pbMatrix_t m;
     SetRotateMatrixXYZ(rot);
     StoreMatrix(&m);
-    m.v[3].x = pos[0];
-    m.v[3].y = pos[1];
-    m.v[3].z = pos[2];
+    m.v[3].x = pos->x;
+    m.v[3].y = pos->y;
+    m.v[3].z = pos->z;
     LoadMatrix(&m);
     sdf3DPrimLinkTm(prim, 0);
 }
@@ -698,16 +699,16 @@ extern void pbDrawMapPoly(sdfVector4_t *base, sdfDrawTag_t *tag);
 void pb_1D3940(s32 x, s32 y, sdfDrawTag_t *tag)
 {
     sdfVector4_t rotation __attribute__((aligned(16)));
-    sdfVector4_t position __attribute__((aligned(16)));
+    pbPosition4_t position __attribute__((aligned(16)));
     sdfVector4_t geometry __attribute__((aligned(16)));
 
     memset(&rotation, 0, 0x10);
     memset(&position, 0, 0x10);
     memset(&geometry, 0, 0x10);
     geometry.y = 20.0f;
-    position.x = x * 40 - 380;
-    position.z = y * 40 - 380;
-    pbSetPrimMatrix(&rotation, &position.x, tag);
+    position.xyz.x = x * 40 - 380;
+    position.xyz.z = y * 40 - 380;
+    pbSetPrimMatrix(&rotation, &position.xyz, tag);
     pbDrawMapPoly(&geometry, tag);
 }
 
@@ -821,7 +822,7 @@ s32 pbDrawMapBlock(s32 x, s32 y, s32 flags, s32 special,
     /* Retail accepts the full callback result and narrows it at entry. */
     u8 drawFlags = flags;
     sdfVector4_t rotation __attribute__((aligned(16)));
-    sdfVector4_t position __attribute__((aligned(16)));
+    pbPosition4_t position __attribute__((aligned(16)));
     sdfVector4_t geometry __attribute__((aligned(16)));
     s32 px;
     s32 pz;
@@ -834,14 +835,14 @@ s32 pbDrawMapBlock(s32 x, s32 y, s32 flags, s32 special,
     if (drawFlags != 0) {
         px = x * 40 - 380;
         pz = y * 40 - 380;
-        position.x = px;
-        position.z = pz;
+        position.xyz.x = px;
+        position.xyz.z = pz;
         if (special == 0) {
-            position.y = 20.0f;
+            position.xyz.y = 20.0f;
         } else {
-            position.y = -20.0f;
+            position.xyz.y = -20.0f;
         }
-        pbSetPrimMatrix(&rotation, &position.x, tag);
+        pbSetPrimMatrix(&rotation, &position.xyz, tag);
         result = pbDrawMapPolyTransformed(&geometry, drawFlags, special, tag);
     }
     return result;

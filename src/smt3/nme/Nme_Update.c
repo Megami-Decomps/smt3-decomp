@@ -1,16 +1,5 @@
 #include "common.h"
-#include "kernel.h"
-
-extern char nmeCalcProcessName[];
-
-
-
-extern s8 gProcessStat;
-
-/* Only the flag byte this unit tests is named. */
-typedef struct { u8 flags; } nmeWork_t;
-
-extern nmeWork_t *nmeUpdateWork;
+#include "nme.h"
 
 extern void *dds3GetProcessData(dds3ProcessID_t *id);
 
@@ -25,7 +14,7 @@ s32 nmeUpdate(dds3ProcessID_t *id) {
     if (dds3FadeCheck() != 0) {
         return 0;
     }
-    if ((nmeUpdateWork->flags & 0x40) != 0) {
+    if ((nmeUpdateWork->sequence.flag & 0x40) != 0) {
         return -1;
     }
     nmeUpdateInput();

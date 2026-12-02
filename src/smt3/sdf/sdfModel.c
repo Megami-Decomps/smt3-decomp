@@ -406,7 +406,7 @@ sdfDmaTag_t *sdfModelSetMatRefPacket(sdfModelRootNode_t *aRoot, s32 aMatIndex, s
 s32 sdfModelGetDrawPacketSize(const u32 *aList, s32 *aShapeCount, s32 *aExtSize)
 {
     s32 count;
-    const sdfShapePacket_t *packet;
+    const u8 *packet;
     s32 bytes;
     s32 skinCount;
     s32 tempQwc;
@@ -424,16 +424,15 @@ s32 sdfModelGetDrawPacketSize(const u32 *aList, s32 *aShapeCount, s32 *aExtSize)
     tempQwc = 0;
     if (count != 0) {
         do {
-            packet = EE_ADDR_AS(const sdfShapePacket_t *, *aList);
+            packet = EE_ADDR_AS(const u8 *, *aList);
             aList++;
-            switch (packet->packetType) {
+            /* The packet kind is the first byte of every serialized variant. */
+            switch (*packet) {
             case 1:
                 bytes += 0x20;
                 break;
             case 2:
-                bytes += (*(const u16 *)&((const sdfShapeOneSkinPacket_t *)packet)->boneCount
-                          << 4) +
-                         0x40;
+                bytes += ((u16)((const sdfShapeOneSkinPacket_t *)packet)->boneCount << 4) + 0x40;
                 break;
             case 3:
                 skinCount++;
@@ -457,11 +456,15 @@ s32 sdfModelGetDrawPacketSize(const u32 *aList, s32 *aShapeCount, s32 *aExtSize)
 sdfDmaTag_t *sdfModelSetNormalDrawPacket(sdfModelNode_t *aNode, sdfShapePacket_t *aDataPtr,
                                          sdfDmaTag_t *aBuffer, s32 aId)
 {
-    u32 packed = *(u32 *)&aDataPtr->packetSize;
-    u16 matIndex = packed >> 16;
-    u16 qwc = packed;
+    u32 packed;
+    u16 matIndex;
+    u16 qwc;
     sdfDmaTag_t *body;
 
+    /* The native header packs QWC and material into a single LE word. */
+    __builtin_memcpy(&packed, (const u8 *)aDataPtr + 4, sizeof(packed));
+    matIndex = packed >> 16;
+    qwc = packed;
     body = sdfModelSetMatRefPacket(aNode->root, matIndex, aBuffer, aId);
     body->id = 0x30;
     body->qwc = qwc;
