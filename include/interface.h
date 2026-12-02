@@ -6,6 +6,7 @@
 #include "facility.h"
 #include "libsdf.h"
 #include "font.h"
+#include "itf_panel_draw_color.h"
 
 typedef struct lstWindowWork_t lstWindowWork_t;
 
@@ -28,9 +29,15 @@ typedef struct
     cmpCursorInfo_t listCursor;
 } lstWork_t;
 
-typedef struct {
-    u32 components[4];
-} itfColor_t;
+/* Panel and general drawing packets consume the same four-word RGBA row. */
+typedef itfDrawColor_t itfColor_t;
+
+void itfMiscDrawRectanglePrim(sdfIVector2_t *vertices, itfColor_t *colors,
+                             u8 *vertexIndex, u8 *colorIndex, u32 tail, sdfDrawTag_t *command);
+void itfMiscDrawTriangleStripPrim(sdfIVector2_t *vertices, itfColor_t *colors,
+                                 u8 *vertexIndex, u8 *colorIndex, s32 count, u32 tail, sdfDrawTag_t *command);
+void itfMiscDrawLineStripPrim(sdfIVector2_t *vertices, itfColor_t *colors,
+                             u8 *vertexIndex, u8 *colorIndex, s32 count, u32 tail, sdfDrawTag_t *command);
 
 /* Common draw record allocated by the interface object constructors (0x34). */
 /* Allocation fields own general-heap descriptors, not retained payload addresses. */

@@ -352,8 +352,6 @@ extern s32 sdfGrAllocPacketBuff(s32 aSize);
 
 extern void sdfDrawTagInit(sdfDrawTag_t *a);
 
-extern void itfMiscDrawLineStripPrim(void *, void *, u8 *, u8 *, s32, u32, sdfDrawTag_t *);
-
 extern sdfIVector2_t itfMesSelectRectVerts[4];
 
 extern itfColor_t itfMesSelectRectColors[2];
@@ -364,8 +362,6 @@ extern u8 itfMesSelectRectIndex[];
 extern u8 itfMesSelectRectColorIndex[];
 
 extern void itfMiscDrawSpritePlanePrim(sdfIVector2_t *pos, itfColor_t *color, u32 z, s32 context, sdfDrawTag_t *pdrawtag);
-
-extern void itfMiscDrawRectanglePrim(sdfIVector2_t *vertices, itfColor_t *colors, u8 *vertexIndex, u8 *colorIndex, u32 tail, sdfDrawTag_t *command);
 
 extern void itfMiscDrawSpritePrim2(sdfIVector2_t *pos, itfColor_t *uv, itfColor_t *color, u32 z, s32 context, sdfDrawTag_t *pdrawtag);
 
@@ -2571,7 +2567,7 @@ void DrawMsgMng_Shutdown(void) {
 }
 
 void DebugDrawWindowLine(itfpanel_t *meswin) {
-    s32 vertices[4][2] = {
+    sdfIVector2_t vertices[4] = {
         {meswin->left, meswin->top},
         {meswin->right, meswin->top},
         {meswin->right, meswin->bottom},

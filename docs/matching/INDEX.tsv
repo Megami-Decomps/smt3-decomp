@@ -356,6 +356,7 @@ Message selection rectangle indices				docs/matching/interface/itfMesManager.md	
 Message inspector startup state	interface	12 bytes		docs/matching/interface/itfMesManager.md	161
 Message-manager pool storage				docs/matching/interface/itfMesManager.md	168
 Gauge highlight strip indices				docs/matching/interface/itfMisc.md	3
+Shared scaled RGBA output				docs/matching/interface/itfMisc.md	9
 Plain full-color and normal quad index rows	interface	56 bytes		docs/matching/interface/itfPanel.md	3
 Panel draw callbacks	interface	36 bytes		docs/matching/interface/itfPanel.md	11
 Selected, plain and facility outline indices	interface	62 bytes		docs/matching/interface/itfPanel.md	19

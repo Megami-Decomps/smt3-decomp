@@ -99,8 +99,6 @@ void DrawNormal(itfpanel_t *handle, sdfDrawTag_t *pdrawtag);
 
 #define ITF_PANEL_WIDE_PASS_COUNT 3
 
-extern void itfMiscDrawRectanglePrim(void *vertices, void *colors, u8 *vertexIndex, u8 *colorIndex, u32 tail, sdfDrawTag_t *command);
-
 extern u8 itfPanelNormalVertexIndex[];
 
 #define ITF_PANEL_QUAD_INDEX_COUNT 4
@@ -111,13 +109,9 @@ void DrawMesWin(itfpanel_t *handle, sdfDrawTag_t *pdrawtag);
 
 #define ITF_PANEL_SEVEN_COLOR_COUNT 7
 
-extern void itfMiscDrawTriangleStripPrim(void *vertices, void *colors, u8 *vertexIndex, u8 *colorIndex, s32 count, u32 tail, sdfDrawTag_t *command);
-
 #define ITF_PANEL_WIDE_INDEX_COUNT 8
 
 #define ITF_PANEL_SEVEN_SIDE_PASS_COUNT 6
-
-extern void itfMiscDrawLineStripPrim(void *, void *, u8 *, u8 *, s32, u32, sdfDrawTag_t *);
 
 extern u8 itfPanelMesWinStripVertexIndex[], itfPanelMesWinStripColorIndex[], itfPanelMesWinLineColorIndex[];
 
@@ -494,7 +488,7 @@ void CreateColorMesWin(void *payload, s32 red, s32 green, s32 blue, s32 alpha) {
     SetVec4(colorRow, red, green, blue, 1);
     colorRow = pwork->colors[1].components;
     SetVec4(colorRow, red, green, blue, alpha);
-    itfMiscSetRatioRGB((itfColorVector_t *)pwork->colors[2].components, red, green, blue, alpha, itfPanelMesWinColorRatio, 6);
+    itfMiscSetRatioRGB(&pwork->colors[2], red, green, blue, alpha, itfPanelMesWinColorRatio, 6);
 }
 
 /* Write the two color rows, then scale four template rows; the first fourth component is one. */
@@ -505,7 +499,7 @@ void CreateColorSelWin(void *payload, s32 red, s32 green, s32 blue, s32 alpha) {
     SetVec4(colorRow, red, green, blue, 1);
     colorRow = pwork->colors[1].components;
     SetVec4(colorRow, red, green, blue, alpha);
-    itfMiscSetRatioRGB((itfColorVector_t *)pwork->colors[2].components, red, green, blue, alpha, itfPanelSelWinColorRatio, 4);
+    itfMiscSetRatioRGB(&pwork->colors[2], red, green, blue, alpha, itfPanelSelWinColorRatio, 4);
 }
 
 /* Set the base color, one alpha-scaled gradient row, and two rows at full color scale. */
@@ -514,8 +508,8 @@ void CreateColorPlain(void *payload, s32 red, s32 green, s32 blue, s32 alpha) {
     u32 *colorRow = pwork->colors[0].components;
 
     SetVec4(colorRow, red, green, blue, alpha);
-    itfMiscSetRatioRGB((itfColorVector_t *)pwork->colors[1].components, red, green, blue, alpha, itfPanelPlainColorRatio, 1);
-    itfMiscSetRatioRGB((itfColorVector_t *)pwork->colors[2].components, red, green, blue, ITF_PANEL_FULL_COLOR_SCALE, itfPanelPlainFullColorRatio, 2);
+    itfMiscSetRatioRGB(&pwork->colors[1], red, green, blue, alpha, itfPanelPlainColorRatio, 1);
+    itfMiscSetRatioRGB(&pwork->colors[2], red, green, blue, ITF_PANEL_FULL_COLOR_SCALE, itfPanelPlainFullColorRatio, 2);
 }
 
 /* Set the four color words at byte 0x20, consumed as a color record by the quad path. */
@@ -556,7 +550,7 @@ void DrawNormal(itfpanel_t *handle, sdfDrawTag_t *pdrawtag) {
     itfDrawColor_t *colors = data->colors;
     s32 quadIndex;
 
-    colors[1].rgba.alpha = handle->alpha;
+    colors[1].components[ITF_DRAW_COLOR_ALPHA] = handle->alpha;
     for (quadIndex = 0; quadIndex < ITF_PANEL_WIDE_PASS_COUNT; quadIndex++) {
         itfMiscDrawRectanglePrim(drawBuffer, colors, &itfPanelNormalVertexIndex[quadIndex * ITF_PANEL_QUAD_INDEX_COUNT], &itfPanelNormalColorIndex[quadIndex * ITF_PANEL_QUAD_INDEX_COUNT], handle->z, pdrawtag);
     }
@@ -572,7 +566,7 @@ void DrawMesWin(itfpanel_t *handle, sdfDrawTag_t *pdrawtag) {
     s32 rowIndex;
 
     for (rowIndex = 0; rowIndex < ITF_PANEL_SEVEN_COLOR_COUNT; rowIndex++, colors++) {
-        colors->rgba.alpha = alpha;
+        colors->components[ITF_DRAW_COLOR_ALPHA] = alpha;
     }
     colors = data->colors;
     for (rowIndex = 0; rowIndex < ITF_PANEL_WIDE_PASS_COUNT; rowIndex++) {
@@ -593,7 +587,7 @@ void DrawSelWin(itfpanel_t *handle, sdfDrawTag_t *pdrawtag) {
     s32 rowIndex;
 
     for (rowIndex = 0; rowIndex < ITF_PANEL_FIVE_COLOR_COUNT; rowIndex++, colors++) {
-        colors->rgba.alpha = alpha;
+        colors->components[ITF_DRAW_COLOR_ALPHA] = alpha;
     }
     colors = data->colors;
     for (rowIndex = 0; rowIndex < ITF_PANEL_WIDE_PASS_COUNT; rowIndex++) {
@@ -639,7 +633,7 @@ void DrawPera1(itfpanel_t *handle, sdfDrawTag_t *pdrawtag) {
     sdfIVector2_t *drawBuffer = data->vertices;
     itfDrawColor_t *colors = data->colors;
 
-    colors[0].rgba.alpha = handle->alpha;
+    colors[0].components[ITF_DRAW_COLOR_ALPHA] = handle->alpha;
     itfMiscDrawRectanglePrim(drawBuffer, colors, itfPanelPera1RectVertexIndex, itfPanelPera1RectColorIndex, handle->z, pdrawtag);
 }
 
@@ -649,7 +643,7 @@ void DrawLeftFade(itfpanel_t *handle, sdfDrawTag_t *pdrawtag) {
     sdfIVector2_t *drawBuffer = data->vertices;
     itfDrawColor_t *colors = data->colors;
 
-    colors[1].rgba.alpha = handle->alpha;
+    colors[1].components[ITF_DRAW_COLOR_ALPHA] = handle->alpha;
     itfMiscDrawAlphaPrim(pdrawtag, 2, 0);
     itfMiscDrawTriangleStripPrim(drawBuffer, colors, itfPanelLeftFadeStripVertexIndex, itfPanelLeftFadeStripColorIndex, 6, handle->z, pdrawtag);
     itfMiscDrawAlphaPrim(pdrawtag, 0, 0);

@@ -193,20 +193,20 @@ void itfMiscLinkGive(itfMesLink_t *pelem, itfMesLinkControl_t *pstack) {
 
 /* Multiply XYZ, cap only the positive product at 255 << 16, then shift by 16.
  * Negative products are not clamped; W comes from the argument. */
-void itfMiscSetRatioRGB(itfColorVector_t *output, s32 scaleX, s32 scaleY, s32 scaleZ,
+void itfMiscSetRatioRGB(itfDrawColor_t *output, s32 scaleX, s32 scaleY, s32 scaleZ,
                    s32 w, const itfColorVector_t *input, s32 count) {
     while (count > 0) {
         s32 x = scaleX * input->x;
         s32 y = scaleY * input->y;
         s32 z = scaleZ * input->z;
 
-        output->w = w;
+        output->components[ITF_DRAW_COLOR_ALPHA] = w;
         if (x > ITF_FIXED_COMPONENT_MAX) x = ITF_FIXED_COMPONENT_MAX;
         if (y > ITF_FIXED_COMPONENT_MAX) y = ITF_FIXED_COMPONENT_MAX;
         if (z > ITF_FIXED_COMPONENT_MAX) z = ITF_FIXED_COMPONENT_MAX;
-        output->x = x >> ITF_FIXED_FRACTION_BITS;
-        output->y = y >> ITF_FIXED_FRACTION_BITS;
-        output->z = z >> ITF_FIXED_FRACTION_BITS;
+        output->components[0] = x >> ITF_FIXED_FRACTION_BITS;
+        output->components[1] = y >> ITF_FIXED_FRACTION_BITS;
+        output->components[2] = z >> ITF_FIXED_FRACTION_BITS;
         output++;
         input++;
         count--;
@@ -502,13 +502,12 @@ void itfMiscDrawClampPrim(sdfDrawTag_t *pdrawtag, s32 context, s32 wms, s32 wmt,
     sdfDrawTagLink(pdrawtag, packet);
 }
 
-/* Draw filled and remaining quad regions. The optional highlight is produced
- * as signed fixed-point vectors and passed as their four-word RGBA image. */
+/* Draw filled and remaining quad regions, then the optional scaled RGBA highlight. */
 void itfMiscDrawGauge(s32 portion, s32 entire, s32 shadow,
                    sdfIVector2_t *pos, u32 z, itfColor_t *pcolor_portion,
                    itfColor_t *pcolor_entire, sdfDrawTag_t *pdrawtag) {
     sdfIVector2_t vertices[6];
-    itfColorVector_t highlightColors[4];
+    itfColor_t highlightColors[4];
     s32 left = pos[0].x;
     s32 right = pos[1].x;
     s32 width = (right - left) >> 4;
@@ -537,9 +536,9 @@ void itfMiscDrawGauge(s32 portion, s32 entire, s32 shadow,
         itfMiscSetRatioRGB(highlightColors, pcolor_portion->components[0],
                         pcolor_portion->components[1], pcolor_portion->components[2],
                         pcolor_portion->components[3], itfGaugeHighlightVectors, 4);
-        itfMiscDrawLineStripPrim(vertices, (itfColor_t *)highlightColors,
+        itfMiscDrawLineStripPrim(vertices, highlightColors,
                         itfGaugeHighlightVertexIndex, itfGaugeHighlightColorIndex, 3, z, pdrawtag);
-        itfMiscDrawLineStripPrim(vertices, (itfColor_t *)highlightColors,
+        itfMiscDrawLineStripPrim(vertices, highlightColors,
                         itfGaugeHighlightVertexIndex + 3, itfGaugeHighlightColorIndex + 3, 3, z, pdrawtag);
     }
 }
