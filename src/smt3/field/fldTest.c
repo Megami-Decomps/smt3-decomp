@@ -585,7 +585,7 @@ extern dds3Basic_t *dds3GetActiveScene(void);
 extern dds3Basic_t *dds3SearchSceneBasic(dds3Basic_t *scene, u32 serialID, s32 type);
 extern evtUnit_t *dds3GetUnitHandleObjectBasic(dds3Basic_t *basic);
 extern s32 sdfModelGetMarkPos(sdfModelRootNode_t *root, s32 mark);
-extern void fldMakeEveHitPlanes(f32 *vertices, f32 *normalX, f32 *normalY,
+extern void fldMakeEveHitPlanes(const void *vertexRecords, f32 *normalX, f32 *normalY,
                                f32 *normalZ, f32 *planeConstant);
 extern s32 sdfGrAllocPacketBuff(s32 size);
 extern void sdfDrawTagInit(sdfDrawTag_t *tag);
@@ -987,7 +987,7 @@ void fldSdwDraw(dds3Basic_t *basic)
             triangle[0] = v0;
             triangle[1] = v1;
             triangle[2] = v2;
-            fldMakeEveHitPlanes(&triangle[0].x, &normal.x, &normal.y, &normal.z, &normal.w);
+            fldMakeEveHitPlanes(&triangle, &normal.x, &normal.y, &normal.z, &normal.w);
             SDF_VU0_LOADVECTOR(&normal);
             SDF_VU0_NORMALIZE();
             SDF_VU0_LOADVECTOR_B(&fldSdwDrawVec);

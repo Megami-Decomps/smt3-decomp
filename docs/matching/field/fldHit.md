@@ -321,3 +321,16 @@ The collision checks read and write three floats at offsets 0, 4, and 8
 of the shared previous-position work area. The initial XYZ position is
 zero in writable data. The following four raw bytes are not part of the
 position.
+
+## Plane vertex input rows
+
+`fldMakeEveHitPlanes` reads XYZ from three 16-byte records and does not
+read the fourth float. Its callers provide either a nested float array or
+an array of `sdfVector4_t`. Pass the complete array for byte addressing so
+the reader does not increment a pointer beyond one scalar or inner row.
+Each load still addresses an aligned float subobject, and the four output
+pointers still write one float each.
+
+The native caller census and all three complete owners preserve the
+existing call and load instructions. Both guarded draft modes compile,
+and the complete retail image is unchanged. This adds no matching credit.

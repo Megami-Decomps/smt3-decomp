@@ -411,7 +411,7 @@ extern const sdfVector4Unaligned_t fldEveHitDefaultDirection;
 extern f32 fldEveHitIndexScale;
 extern void LoadIdentity(void);
 extern void ToMatrix(void);
-extern void fldMakeEveHitPlanes(f32 *vertices, f32 *normalX, f32 *normalY,
+extern void fldMakeEveHitPlanes(const void *vertexRecords, f32 *normalX, f32 *normalY,
                                 f32 *normalZ, f32 *planeConstant);
 
 s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
@@ -498,7 +498,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
         for (i = 0; i < 4; i++) {
             SDF_VU0_COPYVECTOR(&triangle[i], fldEveHitTable[index].corner[i]);
         }
-        fldMakeEveHitPlanes(&triangle[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+        fldMakeEveHitPlanes(&triangle, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
         for (i = 0; i < 3; i++) {
             fldEveHitTable[index].plane[0][i] = (&nrm.x)[i];
         }
@@ -522,7 +522,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = 10.0f;
             edge[2].y = triangle[1].y;
             edge[2].z = triangle[1].z;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -543,7 +543,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = 10.0f;
             edge[2].y = triangle[2].y;
             edge[2].z = triangle[2].z;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -564,7 +564,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = 10.0f;
             edge[2].y = triangle[3].y;
             edge[2].z = triangle[3].z;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -585,7 +585,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = 10.0f;
             edge[2].y = triangle[0].y;
             edge[2].z = triangle[0].z;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -613,7 +613,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = triangle[1].x;
             edge[2].y = triangle[1].y;
             edge[2].z = 10.0f;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -634,7 +634,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = triangle[2].x;
             edge[2].y = triangle[2].y;
             edge[2].z = 10.0f;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -655,7 +655,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = triangle[3].x;
             edge[2].y = triangle[3].y;
             edge[2].z = 10.0f;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -676,7 +676,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
             edge[2].x = triangle[0].x;
             edge[2].y = triangle[0].y;
             edge[2].z = 10.0f;
-            fldMakeEveHitPlanes(&edge[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+            fldMakeEveHitPlanes(&edge, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
             fldEveHitTable[index].plane[i][0] = nrm.x;
             fldEveHitTable[index].plane[i][1] = nrm.y;
             fldEveHitTable[index].plane[i][2] = nrm.z;
@@ -775,7 +775,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
         triangle[2].y = fldEveHitTable[index].corner[2][1];
         triangle[2].z = fldEveHitTable[index].corner[2][2];
         triangle[2].w = 1.0f;
-        fldMakeEveHitPlanes(&triangle[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+        fldMakeEveHitPlanes(&triangle, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
         for (i = 0; i < 3; i++) {
             fldEveHitTable[index].plane[n][i] = (&nrm.x)[i];
         }
@@ -794,7 +794,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
         triangle[2].y = fldEveHitTable[index].corner[5][1];
         triangle[2].z = fldEveHitTable[index].corner[5][2];
         triangle[2].w = 1.0f;
-        fldMakeEveHitPlanes(&triangle[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+        fldMakeEveHitPlanes(&triangle, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
         for (i = 0; i < 3; i++) {
             fldEveHitTable[index].plane[n][i] = (&nrm.x)[i];
         }
@@ -813,7 +813,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
         triangle[2].y = fldEveHitTable[index].corner[4][1];
         triangle[2].z = fldEveHitTable[index].corner[4][2];
         triangle[2].w = 1.0f;
-        fldMakeEveHitPlanes(&triangle[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+        fldMakeEveHitPlanes(&triangle, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
         for (i = 0; i < 3; i++) {
             fldEveHitTable[index].plane[n][i] = (&nrm.x)[i];
         }
@@ -832,7 +832,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
         triangle[2].y = fldEveHitTable[index].corner[7][1];
         triangle[2].z = fldEveHitTable[index].corner[7][2];
         triangle[2].w = 1.0f;
-        fldMakeEveHitPlanes(&triangle[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+        fldMakeEveHitPlanes(&triangle, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
         for (i = 0; i < 3; i++) {
             fldEveHitTable[index].plane[n][i] = (&nrm.x)[i];
         }
@@ -851,7 +851,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
         triangle[2].y = fldEveHitTable[index].corner[6][1];
         triangle[2].z = fldEveHitTable[index].corner[6][2];
         triangle[2].w = 1.0f;
-        fldMakeEveHitPlanes(&triangle[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+        fldMakeEveHitPlanes(&triangle, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
         for (i = 0; i < 3; i++) {
             fldEveHitTable[index].plane[n][i] = (&nrm.x)[i];
         }
@@ -870,7 +870,7 @@ s32 fldEveHit_AddEveHit(fldResHead_t *resource, dds3Basic_t *basic)
         triangle[2].y = fldEveHitTable[index].corner[4][1];
         triangle[2].z = fldEveHitTable[index].corner[4][2];
         triangle[2].w = 1.0f;
-        fldMakeEveHitPlanes(&triangle[0].x, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
+        fldMakeEveHitPlanes(&triangle, &nrm.x, &nrm.y, &nrm.z, &nrm.w);
         for (i = 0; i < 3; i++) {
             fldEveHitTable[index].plane[n][i] = (&nrm.x)[i];
         }

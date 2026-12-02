@@ -70,21 +70,34 @@ f32 MATH_VectorLength(sdfVector4_t *v)
     return len;
 }
 
-void fldMakeEveHitPlanes(f32 *vertices, f32 *normalX, f32 *normalY, f32 *normalZ, f32 *planeConstant) {
+typedef char fldPlaneVertexStride[
+    sizeof(f32) == 4 && sizeof(sdfVector4_t) == 16 ? 1 : -1
+];
+
+/* Every input record contains XYZ as the first three floats of a
+ * 16-byte row.  Take the complete array so advancing between rows
+ * never indexes past a single float or a single nested array row. */
+static inline f32 planeVertexLane(const u8 *vertices, s32 point, s32 axis)
+{
+    return *(const f32 *)(vertices + (point * 4 + axis) * sizeof(f32));
+}
+
+void fldMakeEveHitPlanes(const void *vertexRecords, f32 *normalX, f32 *normalY, f32 *normalZ, f32 *planeConstant) {
+    const u8 *vertices = vertexRecords;
     sdfVector4_t firstPoint;
     sdfVector4_t secondPoint;
     sdfVector4_t thirdPoint;
     f32 inverseLength;
 
-    firstPoint.x = vertices[0];
-    firstPoint.y = vertices[1];
-    firstPoint.z = vertices[2];
-    secondPoint.x = vertices[4];
-    secondPoint.y = vertices[5];
-    secondPoint.z = vertices[6];
-    thirdPoint.x = vertices[8];
-    thirdPoint.y = vertices[9];
-    thirdPoint.z = vertices[10];
+    firstPoint.x = planeVertexLane(vertices, 0, 0);
+    firstPoint.y = planeVertexLane(vertices, 0, 1);
+    firstPoint.z = planeVertexLane(vertices, 0, 2);
+    secondPoint.x = planeVertexLane(vertices, 1, 0);
+    secondPoint.y = planeVertexLane(vertices, 1, 1);
+    secondPoint.z = planeVertexLane(vertices, 1, 2);
+    thirdPoint.x = planeVertexLane(vertices, 2, 0);
+    thirdPoint.y = planeVertexLane(vertices, 2, 1);
+    thirdPoint.z = planeVertexLane(vertices, 2, 2);
     *normalX = (secondPoint.y - firstPoint.y) * (thirdPoint.z - secondPoint.z) - (secondPoint.z - firstPoint.z) * (thirdPoint.y - secondPoint.y);
     *normalY = (secondPoint.z - firstPoint.z) * (thirdPoint.x - secondPoint.x) - (secondPoint.x - firstPoint.x) * (thirdPoint.z - secondPoint.z);
     *normalZ = (secondPoint.x - firstPoint.x) * (thirdPoint.y - secondPoint.y) - (secondPoint.y - firstPoint.y) * (thirdPoint.x - secondPoint.x);
@@ -236,7 +249,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         copiedVertices[i][2] = vertices[i][2];
                     }
                 }
-                fldMakeEveHitPlanes(copiedVertices[0], &capturedPlane[0],
+                fldMakeEveHitPlanes(&copiedVertices, &capturedPlane[0],
                                      &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                 for (i = 0; i < 3; i++) {
                     record->normal[i] = capturedPlane[i];
@@ -311,7 +324,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                     planeY = &record->e_normal[0][1];
                     planeZ = &record->e_normal[0][2];
                     limit0 = &record->e_num[0];
-                    fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                    fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                          &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                     *planeX = capturedPlane[0];
                     *planeY = capturedPlane[1];
@@ -336,7 +349,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                     planeY = &record->e_normal[1][1];
                     planeZ = &record->e_normal[1][2];
                     limit1 = &record->e_num[1];
-                    fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                    fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                          &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                     *planeX = capturedPlane[0];
                     *planeY = capturedPlane[1];
@@ -362,7 +375,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[2][1];
                         planeZ = &record->e_normal[2][2];
                         limit2 = &record->e_num[2];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -388,7 +401,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[2][1];
                         planeZ = &record->e_normal[2][2];
                         limit2 = &record->e_num[2];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -413,7 +426,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[3][1];
                         planeZ = &record->e_normal[3][2];
                         limit3 = &record->e_num[3];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -469,7 +482,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                     planeY = &record->e_normal[0][1];
                     planeZ = &record->e_normal[0][2];
                     limit0 = &record->e_num[0];
-                    fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                    fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                          &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                     *planeX = capturedPlane[0];
                     *planeY = capturedPlane[1];
@@ -494,7 +507,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                     planeY = &record->e_normal[1][1];
                     planeZ = &record->e_normal[1][2];
                     limit1 = &record->e_num[1];
-                    fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                    fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                          &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                     *planeX = capturedPlane[0];
                     *planeY = capturedPlane[1];
@@ -520,7 +533,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[2][1];
                         planeZ = &record->e_normal[2][2];
                         limit2 = &record->e_num[2];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -546,7 +559,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[2][1];
                         planeZ = &record->e_normal[2][2];
                         limit2 = &record->e_num[2];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -571,7 +584,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[3][1];
                         planeZ = &record->e_normal[3][2];
                         limit3 = &record->e_num[3];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -627,7 +640,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                     planeY = &record->e_normal[0][1];
                     planeZ = &record->e_normal[0][2];
                     limit0 = &record->e_num[0];
-                    fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                    fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                          &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                     *planeX = capturedPlane[0];
                     *planeY = capturedPlane[1];
@@ -652,7 +665,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                     planeY = &record->e_normal[1][1];
                     planeZ = &record->e_normal[1][2];
                     limit1 = &record->e_num[1];
-                    fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                    fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                          &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                     *planeX = capturedPlane[0];
                     *planeY = capturedPlane[1];
@@ -678,7 +691,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[2][1];
                         planeZ = &record->e_normal[2][2];
                         limit2 = &record->e_num[2];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -704,7 +717,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[2][1];
                         planeZ = &record->e_normal[2][2];
                         limit2 = &record->e_num[2];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
@@ -729,7 +742,7 @@ void fldMakePlane(fldCollisionDescriptor_t *geometry, f32 *translation,
                         planeY = &record->e_normal[3][1];
                         planeZ = &record->e_normal[3][2];
                         limit3 = &record->e_num[3];
-                        fldMakeEveHitPlanes(&edgeTriangle[0].x, &capturedPlane[0],
+                        fldMakeEveHitPlanes(&edgeTriangle, &capturedPlane[0],
                                              &capturedPlane[1], &capturedPlane[2], &capturedPlane[3]);
                         *planeX = capturedPlane[0];
                         *planeY = capturedPlane[1];
