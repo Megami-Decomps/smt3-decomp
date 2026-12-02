@@ -4774,11 +4774,6 @@ effPCP_BED_tag *effPCP_BED_Create(effPCP_BED_Param_t *pParam, void *pBED)
     SDF_VU0_STOREIDENTITYVECTOR(work->pos);
     SDF_VU0_STOREIDENTITY(work);
     if (pBED != NULL) {
-        /* Keep the two placement constants in their native homes until the
-         * payload stores. Neither value survives the first create call. */
-        FAKEMATCH_ASM_REG(f32, one, "$f1") = 1.0f;
-        FAKEMATCH_ASM_REG(f32, hundred, "$f0") = 100.0f;
-
         place.payload[0] = 0.0f;
         place.payload[1] = 0.0f;
         place.payload[2] = 0.0f;
@@ -4786,10 +4781,10 @@ effPCP_BED_tag *effPCP_BED_Create(effPCP_BED_Param_t *pParam, void *pBED)
         place.payload[4] = 0.0f;
         place.payload[5] = 0.0f;
         place.payload[6] = 0.0f;
-        place.payload[7] = one;
-        place.payload[8] = hundred;
-        place.payload[9] = hundred;
-        place.payload[10] = one;
+        place.payload[7] = 1.0f;
+        place.payload[8] = 100.0f;
+        place.payload[9] = 100.0f;
+        place.payload[10] = 1.0f;
         place.color = 0x80808080;
         bed = effEveBEDCreate(pBED);
         work->hBED = bed;

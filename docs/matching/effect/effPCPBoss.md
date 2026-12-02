@@ -20,13 +20,17 @@ storing `work->crack` before `work->bed` instead of after.
 ## effPCP_BED_Create (effect/effPCPBoss, 0x100)
 
 **Matched: all 64 words / 256 native bytes at 0x001A0C90.**
-Use a short integer binding for the initial work color and separate
-short floating-point bindings for the actual 1.0 and 100.0 placement
-values. The work color ends at its initial store, before either VU
-identity write. The placement values end at their payload stores before
-either create call. The second color is the same literal, as in retail;
-the VU writes touch only the matrix and position and cannot change the
-work color. No empty operands are needed.
+Initialize the actual 1.0 and 100.0 placement values directly, as in
+the matched `effPCP_BED_Copy` placement setup. Removing the two short
+floating-point bindings preserves all emitted instructions and the
+complete linked retail image. The 48-byte payload and its ABI are
+unchanged. This adds no matching credit.
+
+The remaining short integer binding is for the initial work color,
+which dies at its store before either VU identity write. The second
+color is the same literal, as in retail; the VU writes touch only the
+matrix and position and cannot change the work color. No empty operands
+are needed.
 
 The earlier draft used 252 bytes and did not match.
 

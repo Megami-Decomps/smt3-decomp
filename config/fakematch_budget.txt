@@ -34,7 +34,7 @@ src/smt3/effect/effPCPBoss.c effPCPBossKAGUAttackDraw 2
 src/smt3/effect/effPCPBoss.c effPCPBossKAGUInvokeDraw 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Bingo_Draw 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Draw 1
-src/smt3/effect/effPCPBoss.c effPCP_BED_Create 3
+src/smt3/effect/effPCPBoss.c effPCP_BED_Create 1
 src/smt3/effect/parManager.c dds3Particle_SparkOffsetBuffInit 2
 src/smt3/event/evtEventViewer.c EnterData 1
 src/smt3/event/evtEventViewer.c evtEventViewerProcess3 1
