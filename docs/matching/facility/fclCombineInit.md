@@ -903,6 +903,20 @@ bindings and empty operands preserve only the native addresses, loaded
 values, and selector state used by these operations. They emit no substitute
 instructions and do not establish the original source spelling.
 
+### Ordinary selector state in the guarded draft
+
+The requested level, prior acceptance flag, and scan limit now share a
+local record. No provider receives the record's address. The threshold is
+initialized from the input byte, the scan limit captures the original
+positive candidate count, and the acceptance flag changes only when the
+selection advances. These values no longer need forced volatile accesses.
+
+The paired complete translation-unit builds emit the same assembly and
+object with and without the three volatile qualifiers. The ordinary
+active draft is still 492 bytes versus 504 native, with 77 of 126 words
+matching at their linked positions. The assembly fallback and matching
+coverage do not change.
+
 ## Model-panel vertex and color storage
 
 The panel draw visits two banks, advancing vertices by `0x1800` bytes and

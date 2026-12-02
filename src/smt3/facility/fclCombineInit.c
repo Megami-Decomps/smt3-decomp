@@ -1887,106 +1887,113 @@ s32 cmbCalcResultLevel(cmbUnit_t *unitA, cmbUnit_t *unitB, cmbUnit_t *unitC, s8 
 s32 cmbGetRaceCombineResult(s32 race, u8 level)
 {
     u32 raceId = (u8)race;
-    /* These stack words correspond to the retail selector's threshold and
-     * prior-result flag; the second phase reads the threshold per entry. */
-    volatile u32 levelWord = level;
-    volatile s32 hasPrevious = 0;
-    /* Initialized to 0x180; native references only read this table extent. */
-    s32 count = cmbRaceTable;
-    cmbRaceSortEntry_t entries[count];
-    u16 eligible[count];
-    u16 eligibleCount = 0;
-    s32 i;
-    typedef cmbRaceSortEntry_t RaceEntries[count];
-    RaceEntries *entriesBase = &entries;
-    u32 offset;
+    /* Threshold, selection history, and the candidate scan limit are local. */
+    struct {
+        u32 level;
+        s32 hasPrevious;
+        s32 scanCount;
+    } selection;
+    s32 count;
 
-    /* Keep the actual sorted buffer base, index and info slot in their
-     * retail homes for the predicate scan and its continuation. */
-    if (raceId == 0)
-        return 0;
-    cmbSetRaceResult(*entriesBase, (u16)cmbRaceTable);
-    i = 0;
-    offset = (u32)i * sizeof(cmbRaceSortEntry_t);
-    if (count > 0) {
-        volatile s32 loopCount = count;
-        /* Byte offsets are within the whole sorted array, not one row.
-         * The info member follows the two u16 fields in each row. */
-        const u8 *infoBase =
-            (const u8 *)entriesBase + 2 * sizeof(u16);
-        s32 limit;
-        do {
-            cmbRaceSortEntry_t *entry;
-            struct datDevilTableEntry_t *info;
-            u32 entryRace;
-            struct datDevilTableEntry_t *const *infoSlot;
-            infoSlot = (struct datDevilTableEntry_t *const *)(infoBase + offset);
-            entry = (cmbRaceSortEntry_t *)((char *)entriesBase + offset);
-            info = *infoSlot;
-            entryRace = info->race;
-
-            ++i;
-            if (entryRace == raceId) {
-                s32 predicate;
-                predicate = cmbEntryIsValid(entry->index);
-                if ((limit = loopCount, predicate != 0))
-                    goto advanceRaceCursor;
-                predicate = cmbFindBirthEntry(entry->index);
-                if ((limit = loopCount, predicate != 0))
-                    goto advanceRaceCursor;
-                predicate = cmbDevilIsUnlocked(entry->index);
-                if ((limit = loopCount, predicate != 0))
-                    goto advanceRaceCursor;
-                if (cmbDevilIsSpecial(entry->index) == 0)
-                    eligible[eligibleCount++] = entry->index;
-            }
-            limit = loopCount;
-advanceRaceCursor:
-            offset = (u32)i * sizeof(cmbRaceSortEntry_t);
-        } while (i < limit);
-    }
-    if (eligibleCount != 0)
-        goto selector;
-    return 0;
-firstResult:
-    return eligible[0];
-selector:
+    selection.level = level;
+    count = cmbRaceTable;
+    selection.hasPrevious = 0;
     {
-        const u16 *cursor;
-        const struct datDevilTableEntry_t *devils;
-        u32 entryLevel;
-        /* The threshold and accepted flag use the same retail scratch
-         * register in distinct lifetimes. */
-        u32 targetLevel;
-        /* The empty constraint leaves the live count unchanged. The native
-         * selector still has a second test; zero cannot reach it from above. */
+        cmbRaceSortEntry_t entries[count];
+        u16 eligible[count];
+        u16 eligibleCount = 0;
+        s32 i;
+        typedef cmbRaceSortEntry_t RaceEntries[count];
+        RaceEntries *entriesBase = &entries;
+        u32 offset;
+
+        /* Keep the actual sorted buffer base, index and info slot in their
+         * retail homes for the predicate scan and its continuation. */
+        if (raceId == 0)
+            return 0;
+        cmbSetRaceResult(*entriesBase, (u16)cmbRaceTable);
         i = 0;
-        if (eligibleCount == 0)
-            goto lastResult;
-        devils = datDevilTable;
-        cursor = eligible;
-        do {
-            entryLevel = devils[*cursor].level;
-            /* Keep the initialized threshold load in the selector loop. */
-            targetLevel = levelWord;
-            if (entryLevel < targetLevel) {
-                if (!hasPrevious)
-                    goto firstResult;
-                return cursor[-1];
-            }
-            /* Rejection exits, so only the accepted path needs the index
-             * for its continuation. Holding it here gives the native delay
-             * slot and keeps the flag's value in its own block. */
-            ++i;
-            {
-                s32 accepted = 1;
-                hasPrevious = accepted;
-            }
-            ++cursor;
-        } while (i < eligibleCount);
+        offset = (u32)i * sizeof(cmbRaceSortEntry_t);
+        if (count > 0) {
+            /* Byte offsets are within the whole sorted array, not one row.
+             * The info member follows the two u16 fields in each row. */
+            const u8 *infoBase =
+                (const u8 *)entriesBase + 2 * sizeof(u16);
+            s32 limit;
+            selection.scanCount = count;
+            do {
+                cmbRaceSortEntry_t *entry;
+                struct datDevilTableEntry_t *info;
+                u32 entryRace;
+                struct datDevilTableEntry_t *const *infoSlot;
+                infoSlot = (struct datDevilTableEntry_t *const *)(infoBase + offset);
+                entry = (cmbRaceSortEntry_t *)((char *)entriesBase + offset);
+                info = *infoSlot;
+                entryRace = info->race;
+
+                ++i;
+                if (entryRace == raceId) {
+                    s32 predicate;
+                    predicate = cmbEntryIsValid(entry->index);
+                    if ((limit = selection.scanCount, predicate != 0))
+                        goto advanceRaceCursor;
+                    predicate = cmbFindBirthEntry(entry->index);
+                    if ((limit = selection.scanCount, predicate != 0))
+                        goto advanceRaceCursor;
+                    predicate = cmbDevilIsUnlocked(entry->index);
+                    if ((limit = selection.scanCount, predicate != 0))
+                        goto advanceRaceCursor;
+                    if (cmbDevilIsSpecial(entry->index) == 0)
+                        eligible[eligibleCount++] = entry->index;
+                }
+                limit = selection.scanCount;
+    advanceRaceCursor:
+                offset = (u32)i * sizeof(cmbRaceSortEntry_t);
+            } while (i < limit);
+        }
+        if (eligibleCount != 0)
+            goto selector;
+        return 0;
+    firstResult:
+        return eligible[0];
+    selector:
+        {
+            const u16 *cursor;
+            const struct datDevilTableEntry_t *devils;
+            u32 entryLevel;
+            /* The threshold and accepted flag use the same retail scratch
+             * register in distinct lifetimes. */
+            u32 targetLevel;
+            /* The native selector has a second test even though zero
+             * cannot reach it from the entry test above. */
+            i = 0;
+            if (eligibleCount == 0)
+                goto lastResult;
+            devils = datDevilTable;
+            cursor = eligible;
+            do {
+                entryLevel = devils[*cursor].level;
+                /* Keep the initialized threshold load in the selector loop. */
+                targetLevel = selection.level;
+                if (entryLevel < targetLevel) {
+                    if (!selection.hasPrevious)
+                        goto firstResult;
+                    return cursor[-1];
+                }
+                /* Rejection exits, so only the accepted path needs the index
+                 * for its continuation. Holding it here gives the native delay
+                 * slot and keeps the flag's value in its own block. */
+                ++i;
+                {
+                    s32 accepted = 1;
+                    selection.hasPrevious = accepted;
+                }
+                ++cursor;
+            } while (i < eligibleCount);
+        }
+    lastResult:
+        return eligible[eligibleCount - 1];
     }
-lastResult:
-    return eligible[eligibleCount - 1];
 }
 #else
 INCLUDE_ASM(const s32, "facility/fclCombineInit", cmbGetRaceCombineResult);

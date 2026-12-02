@@ -194,9 +194,9 @@ Fusion labels and model marks				docs/matching/facility/fclCombineInit.md	855
 Fusion sprite resources				docs/matching/facility/fclCombineInit.md	863
 Triple-race comparison row				docs/matching/facility/fclCombineInit.md	875
 cmbGetRaceCombineResult	fclCombineInit	0x1F8	43 of 123 words differ	docs/matching/facility/fclCombineInit.md	880
-Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	906
-cmbDrawResultHeader (0x201068)			25 of 64 words differ	docs/matching/facility/fclCombineInit.md	917
-cmbFindBirthResult	facility/fclCombineInit	0x1DC	108 of 115 words differ	docs/matching/facility/fclCombineInit.md	956
+Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	920
+cmbDrawResultHeader (0x201068)			25 of 64 words differ	docs/matching/facility/fclCombineInit.md	931
+cmbFindBirthResult	facility/fclCombineInit	0x1DC	108 of 115 words differ	docs/matching/facility/fclCombineInit.md	970
 trm_212CB8	facility/fclDraw	0x170	92 of 92 words match	docs/matching/facility/fclDraw.md	3
 DestPhaseRegistTop	facility/fclEncyc	byte-neutral		docs/matching/facility/fclEncyc-destroy.md	3
 ApplyChangeListIndex	facility/fclEncyc	0x128	74 of 74 words match	docs/matching/facility/fclEncyc.md	3
