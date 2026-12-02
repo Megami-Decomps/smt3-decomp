@@ -464,10 +464,7 @@ s32 ProcRandomEncountCheck(void)
     if (encounter == 0) encounter = fldGlobalBase.defaultEncounterId;
     fldEncountTimer[0] = encounter;
     {
-        /* The actual unsigned return feeds the battle-id store and test. Its
-         * v0 binding ends here, before the next call can clobber it. */
-        FAKEMATCH_ASM_REG(u32, battle, "$2") = nbEncountCalc(encounter, distance);
-        FAKEMATCH_ASM_LIVE(battle);
+        u32 battle = nbEncountCalc(encounter, distance);
         fldEncountTimer[1] = battle;
         if (battle == 0) goto normalReturn;
     }

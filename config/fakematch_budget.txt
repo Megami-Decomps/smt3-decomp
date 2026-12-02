@@ -68,12 +68,12 @@ src/smt3/field/fldCamera.c resetCamNormal2 4
 src/smt3/field/fldEveHit.c fldStatusSet 1
 src/smt3/field/fldHit.c fldHitWM_Mask 3
 src/smt3/field/fldMain.c fldAnahoriSelectInit 1
-src/smt3/field/fldMain.c fldReadyScene 3
+src/smt3/field/fldMain.c fldReadyScene 2
 src/smt3/field/fldMain.c fldSetUnit 1
 src/smt3/field/fldPlayer.c fldPlayerCalc 1
 src/smt3/field/fldPlayer.c fldPlayerFastSet 1
 src/smt3/field/fldPlayer.c fldPlayerMotionSe 1
-src/smt3/field/fldProcess.c ProcRandomEncountCheck 3
+src/smt3/field/fldProcess.c ProcRandomEncountCheck 1
 src/smt3/field/fldSe.c fldBgmPlay 2
 src/smt3/field/fldTest.c fldElvDrawFloorNum 1
 src/smt3/field/fldTest.c fldRunAiCng 4

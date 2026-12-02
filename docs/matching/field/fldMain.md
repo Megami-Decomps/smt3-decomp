@@ -38,9 +38,10 @@ the genuine VU rotation store retains the containing-point base for following
 scalar reads; removal changes only +0x180 from `lwc1` via point+0x10 to the
 same subobject via rot+0. It emits nothing and is not a memory barrier; the
 actual VU store has its own memory clobber. The initialized firstArea value 32
-is bound to `$6` for the first two city comparisons, with an empty `+r`
-keeping it separate from the later independent literal 32. Unbinding it changes
-seven words. Both constrained values have actual consumers and are dead before
+is bound to `$6` for the first two city comparisons, keeping it separate from
+the later independent literal 32. Removing the empty operand leaves the
+complete owner unchanged; replacing the binding with a plain local changes
+the emitted instructions. Both constrained values have actual consumers and are dead before
 any clobbering call. Earlier point lifetimes across rotation helpers are
 compiler-allocated callee-saved values, not pinned caller-clobbered storage.
 No ABI alias, provider change, fabricated layout or scalar opcode replay remains.

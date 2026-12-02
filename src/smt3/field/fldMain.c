@@ -564,7 +564,6 @@ void fldReadyScene(void)
                      * value uses a2 only until the predicates finish. The
                      * later literal 32 remains a separate materialization. */
                     FAKEMATCH_ASM_REG(s32, firstArea, "$6") = 32;
-                    FAKEMATCH_ASM_LIVE(firstArea);
                     if (!((fldGlobalBase.word10 == firstArea && (fldGlobalBase.area == 36 || fldGlobalBase.area == 37)) ||
                           (fldGlobalBase.word10 == 36 && (fldGlobalBase.area == firstArea || fldGlobalBase.area == 37)) ||
                            (fldGlobalBase.word10 == 37 && (fldGlobalBase.area == 32 || fldGlobalBase.area == 36))))

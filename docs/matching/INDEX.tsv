@@ -290,13 +290,14 @@ fldHitChkUnit	field/fldHit	0xC10	291 of 770 words differ	docs/matching/field/fld
 Shared previous collision position				docs/matching/field/fldHit.md	318
 fldAnaStart and fldWaveStart	field/fldMain	byte-neutral		docs/matching/field/fldMain-vectors.md	3
 fldReadyScene	field/fldMain	0x594	357 of 357 words match	docs/matching/field/fldMain.md	3
-fldAnahoriSelectInit	field/fldMain	0x7C	31 of 31 words match	docs/matching/field/fldMain.md	56
-fldSetUnit	field/fldMain	0x7F4	509 of 509 words match	docs/matching/field/fldMain.md	244
+fldAnahoriSelectInit	field/fldMain	0x7C	31 of 31 words match	docs/matching/field/fldMain.md	57
+fldSetUnit	field/fldMain	0x7F4	509 of 509 words match	docs/matching/field/fldMain.md	245
 fldPlayerMotionSe	field/fldPlayer	0x5B0		docs/matching/field/fldPlayer.md	1
 fldPlayerCalc	field/fldPlayer	0x2A4		docs/matching/field/fldPlayer.md	102
 fldPlayerCalcHasigo	field/fldPlayer	0xE8		docs/matching/field/fldPlayer.md	149
 World-map position data				docs/matching/field/fldPlayer.md	163
 fldPlayerCalc_WarpRun	field/fldPlayer	0x75C	225 of 465 words differ	docs/matching/field/fldPlayer.md	173
+ProcRandomEncountCheck	field/fldProcess	0x5E0		docs/matching/field/fldProcess.md	3
 fldBgmBitChk	field/fldSe	0x7C	31 of 31 words match	docs/matching/field/fldSe.md	3
 fldBgmPlay	field/fldSe	0x2D0	180 of 180 words match	docs/matching/field/fldSe.md	34
 fldBgmContinue	field/fldSe	0x294	165 of 165 words match	docs/matching/field/fldSe.md	84
