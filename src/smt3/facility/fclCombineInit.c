@@ -5095,16 +5095,17 @@ void cmbDrawActionModel(struct mdlObj_t *model, u16 id, f32 *position, u32 color
 
 extern s32 sdfModelGetMarkPos(sdfModelRootNode_t *root, s32 id);
 
-#ifdef NON_MATCHING
 void cmbGetModelMarkPos(f32 (*positions)[4], f32 *sizes, s32 *found)
 {
     s32 i = 0;
-    s32 actionOffset = 0;
+    s32 actionOffset;
     s32 markOffset = 0;
     f32 (*cursor)[4] = positions;
     volatile f32 mark[4] __attribute__((aligned(16)));
 
-    do {
+    for (actionOffset = 0; i < 3; ++i, ++cursor,
+                    markOffset += sizeof(CMB_GBWK->modelMark[0]),
+                    actionOffset += sizeof(cmbActionData_t)) {
         s32 *status = (s32 *)((__SIZE_TYPE__)(i * sizeof(*found)) + (__SIZE_TYPE__)found);
         cmbGbWork_t *work;
         u32 idOffset =
@@ -5120,16 +5121,16 @@ void cmbGetModelMarkPos(f32 (*positions)[4], f32 *sizes, s32 *found)
         *status = 0;
         work = CMB_GBWK;
         /* Start the camera-mark argument from the same work lookup as the model test. */
-        initialMarkBytes = (u8 *)work + markOffset;
         actionBytes = (u8 *)work + idOffset;
         model = ((cmbActionData_t *)(actionBytes - (u32)&((cmbActionData_t *)0)->id))->model;
+        if (model == NULL) continue;
+        initialMarkBytes = (u8 *)work + markOffset;
         initialMarkBytes += (u32)&((cmbGbWork_t *)0)->modelMark;
-        if (model == NULL) goto advance;
         sceneFound = cmbFindCameraPoint(cmbModelMarkNames.model[i], (f32 *)initialMarkBytes);
 
         scale = (f32 *)((__SIZE_TYPE__)(i * sizeof(*sizes)) + (__SIZE_TYPE__)sizes);
         modelParams = datModelParamTable;
-        if (sceneFound == 0) goto advance;
+        if (sceneFound == 0) continue;
         /* Only the successful camera lookup uses the model table and publishes output. */
         *status = 1;
         *scale = modelParams[CMB_GBWK->stockSlot[i].id].formsize;
@@ -5159,16 +5160,8 @@ void cmbGetModelMarkPos(f32 (*positions)[4], f32 *sizes, s32 *found)
                 (*cursor)[2] = mark[2];
             }
         }
-    advance:
-        ++i;
-        ++cursor;
-        markOffset += sizeof(CMB_GBWK->modelMark[0]);
-        actionOffset += sizeof(cmbActionData_t);
-    } while (i < 3);
+    }
 }
-#else
-INCLUDE_ASM(const s32, "facility/fclCombineInit", cmbGetModelMarkPos);
-#endif
 
 
 /* These localized constraints reconstruct the native argument scheduling:

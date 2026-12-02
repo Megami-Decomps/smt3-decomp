@@ -820,28 +820,29 @@ pointer after either callback and retains the native low 32 bits.
 
 ## cmbGetModelMarkPos (facility/fclCombineInit, 0x238)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 13 of 142 words differ. The notes below describe the constrained
-version.
-
 142 of 142 words match at the native 568-byte extent. The three action
 slots advance independently through the action records, camera marks and
-output vectors. The function clears each found flag before the lookup;
-it only fills the size and positions after the slot has a model and
-the camera-point lookup succeeds. The provider-supplied work record is
-observed again where the native code reloads it across callbacks.
+output vectors. The function clears each found flag before the lookup and
+fills the size and positions only when both the model and camera point
+are found. The camera lookup takes its mark address from the same work
+snapshot as the model test; later callbacks still observe the native
+work-pointer reloads.
+
+The action byte offset is initialized at the start of the three-slot
+loop. With that initialization in the local declaration instead, the
+stock compiler emits the same 568-byte function except for six
+instructions that swap the action and mark offset registers. Both offsets
+have real, independent strides and consumers. The matching version uses
+no register bindings or empty operands.
 
 The smoke branch copies the full aligned camera vector, then offsets its
 three spatial components by the current model center. The other branch
-uses the real VU model-mark provider and stores only XYZ, leaving W
-untouched. The existing VU macros implement those native 16-byte
-handoffs. The narrow empty operands preserve actual live action offsets,
-source pointers and model-table setup. They do not impose a general
-memory barrier or synthesize a new callback dependency.
+samples the model-mark provider's native VU output and stores only XYZ,
+leaving W untouched. These are real hardware transfers, using the
+existing vector macros. All other functions and owned data in the
+complete translation unit are unchanged, and the full retail image
+matches byte for byte.
 
-All 205 other functions and owned data in the complete translation unit
-remain exact.
 
 ## Sacrifice fusion timeline
 
