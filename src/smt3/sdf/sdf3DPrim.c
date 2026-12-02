@@ -154,13 +154,15 @@ typedef struct sdf3DPrimPolyParm_t {
     const void *uv;
     const void *multiUv;
     const void *vertexColor;
-    void *(*allocator)(s32);
+    /* Allocation returns an EE packet address word. Retail callers set this
+     * slot to NULL and select the default allocator below. */
+    s32 (*allocator)(s32);
     f32 zBias;
 } sdf3DPrimPolyParm_t;
 
 /* Reserve size bytes from the active packet buffer, rounded up to 16 bytes.
  * Returns the prior cursor as a 32-bit address; the buffer owns this storage. */
-void *sdfGrAllocPacketBuff(s32 aSize);
+s32 sdfGrAllocPacketBuff(s32 aSize);
 
 extern void *memcpy(void *, const void *, size_t);
 
@@ -233,7 +235,7 @@ u32 *sdf3DPrimMakePoly(sdf3DPrimPolyParm_t *aParm) {
     u32 primitive = aParm->attr | 0x68;
     u32 format = 0x60;
     s32 bytes;
-    void *(*allocator)(s32);
+    s32 (*allocator)(s32);
     u32 *packet;
     u32 *cursor;
     const u128 *vector;
@@ -267,7 +269,7 @@ u32 *sdf3DPrimMakePoly(sdf3DPrimPolyParm_t *aParm) {
     bytes = (bytes + 15) & ~15;
     allocator = aParm->allocator;
     if (allocator == NULL) allocator = sdfGrAllocPacketBuff;
-    packet = allocator(bytes);
+    packet = EE_ADDR_AS(u32 *, allocator(bytes));
     *(u64 *)packet = (u64)(u16)((bytes >> 4) - 1) | 0x20000000ULL;
     packet[2] = 0x6102C000;
     packet[3] = (~aParm->attrInhibit) & 0xFFFF;

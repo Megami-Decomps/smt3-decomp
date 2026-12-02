@@ -103,6 +103,7 @@ both native and emitted sizes when they differ.
 | 2 |  | [sdk/libpad.md](sdk/libpad.md) |
 | 2 |  | [sdf/sdfThreadStacks.md](sdf/sdfThreadStacks.md) |
 | 2 | sdf/sdfIpu | [sdf/sdfIpu.md](sdf/sdfIpu.md) |
+| 2 |  | [sdf/sdf3DPrim.md](sdf/sdf3DPrim.md) |
 | 2 | pipe/mnMyLink | [pipe/mnMyLink.md](pipe/mnMyLink.md) |
 | 2 | pb/pbRecord | [pb/pbRecord.md](pb/pbRecord.md) |
 | 2 | pb/pbMCard | [pb/pbMCard.md](pb/pbMCard.md) |
@@ -141,7 +142,6 @@ both native and emitted sizes when they differ.
 | 1 | sdf/sdfCoreDraw | [sdf/sdfCoreDraw.md](sdf/sdfCoreDraw.md) |
 | 1 |  | [sdf/sdfChipAndFileRpcStorage.md](sdf/sdfChipAndFileRpcStorage.md) |
 | 1 |  | [sdf/sdfCd.md](sdf/sdfCd.md) |
-| 1 |  | [sdf/sdf3DPrim.md](sdf/sdf3DPrim.md) |
 | 1 |  | [script/scrTraceCode.md](script/scrTraceCode.md) |
 | 1 | result/rstupdate | [result/rstupdate.md](result/rstupdate.md) |
 | 1 | result/rstdraw | [result/rstdraw.md](result/rstdraw.md) |

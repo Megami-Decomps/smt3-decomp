@@ -650,6 +650,7 @@ Graphics memory and battle sound terminal jump tables				docs/matching/rodata-fi
 One linked symbol scan per comparison batch				docs/matching/rodata-fill-audit.md	131
 Script command table				docs/matching/script/scrTraceCode.md	3
 Default triangle indices				docs/matching/sdf/sdf3DPrim.md	3
+Packet allocator address type				docs/matching/sdf/sdf3DPrim.md	18
 CD streaming sector buffer				docs/matching/sdf/sdfCd.md	3
 File RPC read staging buffer				docs/matching/sdf/sdfChipAndFileRpcStorage.md	15
 sdfCorePacketGen	sdf/sdfCoreDraw	0x944	70 of 583 words match	docs/matching/sdf/sdfCoreDraw.md	3
