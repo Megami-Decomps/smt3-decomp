@@ -30,7 +30,7 @@ src/smt3/effect/effBattleMisc.c effBTLModelLook2 1
 src/smt3/effect/effBattleMisc.c effBTLPartPtrModelGroupGetCenterAndHeight 2
 src/smt3/effect/effEvent.c effEveBEDCutDraw 1
 src/smt3/effect/effPCPBoss.c effPCPBossBUNSINDrawPoly2 1
-src/smt3/effect/effPCPBoss.c effPCPBossKAGUAttackDraw 2
+src/smt3/effect/effPCPBoss.c effPCPBossKAGUAttackDraw 1
 src/smt3/effect/effPCPBoss.c effPCPBossKAGUInvokeDraw 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Bingo_Draw 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Draw 1

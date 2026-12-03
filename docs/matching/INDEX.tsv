@@ -131,12 +131,12 @@ effPCPBossKAGUInvokeDraw	effect/effPCPBoss	0x2E0	181 of 184 words match	docs/mat
 effPCPBossONGYDraw	effect/effPCPBoss	0x598	35 of 358 words differ	docs/matching/effect/effPCPBoss.md	270
 effPCPBossKAGU2AttackDraw	effect/effPCPBoss	0x424	265 of 265 words match	docs/matching/effect/effPCPBoss.md	311
 effPCPBossKAGUAttackDraw	effect/effPCPBoss	0x35C	215 of 215 words match	docs/matching/effect/effPCPBoss.md	340
-effPCPDANTE_ShowTime_ShowTime_Draw	effect/effPCPBoss	0x358	214 of 214 words match	docs/matching/effect/effPCPBoss.md	379
-dds3EffectBlurDrawQuad	effect/effPCPBoss	640 bytes	160 of 160 words match	docs/matching/effect/effPCPBoss.md	417
-effPCPScreenCrackModelCopy	effect/effPCPBoss	72 bytes	18 of 18 words match	docs/matching/effect/effPCPBoss.md	432
-effPCPDANTE_ShowTime_Bingo_Draw	effect/effPCPBoss	0x370		docs/matching/effect/effPCPBoss.md	469
-effPCPBossBUNSINDraw	effect/effPCPBoss	0x504	302 of 314 words differ	docs/matching/effect/effPCPBoss.md	569
-effPCPBossBUNSINDrawPoly	effect/effPCPBoss	772 bytes	65 of 193 words differ	docs/matching/effect/effPCPBoss.md	615
+effPCPDANTE_ShowTime_ShowTime_Draw	effect/effPCPBoss	0x358	214 of 214 words match	docs/matching/effect/effPCPBoss.md	382
+dds3EffectBlurDrawQuad	effect/effPCPBoss	640 bytes	160 of 160 words match	docs/matching/effect/effPCPBoss.md	420
+effPCPScreenCrackModelCopy	effect/effPCPBoss	72 bytes	18 of 18 words match	docs/matching/effect/effPCPBoss.md	435
+effPCPDANTE_ShowTime_Bingo_Draw	effect/effPCPBoss	0x370		docs/matching/effect/effPCPBoss.md	472
+effPCPBossBUNSINDraw	effect/effPCPBoss	0x504	302 of 314 words differ	docs/matching/effect/effPCPBoss.md	572
+effPCPBossBUNSINDrawPoly	effect/effPCPBoss	772 bytes	65 of 193 words differ	docs/matching/effect/effPCPBoss.md	618
 Effect face indices and Radiate axis				docs/matching/effect/effPCPMisc.md	3
 Sparkle sphere preset pointer	effect	4 bytes		docs/matching/effect/effPCPMisc.md	17
 Default packet triangle indices				docs/matching/effect/effPacket.md	3

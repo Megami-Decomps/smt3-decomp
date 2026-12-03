@@ -2966,7 +2966,7 @@ void effPCPBossKAGUAttackDraw(effPCPBossKAGUAttack_t *work)
     if (effBTLSkillCheckRun() != 0) {
         model = effBTLSkillGetInvokeFormation();
     } else {
-        FAKEMATCH_ASM_REG(nbFormation_t *, found, "$22") = NULL;
+        nbFormation_t *found = NULL;
         model = nbGetMainProcessData()->form;
         searchIndex = 0;
         while (searchIndex < 32) {

@@ -339,17 +339,19 @@ passed. Source `910bd87f2ed6d9271eaa2794aaa67076ef33c3c4` has green exact-source
 
 ## effPCPBossKAGUAttackDraw (effect/effPCPBoss, 0x35C)
 
-215 of 215 words match at 860 bytes. Two explicit local `$22` bindings are
-SMT3 reconstruction aids on **nonoverlapping real lifetimes**, not historical
-source evidence. Fallback found initializes NULL, receives only an actual
-matching formation and feeds the NULL/early-return guard; the direct path
-bypasses it. Qualified life RTL marks that hard-register value dead at the
-guard. Only later does groupIndex initialize zero for its genuine outer-loop
-comparison, addressing and increment. Both use ABI-preserved callee-saved
-storage across actual callbacks; prologue/epilogue save and restore `$22`.
-No live caller-clobbered binding, overlap, fake consumer, artificial lifetime
-or instruction-emitting scalar asm is introduced. Existing VU helpers are
-actual hardware handoffs, not part of this allocation allowance.
+215 of 215 words match at 860 bytes. The fallback uses an ordinary
+`nbFormation_t *found`: a single deletion of its historical `$22` binding
+retains byte-identical stock assembly, the complete linked owner and the
+retail image. It initializes NULL, receives only an actual matching formation
+and feeds the early-return guard; the direct path bypasses it. Retail uses
+`$22` for the dead-at-guard snapshot and retains the current formation separately
+in `$17`. Routing later consumers through the equivalent `found` pointer is not
+needed and matches only 204 of 215 words.
+
+One explicit local `$22` binding remains on `groupIndex`, the genuine
+later outer-loop comparison and increment. Its ABI-preserved lifetime begins
+after the search. It is a target-specific reconstruction aid, not historical
+source evidence. Existing VU helpers are actual hardware handoffs.
 
 Unsigned i genuinely indexes eight marks, dies at that phase's exit, then
 reinitializes for each eight-polygon loop with the native index-6 exclusion.
@@ -360,9 +362,10 @@ No phase value leaks across reset; no extra memory operation or callback is
 added. Real eight-entry groups, 32 slots, fallback domain, BED stores and VU
 scratch remain unchanged, without fabricated bounds or padding.
 
-Controls isolate the dependency: fallback binding plus faithful BED order
-reaches 197/215 words, the disjoint group binding 203/215, genuine index reuse
-210/215, and native independent cursor increment order completes the match.
+Historical controls reached 197/215 with the fallback binding plus faithful
+BED order, 203/215 with the disjoint group binding, and 210/215 with genuine
+index reuse; native independent cursor increment order completed the match.
+With all later changes in place, the fallback binding alone is redundant.
 A broad work-pointer binding disrupted induction and was rejected. Final merged
 owner plain/dump assembly, allocated sections, relocation contracts and complete
 function inventory pass independent parity; KAGU2's body is unchanged. The
