@@ -17,8 +17,6 @@ extern u32 nbCameraPressThrough;
 
 extern u32 nbCameraPressFrame;
 
-void nbCameraPressStart(void);
-
 /* Native 0x28-byte inline blur parameter bodies, corroborated by the HD
  * player/enemy blur names. Access the primary abgr member, not a scalar
  * array: this lets ee-gcc keep the independent frame reload before the store. */
@@ -66,26 +64,16 @@ void nbCameraPressProcessRun(void)
 }
 
 
-/* NON_MATCHING. Behaviour checked against retail: 3 PCSX2 call vectors give the same return and memory,
- * battle_0_1, capture_006, capture_010, covering only the paths those calls took.
- * (sdfport 73e010f, tools/funcvec, tests/funcvec.sh). */
-#ifdef NON_MATCHING
+/* The zero-through branch is a local block of this routine. */
 void nbCameraPressProcessInit(void)
 {
-    if (nbCameraPressThrough == 0) {
-        nbCameraPressStart();
-    } else {
+    u32 through = nbCameraPressThrough;
+    if (through) {
         nbCameraPressRunFlag = FALSE;
         nbCameraPressThrough = FALSE;
         nbCameraPressFrame = SDF_FRAMES(100);
+        return;
     }
-}
-#else
-INCLUDE_ASM(const s32, "newbattle/nbCameraPress", nbCameraPressProcessInit);
-#endif
-
-void nbCameraPressStart(void)
-{
     nbCameraPressFrame = 0;
     nbCameraPressRunFlag = TRUE;
 }

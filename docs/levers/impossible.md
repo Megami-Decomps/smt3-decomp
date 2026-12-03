@@ -57,15 +57,20 @@ by C:
 unrolled block through `jr $2` on a computed label address, which no C
 construct reaches.
 
-`newbattle/nbCameraPress`'s `nbCameraPressProcessInit` is frameless and ends
-`beqz $2, nbCameraPressStart`, a conditional branch into the next symbol's
-entry. ee-gcc 2.96 does sibling-call a trailing `void` call, but it keeps the
-prologue while doing so: `kernel/dds3StartMenu`'s `InitTitleProcess` has
-`sd $31`, `ld $31` and then `j dds3AdminiCallSequence`. Every spelling here
-(if/else, an early `return` either way round, an explicit `return;` after the
-call, and a `goto`) emits the same 60-byte framed `jal`. The two symbols are
-one routine with a second entry point, the same shape as `fldSetTerminalState`
-above; `nbCameraPressStart`'s matching two-store body is what `beqz` reaches.
+### Recovered: press camera initialization
+
+The generated PS2 analysis split `nbCameraPressProcessInit` at the
+`nbCameraPressStart` label. Retail's only transfer to that label is the
+conditional branch at `0x1BA7DC`. No caller or address reference identifies a
+separate entry, and the [pinned HD body witness](https://github.com/smt-ret/smt3-reconstructed-sources/blob/a03e0353e335f94a74985477d87df4b24aa331cd/src/nbCameraPress.c#L28-L49)
+has both arms in its single initialization routine. The PS2 extent is
+`[0x1BA7D8, 0x1BA808)`, including the alignment word between the two arms.
+The former entry is retained in the split metadata as a local branch label.
+
+The ordinary-C early return reproduces all twelve words. A nonzero through
+flag clears Run and Through and sets the frame to 100; otherwise the frame is
+cleared before Run is set. This recovers one contiguous routine, not two
+matches. The following function remains at `0x1BA808`.
 
 Two more are epilogue-only symbols, which makes the function above each of them
 unwritable too until the split is corrected:
