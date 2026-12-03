@@ -7159,7 +7159,6 @@ u16 cmpGetSkillCost(u16 skill, u16 *work)
 extern const u8 D_0053FEB8[];
 extern char cmpFmtSkillCost[];
 
-#ifdef NON_MATCHING
 void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
                          s8 rowFlag, s8 selected, u16 *work, u16 skill, s32 alpha)
 {
@@ -7167,6 +7166,7 @@ void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
     s32 colors[4];
     s32 adjustedAlpha;
     s32 scaled;
+    s32 gray;
     /* The sprite and returned font have distinct live phases around the draw calls. */
     s32 sprite;
     s32 icon;
@@ -7183,10 +7183,11 @@ void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
         }
     }
     scaled = (s32)((u32)adjustedAlpha * 96u);
-    if (scaled < 0) {
-        scaled += 0xFF;
-    }
-    colors[3] = colors[2] = colors[1] = colors[0] = (scaled >> 8) | 0x80808000;
+    gray = (scaled / 256) | (s32)0x80808000u;
+    colors[0] = gray;
+    colors[1] = gray;
+    colors[2] = gray;
+    colors[3] = gray;
 
     if (skill >= 0x120) {
         sprite = 0x14;
@@ -7201,25 +7202,18 @@ void cmpDrawSkillListRow(s32 x, s32 y, s32 textColor, u16 unusedSkill,
                          D_00345D88, fclSpriteTable, 0x47);
     } else {
         u16 cost = cmpGetSkillCost(skill, work);
-        /* Keep the real default available for the later icon classification. */
-        baseIcon = 2;
         sprintf(buffer, cmpFmtSkillCost, cost);
+        baseIcon = 2;
         {
             /* The native font call prepares X and priority before its sprite delay slot. */
             s32 fontX = x;
             s32 priority = 0x10;
-            sprite = baseIcon;
             font = frwGetSmallNumFontFRQ(fontX, (s32)((u32)y + 0x10u), priority, (u32)textColor, buffer, NULL);
         }
         frDrawFontOt(font, 1, 0x47);
         frDestroyFontRequestAfter(font);
 
-        {
-            s32 alternate = rowFlag != 0;
-            if (selected == 0) {
-                sprite = alternate;
-            }
-        }
+        sprite = selected == 0 ? (rowFlag != 0) : baseIcon;
         icon = cmpGetSkillIcon(skill);
         switch (icon) {
         case 1:
@@ -7244,9 +7238,6 @@ drawIconTwo:
 done:
     return;
 }
-#else
-INCLUDE_ASM(const s32, "code_0022C578", cmpDrawSkillListRow);
-#endif
 
 
 void cmpDrawSkillListScrollBar(s32 a, cmpCursorInfo_t *cursor)

@@ -68,21 +68,21 @@ cmpDrawListItemBox	code_0022C578	0x174		docs/matching/code_0022C578.md	1689
 cmpDrawStatusGauge	code_0022C578	0x130	42 of 76 words match	docs/matching/code_0022C578.md	1755
 campDhDrawBackground (0x00233B68)				docs/matching/code_0022C578.md	1922
 cmpDrawListRows	0x0023C170	500 bytes		docs/matching/code_0022C578.md	1956
-cmpDrawSkillListRow	code_0022C578	0x230	112 of 137 words differ	docs/matching/code_0022C578.md	2000
-cmpDrawSkillRowText (0x314)			141 of 194 words differ	docs/matching/code_0022C578.md	2022
-cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2043
-Camp item and skill message tables				docs/matching/code_0022C578.md	2065
-Parameter gauge row map				docs/matching/code_0022C578.md	2073
-Camp affinity and name text				docs/matching/code_0022C578.md	2081
-nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2090
-campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2106
-cmpChangeCursorListNums	code_0022C578	0x120	65 of 70 words differ	docs/matching/code_0022C578.md	2123
-func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2150
-cmpDrawSkillIcons (0x1A8)				docs/matching/code_0022C578.md	2164
-campDhDrawBoxSprite	code_0022C578	0x134	28 of 77 words differ	docs/matching/code_0022C578.md	2180
-cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2208
-cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2236
-cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2272
+cmpDrawSkillListRow	code_0022C578	0x230		docs/matching/code_0022C578.md	2000
+cmpDrawSkillRowText (0x314)			141 of 194 words differ	docs/matching/code_0022C578.md	2021
+cmpDrawBoxG	code_0022C578	0x198	102 of 102 words match	docs/matching/code_0022C578.md	2042
+Camp item and skill message tables				docs/matching/code_0022C578.md	2064
+Parameter gauge row map				docs/matching/code_0022C578.md	2072
+Camp affinity and name text				docs/matching/code_0022C578.md	2080
+nmeDrawGradQuad	code_0022C578	0x5C0		docs/matching/code_0022C578.md	2089
+campDrawStockHighlight	code_0022C578	0x1FC	127 of 127 words match	docs/matching/code_0022C578.md	2105
+cmpChangeCursorListNums	code_0022C578	0x120	65 of 70 words differ	docs/matching/code_0022C578.md	2122
+func_002413B8	code_0022C578	0x1CC		docs/matching/code_0022C578.md	2149
+cmpDrawSkillIcons (0x1A8)				docs/matching/code_0022C578.md	2163
+campDhDrawBoxSprite	code_0022C578	0x134	28 of 77 words differ	docs/matching/code_0022C578.md	2179
+cmpUpdateListSelection (0x15C)				docs/matching/code_0022C578.md	2207
+cmpDrawScrollBar (0x170)			72 of 92 words differ	docs/matching/code_0022C578.md	2235
+cmpDrawPanelEffBox (0x204)			95 of 130 words differ	docs/matching/code_0022C578.md	2271
 pipeMakeNodeLink	code_0029B780	0x80	7 of 32 words differ	docs/matching/code_0029B780.md	3
 dds3DrawConfigText	code_0029B780	580 bytes	145 of 145 words match	docs/matching/code_0029B780.md	30
 dds3DrawConfigPanel	code_0029B780	0x258		docs/matching/code_0029B780.md	46
