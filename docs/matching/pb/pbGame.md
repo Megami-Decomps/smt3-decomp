@@ -425,3 +425,18 @@ The stage navigator wraps across exactly three level indices. The table
 contains one pointer per level; the stage number, label and clear-bit
 readers follow those pointers. The three original level records and the
 four bytes after the table stay raw.
+
+## Shared block group database layout
+
+The block database allocator clears 0x108 bytes: a count, 64 group pointers
+and the material pointer at +0x104. Lookup and deletion use that same object,
+not a second structure whose entry array ends after one pointer.
+`pbGameDraw` uses the real group type when calling `pbFreeGroupEntry`, which
+releases the block allocation handle at +0xA0 of the 0x100-byte group.
+The shared block descriptor retains its 0x90-byte stride and eight
+outline vertices beginning at +0x10.
+
+The configured compiler emits identical assembly and objects for both
+owners, and the full rebuild is byte-for-byte retail. There is no change to
+the valid-count contract, group search or deletion order, or guards, and
+no new matching credit.

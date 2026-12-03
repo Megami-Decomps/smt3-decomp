@@ -583,6 +583,7 @@ viewModeCamera	pb/pbGame	0x114	69 of 69 words match	docs/matching/pb/pbGame.md	2
 moveBlock	pb/pbGame	0x8C	31 of 35 words match	docs/matching/pb/pbGame.md	285
 deleteMoveBlock (0x144)			48 of 80 words differ	docs/matching/pb/pbGame.md	401
 Level selection pointer table				docs/matching/pb/pbGame.md	422
+Shared block group database layout				docs/matching/pb/pbGame.md	429
 pbRebuildOutline	pb/pbGameDraw	392 bytes	98 of 98 words match	docs/matching/pb/pbGameDraw.md	3
 Button rotation table				docs/matching/pb/pbKeyConv.md	3
 pb_draw_error_Process	pb/pbMCard	540 bytes	27 of 135 words	docs/matching/pb/pbMCard.md	3

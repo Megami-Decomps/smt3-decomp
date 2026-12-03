@@ -2,6 +2,7 @@
 #include "sdfFrame.h"
 #include "sdk_libgcc.h"
 #include "pbRecord.h"
+#include "pbBlockGroup.h"
 #include "pbLevelTable.h"
 #include "kernel.h"
 #include "libsdf.h"
@@ -17,8 +18,6 @@ typedef struct pbProcHandle_t pbProcHandle_t;
 typedef struct { s32 value; } pbPanelValue_t;
 
 typedef struct { s32 code, unk04, timer; } pbErrorWork_t;
-
-typedef struct pbGroupDB_t pbGroupDB_t;
 
 typedef struct
 {
@@ -52,10 +51,6 @@ typedef struct
     s32 drawCount;
 } pbMapWork_t;
 
-typedef struct { u8 unk00[4]; u16 group; } pbGroupEntry_t;
-
-struct pbGroupDB_t { u32 count; pbGroupEntry_t *entry[1]; };
-
 typedef struct
 {
     s32 flg;
@@ -72,45 +67,12 @@ typedef struct
 
 typedef struct { u8 unk00[8]; s32 modelIndex; } pbPanelModel_t;
 
-typedef struct
-{
-    u16 kind;
-    s16 x, y;
-    u16 outline_num;
-    u8 reserved08[8];
-    f32 outlineVertices[8][4];
-} pbBlockEntry_t;
-
-typedef struct
-{
-    s32 value;
-    u16 grpID;
-    u16 num;
-    u8 unk08[8];
-    u16 kind;
-    s16 cellX, cellY;
-    u8 unk16[0x8A];
-    sdfMemHandle_t *blockMem;
-    /* Unrecovered bytes between the allocation handle and locked block pointer. */
-    u8 blockStorageGap[0xC];
-    pbBlockEntry_t *blk;
-    union {
-        sdfVector4_t rotation;
-        struct { f32 rotationX, rot, rotationZ; u8 reservedC0[4]; };
-    };
-    sdfVector3_t position;
-    u8 reservedD0[4];
-    u32 colors[8];
-    u8 reservedF4[0xC];
-} pbGroupData_t;
-
 typedef struct { s16 index; u16 step; u8 unk04[4]; pbGroupData_t *block; } pbRoundBlock_t;
 
 typedef struct { s16 dir; u16 step; f32 speed; s32 unk08; } pbMoveCharWork_t;
 
 typedef struct { s32 dir; f32 angle; } pbRoundCamWork_t;
 
-typedef struct { u32 count; pbGroupEntry_t *entry[0x40]; sdfMat_t *mat; } pbBlockDB_t;
 
 typedef struct { s16 x, y; } pbGoalPos_t;
 
@@ -122,7 +84,7 @@ struct pbProcHandle_t
     dds3ProcessID_t *id;
     union { u32 flags; struct { u16 unk04, state; }; };
     s16 x, y;
-    union { pbPanelValue_t *value; pbGroupDB_t *groupDB; pbMyChar_t *chara;
+    union { pbPanelValue_t *value; pbMyChar_t *chara;
             pbRecord_t *record; pbExit_t *mat; pbBlockDB_t *blockDB;
             pbPanelModel_t *model; pbRoundBlock_t *round; pbErrorWork_t *error;
             pbViewCamWork_t *viewCam; pbMoveCharWork_t *moveChar;
@@ -234,7 +196,6 @@ extern void dds3SetQuake(s32 frame, s32 range);
 
 extern void pbDeleteGroupEntry(pbProcHandle_t *db, u32 grpID);
 
-extern void pbRebuildOutline(pbGroupData_t *p);
 
 extern pbProcHandle_t *pbStartMoveBlock(pbProcHandle_t *parent, pbGroupData_t *grp, s32 dir);
 
@@ -294,8 +255,6 @@ extern void updateMotion(void);
 
 extern void pbFreeGroupHandles(pbBlockDB_t *db);
 
-extern void pbFreeGroupEntry(pbGroupData_t *entry);
-
 extern void fclClearFlag(s8 flag);
 
 extern dds3ProcessID_t *dds3SearchProcessName(char *namestr);
@@ -341,8 +300,6 @@ extern void pbSetGameCamera1(void);
 extern void pbSetGameCamera2(void);
 
 extern void pbPreviousRecord(void);
-
-extern void *pbFindGroupEntry(pbGroupDB_t *db, u32 group);
 
 extern dds3ProcessID_t *dds3StartProcess(char *v1, u32 dDS3_PRIORITY_DRAW_PB, s32 v2,
                                          s32 v3, dds3ProcessFunc_t drawExit,
@@ -1856,12 +1813,12 @@ void pbRoundStagePrev(s16 *plevel, s16 *pstage) {
     }
 }
 
-void *pbFindGroupEntry(pbGroupDB_t *db, u32 group) {
-    pbGroupEntry_t *found = NULL;
+void *pbFindGroupEntry(pbBlockDB_t *db, u32 group) {
+    pbGroupData_t *found = NULL;
     u32 i;
     for (i = 0; i < db->count; i++) {
-        pbGroupEntry_t *e = db->entry[i];
-        if (group == e->group) {
+        pbGroupData_t *e = db->entry[i];
+        if (group == e->grpID) {
             found = e;
             break;
         }
@@ -1869,7 +1826,6 @@ void *pbFindGroupEntry(pbGroupDB_t *db, u32 group) {
     return found;
 }
 
-extern void pbRebuildOutline(pbGroupData_t *group);
 extern sdfMemHandle_t *sdfMemAllocDirect(s32 size);
 extern void *sdfMemLock(sdfMemHandle_t *handle);
 
@@ -1891,10 +1847,10 @@ void pbAddGroupEntry(pbBlockDB_t *db)
             if (kind < 5) {
                 if (kind >= 3) {
                     id = cell & 0x7FF;
-                    if (pbFindGroupEntry((pbGroupDB_t *)db, id) == NULL) {
+                    if (pbFindGroupEntry(db, id) == NULL) {
                         db->entry[db->count] = sdfChipAllocDirect(sizeof(pbGroupData_t));
                         memset(db->entry[db->count], 0, sizeof(pbGroupData_t));
-                        group = (pbGroupData_t *)db->entry[db->count];
+                        group = db->entry[db->count];
                         if (kind == 3) {
                             kind = 2;
                             pbMapWork->area.map.blk[index][column] =
@@ -1925,7 +1881,7 @@ void pbAddGroupEntry(pbBlockDB_t *db)
             cellKind = cell >> 13;
             if (cellKind < 6) {
                 if (cellKind >= 2) {
-                    group = pbFindGroupEntry((pbGroupDB_t *)db, cell & 0x7FF);
+                    group = pbFindGroupEntry(db, cell & 0x7FF);
                     group->num++;
                 }
             }
@@ -1938,7 +1894,7 @@ void pbAddGroupEntry(pbBlockDB_t *db)
             blockKind = blockCell >> 13;
             if (blockKind < 6) {
                 if (blockKind >= 2) {
-                    group = pbFindGroupEntry((pbGroupDB_t *)db, blockCell & 0x7FF);
+                    group = pbFindGroupEntry(db, blockCell & 0x7FF);
                     if (group->blk == NULL) {
                         group->blockMem = sdfMemAllocDirect(group->num * sizeof(pbBlockEntry_t));
                         group->blk = sdfMemLock(group->blockMem);
@@ -1953,7 +1909,7 @@ void pbAddGroupEntry(pbBlockDB_t *db)
         }
     }
     for (index = 0; index < db->count; index++) {
-        pbRebuildOutline((pbGroupData_t *)db->entry[index]);
+        pbRebuildOutline(db->entry[index]);
     }
 }
 
@@ -1965,7 +1921,7 @@ void pbFreeGroupEntry(pbGroupData_t *entry) {
 void pbFreeGroupHandles(pbBlockDB_t *db) {
     u32 i;
     for (i = 0; i < db->count; i++) {
-        pbFreeGroupEntry((pbGroupData_t *)db->entry[i]);
+        pbFreeGroupEntry(db->entry[i]);
     }
     db->count = 0;
 }
@@ -2049,7 +2005,7 @@ s32 pb_proc_block_DB_Process(dds3ProcessID_t *id)
     sdfDrawTagInit(outlineTag);
     sdf3DPrimLinkMat(mapTag, db->mat, NULL);
     for (i = 0; i < db->count; i++) {
-        group = (pbGroupData_t *)db->entry[i];
+        group = db->entry[i];
         pbSetPrimMatrix(&group->rotation, &group->position, mapTag);
         memset(&position, 0, sizeof(position));
         for (j = 0; j < group->num; j++) {

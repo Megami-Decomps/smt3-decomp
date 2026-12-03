@@ -24,7 +24,7 @@ both native and emitted sizes when they differ.
 | 13 | field/fldTest | [field/fldTest.md](field/fldTest.md) |
 | 12 | field/fldAutoMap | [field/fldAutoMap.md](field/fldAutoMap.md) |
 | 12 | event/evtEventViewer | [event/evtEventViewer.md](event/evtEventViewer.md) |
-| 10 | pb/pbGame | [pb/pbGame.md](pb/pbGame.md) |
+| 11 | pb/pbGame | [pb/pbGame.md](pb/pbGame.md) |
 | 10 | newbattle/nbActionProcess | [newbattle/nbActionProcess.md](newbattle/nbActionProcess.md) |
 | 9 |  | [rodata-fill-audit.md](rodata-fill-audit.md) |
 | 9 | newbattle/nbStageProcess | [newbattle/nbStageProcess.md](newbattle/nbStageProcess.md) |

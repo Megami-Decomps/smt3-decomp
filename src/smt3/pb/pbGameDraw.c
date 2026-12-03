@@ -1,5 +1,6 @@
 #include "common.h"
 #include "pbRecord.h"
+#include "pbBlockGroup.h"
 #include "kernel.h"
 #include "libsdf.h"
 #include "scr.h"
@@ -12,8 +13,6 @@ typedef struct pbProcHandle_t pbProcHandle_t;
 typedef struct { s32 value; } pbPanelValue_t;
 
 typedef struct { s32 code, unk04, timer; } pbErrorWork_t;
-
-typedef struct pbGroupDB_t pbGroupDB_t;
 
 typedef struct
 {
@@ -42,10 +41,6 @@ typedef struct
     struct pbProcHandle_t *helpProc;
 } pbMapWork_t;
 
-typedef struct { u8 unk00[4]; u16 group; } pbGroupEntry_t;
-
-struct pbGroupDB_t { u32 count; pbGroupEntry_t *entry[1]; };
-
 typedef struct
 {
     s32 flg;
@@ -57,32 +52,7 @@ typedef struct { f32 scale; u8 unk04[0xC]; sdfVector4_t eye, target; } pbViewCam
 
 typedef struct { u8 unk00[8]; s32 modelIndex; } pbPanelModel_t;
 
-typedef struct {
-    u16 kind;
-    s16 x, y;
-    u16 outline_num;
-    u8 reserved08[8];
-    f32 outline[8][4];
-} pbBlockEntry_t;
-
-typedef struct
-{
-    s32 value;
-    u16 grpID;
-    u16 num;
-    u8 unk08[0xA];
-    s16 cellX, cellY;
-    u8 unk16[0x9A];
-    pbBlockEntry_t *blk;
-    u8 unkB4[4];
-    f32 rot;
-    u8 unkBC[8];
-    f32 x, y, z;
-} pbGroupData_t;
-
 typedef struct { s16 index; u16 step; u8 unk04[4]; pbGroupData_t *block; } pbRoundBlock_t;
-
-typedef struct { u32 count; pbGroupData_t *group[0x40]; sdfMat_t *mat; } pbBlockDB_t;
 
 
 /* Common panel work header: its constructor installs process and data links. */
@@ -91,7 +61,7 @@ struct pbProcHandle_t
     dds3ProcessID_t *id;
     union { u32 flags; struct { u16 unk04, state; }; };
     s16 x, y;
-    union { pbPanelValue_t *value; pbGroupDB_t *groupDB; pbMyChar_t *chara;
+    union { pbPanelValue_t *value; pbMyChar_t *chara;
             pbRecord_t *record; pbExit_t *mat; pbBlockDB_t *blockDB;
             pbPanelModel_t *model; pbRoundBlock_t *round; pbErrorWork_t *error;
             pbViewCamWork_t *viewCam; } data;
@@ -132,11 +102,7 @@ extern void pb_proc_block_DB_Shutdown(dds3ProcessID_t *id);
 
 extern void pbFreeRecord(pbRecordSlot_t *slot);
 
-extern void pbFreeGroupEntry(dds3ModelResrc_t *entry);
-
 extern void pbClearRecord(pbProcHandle_t *p);
-
-extern void *pbFindGroupEntry(pbGroupDB_t *db, u32 group);
 
 extern dds3ProcessID_t *dds3StartProcess(char *v1, u32 dDS3_PRIORITY_DRAW_PB, s32 v2,
                                          s32 v3, dds3ProcessFunc_t drawExit,
@@ -164,19 +130,19 @@ pbProcHandle_t *pbStartBlockDataBase(pbProcHandle_t *parent) {
 }
 
 void *pbSearchGroupDB(pbProcHandle_t *p, u32 grpID) {
-    return pbFindGroupEntry(p->data.groupDB, grpID);
+    return pbFindGroupEntry(p->data.blockDB, grpID);
 }
 
 void pbDeleteGroupEntry(pbProcHandle_t *panel, u32 group) {
-    pbGroupDB_t *db = panel->data.groupDB;
+    pbBlockDB_t *db = panel->data.blockDB;
     s32 removed = 0;
     u32 i;
     for (i = 0; i < db->count; i++) {
         if (removed != 0) {
             db->entry[i - 1] = db->entry[i];
         }
-        if (db->entry[i]->group == group) {
-            pbFreeGroupEntry((dds3ModelResrc_t *)db->entry[i]);
+        if (db->entry[i]->grpID == group) {
+            pbFreeGroupEntry(db->entry[i]);
             removed = 1;
         }
     }
@@ -195,13 +161,13 @@ void pbDumpBlockData(pbProcHandle_t *p) {
     printf("\n(( block data ))\n");
     for (; i < db->count; i++) {
         printf("ID = %d, (core x,y) = (%d, %d) %dblocks\n",
-               db->group[i]->grpID, db->group[i]->cellX,
-               db->group[i]->cellY, db->group[i]->num);
-        for (j = 0; j < db->group[i]->num; j++) {
+               db->entry[i]->grpID, db->entry[i]->cellX,
+               db->entry[i]->cellY, db->entry[i]->num);
+        for (j = 0; j < db->entry[i]->num; j++) {
             printf("\t(x,y) = (%d, %d) type = %s : outline = %d\n",
-                   db->group[i]->blk[j].x, db->group[i]->blk[j].y,
-                   names[db->group[i]->blk[j].kind],
-                   db->group[i]->blk[j].outline_num >> 1);
+                   db->entry[i]->blk[j].x, db->entry[i]->blk[j].y,
+                   names[db->entry[i]->blk[j].kind],
+                   db->entry[i]->blk[j].outline_num >> 1);
         }
     }
 }
@@ -235,12 +201,12 @@ void pbRebuildOutline(pbGroupData_t *group)
                 pbBlockEntry_t *destination = EE_ADDR_AS(pbBlockEntry_t *, (u32)i * sizeof(pbBlockEntry_t) + EE_ADDR(group->blk));
                 n = destination->outline_num;
                 destination->outline_num += 2;
-                destination->outline[n][0] = pbOutlineEdgeTable[side].from[0] + x;
-                destination->outline[n][1] = pbOutlineEdgeTable[side].from[1];
-                destination->outline[n][2] = pbOutlineEdgeTable[side].from[2] + z;
-                destination->outline[n + 1][0] = pbOutlineEdgeTable[side].to[0] + x;
-                destination->outline[n + 1][1] = pbOutlineEdgeTable[side].to[1];
-                destination->outline[n + 1][2] = pbOutlineEdgeTable[side].to[2] + z;
+                destination->outlineVertices[n][0] = pbOutlineEdgeTable[side].from[0] + x;
+                destination->outlineVertices[n][1] = pbOutlineEdgeTable[side].from[1];
+                destination->outlineVertices[n][2] = pbOutlineEdgeTable[side].from[2] + z;
+                destination->outlineVertices[n + 1][0] = pbOutlineEdgeTable[side].to[0] + x;
+                destination->outlineVertices[n + 1][1] = pbOutlineEdgeTable[side].to[1];
+                destination->outlineVertices[n + 1][2] = pbOutlineEdgeTable[side].to[2] + z;
             }
         }
     }
