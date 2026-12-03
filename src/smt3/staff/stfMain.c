@@ -146,15 +146,10 @@ scroll:
         dds3FadeOut(0, 0, 0, 0x28);
     }
     {
-        /* Preserve the actual wrapped numerator/result lifetime. Compute the
-         * independent scroll quotient first to retain the native divide order.
-         * These local constraints reconstruct codegen, not original spelling. */
-        FAKEMATCH_ASM_REG(s32, endRow, "$2");
-        s32 scrollBlock;
-        endRow = (s32)((u32)stfStaffRollTable[0xB4].y + 0xE0u);
-        scrollBlock = oStaff_UI->scrollY / 0x3C;
-        endRow = endRow / 0x1E + 6;
-        if (endRow < scrollBlock) {
+        s32 paddedEndY = (s32)((u32)stfStaffRollTable[0xB4].y + 0xE0u);
+        s32 scrollBlock = oStaff_UI->scrollY / 0x3C;
+        s32 lastRowBlock = paddedEndY / 0x1E;
+        if (lastRowBlock + 6 < scrollBlock) {
             arg = 0x2B4;
             dds3AdminiCallSequence(7, &arg, 4, 0);
         }

@@ -191,4 +191,4 @@ src/smt3/sdk/libkernl.c sceSifRebootIop 2
 src/smt3/sdk/libkernl.c sceSifSetIopAddr 1
 src/smt3/sdk/libmc.c sceMcSetFileInfo 1
 src/smt3/sdk/libmc.c sceMcSync 1
-src/smt3/staff/stfMain.c stfMain2 2
+src/smt3/staff/stfMain.c stfMain2 1

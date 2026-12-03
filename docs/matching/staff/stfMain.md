@@ -11,6 +11,16 @@ no assembler output except debug source location. Fusing those assignments
 into one initializer instead swaps four words in the coordinate calculation.
 The unrelated reset-store and terminal-row aids remain unchanged.
 
+### Ordinary terminal-row calculation
+
+Keep the wrapped padded row coordinate, its signed line-block quotient and
+the six-block completion offset distinct. Their real use is the terminal
+sequence test; no fixed register is needed. The row and scroll state are
+still read after the optional fade call. The complete assembly and object
+are byte-identical with and without the binding in production, SKIP_ASM,
+and both draft contexts. The linked credits routine still matches all 724
+retail bytes. This removes one compiler aid and adds no matching credit.
+
 ### Historical unbound reconstruction
 
 155 of 181 words match at the native 724-byte size in the guarded draft.
