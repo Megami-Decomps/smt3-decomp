@@ -2,30 +2,20 @@
 
 ## evtEventViewerProcess3 (event/evtEventViewer, 0x16C)
 
-91 of 91 words match at the exact 364-byte size. The complete owner has
-55 matching functions and no differences, including its owned data; the five
-remaining guarded drafts compile.
+91 of 91 words match at 364 bytes in ordinary C. One actual
+pause predicate survives the join after the optional `FrameSelect` call.
+Without the call, it is the predicate just sampled from the current viewer.
+When the call runs, reload the pause bit from the current viewer before
+deciding whether to advance the clock. Both paths use the same zero return.
+The end-of-playback flag toggle and stop callback are unchanged.
 
-The last three differing words were the pause test after `FrameSelect`.
-Retail reloads `viewerinfo->flags` into `$2`, masks it there and branches on
-it; the branch delay slot replaces the dead pause value with the zero return.
-The ordinary expression instead reserved `$2` for the return and used `$3`
-for the load, mask and branch.
-
-A local signed `paused` scalar, initialized from the real post-call flags
-reload, is bound to native `$2` in a block after `FrameSelect`. It has a real
-branch consumer and is dead before any later call. This is a target-specific
-compiler reconstruction aid, not evidence of original source spelling. No
-empty asm operand is necessary: the declaration alone gives the exact owner.
-With the generic empty `+r` operand alone, 74 of 91 words match; with the
-ordinary expression, 88 of 91 words match.
-
-Direct actual-compiler plain and `-da` compiles produce identical whole-owner
-assembly after normalizing file names and compiler diagnostic comments, and
-identical complete `.text` and relocation sections.
-Internal debugger hooks were unavailable, so no unobserved allocator decision
-is claimed. Behavior, calls, field widths, callback-sensitive reloads and return
-values are unchanged. PiM supplied the local live-value binding and ablation.
+The previous split early-return spelling emitted 88 of 91 words without a
+binding: after the callback, GCC used a separate register for the test.
+Expressing both paths through their shared pause predicate restores the
+native flag load, mask and branch without a register binding. The previous
+binding is removed. The complete owner retains its function, allocated
+data and relocation contract, and the linked executable is byte-identical
+to retail. This source cleanup adds no matching credit.
 
 ## RunFrameUnit (event/evtEventViewer, 0x94)
 

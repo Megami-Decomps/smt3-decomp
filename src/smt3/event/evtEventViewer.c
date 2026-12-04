@@ -2716,6 +2716,8 @@ pop_menu:
 
 saddr_t evtEventViewerProcess3(void)
 {
+    s32 paused;
+
     if (viewerinfo->nowframe != viewerinfo->oldframe) {
         evtRunFrame(viewerinfo->nowframe);
     }
@@ -2745,22 +2747,18 @@ saddr_t evtEventViewerProcess3(void)
         viewerinfo->flags ^= 1;
         evtViewerStopFrame();
     }
-    if ((viewerinfo->flags & 1) != 0) {
+    paused = viewerinfo->flags & 1;
+    if (paused != 0) {
         FrameSelect();
-        {
-            /* Reconstruction aid: keep the real pause test in the native
-             * return register. Its value dies at the branch, before any call. */
-            FAKEMATCH_ASM_REG(s32, paused, "$2") = viewerinfo->flags & 1;
-            if (paused != 0) {
-                return 0;
-            }
-        }
+        paused = viewerinfo->flags & 1;
     }
-    if (viewerinfo->nowframe >= viewerinfo->lastframe) {
-        viewerinfo->flags ^= 1;
-        evtViewerStopFrame();
-    } else {
-        viewerinfo->nowframe = viewerinfo->nowframe + 1;
+    if (paused == 0) {
+        if (viewerinfo->nowframe >= viewerinfo->lastframe) {
+            viewerinfo->flags ^= 1;
+            evtViewerStopFrame();
+        } else {
+            viewerinfo->nowframe = viewerinfo->nowframe + 1;
+        }
     }
     return 0;
 }
