@@ -7,9 +7,9 @@ worldBasicTable data	basic/dds3WorldBasic	24 bytes		docs/matching/basic/dds3Worl
 campDrawStockSlots	code_0022C578	1268 bytes	58 of 317 words differ	docs/matching/camp/campDrawStockSlots.md	3
 Double-buffered view and light storage				docs/matching/camp/cmpViewPackets.md	3
 fldRunTamaFree	field/fldTest	188 bytes	47 of 47 words match	docs/matching/code_00116AD0.md	3
-fldRunEffTask	code_00116AD0	0x220	6 of 136 words differ	docs/matching/code_00116AD0.md	153
-fldRunTamaSe	code_00116AD0	0x3C8	3 of 242 words differ	docs/matching/code_00116AD0.md	175
-fldGbFlagClear	code_00116AD0	0x124	73 of 73 words match	docs/matching/code_00116AD0.md	207
+fldRunEffTask	code_00116AD0	0x220		docs/matching/code_00116AD0.md	153
+fldRunTamaSe	code_00116AD0	0x3C8	3 of 242 words differ	docs/matching/code_00116AD0.md	159
+fldGbFlagClear	code_00116AD0	0x124	73 of 73 words match	docs/matching/code_00116AD0.md	191
 slCopyNonZero	historical code_00144798	0x40	16 of 16 words now match	docs/matching/code_00144798.md	3
 fldCommand_DIR_HIT_CNTR	field/fldCommand	0xC0	10 of 42 words match	docs/matching/code_00144798.md	30
 fldSnowInit	code_00144798	0x1B4	28 of 110 words match	docs/matching/code_00144798.md	66
@@ -311,18 +311,18 @@ fldSkyDrawFilter	field/fldSky	0xAD8		docs/matching/field/fldSky.md	3
 Field light and display initialization				docs/matching/field/fldSky.md	65
 fldSnowInit	field/fldSnow	0x1B4		docs/matching/field/fldSnow.md	3
 fldRunDantePatr	field/fldTest	0x2D0	180 of 180 words match	docs/matching/field/fldTest.md	3
-fldRunEffTask	field/fldTest	0x220	6 of 136 words differ	docs/matching/field/fldTest.md	75
-Elevator floor transition delays				docs/matching/field/fldTest.md	127
-fldRunDanteSetModel	field/fldTest	0x5CC	122 of 370 words differ	docs/matching/field/fldTest.md	136
-fldRunTamaSe	field/fldTest	0x3C8	3 of 242 words differ	docs/matching/field/fldTest.md	157
-Shadow-edge position storage				docs/matching/field/fldTest.md	178
-Shadow triangle and edge scratch storage				docs/matching/field/fldTest.md	188
-fldRun_Dante work storage	field/fldRunDanteStorage	116 bytes		docs/matching/field/fldTest.md	200
-Field effect resource storage	field/fldRunEffectResourceStorage	320 bytes		docs/matching/field/fldTest.md	213
-fldRunDanteGun2	field/fldTest	0x40C	235 of 256 words differ	docs/matching/field/fldTest.md	226
-fldRunDanteGun1	field/fldTest	0x45C	246 of 276 words differ	docs/matching/field/fldTest.md	270
-fldRunAiCng	field/fldTest	0x6D8		docs/matching/field/fldTest.md	299
-Dante movement collision inputs				docs/matching/field/fldTest.md	328
+fldRunEffTask	field/fldTest	0x220		docs/matching/field/fldTest.md	75
+Elevator floor transition delays				docs/matching/field/fldTest.md	120
+fldRunDanteSetModel	field/fldTest	0x5CC	122 of 370 words differ	docs/matching/field/fldTest.md	129
+fldRunTamaSe	field/fldTest	0x3C8	3 of 242 words differ	docs/matching/field/fldTest.md	150
+Shadow-edge position storage				docs/matching/field/fldTest.md	171
+Shadow triangle and edge scratch storage				docs/matching/field/fldTest.md	181
+fldRun_Dante work storage	field/fldRunDanteStorage	116 bytes		docs/matching/field/fldTest.md	193
+Field effect resource storage	field/fldRunEffectResourceStorage	320 bytes		docs/matching/field/fldTest.md	206
+fldRunDanteGun2	field/fldTest	0x40C	235 of 256 words differ	docs/matching/field/fldTest.md	219
+fldRunDanteGun1	field/fldTest	0x45C	246 of 276 words differ	docs/matching/field/fldTest.md	263
+fldRunAiCng	field/fldTest	0x6D8		docs/matching/field/fldTest.md	292
+Dante movement collision inputs				docs/matching/field/fldTest.md	321
 Shadow quad and triangle indices	field/fldTest	128 bytes		docs/matching/field/fldTestShadowData.md	3
 Shadow mesh vertices and faces	field/fldShadowMeshes	5088 bytes		docs/matching/field/fldTestShadowData.md	17
 fldTitle_Process	field/fldTitle	0xBD4	757 of 757 words match	docs/matching/field/fldTitle.md	3

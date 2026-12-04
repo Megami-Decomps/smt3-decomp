@@ -74,25 +74,18 @@ view are corroborated by `fldFindMapCell` and `fldRunAiCng`.
 
 ## fldRunEffTask (field/fldTest, 0x220)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 6 of 136 words differ. The notes below describe the constrained
-version.
+Matched all 136 words in the native 544-byte body. The two
+sentinel-terminated effect lists retain the node-state and part-count
+deletion paths, position updates, and draw order.
 
-The two sentinel-terminated effect lists now match in C at the native
-544-byte extent. The remaining-list count is decremented only at a
-sentinel. Node effects use their current state; part effects delete on
-a negative count and decrement a nonnegative count before drawing.
-
-Each rotation branch gives its complete matrix its own lifetime. The
-existing VU store writes all four quadwords; the setter immediately
-consumes that matrix. The localized input-only store-address constraints
-preserve the native distinction between the VU store's held address and
-the setter's directly formed stack argument. Omitting only the two
-constraints makes both setters use the held register instead. No extra
-memory access, invented operand, or unit flag is involved. The constraints
-and native countdown/divisor allocations describe compiler behavior,
-not historical source spelling.
+Each rotation path uses the existing VU0 matrix store to write all four
+quadwords of the aligned stack matrix. Within this function the matrix is
+only written by VU0; the next call passes its actual address to the
+out-of-line rotation setter, which consumes the full matrix. The position
+vector occupies a separate preceding stack slot. The same VU-to-stack
+handoff appears in the matching DDS1 and DDS2 effect texture update
+routines. The ordinary typed reconstruction needs no fixed-register
+bindings or empty compiler constraints.
 
 ### Tama sound quotient reconstruction
 

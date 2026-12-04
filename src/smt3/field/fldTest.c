@@ -1383,26 +1383,30 @@ void fldRunEffSet(s32 id, f32 x, f32 y, f32 z, f32 r)
     }
 }
 
-#ifdef NON_MATCHING
 void fldRunEffTask(void)
 {
-    sdfVector4_t pos;
+    struct {
+        sdfVector4_t pos;
+        /* Written only by VU0, then passed to the effect setter. */
+        sdfMatrix4_t rotation;
+    } work;
     fldTest_FLDRUN_EFFTBL_t *entry;
     fldTest_FLDRUN_EFF_t *res;
-    s32 i = 1;
+    s32 i;
     fldTest_FLDRUN_EFFTBL_t **table;
-    s32 rotateMode = 1;
+    s32 rotateMode;
 
     f32 right;
     f32 pi;
     f32 whole;
 
-    memset(&pos, 0, sizeof(pos));
+    rotateMode = 1;
+    i = 1;
+    memset(&work.pos, 0, sizeof(work.pos));
     right = 90.0f;
-    pos.w = 1.0f;
+    work.pos.w = 1.0f;
     pi = 3.14f;
     whole = 180.0f;
-    /* Keep the real degree divisor in its native FPR allocation. */
     table = fldRunEffTables;
     do {
         entry = *table;
@@ -1414,17 +1418,15 @@ void fldRunEffTask(void)
                         goto advance;
                     }
                     if (dds3EffectGetState(res->d3p) != 0) {
-                        pos.x = res->x;
-                        pos.y = res->y;
-                        pos.z = res->z;
-                        dds3EffectSetPosition(res->d3p, &pos);
+                        work.pos.x = res->x;
+                        work.pos.y = res->y;
+                        work.pos.z = res->z;
+                        dds3EffectSetPosition(res->d3p, &work.pos);
                         if (entry->rotmode == rotateMode) {
-                            sdfMatrix4_t matrix;
-                            sdfMatrix4_t *matrixPtr = &matrix;
+                            sdfMatrix4_t *matrixPtr = &work.rotation;
                             SetRotateMatrixY((right - res->r) * pi / whole);
-                            /* Keep the VU store address distinct from the setter argument. */
-                            SDF_VU0_STOREMATRIX(matrixPtr);
-                            dds3EffectSetRotateMatrix(res->d3p, &matrix);
+                            SDF_VU0_STOREMATRIX_NOMEM(matrixPtr);
+                            dds3EffectSetRotateMatrix(res->d3p, &work.rotation);
                         }
                         dds3EffectDraw(res->d3p);
                     } else {
@@ -1442,17 +1444,15 @@ void fldRunEffTask(void)
                         }
                         res->cnt = count - 1;
                     }
-                    pos.x = res->x;
-                    pos.y = res->y;
-                    pos.z = res->z;
-                    dds3EffectPartSetPosition(res->pcf, &pos);
+                    work.pos.x = res->x;
+                    work.pos.y = res->y;
+                    work.pos.z = res->z;
+                    dds3EffectPartSetPosition(res->pcf, &work.pos);
                     if (entry->rotmode == rotateMode) {
-                        sdfMatrix4_t matrix;
-                        sdfMatrix4_t *matrixPtr = &matrix;
+                        sdfMatrix4_t *matrixPtr = &work.rotation;
                         SetRotateMatrixY((right - res->r) * pi / whole);
-                        /* Same store-address constraint as the node branch. */
-                        SDF_VU0_STOREMATRIX(matrixPtr);
-                        dds3EffectPartSetRotateMatrix(res->pcf, &matrix);
+                        SDF_VU0_STOREMATRIX_NOMEM(matrixPtr);
+                        dds3EffectPartSetRotateMatrix(res->pcf, &work.rotation);
                     }
                     dds3EffectPartDraw(res->pcf);
                     goto advance;
@@ -1470,9 +1470,6 @@ advance:
         ++table;
     } while (i >= 0);
 }
-#else
-INCLUDE_ASM(const s32, "field/fldTest", fldRunEffTask);
-#endif
 
 void fldRunTamaSet(f32 x, f32 y, f32 z, f32 r)
 {
