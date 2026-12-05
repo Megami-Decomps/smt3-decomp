@@ -88,51 +88,28 @@ Do not repeat binding, operand or setup-order variants without new evidence.
 
 ## frAnalyzeTag (interface/frFont, 0x518)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 78 of 326 words differ (1308 emitted bytes against 1304 native). The
-notes below describe the constrained version.
+Matched in C: all 326 words (1,304 bytes). The four name tags read the
+glyph before advancing the cursor. After the last cursor write the local
+work union holds the name index instead of the cursor pointer; neither
+member is read outside its own phase. The callback creates a handle
+before the parser reads it for the name lookup. No register bindings or
+synthetic dependencies are needed.
 
-326 of 326 words match at 1,304 bytes. The tag parser keeps the signed
-cursor, actual text pointer, option, and low-nibble argument count in
-their native phases. The four name tags read the glyph byte before
-publishing the new cursor, create the handle, then use the fresh handle
-and the signed-byte name selector. The narrow register bindings and
-input operands apply to these genuine values at their real consumers;
-the callback state and addressing are unchanged.
-
-The declaration of the actual `frFindTagCode(u16)` provider is
-uniformly pure here. The provider is a bounded, read-only scan of 416
-ordinary halfwords, returning the first index or -1, with no writes,
-callbacks or alternate input. It can depend on table contents: this is
-not a const attribute. The unchanged provider and its caller ABI are
-exact. The truthful declaration preserves the two native empty branch
-delay slots for the tag cases. In F118, reading the first actual key
-through an ordinary pointer to its halfword retains the separate read
-for the secondary lookup. Neither the key nor table is made volatile;
-both glyph emissions and their callback order are unchanged.
+Both tag-code lookup functions in `fmGslCont.c` are read-only table scans
+(416 and 264 halfwords), so their declarations here use `pure`, not
+`const`. Each can depend on current table contents. In F118 the compiler
+emits the ordinary first branch rather than its annulled form with these
+truthful declarations. The two native reads of the lookup key and the
+original glyph-call order are preserved.
 
 ## frAnalyzeMessage (interface/frFont, 0x200)
 
-`frAnalyzeMessage` is not matched either: its C matches only with the
-`frAnalyzeTag` definition in the same unit, and that function is now asm.
-
-128 of 128 words match at 512 bytes. Making the independently exact tag
-body visible reproduces the native tag-continue branch. The message
-parser keeps the native header skip and request-bit clear, then consumes
-and advances through the actual encoded text. It reloads the text base
-after a tag that continues, a newline callback, or the glyph sequence
-that can affect the context. The second byte of a two-byte glyph comes
-from the post-handle callback context.
-
-The loop preserves the two-byte split and remapping, native temporary
-encoding, setter order and final mode transition. The ordinary request snapshot
-keeps the three bit clears together, and the localized text/context
-operand preserves the actual cursor setup. They add no new memory
-operation or promise about a callback.
-The input domain is a valid game-encoded message, including any bytes
-required by its tags. The two independently exact functions and all 79
-previous owner peers are validated together; the complete owner is 81/0.
+The 512-byte message parser remains in assembly. Making the independently
+matched tag body visible supplies the original tag-continue branch, but
+the plain message draft still differs at five instruction words around the
+post-handle context reads. The historical exact required a compiler
+constraint and is not enabled. Valid encoded messages supply the bytes
+required by each tag.
 
 ## Font load-state slots
 

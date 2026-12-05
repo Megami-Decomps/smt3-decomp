@@ -328,8 +328,7 @@ extern u16 frMessageCode;
 /* The actual provider is a bounded read-only table scan, without calls
  * or observable writes. This is the canonical declaration in this unit. */
 extern s32 __attribute__((pure)) frFindTagCode(u16 code);
-
-extern s32 frFindTagCode2(u16 code);
+extern s32 __attribute__((pure)) frFindTagCode2(u16 code);
 
 extern frFontHandle_t *frGetNameFRQ(s8 target, frFontHandle_t *chain, s32 firstOption);
 
@@ -1804,101 +1803,100 @@ void frPushTagChar(frMsgInfo_t *ctx, u16 code) {
 }
 
 /* Decode the current message control tag. */
-#ifdef NON_MATCHING
 s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
-    s32 *offset = &mi->Ofs;
+    /* Name tags replace the cursor pointer after their last cursor write. */
+    union {
+        s32 *cursor;
+        s32 nameIndex;
+    } work;
     s32 argCount = code & 0xF;
-    s32 pos = *offset;
+    s32 pos;
     u8 *text = mi->pMsg;
     s8 firstOption = mi->ColNo;
 
+    work.cursor = &mi->Ofs;
+    pos = *work.cursor;
     code = (s32)(((u32)code << FR_FONT_BYTE_SHIFT) | text[pos]);
     pos++;
-    *offset = pos;
+    *work.cursor = pos;
     switch (code) {
     case 0xF206:
         mi->Style = text[pos] - 1;
-        *offset = pos + 2;
+        *work.cursor = pos + 2;
         break;
     case 0xF202:
         mi->ColNo = text[pos] - 1;
-        *offset = pos + 2;
+        *work.cursor = pos + 2;
         break;
     case 0xF209:
         mi->Tp = text[pos] - 1;
-        *offset = pos + 2;
+        *work.cursor = pos + 2;
         break;
     case 0xF207:
         mi->Spd = text[pos] - 1;
-        *offset = pos + 2;
+        *work.cursor = pos + 2;
         break;
     case 0xF203:
         if (gVarStr[text[pos] - 1] != 0) {
             frCreateNewHandle(mi);
-            frCreateVariableRequest(mi->pMsg[*offset] - 1, mi);
+            frCreateVariableRequest(mi->pMsg[*work.cursor] - 1, mi);
         }
-        *offset += 2;
+        *work.cursor += 2;
         break;
-    /* The raw glyph is read before the cursor publication, then the actual
-     * owner argument is prepared before the handle callback. Separate
-     * input constraints preserve those two real scheduling phases; they
-     * do not add a memory barrier or promise anything about the callback. */
+    /* Read the glyph before publishing the cursor, then use the handle
+     * created by the callback. */
     case 0xF20A: {
         s32 raw = text[pos];
-        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
         owner = mi;
-        *offset = next;
-        nameIndex = (s32)raw - 1;
+        *work.cursor = next;
+        work.nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
-        argument = (s8)nameIndex;
+        argument = (s8)work.nameIndex;
         mi->pFRQ = frGetNameFRQ(argument, mi->pFRQ, firstOption);
         frSetFontSpace(mi->pFRQ, gMessageSpaceX);
         break;
     }
     case 0xF20B: {
         s32 raw = text[pos];
-        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
         owner = mi;
-        *offset = next;
-        nameIndex = (s32)raw - 1;
+        *work.cursor = next;
+        work.nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
-        argument = (s8)nameIndex;
+        argument = (s8)work.nameIndex;
         mi->pFRQ = frGetName1NFRQ(argument, mi->pFRQ, firstOption);
         frSetFontSpace(mi->pFRQ, gMessageSpaceX);
         break;
     }
     case 0xF20C: {
         s32 raw = text[pos];
-        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
         owner = mi;
-        *offset = next;
-        nameIndex = (s32)raw - 1;
+        *work.cursor = next;
+        work.nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
-        argument = (s8)nameIndex;
+        argument = (s8)work.nameIndex;
         mi->pFRQ = frGetName2NFRQ(argument, mi->pFRQ, firstOption);
         frSetFontSpace(mi->pFRQ, gMessageSpaceX);
         break;
     }
     case 0xF20D: {
         s32 raw = text[pos];
-        s32 nameIndex;
         s32 argument;
         frMsgInfo_t *owner;
         s32 next = pos + 2;
         owner = mi;
-        *offset = next;
-        nameIndex = (s32)raw - 1;
+        *work.cursor = next;
+        work.nameIndex = (s32)raw - 1;
         frCreateNewHandle(owner);
-        argument = (s8)nameIndex;
+        argument = (s8)work.nameIndex;
         mi->pFRQ = frGetCNameFRQ(argument, mi->Style, mi->pFRQ, (s8)firstOption);
         frEnableMode(1);
         frSetFontSpace(mi->pFRQ, gMessageSpaceX);
@@ -1906,7 +1904,7 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
         break;
     }
     case 0xF20E:
-        *offset = pos + 1;
+        *work.cursor = pos + 1;
         break;
     case 0xF10F:
         if ((gModeFlag & 4) == 0) {
@@ -2013,9 +2011,6 @@ s32 frAnalyzeTag(s32 code, frMsgInfo_t *mi) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM(const s32, "interface/frFont", frAnalyzeTag);
-#endif
 
 s32 frGetTagArgCount(s32 tagCode) {
     s32 argCount = 2;
