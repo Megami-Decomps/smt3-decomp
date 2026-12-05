@@ -3567,21 +3567,17 @@ void cmbDrawBirthDevilMaskBG(void)
     cmbGbWork_t *work;
     s32 width;
     s32 height;
-    /* Keep the zero-extended birth level in its native comparison register.
-     * Its only consumer is the level gate below, with no intervening call. */
-    FAKEMATCH_ASM_REG(u32, birthLevel, "$3");
 
     if (evtBitCheck(0x8A0) != 0) {
         return;
     }
     work = CMB_GBWK;
-    sprite = &work->backgroundSprite;
-    birthLevel = work->birthUnit[0].level;
-    if (DDS3_GBWK->party[0].unit.level >= birthLevel) {
+    if (work->birthUnit[0].level <= DDS3_GBWK->party[0].unit.level) {
         return;
     }
-    height = work->backgroundSprite.unk_06;
+    sprite = &work->backgroundSprite;
     width = work->backgroundSprite.unk_04;
+    height = work->backgroundSprite.unk_06;
     colors[0] = 0x80808060;
     colors[1] = 0x80808060;
     colors[2] = 0x80808060;

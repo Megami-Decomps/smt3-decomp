@@ -39,7 +39,6 @@ src/smt3/effect/parManager.c dds3Particle_SparkOffsetBuffInit 2
 src/smt3/event/evtEventViewer.c EnterData 1
 src/smt3/event/evtEventViewerFrameVar.c FrameVarProcess 3
 src/smt3/event/evtEventViewerMenu.c evtPollEffectFrameControl 2
-src/smt3/facility/fclCombineInit.c cmbDrawBirthDevilMaskBG 1
 src/smt3/facility/fclCombineInit.c cmbDrawFullScreenPanel 4
 src/smt3/facility/fclCombineInit.c cmbDrawSequence 3
 src/smt3/facility/fclCombineInit.c cmbDrawStockRow 1

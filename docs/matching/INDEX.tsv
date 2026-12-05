@@ -182,21 +182,21 @@ cmbUpdateCameraPos	facility/fclCombineInit	0x14C	83 of 83 words match	docs/match
 cmbCalcRoot	facility/fclCombineInit	0x170	92 of 92 words match	docs/matching/facility/fclCombineInit.md	433
 shop_206A38	facility/fclCombineInit	0x118	70 of 70 words match	docs/matching/facility/fclCombineInit.md	469
 cmbDrawBirthDevilMaskBG	facility/fclCombineInit	0x160	88 of 88 words match	docs/matching/facility/fclCombineInit.md	515
-cmbDrawUnitLevel	facility/fclCombineInit	0x1C0	112 of 112 words match	docs/matching/facility/fclCombineInit.md	566
-cmbUpdateCameraZoom	facility/fclCombineInit	0xE8	58 of 58 words match	docs/matching/facility/fclCombineInit.md	620
-cmbDrawStockRow	facility/fclCombineInit	0x144		docs/matching/facility/fclCombineInit.md	671
-cmbDrawSequence	facility/fclCombineInit	0x27C		docs/matching/facility/fclCombineInit.md	722
-cmbRotateModelPanel	facility/fclCombineInit	0x27C	159 of 159 words match	docs/matching/facility/fclCombineInit.md	779
-cmbUpdateTimeTable	facility/fclCombineInit	0x188	64 of 98 words differ	docs/matching/facility/fclCombineInit.md	796
-cmbGetModelMarkPos	facility/fclCombineInit	0x238	142 of 142 words match	docs/matching/facility/fclCombineInit.md	821
-Sacrifice fusion timeline				docs/matching/facility/fclCombineInit.md	847
-Fusion labels and model marks				docs/matching/facility/fclCombineInit.md	855
-Fusion sprite resources				docs/matching/facility/fclCombineInit.md	863
-Triple-race comparison row				docs/matching/facility/fclCombineInit.md	875
-cmbGetRaceCombineResult	fclCombineInit	0x1F8	43 of 123 words differ	docs/matching/facility/fclCombineInit.md	880
-Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	920
-cmbDrawResultHeader (0x201068)			25 of 64 words differ	docs/matching/facility/fclCombineInit.md	931
-cmbFindBirthResult	facility/fclCombineInit	0x1DC	108 of 115 words differ	docs/matching/facility/fclCombineInit.md	970
+cmbDrawUnitLevel	facility/fclCombineInit	0x1C0	112 of 112 words match	docs/matching/facility/fclCombineInit.md	529
+cmbUpdateCameraZoom	facility/fclCombineInit	0xE8	58 of 58 words match	docs/matching/facility/fclCombineInit.md	583
+cmbDrawStockRow	facility/fclCombineInit	0x144		docs/matching/facility/fclCombineInit.md	634
+cmbDrawSequence	facility/fclCombineInit	0x27C		docs/matching/facility/fclCombineInit.md	685
+cmbRotateModelPanel	facility/fclCombineInit	0x27C	159 of 159 words match	docs/matching/facility/fclCombineInit.md	742
+cmbUpdateTimeTable	facility/fclCombineInit	0x188	64 of 98 words differ	docs/matching/facility/fclCombineInit.md	759
+cmbGetModelMarkPos	facility/fclCombineInit	0x238	142 of 142 words match	docs/matching/facility/fclCombineInit.md	784
+Sacrifice fusion timeline				docs/matching/facility/fclCombineInit.md	810
+Fusion labels and model marks				docs/matching/facility/fclCombineInit.md	818
+Fusion sprite resources				docs/matching/facility/fclCombineInit.md	826
+Triple-race comparison row				docs/matching/facility/fclCombineInit.md	838
+cmbGetRaceCombineResult	fclCombineInit	0x1F8	43 of 123 words differ	docs/matching/facility/fclCombineInit.md	843
+Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	883
+cmbDrawResultHeader (0x201068)			25 of 64 words differ	docs/matching/facility/fclCombineInit.md	894
+cmbFindBirthResult	facility/fclCombineInit	0x1DC	108 of 115 words differ	docs/matching/facility/fclCombineInit.md	933
 trm_212CB8	facility/fclDraw	0x170	92 of 92 words match	docs/matching/facility/fclDraw.md	3
 DestPhaseRegistTop	facility/fclEncyc	byte-neutral		docs/matching/facility/fclEncyc-destroy.md	3
 ApplyChangeListIndex	facility/fclEncyc	0x128	74 of 74 words match	docs/matching/facility/fclEncyc.md	3
