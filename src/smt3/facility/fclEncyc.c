@@ -2984,15 +2984,15 @@ extern void initViewCamera(sdfVector4_t *camera);
 void InitCameraForViewMode(fclEncyc_instance_tag *pinst)
 {
     fclEncyc_readmainwork_tag *work = (fclEncyc_readmainwork_tag *)pinst->pwork;
-    sdfVector4_t model;
+    f32 model[3];
     u16 modelId = *(u16 *)((u8 *)DDS3_GBWK + work->recordIndex * (s32)sizeof(fclencyceelem_t) + 0x11E90);
 
-    rstGetEvoModelParam(modelId, &model.x);
+    rstGetEvoModelParam(modelId, model);
     initViewCamera(pinst->camera);
-    work->cameraRadius = model.z - pinst->camera[0].z;
+    work->cameraRadius = model[2] - pinst->camera[0].z;
     pinst->camera[1].x = cmpStatusModelPos.x;
     pinst->camera[1].y = cmpStatusModelPos.y;
-    pinst->camera[1].z = model.z;
+    pinst->camera[1].z = model[2];
     work->cameraAngle = 0.0f;
 }
 
