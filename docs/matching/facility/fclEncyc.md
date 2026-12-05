@@ -103,49 +103,24 @@ landing. Exactly one game function and 424 bytes are added.
 
 ## DrawRegistListwinElem (facility/fclEncyc, 0x18C)
 
-99 of 99 words match at the native 396-byte size. The complete owner checks
-117 match, 0 differ, preserving its 116 existing exact C functions and owned
-data. Exactly seven font entries begin at +0x11E0; the request at +0x11DC is
-not an eighth row.
+99 of 99 words match in ordinary C at the native 396-byte size. Each row
+captures its actual texture handle before constructing the private sprite
+coordinates. No call intervenes before that handle is passed to the background
+sprite provider. This ordinary consumer and its source order preserve the
+native instance register and packet call setup without the former binding.
 
-Only the initialized instance pointer receives a local binding to native's
-callee-saved register. It feeds the pre-allocation work capture and each
-iteration's fresh texture read. Its lifetime genuinely spans the draw calls;
-the native prologue and epilogue preserve this register. No empty operand,
-artificial consumer, loop bound, type, provider or memory-access change is
-needed. This is a local compiler allocation aid, not recovered historical
-source spelling or a claim about an unobserved allocator decision.
+The work pointer is still captured before packet allocation. Exactly seven
+font entries begin at +0x11E0; the request at +0x11DC is not an eighth row.
+Each row reads its font after the background draw. The request survives both
+foreground calls, while the next row gets a fresh texture and font. The
+ordering-table callback and the font provider retain their original arguments
+and call order.
 
-The ordinary promoted source gives 85/99 at 396 bytes. One empty live operand
-on the instance pointer gives 93/99, leaving only the instance/countdown
-register swap. Binding the pointer gives 99/99 with or without that operand,
-so the operand is removed. An explicit UV-pointer local regresses to 73/99
-and is not retained.
-
-Work remains captured before packet allocation; every font entry is read
-after its background draw. The loaded request survives the two foreground
-callbacks, and the next iteration reloads texture and font state. The font
-provider remains `s32 (frFontHandle_t *, s8, u32)` and the tag's ordering-table
-callback and argument order are unchanged. Independent native and semantic
-review confirms the register lifetime and seven-row accesses.
-
-Fifteen complete plain/dump/strict triples qualify the fallback, ordinary
-promoted source, final source and both constraint controls across production,
-SKIP_ASM and retained-C contexts. Entire assembly and ELF section headers and
-contents agree within each triple. The final preserves all 116 production
-and SKIP C peers and 121 retained C peers after generated local-label
-normalization. Against the ordinary promoted baseline, peer text and
-relocations, non-text allocated data and non-file symbols remain exact in
-all three modes. Target relocation positions change with the corrected
-setup ordering; whole-object identity with the old draft is not claimed.
-Native-compiler layout assertions confirm size 0x1200 and both font offsets.
-Aggregate retail and repository release gates remain separate.
-
-An independent extracted-actual-body oracle passes 65,536 callback-mutation
-cases at O2 and under ASan/UBSan. It verifies old-work capture, fresh texture,
-font and OT observations, retained requests across foreground callbacks and
-position mutation. This is host semantic evidence, not native execution.
-
+The previous direct texture argument without a binding gave 85/99 words,
+whereas the explicit per-row texture capture gives the native output. The
+complete allocated owner, relocation stream and linked retail image are
+unchanged. This is compiler-output evidence, not a claim about the original
+source spelling.
 
 ## ApplyEdgeListCursor (facility/fclEncyc, 0xA8)
 

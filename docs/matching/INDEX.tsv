@@ -202,19 +202,19 @@ DestPhaseRegistTop	facility/fclEncyc	byte-neutral		docs/matching/facility/fclEnc
 ApplyChangeListIndex	facility/fclEncyc	0x128	74 of 74 words match	docs/matching/facility/fclEncyc.md	3
 DebugProcMenu_fclEncyc	facility/fclEncyc	0x1A8	106 of 106 words match	docs/matching/facility/fclEncyc.md	54
 DrawRegistListwinElem	facility/fclEncyc	0x18C	99 of 99 words match	docs/matching/facility/fclEncyc.md	104
-ApplyEdgeListCursor	facility/fclEncyc	0xA8	42 of 42 words match	docs/matching/facility/fclEncyc.md	150
-ChangeModelMotion	facility/fclEncyc	0x104	65 of 65 words match	docs/matching/facility/fclEncyc.md	185
-GetViewModeKey	facility/fclEncyc	0x1D4	117 of 117 words match	docs/matching/facility/fclEncyc.md	222
-CalcPhaseReadTop	facility/fclEncyc	0x144	81 of 81 words match	docs/matching/facility/fclEncyc.md	245
-InitPhaseReadStatus	facility/fclEncyc	0x334	205 of 205 words match	docs/matching/facility/fclEncyc.md	272
-DrawReadStatusMoney	facility/fclEncyc	0x178	94 of 94 words match	docs/matching/facility/fclEncyc.md	372
-DrawReadMainHelp	facility/fclEncyc	0x540	336 of 336 words	docs/matching/facility/fclEncyc.md	469
-Shared name pointer table				docs/matching/facility/fclEncyc.md	540
-Encyclopedia title pointer pair				docs/matching/facility/fclEncyc.md	550
-Encyclopedia compare and rectangle index data				docs/matching/facility/fclEncyc.md	558
-Registration debug text				docs/matching/facility/fclEncyc.md	566
-DebugProcRegister	facility/fclEncyc	0x31C		docs/matching/facility/fclEncyc.md	574
-CirculateDevilObject	facility/fclEncyc	0x174	74 of 89 words differ	docs/matching/facility/fclEncyc.md	596
+ApplyEdgeListCursor	facility/fclEncyc	0xA8	42 of 42 words match	docs/matching/facility/fclEncyc.md	125
+ChangeModelMotion	facility/fclEncyc	0x104	65 of 65 words match	docs/matching/facility/fclEncyc.md	160
+GetViewModeKey	facility/fclEncyc	0x1D4	117 of 117 words match	docs/matching/facility/fclEncyc.md	197
+CalcPhaseReadTop	facility/fclEncyc	0x144	81 of 81 words match	docs/matching/facility/fclEncyc.md	220
+InitPhaseReadStatus	facility/fclEncyc	0x334	205 of 205 words match	docs/matching/facility/fclEncyc.md	247
+DrawReadStatusMoney	facility/fclEncyc	0x178	94 of 94 words match	docs/matching/facility/fclEncyc.md	347
+DrawReadMainHelp	facility/fclEncyc	0x540	336 of 336 words	docs/matching/facility/fclEncyc.md	444
+Shared name pointer table				docs/matching/facility/fclEncyc.md	515
+Encyclopedia title pointer pair				docs/matching/facility/fclEncyc.md	525
+Encyclopedia compare and rectangle index data				docs/matching/facility/fclEncyc.md	533
+Registration debug text				docs/matching/facility/fclEncyc.md	541
+DebugProcRegister	facility/fclEncyc	0x31C		docs/matching/facility/fclEncyc.md	549
+CirculateDevilObject	facility/fclEncyc	0x174	74 of 89 words differ	docs/matching/facility/fclEncyc.md	571
 fclDrawPanel	fclPanel	0x54	21 of 21 words match	docs/matching/facility/fclPanel.md	3
 fclDrawPanelType0Grad	facility/fclPanel	0x100	64 of 64 words match	docs/matching/facility/fclPanel.md	34
 fclDrawPanelType0	facility/fclPanel	0x394	102 of 229 words differ	docs/matching/facility/fclPanel.md	75
@@ -467,10 +467,10 @@ DispComm1PanelComm	newbattle/nbCommSelProcess	0xE0	56 of 56 words match	docs/mat
 DispCommCursor	newbattle/nbCommSelProcess	0x184	29 of 97 words differ	docs/matching/newbattle/nbCommSelProcess.md	23
 AnimeCommandList	newbattle/nbCommSelProcess	0x18C	99 of 99 words match	docs/matching/newbattle/nbCommSelProcess.md	48
 DispCommandPanel	newbattle/nbCommSelProcess	0x33C	207 of 207 words match	docs/matching/newbattle/nbCommSelProcess.md	81
-SetCommCursor2	newbattle/nbCommSelProcess	0x21C	135 of 135 words match	docs/matching/newbattle/nbCommSelProcess.md	146
-DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	181
-DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	245
-SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/matching/newbattle/nbCommSelProcess.md	268
+SetCommCursor2	newbattle/nbCommSelProcess	0x21C	135 of 135 words match	docs/matching/newbattle/nbCommSelProcess.md	142
+DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	177
+DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	241
+SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/matching/newbattle/nbCommSelProcess.md	264
 nbDebugProcess1	newbattle/nbDebugProcess	0x2A8	170 of 170 words match	docs/matching/newbattle/nbDebugProcess.md	3
 SelectDevil	newbattle/nbDebugProcess	0x218	121 of 131 words differ	docs/matching/newbattle/nbDebugProcess.md	43
 SelectMotData	newbattle/nbDebugProcess	0x434	269 of 269 words match	docs/matching/newbattle/nbDebugProcess.md	70

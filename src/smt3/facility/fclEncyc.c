@@ -3387,12 +3387,8 @@ extern itfColor_t fclEncycListRowUv;
 extern itfColor_t fclEncycListIconLeftUv;
 extern itfColor_t fclEncycListIconRightUv;
 extern itfColor_t g_uv_summon_back[];
-void DrawRegistListwinElem(fclEncyc_instance_tag *instance)
+void DrawRegistListwinElem(fclEncyc_instance_tag *pinst)
 {
-    /* Keep the live instance pointer in its native callee-saved register.
-     * This local allocation aid preserves fresh per-row texture reads; it
-     * is not evidence of the original source spelling. */
-    FAKEMATCH_ASM_REG(fclEncyc_instance_tag *, pinst, "$21") = instance;
     fclEncycRegistAllWork_t *work = (fclEncycRegistAllWork_t *)pinst->pwork;
     sdfDrawTag_t *tag = sdfGrAllocPacketBuff(0x20);
     sdfIVector2_t pos[2];
@@ -3402,12 +3398,13 @@ void DrawRegistListwinElem(fclEncyc_instance_tag *instance)
 
     sdfDrawTagInit(tag);
     for (i = 0; i < 7; i++, y += 0xE0) {
+        sdfTexHandle_t *texture = pinst->texHandle[0];
         pos[0].x = 0x5C0;
         pos[0].y = y + 0x98;
         pos[1].x = 0x1C40;
         pos[1].y = y + 0xB0;
         itfMiscDrawSpritePrim(pos, &fclEncycListRowUv, g_uv_summon_back, 0x000FFFFF,
-                              pinst->texHandle[0], 0, tag);
+                              texture, 0, tag);
 
         request = work->fonts[i];
         if (request != NULL) {

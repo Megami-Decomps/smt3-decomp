@@ -711,12 +711,9 @@ void DispCommandPanel(nbCommSelProcessData_t *s, s32 type, s32 ox, s32 oy, s32 a
             rowStep = 0x15;
             break;
         case 3:
+            ox = originalX + 0x21;
+            oy = originalY + (motion + 0x12E);
             rowStep = 0x2B;
-            ox += 0x21;
-            /* Keep the real adjusted row X as a localized reconstruction constraint,
-             * not a claim about the original source spelling. */
-            FAKEMATCH_ASM_LIVE(ox);
-            oy += motion + 0x12E;
             break;
         }
     }

@@ -96,19 +96,15 @@ visible-row count returned before layout selection. Command types 4 and 5 advanc
 without an entry-renderer call. The help callback uses seven arguments,
 including fresh depth and help opacity.
 
-Two complementary source changes close the former four-word residual:
+The two layouts now match in ordinary C, without compiler constraints:
 
 - In the normal-layout arm, `rowStep` temporarily holds the actual Y sum,
   supplies `oy`, then becomes the real 21-pixel stride. The phases are
-  disjoint and have genuine consumers. This ordinary scalar reuse restores
-  the native Y adjustment before the branch and stride store in its delay
-  slot, without adding arithmetic, calls or memory observations.
-- In the type-3 arm, a nonvolatile empty `+r` operand on initialized,
-  adjusted `ox` preserves the native X-before-final-Y order. This is a
-  localized compiler reconstruction aid on the real row coordinate, not
-  evidence of original source spelling. It introduces no fixed register,
-  memory clobber, dummy consumer or artificial lifetime extension. Removing
-  only this operand leaves the two type-3 words different.
+  disjoint and have genuine consumers.
+- In the type-3 arm, compute X and Y from the existing original-coordinate
+  snapshots, then set the real stride. The by-value inputs are unchanged
+  at this point, so the sums, grouping, and valid input domain are unchanged.
+  This emits the native X-before-final-Y sequence without an empty operand.
 
 The previous normalized-coordinate and initializer controls remain closed.
 A separate normalized-coordinate local caused broad allocation differences;
