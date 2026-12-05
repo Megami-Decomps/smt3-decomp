@@ -27,11 +27,19 @@ and the full image retains retail SHA-1
 
 ## nbCheckBackAttack (newbattle/nbCalc, 0x178)
 
-94 of 94 words match at the native 376-byte size. The complete owner has
-58 exact C functions with no code or owned-data difference.
+The current source uses an ordinary switch on the signed encounter field.
+The -1 and 1 cases preserve the immediate 0 and 1 returns; every other byte
+value falls through to the existing average providers and random roll. This
+replaces the historical fixed comparison-register binding without changing
+any retail bytes: 94 of 94 words match at the native 376-byte size. No new
+matching credit is added. Scoped linked traces for all 256 signed byte values
+across eight table rows preserve the single signed load, early returns, and
+arguments at the first provider call.
 
-The encounter table's signed byte is observed once and promoted to an `s32`
-comparison value. A single localized binding keeps that value in `$4` for
+### Historical compiler controls
+
+The earlier source observed the signed encounter byte once and promoted it to
+an `s32` comparison. A localized binding kept that value in `$4` for
 the `-1` and `1` early-exit tests. It is dead before `nbGetLvAvg2`; neither
 a fixed-register value nor an artificial dependency crosses a call. This
 is a target-specific compiler reconstruction aid, not original source evidence.
@@ -44,7 +52,7 @@ Ordinary `register s32` and `register s8` controls give the same 372-byte,
 The initial rate of 12 is assigned after acquiring the player work pointer,
 before its level observation and parameter calls. Initializing it at entry
 with the choice binding retained gives 376 bytes but only 55 of 94 matching
-words. Both changes therefore have independent ablation evidence. Ordinary
+words. Those results distinguish the original binding from the rate lifetime. Ordinary
 level-to-score reuse and explicit score accumulation phases were weaker and
 are not retained.
 

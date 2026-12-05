@@ -2578,13 +2578,14 @@ s32 nbCheckBackAttack(nbMainProcessData_t *data)
     s32 enemyScore;
     s32 rate;
     s32 roll;
-    /* Keep the observed encounter choice in its native comparison register.
-     * The value is dead before the first average-provider call; this is a
-     * local reconstruction aid, not evidence of original source spelling. */
-    FAKEMATCH_ASM_REG(s32, backAttack, "$4") = nbEncountFormTable[data->encno].backAttack;
-
-    if (backAttack == -1) return 0;
-    if (backAttack == 1) return 1;
+    switch (nbEncountFormTable[data->encno].backAttack) {
+    case -1:
+        return 0;
+    case 1:
+        return 1;
+    default:
+        break;
+    }
     enemyLevel = nbGetLvAvg2(data, 1);
     enemyParam4 = nbGetParamAvg2(data, 1, 4);
     enemyParam5 = nbGetParamAvg2(data, 1, 5);
