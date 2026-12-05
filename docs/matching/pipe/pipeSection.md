@@ -2,27 +2,23 @@
 
 ## ActionZMotion (pipe/pipeSection, 0x140)
 
-74 of 80 words match at the native 320-byte size. Production remains
-assembly-backed.
+80 of 80 words match at the native 320-byte extent in ordinary C. The
+count and complementary interpolation weights are computed from the same
+clamped count; computing the count weight first reproduces
+the retail instruction schedule without the former empty operand.
 
-The draft snapshots the original count, clamps only its upper blend limit,
-interpolates the two position components, and decrements a positive original
-count. Negative input bypasses both interpolation and the post-decrement zero
-clamp. The scale window uses the clamped pre-decrement count and inclusive
-endpoints. Exact binary32 literals preserve the non-integer boundary and the
-slightly sub-0.2 additive term.
+The player's offset is copied before the blends. The routine reads real
+position components from the object and the player row returned by
+`objMyData`; these are disjoint from the offset even when both pointers
+refer to the same row. Each blend retains its two products, sum and division
+with the original binary32 operands. Negative counts skip interpolation
+and the count update. Positive original counts, rather than the upper-clamped
+count, drive the decrement; the inclusive scale window still uses the
+clamped pre-decrement count.
 
-All six residual words concern the order of independent complementary/count
-float conversions and their first products. Swapping cast statements, separating
-the blend and scale locals, or naming the weighted data component leaves the
-same result. A one-pass conversion block also changes constant hoisting and
-was discarded.
-
-The single post-call local reset follows the matching-rule exception and the
-matched ObjectDraw pattern in this unit. Qualified candidate/control traces
-show reset187 after sibling selection and absent in life13; removing it gives
-a tail call and twelve extra bytes. Hooked/unhooked and dump/plain outputs
-agree. No extra loop block or dummy copies are retained.
+The existing post-call local reset retains the ordinary call and epilogue
+under the same narrow exception as `ObjectDraw`. The current complete owner
+and the literal linked retail image are unchanged.
 
 ## EmTask (pipe/pipeSection, 0x34C)
 

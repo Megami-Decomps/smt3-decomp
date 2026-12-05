@@ -1315,19 +1315,12 @@ void ActionZMotion(tagPipeObject *object)
     if (limitedCount >= 0) {
         f32 weightedX;
         f32 weightedY;
+        countWeight = (f32)limitedCount;
         complement = 100 - limitedCount;
         complementWeight = (f32)complement;
-        countWeight = (f32)limitedCount;
         object->offset = data->offset;
         weightedX = object->pos[0] * countWeight;
         weightedY = object->pos[1] * countWeight;
-        /* SMT3 scheduling aid for the two real weighted position terms.
-         * Stock sched1 puts the count conversion first in ordinary C. This
-         * paired live operand retains the complementary-first schedule and
-         * waits for both products, leaving the offset store its native issue
-         * slot. Each term feeds its axis sum below; no call crosses either
-         * lifetime. This does not establish the original source spelling. */
-        FAKEMATCH_ASM_LIVE_F32_PAIR(weightedX, weightedY);
         object->pos[0] = (weightedX +
                           data->pos[0] * complementWeight) / 100.0f;
         object->pos[1] = (weightedY +

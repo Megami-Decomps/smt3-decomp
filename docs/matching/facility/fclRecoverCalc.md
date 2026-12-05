@@ -64,6 +64,25 @@ seven IRX owners, and reconciled production reports.
 
 ## rcvFullHeal (facility/fclRecoverCalc, 160 bytes)
 
+### Ordinary C follow-up (2026-12-05)
+
+The same unsigned halfword local now holds the sampled HP, then the
+live three-bit recovery result. HP retains all 16 bits before the
+comparison with the unsigned maximum-HP provider. Its comparison result
+is 0 or 1, and the later bit updates keep the value in 0..7, so returning
+it as `s32` is exact. The HP read precedes the first provider; the MP
+halfword is read between providers; the status halfword is read after
+both. The providers, object layout, memory access widths and call
+sequence do not change.
+
+The ordinary halfword lifetime replaces the historic pinned result.
+The complete candidate still emits all 40 native words. The full-width
+ordinary control emits 132 bytes; the unsigned halfword control emits
+160. This is a source/output observation, not evidence of original source
+spelling.
+
+### Historical constrained match
+
 All 40 of 40 words match. The initialized signed result mask is bound locally
 to its native callee-saved register, and the MP comparison sets its genuine
 bit with `result |= 1`. On that path the incoming mask is only zero or one,
@@ -83,7 +102,7 @@ update retain five branches through combine; later conditional conversion
 creates the five native XOR-zero/select sequences. The unconstrained form
 converts earlier and loses the XORs during common-subexpression elimination.
 Removing only the binding emits 132 bytes; replacing the MP bit-set with an
-assignment emits 156. Both changes are needed. The constraint is a narrow
+assignment emits 156. Both changes were needed in that source form. The constraint is a narrow
 reconstruction aid, not evidence of the historical source spelling.
 
 Independent semantic, provider-ABI and compiler-evidence review passes.

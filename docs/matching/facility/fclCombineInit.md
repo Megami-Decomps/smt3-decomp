@@ -468,18 +468,16 @@ same equality-to-two behavior.
 
 ## shop_206A38 (facility/fclCombineInit, 0x118)
 
-70 of 70 words match at 280 bytes. Initialize the real row index directly,
-retain the entry StepY scalar and apply its eightfold spacing at each row,
-and bind the genuine font priority to native argument register 6 immediately
-before its sole font-call consumer. This per-iteration initialized `s32`
-priority is dead after argument delivery. No earlier call crosses its live
-interval, and the subsequent draw/destructor calls may clobber that register.
-No empty operand, dummy consumer, extra memory effect, fabricated type or
-compiler flag is added. The ordinary priority local leaves 68 of 70 words
-matching: its final materialization and the x argument copy exchange places.
-Adding a tied empty operand gives 66 matching words; input-only gives 46.
-These are measured output properties, not proof that no ordinary spelling
-could match, a hidden scheduler explanation or historical source spelling.
+70 of 70 words match at 280 bytes in ordinary C, without the former
+font-priority register binding. The local row Y advances after the font
+request has been drawn and destroyed, at the end of its iteration. Those
+calls never receive the address of the local coordinate. The compiler
+still emits the increment in the font creation call's delay slot, after
+preparing that call's old Y argument. The same starting row, StepY,
+bounds, fixed priority and per-row callback order are preserved.
+The optimized and ASan/UBSan host fixtures each checked 65,536 call traces,
+including per-row work/text replacement and callback edits to traversal
+fields. These exercise the actual C body at the drawing-provider boundary.
 
 Independent native/provider review confirms signed cursor offset plus unsigned
 byte selection, unsigned row count, and entry snapshots of traversal bounds
@@ -639,21 +637,16 @@ order and arguments. The two 4-entry color buffers reuse the same real
 stack array and preserve each native store, including the first gradient's
 fourth color in its call delay slot.
 
-A single local binding gives the actual unsigned byte returned by narrowing
-the signed blink result its native callee-saved register. This preserves
-the low-byte mask before the first gradient call and uses that byte only
-for the final box's coefficient. No empty constraint, volatile color
-access, artificial dependency, or separate saved full-width blink value is
-needed. The widened product uses unsigned arithmetic; the result is 0..75.
-Second X and final Z retain the low-word native arithmetic, avoiding signed
-overflow. This is a target-specific reconstruction, not a claim about
-the original source spelling.
-
-The real compiler's normal and diagnostic complete-owner assembly and
-object outputs agree. Independent replay checks 8,192 paired native and
-compiled cases, including 4,096 executions of the retail blink provider
-covering all 256 low bytes. It verifies physical color write order and
-ABI arguments at the scoped drawing-provider boundaries, not GPU output.
+The blink provider returns a packed signed 32-bit draw color. Keep its
+actual word in an unsigned local, then select the low byte where the final
+box computes its coefficient. The narrowed byte has no other consumer.
+The compiler still emits the native mask before the first gradient call;
+this is a scheduling result, not an added color dependency or observable
+reordering. The widened product uses unsigned arithmetic and yields 0..75.
+Second X and final Z retain the low-word native arithmetic. No register
+binding or other compiler constraint remains in this routine.
+Optimized and ASan/UBSan host checks each covered 8,192 call traces,
+including the actual blink-provider source and all low-byte values.
 
 ### Historical stock-row scheduler frontier
 

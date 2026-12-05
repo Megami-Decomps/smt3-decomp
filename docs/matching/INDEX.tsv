@@ -181,22 +181,22 @@ func_00201FB0	facility/fclCombineInit	0x94	37 of 37 words match	docs/matching/fa
 cmbUpdateCameraPos	facility/fclCombineInit	0x14C	83 of 83 words match	docs/matching/facility/fclCombineInit.md	407
 cmbCalcRoot	facility/fclCombineInit	0x170	92 of 92 words match	docs/matching/facility/fclCombineInit.md	433
 shop_206A38	facility/fclCombineInit	0x118	70 of 70 words match	docs/matching/facility/fclCombineInit.md	469
-cmbDrawBirthDevilMaskBG	facility/fclCombineInit	0x160	88 of 88 words match	docs/matching/facility/fclCombineInit.md	515
-cmbDrawUnitLevel	facility/fclCombineInit	0x1C0	112 of 112 words match	docs/matching/facility/fclCombineInit.md	529
-cmbUpdateCameraZoom	facility/fclCombineInit	0xE8	58 of 58 words match	docs/matching/facility/fclCombineInit.md	583
-cmbDrawStockRow	facility/fclCombineInit	0x144		docs/matching/facility/fclCombineInit.md	634
-cmbDrawSequence	facility/fclCombineInit	0x27C		docs/matching/facility/fclCombineInit.md	685
-cmbRotateModelPanel	facility/fclCombineInit	0x27C	159 of 159 words match	docs/matching/facility/fclCombineInit.md	742
-cmbUpdateTimeTable	facility/fclCombineInit	0x188	64 of 98 words differ	docs/matching/facility/fclCombineInit.md	759
-cmbGetModelMarkPos	facility/fclCombineInit	0x238	142 of 142 words match	docs/matching/facility/fclCombineInit.md	784
-Sacrifice fusion timeline				docs/matching/facility/fclCombineInit.md	810
-Fusion labels and model marks				docs/matching/facility/fclCombineInit.md	818
-Fusion sprite resources				docs/matching/facility/fclCombineInit.md	826
-Triple-race comparison row				docs/matching/facility/fclCombineInit.md	838
-cmbGetRaceCombineResult	fclCombineInit	0x1F8	43 of 123 words differ	docs/matching/facility/fclCombineInit.md	843
-Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	883
-cmbDrawResultHeader (0x201068)			25 of 64 words differ	docs/matching/facility/fclCombineInit.md	894
-cmbFindBirthResult	facility/fclCombineInit	0x1DC	108 of 115 words differ	docs/matching/facility/fclCombineInit.md	933
+cmbDrawBirthDevilMaskBG	facility/fclCombineInit	0x160	88 of 88 words match	docs/matching/facility/fclCombineInit.md	513
+cmbDrawUnitLevel	facility/fclCombineInit	0x1C0	112 of 112 words match	docs/matching/facility/fclCombineInit.md	527
+cmbUpdateCameraZoom	facility/fclCombineInit	0xE8	58 of 58 words match	docs/matching/facility/fclCombineInit.md	581
+cmbDrawStockRow	facility/fclCombineInit	0x144		docs/matching/facility/fclCombineInit.md	632
+cmbDrawSequence	facility/fclCombineInit	0x27C		docs/matching/facility/fclCombineInit.md	678
+cmbRotateModelPanel	facility/fclCombineInit	0x27C	159 of 159 words match	docs/matching/facility/fclCombineInit.md	735
+cmbUpdateTimeTable	facility/fclCombineInit	0x188	64 of 98 words differ	docs/matching/facility/fclCombineInit.md	752
+cmbGetModelMarkPos	facility/fclCombineInit	0x238	142 of 142 words match	docs/matching/facility/fclCombineInit.md	777
+Sacrifice fusion timeline				docs/matching/facility/fclCombineInit.md	803
+Fusion labels and model marks				docs/matching/facility/fclCombineInit.md	811
+Fusion sprite resources				docs/matching/facility/fclCombineInit.md	819
+Triple-race comparison row				docs/matching/facility/fclCombineInit.md	831
+cmbGetRaceCombineResult	fclCombineInit	0x1F8	43 of 123 words differ	docs/matching/facility/fclCombineInit.md	836
+Model-panel vertex and color storage				docs/matching/facility/fclCombineInit.md	876
+cmbDrawResultHeader (0x201068)			25 of 64 words differ	docs/matching/facility/fclCombineInit.md	887
+cmbFindBirthResult	facility/fclCombineInit	0x1DC	108 of 115 words differ	docs/matching/facility/fclCombineInit.md	926
 trm_212CB8	facility/fclDraw	0x170	92 of 92 words match	docs/matching/facility/fclDraw.md	3
 DestPhaseRegistTop	facility/fclEncyc	byte-neutral		docs/matching/facility/fclEncyc-destroy.md	3
 ApplyChangeListIndex	facility/fclEncyc	0x128	74 of 74 words match	docs/matching/facility/fclEncyc.md	3
@@ -233,9 +233,9 @@ ragUpdateSeqConfirm	facility/fclRagUpdate	0x208	130 of 130 words match	docs/matc
 rcvCreateLocalStock	facility/fclRecoverCalc	0x25C	151 of 151 words match	docs/matching/facility/fclRecoverCalc.md	3
 rcvDrawPanelAt	facility/fclRecoverCalc	0x1AC	107 of 107 words match	docs/matching/facility/fclRecoverCalc.md	42
 rcvFullHeal	facility/fclRecoverCalc	160 bytes	40 of 40 words match	docs/matching/facility/fclRecoverCalc.md	65
-Recovery sprite resources				docs/matching/facility/fclRecoverCalc.md	110
-Recovery panel title pointers				docs/matching/facility/fclRecoverCalc.md	118
-rcvDrawRowText (0x2E0)			30 of 184 words differ	docs/matching/facility/fclRecoverCalc.md	125
+Recovery sprite resources				docs/matching/facility/fclRecoverCalc.md	129
+Recovery panel title pointers				docs/matching/facility/fclRecoverCalc.md	137
+rcvDrawRowText (0x2E0)			30 of 184 words differ	docs/matching/facility/fclRecoverCalc.md	144
 DrawElem	facility/fclRibbon	0x368	218 of 218 words match	docs/matching/facility/fclRibbon.md	3
 Qualified allocation evidence (2026-10-30)				docs/matching/facility/fclRibbon.md	33
 fclDrawSpriteAngleCore	fclShare	0x4A8	207 of 292 words differ	docs/matching/facility/fclShare.md	3
@@ -610,12 +610,12 @@ objOption			152 of 152 words match	docs/matching/pipe/pipeObject.md	3
 objLoad				docs/matching/pipe/pipeObject.md	81
 Historical constrained objOption comparison (0x260)				docs/matching/pipe/pipeObject.md	128
 pipeFileLoad	pipe/pipePosTable	424 bytes	106 of 106 words match	docs/matching/pipe/pipePosTable.md	3
-ActionZMotion	pipe/pipeSection	0x140	74 of 80 words match	docs/matching/pipe/pipeSection.md	3
-EmTask	pipe/pipeSection	0x34C	211 of 211 words match	docs/matching/pipe/pipeSection.md	27
-MyAction	pipe/pipeSection	0x21C	135 of 135 words match	docs/matching/pipe/pipeSection.md	72
-ActionKey	pipe/pipeSection	0x5EC	379 of 379 words match	docs/matching/pipe/pipeSection.md	111
-pipeOffset	pipe/pipeSection	0x108	46 of 65 words differ	docs/matching/pipe/pipeSection.md	161
-pipeOffset exact match (0x108)			46 of 65 words differ	docs/matching/pipe/pipeSection.md	273
+ActionZMotion	pipe/pipeSection	0x140	80 of 80 words match	docs/matching/pipe/pipeSection.md	3
+EmTask	pipe/pipeSection	0x34C	211 of 211 words match	docs/matching/pipe/pipeSection.md	23
+MyAction	pipe/pipeSection	0x21C	135 of 135 words match	docs/matching/pipe/pipeSection.md	68
+ActionKey	pipe/pipeSection	0x5EC	379 of 379 words match	docs/matching/pipe/pipeSection.md	107
+pipeOffset	pipe/pipeSection	0x108	46 of 65 words differ	docs/matching/pipe/pipeSection.md	157
+pipeOffset exact match (0x108)			46 of 65 words differ	docs/matching/pipe/pipeSection.md	269
 Puzzle Boy and event command data				docs/matching/readOnlyLinkerFill.md	3
 cmpFindKugatatiMsgEntry	rstcalc	0x60	24 of 24 words match	docs/matching/result/rstcalc.md	3
 cmbChkDevilEvo	rstcalc	0x74	29 of 29 words match	docs/matching/result/rstcalc.md	47

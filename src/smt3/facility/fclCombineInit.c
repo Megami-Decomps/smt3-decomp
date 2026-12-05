@@ -3384,11 +3384,10 @@ void cmbDrawStockRow(s32 x, s32 y, s32 z, u16 firstWidth, u16 secondWidth, u16 h
 {
     s32 colors[4];
     u32 coefficient;
-    /* Keep the narrowed blink alpha in the native saved register so the final color store fills the first gradient call's delay slot. */
-    FAKEMATCH_ASM_REG(u8, alpha, "$17");
+    u32 blinkColor;
 
     fclDrawPanelSprite2(0x48, ot);
-    alpha = (u8)cmpCursorBlinkColor(timer);
+    blinkColor = (u32)cmpCursorBlinkColor(timer);
 
     colors[0] = firstColor;
     colors[1] = middleColor;
@@ -3401,7 +3400,7 @@ void cmbDrawStockRow(s32 x, s32 y, s32 z, u16 firstWidth, u16 secondWidth, u16 h
     colors[3] = lastColor;
     cmpDrawBoxGDefault((s32)((u32)x + (u32)firstWidth * 16U), y, z, secondWidth, height, colors, ot);
     fclDrawPanelSprite2(0x44, ot);
-    coefficient = ((u32)alpha * 38U) >> 7;
+    coefficient = ((u32)(u8)blinkColor * 38U) >> 7;
     cmpDrawBoxF(0x1000, y, (s32)((u32)z + 1U), 0xF0, height, coefficient, ot);
 }
 
@@ -6025,18 +6024,13 @@ void shop_206A38(s32 x, s32 y, cmbListWork_t *list, s32 ot)
 
     for (; i < end; i++) {
         u16 id = CMB_GBWK->eligibleStock[i].id;
-        /* Keep the real priority in its native argument register through this
-         * call setup. An ordinary local exchanges its final materialization
-         * with the x argument copy. No call crosses this value's lifetime;
-         * this is a localized reconstruction aid, not original spelling. */
-        FAKEMATCH_ASM_REG(s32, priority, "$6") = 0xFFFFF;
+        s32 priority = 0xFFFFF;
         void *request;
 
         request = frwGetSmallFontFRQ2(x, y, priority, 0xA09DC380, text2[id], NULL);
-
-        y += step * 8;
         frDrawFontOt(request, 1, ot);
         frDestroyFontRequestAfter(request);
+        y += step * 8;
     }
 }
 

@@ -41,12 +41,10 @@ src/smt3/event/evtEventViewerFrameVar.c FrameVarProcess 3
 src/smt3/event/evtEventViewerMenu.c evtPollEffectFrameControl 2
 src/smt3/facility/fclCombineInit.c cmbDrawFullScreenPanel 4
 src/smt3/facility/fclCombineInit.c cmbDrawSequence 3
-src/smt3/facility/fclCombineInit.c cmbDrawStockRow 1
 src/smt3/facility/fclCombineInit.c cmbDrawTopText 1
 src/smt3/facility/fclCombineInit.c cmbRotateModelPanel 2
 src/smt3/facility/fclCombineInit.c func_00206308 3
 src/smt3/facility/fclCombineInit.c func_002065C8 3
-src/smt3/facility/fclCombineInit.c shop_206A38 1
 src/smt3/facility/fclDraw.c trm_212CB8 1
 src/smt3/facility/fclEncyc.c DebugProcMenu_fclEncyc 2
 src/smt3/facility/fclEncyc.c DebugProcRegister 4
@@ -54,7 +52,6 @@ src/smt3/facility/fclEncyc.c DrawRegistListwinElem 1
 src/smt3/facility/fclEncyc.c InitPhaseReadStatus 4
 src/smt3/facility/fclPanel.c fclDrawPanel 2
 src/smt3/facility/fclRagCalc.c ragDrawHeartsRows 1
-src/smt3/facility/fclRecoverCalc.c rcvFullHeal 1
 src/smt3/facility/fclShopCalc.c shopDrawBuyRow 1
 src/smt3/facility/fclShopUpdate.c shpUpdateSeqConfirm 2
 src/smt3/facility/fclShopUpdate.c shpUpdateSeqPay 1
@@ -155,7 +152,6 @@ src/smt3/pb/pbRecord.c pbAddRecord_char 1
 src/smt3/pipe/mnMyLink.c LoadLinkData 1
 src/smt3/pipe/pipeMakaAnim.c makaDrawBar 2
 src/smt3/pipe/pipeMakaAnim.c makaDrawNormalGauge 2
-src/smt3/pipe/pipeSection.c ActionZMotion 1
 src/smt3/result/rstcalc.c cmbGetHeartsParamByIndex 2
 src/smt3/result/rstcalc.c cmbGetLevelUpCount 1
 src/smt3/result/rstcalc.c datFindKugatatiEntry 1

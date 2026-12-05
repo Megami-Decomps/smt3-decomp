@@ -154,13 +154,12 @@ void sfply_AdjustPrepEnd(datUnitWork_t *unit)
 
 s32 rcvFullHeal(datUnitWork_t *unit)
 {
-    u32 hp = unit->hp;
-    /* Keep this live mask in its native saved register. With the real
-     * bit-set updates below, the localized constraint preserves late
-     * conditional-move lowering in ee-gcc 2.96; it emits no instruction. */
-    FAKEMATCH_ASM_REG(s32, result, "$16") = hp < datGetMaxHp(unit);
-    u32 mp = unit->mp;
+    u16 result = unit->hp;
+    u32 mp;
     u16 status;
+
+    result = result < datGetMaxHp(unit);
+    mp = unit->mp;
 
     if (mp < datGetMaxMp(unit)) {
         result |= 1;
