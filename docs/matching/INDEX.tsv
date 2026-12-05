@@ -468,9 +468,9 @@ DispCommCursor	newbattle/nbCommSelProcess	0x184	29 of 97 words differ	docs/match
 AnimeCommandList	newbattle/nbCommSelProcess	0x18C	99 of 99 words match	docs/matching/newbattle/nbCommSelProcess.md	48
 DispCommandPanel	newbattle/nbCommSelProcess	0x33C	207 of 207 words match	docs/matching/newbattle/nbCommSelProcess.md	81
 SetCommCursor2	newbattle/nbCommSelProcess	0x21C	135 of 135 words match	docs/matching/newbattle/nbCommSelProcess.md	146
-DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	188
-DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	252
-SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/matching/newbattle/nbCommSelProcess.md	275
+DispHelpPanel	newbattle/nbCommSelProcess	0x1E8	122 of 122 words match	docs/matching/newbattle/nbCommSelProcess.md	181
+DispSummonCursor	newbattle/nbCommSelProcess	0x278		docs/matching/newbattle/nbCommSelProcess.md	245
+SelectCommandList	newbattle/nbCommSelProcess	0x4D8	266 of 304 words differ	docs/matching/newbattle/nbCommSelProcess.md	268
 nbDebugProcess1	newbattle/nbDebugProcess	0x2A8	170 of 170 words match	docs/matching/newbattle/nbDebugProcess.md	3
 SelectDevil	newbattle/nbDebugProcess	0x218	121 of 131 words differ	docs/matching/newbattle/nbDebugProcess.md	43
 SelectMotData	newbattle/nbDebugProcess	0x434	269 of 269 words match	docs/matching/newbattle/nbDebugProcess.md	70

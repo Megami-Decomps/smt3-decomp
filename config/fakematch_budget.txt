@@ -121,7 +121,6 @@ src/smt3/newbattle/nbCameraSkill.c nbCameraState_SkillStart_Init 1
 src/smt3/newbattle/nbCommSelProcess.c AnimeCommandList 1
 src/smt3/newbattle/nbCommSelProcess.c DispCommandPanel 1
 src/smt3/newbattle/nbCommSelProcess.c DispSummonCursor 3
-src/smt3/newbattle/nbCommSelProcess.c SetCommCursor2 1
 src/smt3/newbattle/nbDebugProcess.c SelectMotData 3
 src/smt3/newbattle/nbDebugProcess.c nbDebugProcess1 3
 src/smt3/newbattle/nbE911.c Effect2 4

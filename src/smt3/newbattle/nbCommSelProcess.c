@@ -1798,16 +1798,12 @@ extern s32 dds3GetGlobalConfigFlag(s32 index);
 void SetCommCursor2(nbCommSelProcessData_t *s)
 {
     datUnitWork_t *work = nbGetUnitWorkPointer(s->data, s->my);
+    s16 previousCommand = work->prevcommand;
     u16 previousIndex = work->previndex;
-    s16 previousCommand;
     u16 entry;
     s32 type;
     s32 i;
 
-    /* Keep the initialized index observation ahead of the command read.
-     * This local operand preserves the native load order; it emits no code. */
-    FAKEMATCH_ASM_LIVE(previousIndex);
-    previousCommand = work->prevcommand;
 
     if (dds3GetGlobalConfigFlag(2) == 0 && (s->act->stat & 0x80)) {
         previousCommand = 0;

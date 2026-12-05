@@ -145,7 +145,7 @@ source qualification.
 
 ## SetCommCursor2 (newbattle/nbCommSelProcess, 0x21C)
 
-135 of 135 words match at the native 540-byte extent.
+135 of 135 words match at the native 540-byte extent in ordinary C.
 
 The native command scan has separate successful call/return blocks for the
 special-command cases and ordinary row types 0, 1 and 2. Writing these actual
@@ -155,19 +155,12 @@ accumulator was 464 bytes with 52 matching words; direct calls with an if-chain
 were 508 bytes with 49 matching words. The ordinary direct-switch form is
 133/135 at 540 bytes, differing only in the initial halfword-load order.
 
-One nonvolatile empty `+r` operand on the initialized `u16 previousIndex`
-retains the native `lhu` observation before the signed `lh previousCommand`
-observation. The index has real later equality comparisons and reset assignments;
-no dummy consumer or fixed register is introduced. A deletion-only control
-restores the two-word exchange; the volatile operand instead leaves six words
-different. An ordinary promoted command local is inert.
-
-Qualified pass snapshots show the ordinary load reversal first in sched1;
-the candidate schedules the index load and its real operand before the command
-load, which later fills the config-call delay slot. Complete plain/dump output
-contracts agree. This is a localized target-specific compiler reconstruction
-aid, not original-source evidence, a hooked comparator claim or a general memory
-barrier. The exact emitted output verifies the particular native accesses.
+Both previous-state values are ordinary initialized snapshots: the signed
+command and the unsigned index. They are separate fields with no call, store
+or other observer between their reads. Declaring the command before the index
+gives the native index load followed by the signed command load in the first
+config call's delay slot, without the old empty operand. The complete owner
+and retail image remain exact; the routine was already counted in coverage.
 
 Both previous-state values remain snapshots before config queries 2 then 1.
 Each query's action-pointer/status observation stays after that callback.
