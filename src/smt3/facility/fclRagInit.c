@@ -245,26 +245,25 @@ extern void shuffleIndices(s8 *order, s32 count, s32 rounds);
 
 extern s32 cmpItemOrder(const void *a, const void *b);
 
-extern u8 ragList2Fixed[];
+extern u8 ragList2Fixed[8] __attribute__((section(".data")));
 
-extern u8 ragList3Fixed[];
+extern u8 ragList3Fixed[8] __attribute__((section(".data")));
 
-#ifdef NON_MATCHING
-s8 ragBuildList2(u8 index, u8 *work)
+s8 ragBuildList2(u8 index, ragListWork_t *work)
 {
-    u8 *dst;
+    s8 *dst;
     s8 k = 0;
     s32 roll = dds3GetRandA(0);
-    u32 pickSize = 4;
+    u32 pickSize = sizeof(ragList2Fixed) / 2;
     s8 pick[pickSize];
     s32 extra = (u32)roll % sizeof(pick);
-    u32 n = 4;
+    u32 n = pickSize;
     u8 *src;
     addr_t p;
-    u8 count;
+    s32 count;
     s32 i;
 
-    dst = work + 0x3B;
+    dst = work->list2;
     p = EE_ADDR(&pick[n - 1]);
     for (i = n - 1; i >= 0; i--) {
         *(s8 *)EE_ADDR_PTR(p) = i;
@@ -276,43 +275,33 @@ s8 ragBuildList2(u8 index, u8 *work)
         dst[k++] = *src;
         src += 2;
     }
-    count = n;
+    count = (s8)n;
     i = 0;
     if (extra != 0) {
         do {
             dst[k++] = ragGetListItem2(index, pick[i]);
         } while (++i < extra);
     }
-    {
-        u32 total;
-        u32 num;
-        /* Materialize the real total before the byte count sent to qsort. */
-        total = count + extra;
-        num = (u8)total;
-        qsort(dst, num, 1, cmpItemOrder);
-        return (s8)num;
-    }
+    count = (u8)(count + extra);
+    qsort(dst, count, sizeof(*dst), cmpItemOrder);
+    return (s8)count;
 }
-#else
-INCLUDE_ASM(const s32, "facility/fclRagInit", ragBuildList2);
-#endif
 
-#ifdef NON_MATCHING
-s8 ragBuildList3(u8 index, u8 *work)
+s8 ragBuildList3(u8 index, ragListWork_t *work)
 {
-    u8 *dst;
+    s8 *dst;
     s8 k = 0;
     s32 roll = dds3GetRandA(0);
-    u32 pickSize = 4;
+    u32 pickSize = sizeof(ragList3Fixed) / 2;
     s8 pick[pickSize];
     s32 extra = (u32)roll % sizeof(pick);
-    u32 n = 4;
+    u32 n = pickSize;
     u8 *src;
     addr_t p;
-    u8 count;
+    s32 count;
     s32 i;
 
-    dst = work + 0x44;
+    dst = work->list3;
     p = EE_ADDR(&pick[n - 1]);
     for (i = n - 1; i >= 0; i--) {
         *(s8 *)EE_ADDR_PTR(p) = i;
@@ -324,26 +313,17 @@ s8 ragBuildList3(u8 index, u8 *work)
         dst[k++] = *src;
         src += 2;
     }
-    count = n;
+    count = (s8)n;
     i = 0;
     if (extra != 0) {
         do {
             dst[k++] = ragGetListItem3(index, pick[i]);
         } while (++i < extra);
     }
-    {
-        u32 total;
-        u32 num;
-        /* Materialize the real total before the byte count sent to qsort. */
-        total = count + extra;
-        num = (u8)total;
-        qsort(dst, num, 1, cmpItemOrder);
-        return (s8)num;
-    }
+    count = (u8)(count + extra);
+    qsort(dst, count, sizeof(*dst), cmpItemOrder);
+    return (s8)count;
 }
-#else
-INCLUDE_ASM(const s32, "facility/fclRagInit", ragBuildList3);
-#endif
 
 typedef struct {
     u8 reserved00[2];
@@ -355,8 +335,8 @@ typedef struct {
 extern ragListConfig_t gCommandFlag_0[];
 extern u8 ragListFlags[5];
 extern s32 ragBuildHeartsList(u8 type, ragListWork_t *work);
-extern s8 ragBuildList2(u8 type, u8 *work);
-extern s8 ragBuildList3(u8 type, u8 *work);
+extern s8 ragBuildList2(u8 type, ragListWork_t *work);
+extern s8 ragBuildList3(u8 type, ragListWork_t *work);
 extern void cmpSetCursorFlag(cmpCursorInfo_t *cursor, saddr_t flags);
 
 #ifdef NON_MATCHING
@@ -378,13 +358,13 @@ void ragCreateAllList(s32 onlyHearts, s32 type, ragListWork_t *work)
     }
     ragInitHeartsList(work->heartCount, &work->heartWindow);
     if (onlyHearts == 0) {
-        work->list2Count = ragBuildList2(gCommandFlag_0[type].list2[active], (u8 *)work);
+        work->list2Count = ragBuildList2(gCommandFlag_0[type].list2[active], work);
         if (gCommandFlag_0[type].list2[active] == 0) {
             ragListFlags[1] |= 2;
             work->cursor.unk_21++;
         }
         ragInitList2(work->list2Count, &work->window2);
-        work->list3Count = ragBuildList3(gCommandFlag_0[type].list3[active], (u8 *)work);
+        work->list3Count = ragBuildList3(gCommandFlag_0[type].list3[active], work);
         if (gCommandFlag_0[type].list3[active] == 0) {
             ragListFlags[2] |= 2;
             work->cursor.unk_21++;

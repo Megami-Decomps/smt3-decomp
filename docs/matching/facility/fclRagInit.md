@@ -2,53 +2,22 @@
 
 ## ragBuildList2, ragBuildList3 (fclRagInit, 0x174 each)
 
-Not matched: the build takes the asm. `ragBuildList2`, `ragBuildList3` matched
-only with more `FAKEMATCH_ASM_*` uses than the per-function limit of 4. The
-draft without them measures `ragBuildList2` 30 of 91 words differ (364 emitted
-bytes against 372 native); `ragBuildList3` 30 of 91 words differ (364 emitted
-bytes against 372 native). The notes below describe the constrained version.
+Both functions match in ordinary C, at 93 words (372 bytes) each.
 
-22 of 93 words differ, at the exact 372-byte size, for each of the pair. They
-differ only in the destination offset (`+0x3B` against `+0x44`), the weight
-table and which `ragGetListItem` they call, so one analysis covers both.
+Each builder copies the four item bytes from its own two-byte fixed table
+entries, appends zero to three weighted picks in shuffled order, and
+sorts the occupied byte range. The destination is the corresponding
+signed-byte array in ragListWork_t, with room for eight entries. The
+fixed tables are declared with their actual eight-byte sizes and .data
+placement, so the compiler retains the retail addresses.
 
-The function is settled apart from one instruction. It builds a list of four
-fixed items plus `rand % 4` random ones, sorts it with `qsort` and returns the
-count. The shape that reproduces retail's frame, its `break 0, 7` trap, both
-`bgez` downcounting loops, the `s8` write cursor with its `sll`/`sra`
-re-truncation, the `slt` guarded third loop and the `(s8)` return is
-
-    s32 roll = dds3GetRandA(0);
-    u32 n = 4;
-    s8 pick[n];
-    s32 extra = (u32)roll % sizeof(pick);
-
-The variable-length array is what puts the trap there: ee-gcc expands a
-division by a VLA's size as a divide-by-zero check against the saved size
-plus the division, then folds the division itself. `count` has to be a `u8`
-set in two steps, `count = n;` before the random loop and `count += extra;`
-after, which is what keeps retail's `addiu $20, $0, 0x4` in the loop preheader
-and the `andi $20, $2, 0xFF` after it; written as one `count = n + extra;`
-ee-gcc proves the result fits a byte, drops both the `andi` and the `sll`/`sra`
-of the return, and the function comes out seven words short.
-
-What is left is the modulo. Retail emits `andi $19, $2, 0x3` with no divide,
-this emits `divu`/`mfhi`. The fold happens only when the VLA's size variable is
-dead after the array declaration; here `n` is also read by `count = n;`, which
-keeps it live in a callee-saved register, so the divisor is a register and the
-divide stays. The two cost the same number of words, so the size still matches,
-and the rest of the difference is the register renaming that follows.
-
-Ruled out: `% n` and `% (u32)n` instead of `% sizeof(pick)`, both of which
-divide for real whatever else changes; every combination of `n`, `4` and
-`sizeof(pick)` for the loop bounds, the `shuffleIndices` count and `count`'s
-initial value, nine of which plateau at 22 and three of which fold `count` away
-and lose seven words; a second `u32 m = 4;` for `count`, which ee-gcc merges
-with `n`; declaring the array's size variable separately from `n` so the fold
-does happen, which then loses the parameter copy and both loop-alignment `nop`s
-and measures 86 of 91; and `&work[0x3B]`, `(u8 *)((u32)work + 0x3B)` and a
-`u8 *list = work;` local, none of which reproduce retail's `daddu $16, $5, $0`
-copy of the second parameter.
+The fixed prefix count is taken as a signed byte. After appending the
+random suffix, the total is narrowed to an unsigned byte for qsort,
+and then returned as a signed byte. The unsigned random remainder is
+0–3 and the total is 4–7, so these conversions are in range. They recover
+the native count calculation without register bindings or artificial
+uses. The shuffle seed is initialized in descending slot order; the
+existing EE integer address walk dereferences only the four valid slots.
 
 ## ragGetListItem2, ragGetListItem3 (fclRagInit, 0xCC each)
 

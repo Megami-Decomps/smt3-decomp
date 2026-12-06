@@ -224,10 +224,10 @@ ragDrawHeartsList	fclRagCalc	0x1D0	116 of 116 words match	docs/matching/facility
 ragDrawHeartsRows	fclRagCalc	0x21C	135 of 135 words match	docs/matching/facility/fclRagCalc.md	41
 Rag sprite resource page				docs/matching/facility/fclRagCalc.md	92
 Rag menu labels and exchange headings				docs/matching/facility/fclRagCalc.md	102
-ragBuildList2, ragBuildList3	fclRagInit	0x174 each	30 of 91 words differ	docs/matching/facility/fclRagInit.md	3
-ragGetListItem2, ragGetListItem3	fclRagInit	0xCC each	51 of 51 words matching	docs/matching/facility/fclRagInit.md	53
-ragBuildHeartsList	fclRagInit	0x124	73 of 73 words match	docs/matching/facility/fclRagInit.md	84
-Rag list command rows				docs/matching/facility/fclRagInit.md	117
+ragBuildList2, ragBuildList3	fclRagInit	0x174 each		docs/matching/facility/fclRagInit.md	3
+ragGetListItem2, ragGetListItem3	fclRagInit	0xCC each	51 of 51 words matching	docs/matching/facility/fclRagInit.md	22
+ragBuildHeartsList	fclRagInit	0x124	73 of 73 words match	docs/matching/facility/fclRagInit.md	53
+Rag list command rows				docs/matching/facility/fclRagInit.md	86
 ragCheckHeartsChoice	fclRagUpdate	0x80	32 of 32 words match	docs/matching/facility/fclRagUpdate.md	3
 ragUpdateSeqConfirm	facility/fclRagUpdate	0x208	130 of 130 words match	docs/matching/facility/fclRagUpdate.md	32
 rcvCreateLocalStock	facility/fclRecoverCalc	0x25C	151 of 151 words match	docs/matching/facility/fclRecoverCalc.md	3
