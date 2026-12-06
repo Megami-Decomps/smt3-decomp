@@ -82,41 +82,23 @@ checks, truncation, input restrictions or matching credit were introduced.
 
 ## fldAutoMapDrawIconOfsR (field/fldAutoMap, 0x244)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 81 of 145 words differ. The notes below describe the constrained
-version.
+145 of 145 words match (580 bytes) in ordinary C. The function reserves a
+0x20-byte tag, initializes it, links texture context 0, and appends one
+textured quad. Each signed halfword row holds U/V origin, width/height and
+anchor biases. The mode 4 path swaps the axes of the anchor and extent;
+mode 8 flips the rows. The default path reads the geometry from the
+indexed row. The screen X and Y scales, corner order and hardware word
+wraparound match the native instructions in every path.
 
-Exact, 580 bytes (145 words). The function appends one textured icon quad.
-It reserves a 0x20-byte tag, initializes it, links texture context 0, reads
-the signed halfword lookup row, and calls `sdfPrimLinkFt4` with color
-`0x80808080`, primitive mode `0x44`, and zero depth and allocator arguments.
-The allocator parameter of the primitive is a callback; zero selects its
-normal packet allocator.
+Using the table's actual row type and computing each axis from its own
+bias and extent makes the native load and register schedule possible
+without constraints. The ordinary code preserves both calls to
+`fldDrawGetOt`: the first return supplies the receiver and the second
+supplies its registration callback.
 
-The lookup occupies 0x100 bytes: 16 rows of eight halfwords. Entries
-0/1 are the U/V origin, 2/3 the width/height, and 4/5 the anchor biases.
-Both U and V coordinates use 16 times the stored halfword units. The
-incoming screen coordinates are first multiplied by 16 and converted to
-signed words; the X bias and extent scale by 16, and the Y bias and extent
-scale by 8. Mode 4 swaps the axes of the anchor and extent and changes
-the corner order; mode 8 flips the rows; other modes use the default
-corner order and reload the geometry from the row. The coordinates use
-32-bit wraparound, matching native `addu`/`subu`.
-
-The known direct callers in `fldAutoMapDrawOneArea` pass icon-row choices
-and coordinates calculated by `fldPoint3To2H`; the reconstruction
-inherits the valid-row and representable float-to-word conversion domain.
-The tail deliberately calls `fldDrawGetOt` twice. The first result is
-the registration receiver, while the second supplies its function pointer.
-
-The old compiler needs actual packet-request and row-offset operands to
-retain the pre-allocation row scaling. The equivalent branch layout
-retains the native first comparison and table address order. The three
-geometry paths keep their actual loaded biases, converted coordinates,
-and corner or extent values in the native live ranges. These constraints
-emit no instructions and do not imply the retail source had the same
-spelling.
+As in retail, the caller supplies a valid table row and screen coordinates
+whose scaled values can be converted to signed words. No new input
+restriction, check, or truncation is introduced.
 
 ## fldAutoMapSeqStart (field/fldAutoMap, 0x30C)
 

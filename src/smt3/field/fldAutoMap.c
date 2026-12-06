@@ -533,15 +533,10 @@ void fldAutoMapDrawMdl1(sdfModelRootNode_t *emitter, f32 x, f32 y, f32 z) {
     sdfModelLinkOt(&sdfModelOtTable[9], emitter);
 }
 
-/* The live operands below preserve the packet request and the real signed
- * geometry phases; the equivalent branch layout keeps the first table
- * address after the mode literal. */
-#ifdef NON_MATCHING
 void fldAutoMapDrawIconOfsR(s32 index, s32 mode, f32 x, f32 y) {
     sdfDrawTag_t *tag;
     sdfGrOt_t *ot;
     s32 modeU;
-    s32 rowBytes = index;
     s32 packetSize = 0x20;
     s16 *t;
     s32 tu;
@@ -564,13 +559,11 @@ void fldAutoMapDrawIconOfsR(s32 index, s32 mode, f32 x, f32 y) {
     s32 dx;
     s32 dy;
 
-    /* Keep the actual request live while scaling the saved row before allocation. */
-    rowBytes = (s32)((u32)rowBytes * sizeof(fldAutoMapIconOfsTable[0]));
     tag = EE_ADDR_AS(sdfDrawTag_t *, sdfGrAllocPacketBuff(packetSize));
     sdfDrawTagInit(tag);
     sdf2DLinkTexPacket(tag, fldAutoMapSpriteTex[0], 0);
     modeU = 4;
-    t = (s16 *)((u8 *)&fldAutoMapIconOfsTable + rowBytes);
+    t = fldAutoMapIconOfsTable[index];
     tu = t[0];
     tv = t[1];
     tw = t[2];
@@ -590,21 +583,8 @@ rotatedU: {
         /* Mode 4 uses the U extent for screen Y. */
         s32 extentY;
         f32 scale = 16.0f;
-        f32 scaledY;
-        s32 yBias;
-        s32 xBias;
-        s32 intY;
-        s32 intX;
-        yBias = t[4];
-        xBias = t[5];
-        scaledY = y * scale;
-        scale = x * scale;
-        yBias *= 8;
-        xBias *= 16;
-        intY = (s32)scaledY;
-        intX = (s32)scale;
-        cy = (s32)((u32)intY - (u32)yBias);
-        cx = (s32)((u32)intX - (u32)xBias);
+        cx = (s32)((u32)(s32)(x * scale) - (u32)(t[5] * 16));
+        cy = (s32)((u32)(s32)(y * scale) - (u32)(t[4] * 8));
         extentY = tw * 8;
         by = (s32)((u32)cy + (u32)extentY);
         bx = (s32)((u32)cx + (u32)h16);
@@ -618,52 +598,19 @@ rotatedV: {
         /* Mode 8 uses the V extent for screen Y. */
         s32 extentY;
         f32 scale = 16.0f;
-        f32 scaledY;
-        s32 intY;
-        s32 intX;
-        s32 yBias;
-        s32 xBias;
-        yBias = t[5];
-        xBias = t[4];
-        scaledY = y * scale;
-        scale = x * scale;
-        intY = (s32)scaledY;
-        intX = (s32)scale;
-        yBias *= 8;
-        xBias *= 16;
-        dy = (s32)((u32)intY - (u32)yBias);
-        ax = (s32)((u32)intX - (u32)xBias);
+        ax = (s32)((u32)(s32)(x * scale) - (u32)(t[4] * 16));
+        dy = (s32)((u32)(s32)(y * scale) - (u32)(t[5] * 8));
         extentY = th * 8;
         ay = (s32)((u32)dy + (u32)extentY);
         dx = (s32)((u32)ax + (u32)w16);
         goto finishGeometry;
     }
 unrotated: {
-        s16 *geometry = (s16 *)((u8 *)&fldAutoMapIconOfsTable + rowBytes);
-        s32 xBias;
-        s32 yBias;
-        s32 geomHeight;
-        s32 geomWidth;
-        s32 intY;
-        s32 intX;
-        f32 scale = 16.0f;
-        f32 scaledY;
-        scaledY = y * scale;
-        scale = x * scale;
-        xBias = geometry[4];
-        yBias = geometry[5];
-        geomHeight = geometry[3];
-        xBias *= 16;
-        geomWidth = geometry[2];
-        intY = (s32)scaledY;
-        intX = (s32)scale;
-        yBias *= 8;
-        geomHeight *= 8;
-        geomWidth *= 16;
-        ay = (s32)((u32)intY - (u32)yBias);
-        ax = (s32)((u32)intX - (u32)xBias);
-        dy = (s32)((u32)ay + (u32)geomHeight);
-        dx = (s32)((u32)ax + (u32)geomWidth);
+        s16 *geometry = fldAutoMapIconOfsTable[index];
+        ax = (s32)((u32)(s32)(x * 16.0f) - (u32)(geometry[4] * 16));
+        ay = (s32)((u32)(s32)(y * 16.0f) - (u32)(geometry[5] * 8));
+        dx = (s32)((u32)ax + (u32)(geometry[2] * 16));
+        dy = (s32)((u32)ay + (u32)(geometry[3] * 8));
     }
 finishGeometry:
     by = ay;
@@ -676,9 +623,6 @@ draw:
     ot = fldDrawGetOt();
     ((void (*)(sdfGrOt_t *, sdfDrawTag_t *))fldDrawGetOt()->regFunc)(ot, tag);
 }
-#else
-INCLUDE_ASM(const s32, "field/fldAutoMap", fldAutoMapDrawIconOfsR);
-#endif
 
 extern f32 sdfSin(f32 aRadius);
 extern void SetRotateMatrixY(f32 aAngle);

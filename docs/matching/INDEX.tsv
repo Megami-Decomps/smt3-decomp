@@ -257,17 +257,17 @@ trmUpdateSeqRoot	facility/fclTerminalUpdate	0x290	164 of 164 words match	docs/ma
 Page-zero sprite resources				docs/matching/facility/fclTerminalUpdate.md	58
 ragBuildList2 and ragBuildList3 (372 bytes each)			30 of 91 words differ	docs/matching/fclRagInit.md	3
 fldAutoMapCloseBlock2	field/fldAutoMap	0xA8	42 of 42 words match	docs/matching/field/fldAutoMap.md	3
-fldAutoMapDrawIconOfsR	field/fldAutoMap	0x244	81 of 145 words differ	docs/matching/field/fldAutoMap.md	83
-fldAutoMapSeqStart	field/fldAutoMap	0x30C		docs/matching/field/fldAutoMap.md	121
-fldAutoMapDrawIconOfsRF	field/fldAutoMap	0x33C	207 of 207 words match	docs/matching/field/fldAutoMap.md	150
-fldDrawAreaBlockFont	field/fldAutoMap	0x388	226 of 226 words match	docs/matching/field/fldAutoMap.md	209
-Area title table				docs/matching/field/fldAutoMap.md	354
-NPC resource paths				docs/matching/field/fldAutoMap.md	364
-Full-open diagnostic text				docs/matching/field/fldAutoMap.md	372
-Field model and blur slot storage				docs/matching/field/fldAutoMap.md	381
-Automap position storage				docs/matching/field/fldAutoMap.md	392
-Automap window texture handles				docs/matching/field/fldAutoMap.md	402
-Automap name-length storage				docs/matching/field/fldAutoMap.md	410
+fldAutoMapDrawIconOfsR	field/fldAutoMap	0x244	145 of 145 words match	docs/matching/field/fldAutoMap.md	83
+fldAutoMapSeqStart	field/fldAutoMap	0x30C		docs/matching/field/fldAutoMap.md	103
+fldAutoMapDrawIconOfsRF	field/fldAutoMap	0x33C	207 of 207 words match	docs/matching/field/fldAutoMap.md	132
+fldDrawAreaBlockFont	field/fldAutoMap	0x388	226 of 226 words match	docs/matching/field/fldAutoMap.md	191
+Area title table				docs/matching/field/fldAutoMap.md	336
+NPC resource paths				docs/matching/field/fldAutoMap.md	346
+Full-open diagnostic text				docs/matching/field/fldAutoMap.md	354
+Field model and blur slot storage				docs/matching/field/fldAutoMap.md	363
+Automap position storage				docs/matching/field/fldAutoMap.md	374
+Automap window texture handles				docs/matching/field/fldAutoMap.md	384
+Automap name-length storage				docs/matching/field/fldAutoMap.md	392
 resetCamNormal	field/fldCamera	0x374	204 of 216 words differ	docs/matching/field/fldCamera.md	3
 resetCamNormal2	field/fldCamera	0x360	207 of 215 words differ	docs/matching/field/fldCamera.md	38
 fldCamParamTable and fldFollowCameraControl (636 data bytes)				docs/matching/field/fldCamera.md	47
