@@ -104,12 +104,17 @@ original glyph-call order are preserved.
 
 ## frAnalyzeMessage (interface/frFont, 0x200)
 
-The 512-byte message parser remains in assembly. Making the independently
-matched tag body visible supplies the original tag-continue branch, but
-the plain message draft still differs at five instruction words around the
-post-handle context reads. The historical exact required a compiler
-constraint and is not enabled. Valid encoded messages supply the bytes
-required by each tag.
+128 of 128 instructions match in ordinary C at the native 512-byte extent.
+With the matched tag decoder visible, incrementing the actual signed context
+offset at each byte read reproduces both the opening schedule and the native
+tag-continue branch, without taking a separate pointer to the offset or using
+an empty compiler constraint.
+
+The parser preserves the initial header adjustment, mode calls, text refreshes
+after callbacks, and the second-byte read for multibyte glyphs. The offset
+stores remain after the corresponding byte loads and before any provider that
+consumes the advanced cursor. Valid encoded messages supply the bytes required
+by each tag.
 
 ## Font load-state slots
 

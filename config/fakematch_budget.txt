@@ -76,7 +76,6 @@ src/smt3/field/fldTest.c fldRunTamaFree 2
 src/smt3/field/fld_Npc.c fldDrawEATexQuad 3
 src/smt3/field/fld_Npc.c fldNpcCalc 4
 src/smt3/field/fld_Npc.c fldSibukiStart 4
-src/smt3/interface/frFont.c frAnalyzeMessage 1
 src/smt3/interface/frName.c frRestoreNameImage 1
 src/smt3/interface/lstListWindow.c lstDrawListWindow 2
 src/smt3/kernel/ModeSelect.c mselMain 3

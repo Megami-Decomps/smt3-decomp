@@ -2093,11 +2093,9 @@ s32 frCalcStringHash(s8 *text) {
 }
 
 /* Keep the native tag decoder visible to the message loop compiler. */
-#ifdef NON_MATCHING
 frFontHandle_t *frAnalyzeMessage(frMsgInfo_t *pMsgInfo) {
     u8 encoded[3];
     s32 isFirst = 1;
-    s32 *offset;
     u8 *text;
 
     if (((pMsgInfo->pMsg[0] & 0xF0) != 0xF0) && (pMsgInfo->pMsg[1] == 8)) {
@@ -2112,14 +2110,8 @@ frFontHandle_t *frAnalyzeMessage(frMsgInfo_t *pMsgInfo) {
     }
     frEnableMode(1);
     text = pMsgInfo->pMsg;
-    /* Keep the real message base and text together before initializing the
-     * loop cursor, without broadening the context pointer alias set. */
-    FAKEMATCH_ASM_READ_PAIR(pMsgInfo, text);
-    offset = &pMsgInfo->Ofs;
     while (1) {
-        s32 code = text[*offset];
-
-        (*offset)++;
+        s32 code = text[pMsgInfo->Ofs++];
         if (code == 0) {
             break;
         }
@@ -2144,7 +2136,7 @@ frFontHandle_t *frAnalyzeMessage(frMsgInfo_t *pMsgInfo) {
             encoded[1] = 0;
             pMsgInfo->pFRQ = frSetFontString(encoded, pMsgInfo->Style, pMsgInfo->ColNo, pMsgInfo->Tp, pMsgInfo->pFRQ, isFirst);
         } else {
-            code = (code << FR_FONT_BYTE_SHIFT) | pMsgInfo->pMsg[(*offset)++];
+            code = (code << FR_FONT_BYTE_SHIFT) | pMsgInfo->pMsg[pMsgInfo->Ofs++];
             if (code <= 0xC07F) {
                 encoded[0] = (u32)code >> FR_FONT_BYTE_SHIFT;
                 encoded[1] = code;
@@ -2168,9 +2160,7 @@ frFontHandle_t *frAnalyzeMessage(frMsgInfo_t *pMsgInfo) {
     frEnableMode(2);
     return pMsgInfo->pFRQ;
 }
-#else
-INCLUDE_ASM(const s32, "interface/frFont", frAnalyzeMessage);
-#endif
+
 
 frFontHandle_t *MessageRequest(s32 X, s32 Y, u8 *pMsg, frFontHandle_t *pFRQ) {
     return MessageRequestEx2(X, Y, 0, 0, 0, 0, 0x80, pMsg, pFRQ);
