@@ -407,7 +407,7 @@ s32 sdfModelGetDrawPacketSize(const u32 *aList, s32 *aShapeCount, s32 *aExtSize)
 {
     s32 count;
     const u8 *packet;
-    s32 bytes;
+    u32 bytes;
     s32 skinCount;
     s32 tempQwc;
 
@@ -431,9 +431,11 @@ s32 sdfModelGetDrawPacketSize(const u32 *aList, s32 *aShapeCount, s32 *aExtSize)
             case 1:
                 bytes += 0x20;
                 break;
-            case 2:
-                bytes += ((u16)((const sdfShapeOneSkinPacket_t *)packet)->boneCount << 4) + 0x40;
+            case 2: {
+                u32 meshBytes = bytes + ((u32)(u16)((const sdfShapeOneSkinPacket_t *)packet)->boneCount << 4);
+                bytes = meshBytes + 0x40;
                 break;
+            }
             case 3:
                 skinCount++;
                 break;
@@ -448,9 +450,10 @@ s32 sdfModelGetDrawPacketSize(const u32 *aList, s32 *aShapeCount, s32 *aExtSize)
             count--;
         } while (count != 0);
     }
-    *aShapeCount += skinCount;
+    /* The native accumulators publish their low 32 bits. */
+    *aShapeCount = (s32)((u32)*aShapeCount + (u32)skinCount);
     *aExtSize = tempQwc;
-    return bytes != 0 ? bytes + 0x20 : 0;
+    return bytes != 0 ? (s32)(bytes + 0x20) : 0;
 }
 
 sdfDmaTag_t *sdfModelSetNormalDrawPacket(sdfModelNode_t *aNode, sdfShapePacket_t *aDataPtr,
