@@ -766,9 +766,9 @@ _request_call	sdk/libkernl	140 bytes		docs/matching/sdk/libkernl.md	923
 Reboot and TLB diagnostic strings				docs/matching/sdk/libkernl.md	952
 Interrupt-context controller wrappers				docs/matching/sdk/libkernl.md	963
 sbrk	sdk/libkernl	172 bytes		docs/matching/sdk/libkernl.md	974
-sceSifRebootIop	sdk/libkernl	0x110	68 of 68 words match	docs/matching/sdk/libkernl.md	1034
-DIntr	sdk/libkernl	0x48	18 of 18 words match	docs/matching/sdk/libkernl.md	1054
-fsIobTable (sdk/libkernl)				docs/matching/sdk/libkernl.md	1071
+sceSifRebootIop	sdk/libkernl	0x110	68 of 68 words match	docs/matching/sdk/libkernl.md	1033
+DIntr	sdk/libkernl	0x48	18 of 18 words match	docs/matching/sdk/libkernl.md	1053
+fsIobTable (sdk/libkernl)				docs/matching/sdk/libkernl.md	1070
 TLB handler pointer				docs/matching/sdk/libkernlDebugHandlers.md	15
 Startup table pointers and TLB entry pairs				docs/matching/sdk/libkernlStartupEntries.md	21
 __ieee754_sqrtf	sdk/libm	204 bytes	39 of 51 words differ	docs/matching/sdk/libm.md	3

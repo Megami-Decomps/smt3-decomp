@@ -983,16 +983,15 @@ publishing a break; success returns the second break snapshot and publishes
 the new address before interrupt restoration. Stock emits the second
 snapshot in the unsigned limit branch's delay slot, as retail does.
 
-The only localized binding puts the initial Status hardware output in the
-saved register $17. The masked bit then has real consumers on both restore
-paths after the calls; the subsequent short-lived polling result is unrelated.
-Splitting the two Status outputs with no binding already matches 41/43
-words. Adding the entry binding matches 43/43, while binding the polling
-output alone stays at 41/43. Binding both produces the same exact body, so
-the polling binding was removed. The COP0 read, DI and EI macros each expose
-one hardware primitive; DI and EI prevent movement of memory across the
-interrupt-state boundary. No dummy runtime access or instruction replay is
-used.
+Mask EIE in the same variable that receives the entry Status read. The
+masked bit stays live across EndOfHeap and the failure callback, and both
+exit paths use it to decide whether to restore interrupts. Each loop poll
+still reads a separate Status word. With a separate mask variable the
+unbound form matches 41/43 words; the in-place mask gives stock GCC one
+callee-saved live range and matches all 43 without a register binding.
+The complete SDK object is byte-identical to the previous exact version.
+COP0 read, DI and EI still use the same operation-specific macros.
+DI and EI prevent memory motion across the interrupt-state boundary.
 
 ### QueryIntrContext and EIntr
 

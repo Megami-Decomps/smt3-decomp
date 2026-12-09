@@ -172,7 +172,6 @@ src/smt3/sdk/libipu.c sceIpuRestartDMA 1
 src/smt3/sdk/libkernl.c DIntr 4
 src/smt3/sdk/libkernl.c _request_call 1
 src/smt3/sdk/libkernl.c _sceFs_Rcv_Intr 1
-src/smt3/sdk/libkernl.c sbrk 1
 src/smt3/sdk/libkernl.c sceClose 1
 src/smt3/sdk/libkernl.c sceDclose 1
 src/smt3/sdk/libkernl.c sceSifInitIopHeap 1

@@ -404,17 +404,14 @@ extern char *sbrkBreak __attribute__((section(".data")));
 
 void *sbrk(s32 increment)
 {
-    /* The entry Status read supplies the EIE bit used to restore interrupt
-     * state after either path's calls. Keep that hardware output in the
-     * native callee-saved register; the per-iteration poll needs no binding. */
-    FAKEMATCH_ASM_REG(u32, entryStatus, "$17");
-    u32 interrupts;
+    /* Keep the entry EIE bit across calls; loop polls use a separate word. */
+    u32 entryStatus;
     u32 newBreak;
     char *oldBreak;
 
     EE_READ_STATUS(entryStatus);
-    interrupts = entryStatus & EE_STATUS_EIE;
-    if (interrupts != 0) {
+    entryStatus &= EE_STATUS_EIE;
+    if (entryStatus != 0) {
         u32 status;
         do {
             EE_DISABLE_INTERRUPTS();
@@ -426,7 +423,7 @@ void *sbrk(s32 increment)
     newBreak = EE_ADDR(sbrkBreak) + (u32)increment;
     if (EE_ADDR(EndOfHeap()) < newBreak) {
         *__errno_8() = 12;
-        if (interrupts != 0) {
+        if (entryStatus != 0) {
             EE_ENABLE_INTERRUPTS();
         }
         return (void *)-1;
@@ -434,7 +431,7 @@ void *sbrk(s32 increment)
 
     oldBreak = sbrkBreak;
     sbrkBreak = (char *)(addr_t)newBreak;
-    if (interrupts != 0) {
+    if (entryStatus != 0) {
         EE_ENABLE_INTERRUPTS();
     }
     return oldBreak;
