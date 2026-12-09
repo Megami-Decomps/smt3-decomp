@@ -45,7 +45,7 @@ docs/levers/addressing-and-types.md	116	lw or	A colour read-modify-write whose n
 docs/levers/addressing-and-types.md	125	mov.s	A float expression needed both before and after a call, where retail copies it with mov.s, is the **expression written twice**, not a named f32 local.
 docs/levers/addressing-and-types.md	131	$0 $2 $7 daddu	A run of packet builders that each allocate a buffer, fill it and link it takes **one function-scope pointer for some of them and a block-scope pointer for…
 docs/levers/addressing-and-types.md	141	blez	The argument setup for a tail call that follows a counted loop gets hoisted above the loop's guard and lands in its blez delay slot, where retail fills that…
-docs/levers/addressing-and-types.md	152		Where retail **reloads** a void * handle after a store made through a pointer derived from it, cast the store's lvalue to void **.
+docs/levers/addressing-and-types.md	152		Retail **reloads** the model handle after publishing the event unit's whole light-packet pointer in dds3ObjectBaseModelLinkOt.
 docs/levers/addressing-and-types.md	164		for (i = 0, ofs = 0;
 docs/levers/addressing-and-types.md	166	addiu lw	A row offset of n - 1 folds into the load displacement on a two dimensional array but not on a flat index:
 docs/levers/addressing-and-types.md	170	ld or sd	Two if/else arms that read-modify-write the same kind of address get cross-jumped into one ld/or/sd tail, where retail has the tail twice.

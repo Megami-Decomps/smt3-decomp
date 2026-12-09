@@ -149,18 +149,18 @@
   make it far worse. `dds3EffectRippleBlurDraw` and
   `dds3EffectDistortionBlurDraw` are both capped by exactly this, at 18 of 122
   and 8 of 130 words.
-- Where retail **reloads** a `void *` handle after a store made through a
-  pointer derived from it, cast the store's lvalue to `void **`. ee-gcc 2.96
-  gives each pointed-to type its own alias set, so a store to a
-  `struct sdf3DLightParallelPacket_t *` field does not kill an available load
-  of a `void *` field and cc1 keeps the handle in a register across it, one
-  word short and in the wrong register. `*(void **)&obj->inner->light = light;`
-  puts the store in the same alias set as the load and restores the reload.
-  That was the last 6 words of `dds3ObjectBaseModelLinkOt`. The cast at the
-  dereference is what matters, not the stored value's declared type: a `u32`
-  local and a `u32 *` store do not reach it, while `(void **)` on the field's
-  address, a `(void **)` subscript of the base and a `(void **)` cast of a
-  `u8 *` sum are all exact.
+- Retail **reloads** the model handle after publishing the event unit's
+  whole light-packet pointer in `dds3ObjectBaseModelLinkOt`. The light
+  pointer is read from the typed packet field and tested for null.
+  Copying the initialized pointer object's bytes with `memcpy` preserves
+  the original pointer type, both publication paths, and the reload.
+  The source is a separate pointer object, not the packet contents.
+  Direct typed assignment keeps the handle in a register and changes
+  six instruction words at the same size. The former `void **`
+  lvalue cast reached the right alias set but accessed a differently
+  typed pointer object. The byte copy needs no aliasing cast.
+  The full owner and retail image remain unchanged.
+  This is source correctness, not new matching credit.
 - `for (i = 0, ofs = 0; ...)` against `ofs = 0;` above the loop decides which
   of the two variables is zeroed first.
 - A row offset of `n - 1` folds into the load displacement on a two

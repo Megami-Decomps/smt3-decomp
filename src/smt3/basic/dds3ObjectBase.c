@@ -79,6 +79,7 @@ extern s32 strcmp(const char *a, const char *b);
 
 /* Declared here because no header carries these. */
 extern void *memset(void *a, s32 b, size_t c);
+extern void *memcpy(void *destination, const void *source, size_t size);
 
 typedef struct
 {
@@ -963,7 +964,7 @@ void dds3ObjectBaseModelLinkOtSvs(sdfModelOt_t *pModelOt, dds3Basic_t *pObjectBa
 void dds3ObjectBaseModelLinkOt(sdfModelOt_t *pModelOt, dds3Basic_t *pObjectBasic)
 {
     dds3ObjectBaseControlWorkData_t *control;
-    void *light;
+    struct sdf3DLightParallelPacket_t *light;
     s32 hojiID;
 
     control = dds3GetBaseControlWorkData(pObjectBasic);
@@ -981,11 +982,12 @@ void dds3ObjectBaseModelLinkOt(sdfModelOt_t *pModelOt, dds3Basic_t *pObjectBasic
             dds3ObjectBaseModelLinkOtSvs(pModelOt, pObjectBasic);
             return;
         }
-        light = EE_ADDR_AS(void *, ((dds3UnitObjectBasicWorkData_t *)pObjectBasic->workdata)->hUnit->value);
+        light = ((dds3UnitObjectBasicWorkData_t *)pObjectBasic->workdata)->hUnit->lightPacket;
         if (light != NULL) {
-            *(void **)&((mdlObj_t *)control->pModel)->inner->light = light;
+            memcpy(&((mdlObj_t *)control->pModel)->inner->light, &light, sizeof(light));
         } else {
-            *(void **)&((mdlObj_t *)control->pModel)->inner->light = NULL;
+            struct sdf3DLightParallelPacket_t *empty = NULL;
+            memcpy(&((mdlObj_t *)control->pModel)->inner->light, &empty, sizeof(empty));
         }
         mdlLink(control->pModel, pModelOt);
         return;
