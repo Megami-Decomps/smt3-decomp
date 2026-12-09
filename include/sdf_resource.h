@@ -133,10 +133,9 @@ typedef struct TMX_HEADER_t
  *
  * head, tail and the three reference slots are addresses rather than typed
  * pointers, and z is an integer, because that is what the nine packet-building
- * units are compiled from: sdfDrawTagInit writes `z = 0xFFFF` as an integer,
- * which an f32 member would not reproduce. The IDB types them as pointers and
- * an f32; nothing in the tree exercises that reading, so the proven one is
- * kept here. */
+ * units use. sdfDrawTagInit writes the integer sentinel `0xFFFF`; the
+ * sort tree interprets the same word's bits as an EE float for depth
+ * comparisons. */
 typedef struct sdfDrawTag_t
 {
     struct sdfDrawTag_t *next;

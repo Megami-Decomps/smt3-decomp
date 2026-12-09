@@ -1,4 +1,5 @@
 #include "common.h"
+#include "sdf_resource.h"
 #include "ps2asm.h"
 
 enum {
@@ -14,8 +15,6 @@ enum {
     SDF_POOL_PUSH_FREE = 1
 };
 
-
-struct sdfDrawTag_t;
 
 struct sdfSortOtNode_tag;
 
@@ -35,17 +34,7 @@ extern char *strcat(char *, const char *);
 
 extern void sceMcInit(void);
 
-extern void sdfGrJoinDrawTag(void *aFore, void *aBack);
-
-/* Pool release logic tests the packet head address and kind at 0xC;
- * bytes at 0x8 remain opaque. The float-key tree insertion helper reads the
- * same +0xC word through sdfDrawTag_t. DDS1/2 game/code_002EEA18/003478C0.c. */
-typedef struct sdfDrawTag_t {
-    struct sdfDrawTag_t *next; /* 0x00: also the replaced item in the key tree */
-    s32 head;                  /* 0x04: first DMA packet address. */
-    u8 tail[4];                /* 0x08 */
-    f32 z;                     /* 0x0C: the sort key; the pool reads its bits */
-} sdfDrawTag_t;
+extern void sdfGrJoinDrawTag(sdfDrawTag_t *aFore, sdfDrawTag_t *aBack);
 
 typedef struct sdfSortOtNode_tag {
     struct sdfSortOtNode_tag *right; /* 0x00 */
@@ -401,23 +390,34 @@ void sdfSortOtAvlCheckBalance(sdfSortOtNode_tag **stack, s32 stack_depth, sdfSor
     }
 }
 
+/* The tree compares the packet tag's depth word as an EE float. */
+static inline f32 sdfSortOtDepth(const sdfDrawTag_t *tag)
+{
+    f32 depth;
+
+    memcpy(&depth, &tag->z, sizeof(depth));
+    return depth;
+}
+
 void sdfSortOtAvlRegist(sdfSortOtNode_tag **root_p, sdfDrawTag_t *tag) {
     sdfSortOtNode_tag *path[SDF_KEY_TREE_PATH_LIMIT];
     s32 depth = 0;
     sdfSortOtNode_tag **link = root_p;
     sdfSortOtNode_tag *cur = *root_p;
     sdfSortOtNode_tag *node;
-    f32 key = tag->z;
+    f32 key = sdfSortOtDepth(tag);
 
     while (cur != NULL) {
-        if (key == cur->tag->z) {
+        f32 curDepth = sdfSortOtDepth(cur->tag);
+
+        if (key == curDepth) {
             tag->next = cur->tag;
             cur->tag = tag;
             return;
         }
         path[depth] = cur;
         depth++;
-        if (cur->tag->z < key) {
+        if (curDepth < key) {
             link = &cur->right;
         } else {
             link = &cur->left;
@@ -438,7 +438,7 @@ void sdfSortOtAvlRegist(sdfSortOtNode_tag **root_p, sdfDrawTag_t *tag) {
 
 void sdfGrSortOtReg(sdfGrOt_t *aOt, sdfDrawTag_t *aTag) {
     if (aTag->head != 0) {
-        if (*(s32 *)&aTag->z == SDF_POOL_FREE_KIND) {
+        if (aTag->z == SDF_POOL_FREE_KIND) {
             aTag->next = aOt->noSortTag;
             aOt->noSortTag = aTag;
         } else {
