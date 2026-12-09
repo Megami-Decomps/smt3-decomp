@@ -243,6 +243,7 @@ fclDrawSpriteCore	fclShare	728 bytes		docs/matching/facility/fclShare.md	72
 fclDrawPhaseValue	facility/fclShare	380 bytes	95 of 95 words match	docs/matching/facility/fclShare.md	97
 fclDrawSpriteAngleCore	facility/fclShare	0x4A8	207 of 292 words differ	docs/matching/facility/fclShare.md	149
 fclDrawPhaseHeader	facility/fclShare	0x90	8 of 36 words differ	docs/matching/facility/fclShare.md	174
+fclSetSpriteEx: rectangle copy				docs/matching/facility/fclShare.md	201
 shop_Process	facility/fclShopCalc	0x100	64 of 64 words match	docs/matching/facility/fclShopCalc.md	3
 shopDrawBuyRow	facility/fclShopCalc	0x20C	131 of 131 words match	docs/matching/facility/fclShopCalc.md	18
 Shop sprite page				docs/matching/facility/fclShopCalc.md	63

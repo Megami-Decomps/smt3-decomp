@@ -197,3 +197,15 @@ final sprite ID fails that check.
 The Recovery caller adopts the same byte-pointer declaration as the other
 callers and passes the existing list address. Its complete relocation stream,
 allocated object contents and typed symbols are unchanged.
+
+## fclSetSpriteEx: rectangle copy
+
+The sprite's six rectangle halfwords at +0x04 through +0x0e share the
+resource rectangle's representation, but are not an embedded
+`fclSpriteRect_t` object. Copy the bytes through the whole sprite's object
+representation, starting immediately after `tex`, then access the named
+width member for the zero-width fallback. The sole retail caller,
+`fclSetupSprite`, supplies a resource rectangle from its atlas and a
+separate output sprite. The pinned compiler uses the same copy and emits
+the same complete object. This corrects the source view of an already
+matched function and adds no matching credit.

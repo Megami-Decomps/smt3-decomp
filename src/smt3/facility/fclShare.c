@@ -8,6 +8,8 @@
 #include "event.h"
 #include "sdfFrame.h"
 
+extern void *memcpy(void *, const void *, size_t);
+
 extern void sdfMemFreeDirect(void *aHandle);
 extern u32 dds3GetKernelCount(void);
 
@@ -72,7 +74,7 @@ void fclSetSpriteColor(u8 *pSprite, u32 Col)
 void fclSetSpriteEx(fclSprite_t *pSprite, fclSpriteRect_t *pSpriteBase, s32 X, s32 Y, s32 Z, s32 Col,
                     s32 Flag, s32 TexHandle)
 {
-    fclSpriteRect_t *r;
+    u8 *rectangleBytes;
     s32 u0;
     s32 v0;
     s32 u1;
@@ -83,10 +85,11 @@ void fclSetSpriteEx(fclSprite_t *pSprite, fclSpriteRect_t *pSpriteBase, s32 X, s
     pSprite->Z = Z;
     pSprite->Flag = Flag;
     fclSetSpriteColor((u8 *)pSprite, Col);
-    r = (fclSpriteRect_t *)&pSprite->unk_04;
-    *r = *pSpriteBase;
-    if (r->x == 0) {
-        r->x = pSprite->unk_0C;
+    /* The sprite stores the six halfword rectangle fields after tex. */
+    rectangleBytes = (u8 *)pSprite + sizeof(pSprite->tex);
+    memcpy(rectangleBytes, pSpriteBase, sizeof(*pSpriteBase));
+    if (pSprite->width == 0) {
+        pSprite->width = pSprite->unk_0C;
     }
     if (pSprite->unk_06 == 0) {
         pSprite->unk_06 = pSprite->unk_0E;
