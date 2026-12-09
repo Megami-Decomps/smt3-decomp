@@ -40,15 +40,16 @@ void rstDrawEvoBgFade(void)
     cmpDrawBoxF(0, 0, 0, 0x200, 0x1C0, rstDrawWork->fadeColor, 7);
 }
 
-/* The entry snapshot is ordinary C. Localized target-specific bindings on
- * post-reset row snapshots resolve the remaining load-register mismatch.
- * Each row pointer is assigned after its provider call and last consumed
- * before the next call. These aids are not original-source evidence. */
+/* The two encyclopedia resets can refresh the draw work before sharing
+ * the status-row byte load and draw. */
 extern void cmpFindPanelEffSlot(s32 arg);
 extern void cmpUpdateTerminate(void *work);
 
 s32 rstDraw(dds3ProcessID_t *id)
 {
+    rstData_t *rowWork;
+    s8 rowMode;
+    s8 rowStyle;
     {
         rstData_t *frameWork;
         rstDrawWork = dds3GetProcessData(id);
@@ -96,20 +97,18 @@ s32 rstDraw(dds3ProcessID_t *id)
             break;
         case 17:
         case 18:
-            {
-                FAKEMATCH_ASM_REG(rstData_t *, rowWork, "$2");
-                rstResetEncycPanel();
-                rowWork = rstDrawWork;
-                rstDrawStatusRow(-rowWork->unk_1B, 2, 0);
-            }
-            break;
+            rstResetEncycPanel();
+            rowWork = rstDrawWork;
+            rowMode = 2;
+            rowStyle = 0;
+            goto draw_reset_row;
         case 20:
-            {
-                FAKEMATCH_ASM_REG(rstData_t *, rowWork, "$2");
-                rstResetEncycPanel2();
-                rowWork = rstDrawWork;
-                rstDrawStatusRow(-rowWork->unk_1B, 0, 1);
-            }
+            rstResetEncycPanel2();
+            rowWork = rstDrawWork;
+            rowMode = 0;
+            rowStyle = 1;
+draw_reset_row:
+            rstDrawStatusRow(-rowWork->unk_1B, rowMode, rowStyle);
             break;
         case 21:
             rstDrawStatusPanel(-rstDrawWork->unk_1B, 1);

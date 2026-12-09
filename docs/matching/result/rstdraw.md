@@ -2,34 +2,32 @@
 
 ## rstDraw (result/rstdraw, 0x1D0)
 
-116 of 116 words match at 464 bytes. A scoped ordinary-C snapshot of the
-initial process work supplies the frame color on the non-termination path.
-The global is still assigned before dispatch and reloaded after calls. The
-early termination call, 25-entry phase switch, all signed-byte row arguments,
-and final effect-slot call are preserved.
+116 of 116 words match at 464 bytes in ordinary C. The initial draw-work
+snapshot keeps the entry color's lifetime separate from the after-fade
+dispatch. In phases 17 and 18, the first encyclopedia reset supplies the
+subsequent status-row draw with row 2, flags 0. In phase 20, the second
+reset supplies row 0, flags 1. Either route reads the current draw-work
+pointer after its reset and reaches a single shared byte load and draw.
+The signed byte arguments match the existing provider's parameter types.
+No fixed registers, artificial uses, or changes to reset or draw providers
+are needed.
 
-After each encyclopedia reset call, a new row-work snapshot reads the global
-and supplies that arm's row byte. These two real initialized pointers use a
-localized $2 binding, ending before the status-row call. No constrained live
-value crosses a call; both reset declarations retain their actual s32-return
-interfaces. The bindings are target-specific reconstruction aids, not evidence
-of original spelling. No empty asm, artificial consumer or provider change is
-used.
+Removing the two bindings without sharing the source consumer leaves
+113/116 words at native size: both callback-fresh loads and the shared byte
+load use the wrong physical base. Writing the real join with 32-bit row
+and flag locals restores those three words, but introduces two extra
+extension words before the draw. The pinned compiler's first resolved RTL
+shows both extra argument conversions on that arm; one pair remains after
+optimization. Declaring the locals with the draw provider's actual signed
+byte types avoids those extra operations. All ordinary variants keep the
+real sign conversion when negating the field used for the first draw
+argument.
 
-Ablation keeps the scoped entry snapshot and removes all bindings: 113/116
-words at the same size, differing only in two post-reset reload destinations
-and their shared byte-load base. Binding the initial frame snapshot to $3 is
-unnecessary and was removed. The two row bindings close all three residual
-words. Keeping only the case-17 binding gives 72/116 words and only the
-case-20 binding gives 71/116; both expand to 472 bytes and split the shared
-tail. Both post-reset constraints are therefore needed together. Keeping only the case-17/18 binding gives 72/116 matching words;
-keeping only the case-20 binding gives 71/116. Both emit 472 bytes and lose
-the native shared row-load tail, so neither is retained.
-Complete diagnostic owner checking gives 2 match / 0 differ including
-owned data. Final plain and stock-dump builds have identical allocated and
-relocation sections and normalized assembly. Independent current-tree and
-retail qualification remain the publication gate.
-
-The phase switch covers 0 through 24. Cases 2, 4, 9, 14, 15, 16, 19 and 23
-fall through; 0 shares with 24, 7 with 8, 11 with 12 and 13, and 17 with 18.
-The work's frame color input is the word at +0x2310; row flags remain s8.
+Plain and dump-enabled whole-owner assembly and objects agree. The exact
+variant preserves every allocated section and ordered relocation and
+produces the literal full retail image. The 25-entry phase switch, signed
+low-byte rules, termination path, frame color, reset order, and final
+effect-slot call are unchanged. Bounded native and rebuilt instruction
+replay covers both reset providers and all 256 raw row bytes, including a
+mock reset that replaces the work pointer. This removes two grandfathered
+compiler aids and adds no matching credit.

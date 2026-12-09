@@ -155,7 +155,6 @@ src/smt3/result/rstcalc.c datFindKugatatiEntry 1
 src/smt3/result/rstcalc.c rstCalcSkillPowerUpCore 1
 src/smt3/result/rstcalc.c rstChkSkillPowerUp2 2
 src/smt3/result/rstcalc.c rstSetCurrentDevil 1
-src/smt3/result/rstdraw.c rstDraw 2
 src/smt3/sdf/sdfModel.c sdfModelSetOneSkinDrawPacket 3
 src/smt3/sdf/sdfModel.c sdfModelTempPacketLinkOt 1
 src/smt3/sdf/sdfMovie.c movieParseHeader 1
