@@ -717,6 +717,7 @@ cdvd_exit	sdk/libcdvd	148 bytes	37 of 37 words match	docs/matching/sdk/libcdvd.m
 _sceCd_scmd_prechk	sdk/libcdvd	368 bytes	92 of 92 words match	docs/matching/sdk/libcdvd.md	131
 _sceCd_ncmd_prechk	sdk/libcdvd	368 bytes	92 of 92 words match	docs/matching/sdk/libcdvd.md	206
 sceDmaPutEnv			15 of 118 words differ	docs/matching/sdk/libdma.md	3
+Status write and stall-address access				docs/matching/sdk/libdma.md	73
 __do_global_ctors	sdk/libgcc	0xC0		docs/matching/sdk/libgcc.md	3
 __muldi3	sdk/libgcc	0x74	0 of 29 words match	docs/matching/sdk/libgcc.md	65
 libc_2D1FA0: end_fde_sort (0x578)				docs/matching/sdk/libgcc.md	92

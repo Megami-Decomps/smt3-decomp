@@ -69,3 +69,16 @@ confirms the byte fields select D_CTRL's STS, STD and MFD channel numbers and
 the release cycle, which is how they are now named, and the flags this unit is
 already built with. None of it accounts for the load placement, so the
 residual stands.
+
+## Status write and stall-address access
+
+Keep the second status-register write in `sceDmaReset` volatile, just like
+the preceding write and read. In `sceDmaPutStallAddr`, sample the old
+memory-mapped value through a volatile lvalue before writing the new address
+and returning that sample. These are accesses to the existing hardware
+registers, not added reads, writes or barriers.
+
+The stock SDK compiler moves the stores out of the textual call and return
+delay slots. The pinned assembler restores both slots in the assembled
+object. The complete owner and full retail image are unchanged. This is
+source correctness for two existing matches, not new matching credit.

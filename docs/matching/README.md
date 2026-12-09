@@ -101,6 +101,7 @@ both native and emitted sizes when they differ.
 | 3 | basic | [basic/dds3BasicTables.md](basic/dds3BasicTables.md) |
 | 2 | staff/stfMain | [staff/stfMain.md](staff/stfMain.md) |
 | 2 |  | [sdk/libpad.md](sdk/libpad.md) |
+| 2 |  | [sdk/libdma.md](sdk/libdma.md) |
 | 2 |  | [sdf/sdfThreadStacks.md](sdf/sdfThreadStacks.md) |
 | 2 | sdf/sdfIpu | [sdf/sdfIpu.md](sdf/sdfIpu.md) |
 | 2 |  | [sdf/sdf3DPrim.md](sdf/sdf3DPrim.md) |
@@ -133,7 +134,6 @@ both native and emitted sizes when they differ.
 | 1 | sdk/libm | [sdk/libm.md](sdk/libm.md) |
 | 1 |  | [sdk/libkernlStartupEntries.md](sdk/libkernlStartupEntries.md) |
 | 1 |  | [sdk/libkernlDebugHandlers.md](sdk/libkernlDebugHandlers.md) |
-| 1 |  | [sdk/libdma.md](sdk/libdma.md) |
 | 1 |  | [sdf/sdfTmx.md](sdf/sdfTmx.md) |
 | 1 | sdfTex | [sdf/sdfTex.md](sdf/sdfTex.md) |
 | 1 | sdf/sdfSound | [sdf/sdfSound-declarations.md](sdf/sdfSound-declarations.md) |

@@ -9,7 +9,7 @@
 #define VD_RBOR ((volatile u32 *)0x1000E050)
 
 /* D_STADR, the stall address the DMAC compares source-chain transfers against. */
-#define D_STADR ((u32 *)0x1000E060)
+#define D_STADR ((volatile u32 *)0x1000E060)
 
 #define CHCR(c) (*(volatile u32 *)(c))
 #define MADR(c) (*(volatile u32 *)((u8 *)(c) + 0x10))
@@ -122,7 +122,7 @@ int sceDmaReset(int enable)
         volatile u32 *stat = VD_STAT;
 
         *stat = 0xFF1F;
-        *(u32 *)stat = *stat & 0xFF1F0000;
+        *stat = *stat & 0xFF1F0000;
     }
     memclr(&env, sizeof(env));
     sceDmaPutEnv(&env);
@@ -194,7 +194,7 @@ sceDmaEnv *sceDmaGetEnv(sceDmaEnv *env)
 
 u32 sceDmaPutStallAddr(u32 addr)
 {
-    u32 *reg = D_STADR;
+    volatile u32 *reg = D_STADR;
     u32 old = *reg;
 
     *reg = addr;
