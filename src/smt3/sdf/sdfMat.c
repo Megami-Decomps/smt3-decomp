@@ -258,25 +258,25 @@ sdfMatUvwParm_t *sdfMatGetTexUvwParm(sdfMat_t *aMat)
 void sdfMatSetTexUvw(sdfMat_t *aMat, f32 aOffsetX, f32 aOffsetY, f32 aTileX, f32 aTileY,
                      f32 aAngle)
 {
-    f32 *values = sdfMatGetTexUvwParm(aMat)->offset;
+    sdfMatUvwParm_t *parm = sdfMatGetTexUvwParm(aMat);
 
-    values[0] = aOffsetX;
-    values[1] = aOffsetY;
-    values[2] = aTileX;
-    values[3] = aTileY;
-    values[4] = aAngle;
+    parm->offset[0] = aOffsetX;
+    parm->offset[1] = aOffsetY;
+    parm->tile[0] = aTileX;
+    parm->tile[1] = aTileY;
+    parm->angle = aAngle;
     aMat->duty |= 0xC;
 }
 
 void sdfMatSetTexUvwByPtr(sdfMat_t *aMat, const f32 *aParm)
 {
-    f32 *values = sdfMatGetTexUvwParm(aMat)->offset;
+    sdfMatUvwParm_t *parm = sdfMatGetTexUvwParm(aMat);
 
-    values[0] = aParm[0];
-    values[1] = aParm[1];
-    values[2] = aParm[2];
-    values[3] = aParm[3];
-    values[4] = aParm[4];
+    parm->offset[0] = aParm[0];
+    parm->offset[1] = aParm[1];
+    parm->tile[0] = aParm[2];
+    parm->tile[1] = aParm[3];
+    parm->angle = aParm[4];
     aMat->duty |= 0xC;
 }
 
@@ -312,25 +312,25 @@ sdfMatUvwParm_t *sdfMatGetMultiTexUvwParm(sdfMat_t *aMat)
 void sdfMatSetMultiTexUvw(sdfMat_t *aMat, f32 aOffsetX, f32 aOffsetY, f32 aTileX, f32 aTileY,
                           f32 aAngle)
 {
-    f32 *values = sdfMatGetMultiTexUvwParm(aMat)->offset;
+    sdfMatUvwParm_t *parm = sdfMatGetMultiTexUvwParm(aMat);
 
-    values[0] = aOffsetX;
-    values[1] = aOffsetY;
-    values[2] = aTileX;
-    values[3] = aTileY;
-    values[4] = aAngle;
+    parm->offset[0] = aOffsetX;
+    parm->offset[1] = aOffsetY;
+    parm->tile[0] = aTileX;
+    parm->tile[1] = aTileY;
+    parm->angle = aAngle;
     aMat->duty |= 0x30;
 }
 
 void sdfMatSetMultiTexUvwByPtr(sdfMat_t *aMat, const f32 *aParm)
 {
-    f32 *values = sdfMatGetMultiTexUvwParm(aMat)->offset;
+    sdfMatUvwParm_t *parm = sdfMatGetMultiTexUvwParm(aMat);
 
-    values[0] = aParm[0];
-    values[1] = aParm[1];
-    values[2] = aParm[2];
-    values[3] = aParm[3];
-    values[4] = aParm[4];
+    parm->offset[0] = aParm[0];
+    parm->offset[1] = aParm[1];
+    parm->tile[0] = aParm[2];
+    parm->tile[1] = aParm[3];
+    parm->angle = aParm[4];
     aMat->duty |= 0x30;
 }
 
