@@ -380,17 +380,11 @@ cleans up; success clears it, captures the uncached acceptance before unlock,
 and either rejects zero acceptance or waits for completion and deletes the
 semaphore. Negative completion results are returned unchanged; others return 0.
 
-The prior ordinary draft emitted 376/380 bytes because the signed clamp folded
-to `slti`/`movz`. Direct-result mutation and ternary spellings did not recover
-the native tail. As independently evidenced in `sceDclose`, native materializes
-signed -1 for a real register comparison. A narrow nonvolatile empty `+r`
-constraint on that threshold immediately before `threshold < status` retains
-the native `slt`/`movn` sequence without fixed registers, false uses, calls
-crossed, memory effects or width changes. Combined with `sceDclose`, the owner
-has 145 exact functions; both native tails and all existing data match.
-Plain/dump normalized assembly and allocated-section/relocation parity pass.
-The same target-specific reconstruction aid is used here; original source
-spelling is not established.
+Earlier builds folded the signed clamp to `slti`/`movz` and emitted
+376/380 bytes. The current configured compiler matches the retail
+`slt`/`movn` tail with the ordinary signed threshold comparison.
+Removing the empty operand constraint leaves every instruction and the
+complete SDK object unchanged, including the directory close sibling.
 
 ## sceIoctl
 
@@ -573,18 +567,12 @@ the uncached acceptance before unlocking, and either rejects zero acceptance
 or waits, deletes the semaphore and reads its signed 32-bit completion.
 Only native maximum-count, initial-count and option semaphore fields are set.
 
-The ordinary reconstruction emitted 356/360 bytes: its final nonnegative
-clamp folded to `slti`/`movz`, shifting four exit branches and the epilogue.
-The native tail instead materializes signed -1 and consumes it in a register
-comparison followed by `movn`. A narrow nonvolatile empty `+r` constraint on
-that real local threshold, immediately before `threshold < status`, preserves
-the genuine value and consumer. It binds no register, crosses no calls, and
-adds no instruction, memory effect, artificial use or changed result width.
-The complete owner advances from 143 to 144 exact functions; plain/dump
-normalized assembly and allocated-section/relocation parity pass.
-
-This is a target-specific reconstruction aid, not evidence of the original
-source spelling.
+Earlier builds folded the final clamp to `slti`/`movz` and emitted
+356/360 bytes. The current configured compiler materializes signed -1
+and uses the native `slt`/`movn` sequence without an operand constraint.
+Removing it changes neither result widths nor the RPC and semaphore
+paths. Plain and dump-enabled builds retain all 360 instruction bytes
+and the complete SDK object. This removes an aid, not new match credit.
 
 ## kputchar
 
