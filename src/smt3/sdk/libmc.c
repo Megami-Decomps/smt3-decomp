@@ -413,9 +413,7 @@ void mcDelayThread(u16 ticks)
 
 s32 sceMcSync(s32 a, s32 *b, s32 *c)
 {
-    /* Keep the actual completion status in the native saved register. */
-    FAKEMATCH_ASM_REG(s32, done, "$16");
-    s32 ok;
+    s32 done;
     s32 poll;
 
     if (mcLastCmd == 0) {
@@ -432,18 +430,18 @@ s32 sceMcSync(s32 a, s32 *b, s32 *c)
             mcDelayThread(60);
         }
     }
-    ok = done == 0;
+    done = done == 0;
     if (b != NULL) {
         *b = mcLastCmd;
     }
-    if (ok) {
+    if (done) {
         mcLastCmd = 0;
         if (c != NULL) {
             *c = mcReplyBuf.result;
         }
         SignalSema(mcSema);
     }
-    return ok;
+    return done;
 }
 
 void mceGetInfoApdx(void *response)

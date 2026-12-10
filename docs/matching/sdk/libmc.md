@@ -82,9 +82,9 @@ delaying while the RPC is busy. On completion, it takes the actual zero status
 from the successful poll. Nonblocking mode retains the initial RPC status.
 Output writes, command clearing and semaphore release retain their order.
 
-A localized callee-saved `$16` binding holds the real completion status,
-restoring the native zeroing delay slot. Removing just the binding yields a
-nonmatching 212-byte function. The complete owner checks 28 functions exact.
+Reuse the completion status for the boolean tested and returned after polling.
+This preserves the native `sltiu $16, $16, 1` and polling delay slot in ordinary C.
+Deleting the old binding alone emits 212 bytes; the in-place form preserves all 28 functions.
 
 ## sceMcSetFileInfo (sdk/libmc, 0x1D8)
 
