@@ -673,10 +673,7 @@ s32 sceMcFlush(s32 port)
 s32 sceMcSetFileInfo(s32 port, s32 slot, char *name, mcEntInfo *info, s32 flags)
 {
     s32 ret;
-    /* Keep the live flags separate from the request cursor in $16. This
-     * localized compiler constraint reconstructs the native allocation; it
-     * does not establish the historical source spelling. $17 is callee-saved. */
-    FAKEMATCH_ASM_REG(s32, fileFlags, "$17") = flags;
+    s32 fileFlags = flags;
 
     if (PollSema(mcSema) < 0) {
         return -200;
@@ -691,7 +688,8 @@ s32 sceMcSetFileInfo(s32 port, s32 slot, char *name, mcEntInfo *info, s32 flags)
     }
     mcNameRequest.port = port;
     mcNameRequest.slot = slot;
-    mcNameRequest.flag = fileFlags & 7;
+    fileFlags &= 7;
+    mcNameRequest.flag = fileFlags;
     mcEntInfoBuf = *info;
     mcNameRequest.pwd = &mcEntInfoBuf;
     strncpy(mcNameRequest.name, name, 0x3FF);

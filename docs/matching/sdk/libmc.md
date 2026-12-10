@@ -91,18 +91,17 @@ nonmatching 212-byte function. The complete owner checks 28 functions exact.
 Matched: all 472 native instruction bytes. The 64-byte entry-info copy keeps
 its truthful 4-byte alignment and native unaligned doubleword operations.
 
-The incoming flags have a real lifetime from function entry, across the
-semaphore poll and validation branches, to the masked request-field store.
-A local binding retains that value in native callee-saved `$17`, separately
-from the request cursor in `$16`. The ordinary draft coalesces those roles,
-emits only 464 bytes and uses a 0x90-byte frame; this constraint restores the
-native 0xA0-byte frame and complete instruction sequence. It is a localized
-compiler reconstruction aid, not a claim about historical source spelling.
-There is no empty asm operand, new memory access, helper or ABI change.
+The incoming flags survive the semaphore poll and validation. The local
+`fileFlags` then narrows in place to the low three bits when building the
+request. This ordinary C keeps the live flags in the native callee-saved
+`$17`, distinct from the request cursor in `$16`, without a register
+binding. The native 0xA0-byte frame and the complete 472-byte routine are
+unchanged.
 
-Ablating only the binding restores the 464-byte residual. Paired plain and
-RTL-dump EE 2.9 builds have identical assembly, complete-owner text and
-relocations for both baseline and final source. The final owner checks
-26 functions exact with no differing owned data. The early -200, -100 and
--210 results, name validation, `flags & 7`, info copy, name termination,
-cache flush, RPC arguments and semaphore release behavior are unchanged.
+Deleting the old binding alone leaves 464 bytes and a 0x90-byte frame;
+masking the copy at entry leaves 468 bytes. In the retained version, the
+late in-place mask is the value actually stored to the request field. It
+does not change the -200, -100 or -210 exits, request publication, 64-byte
+info copy, name termination, cache flush, RPC arguments or semaphore release.
+Plain, RTL-dump and observed SDK 2.9 builds emit identical complete-owner
+assembly and object bytes.
