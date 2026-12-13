@@ -679,6 +679,7 @@ sdfTexSetPacket	sdfTex	0x168	15 of 90 words match	docs/matching/sdf/sdfTex.md	3
 Draw-thread workspace				docs/matching/sdf/sdfThreadStacks.md	23
 Hard-disk power-off workspace				docs/matching/sdf/sdfThreadStacks.md	33
 Memory-card module names				docs/matching/sdf/sdfTmx.md	3
+File RPC wire storage	sdf/sdfTmx	260 bytes		docs/matching/sdf/sdfTmx.md	10
 corePktLoadVerts	sdfVu1	0x2C		docs/matching/sdf/sdfVu1.md	3
 The corePkt VU1 packet builders written in assembly				docs/matching/sdf/sdfVu1.md	26
 corePktLoadVertsNorms	sdfVu1	0x44		docs/matching/sdf/sdfVu1.md	46
