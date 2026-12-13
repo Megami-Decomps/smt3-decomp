@@ -279,6 +279,7 @@ fldEveHit_AddEveHitNpc	field/fldDraw	0x184	86 of 97 words match	docs/matching/fi
 fldEveHit_AddEveHitItemBox	field/fldDraw	0x1F8	101 of 126 words match	docs/matching/field/fldDraw.md	104
 fldPlayerFastSet	field/fldDraw	0x24C	23 of 148 words match	docs/matching/field/fldDraw.md	131
 fldPlayerCalc	field/fldDraw	0x2A4		docs/matching/field/fldDraw.md	169
+DrwSprite2DC	field/fldDraw	0x168	90 of 90 words match	docs/matching/field/fldDraw.md	176
 fldEveHit_AddEveHit	field/fldEveHit	0x1868		docs/matching/field/fldEveHit.md	3
 fldEveHit_AddEveHitItemBox	field/fldEveHit	0x1F8	126 of 126 words match	docs/matching/field/fldEveHit.md	46
 fldStatusSet	field/fldEveHit	0xF8	62 of 62 words match	docs/matching/field/fldEveHit.md	86

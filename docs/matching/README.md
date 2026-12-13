@@ -46,6 +46,7 @@ both native and emitted sizes when they differ.
 | 6 | kernel/dds3KernelDraw | [kernel/dds3KernelDraw.md](kernel/dds3KernelDraw.md) |
 | 6 | interface/frFont | [interface/frFont.md](interface/frFont.md) |
 | 6 | field/fldEveHit | [field/fldEveHit.md](field/fldEveHit.md) |
+| 6 | field/fldDraw | [field/fldDraw.md](field/fldDraw.md) |
 | 6 | fclShare | [facility/fclShare.md](facility/fclShare.md) |
 | 6 | facility/fclRecoverCalc | [facility/fclRecoverCalc.md](facility/fclRecoverCalc.md) |
 | 6 | effect/effBattleMisc | [effect/effBattleMisc.md](effect/effBattleMisc.md) |
@@ -59,7 +60,6 @@ both native and emitted sizes when they differ.
 | 5 | interface/itfMesManager | [interface/itfMesManager.md](interface/itfMesManager.md) |
 | 5 | interface/frName | [interface/frName.md](interface/frName.md) |
 | 5 | field/fldPlayer | [field/fldPlayer.md](field/fldPlayer.md) |
-| 5 | field/fldDraw | [field/fldDraw.md](field/fldDraw.md) |
 | 5 | fclRagCalc | [facility/fclRagCalc.md](facility/fclRagCalc.md) |
 | 5 | effect/effMagatuhi | [effect/effMagatuhi.md](effect/effMagatuhi.md) |
 | 4 | sound/sndManager | [sound/sndManager.md](sound/sndManager.md) |

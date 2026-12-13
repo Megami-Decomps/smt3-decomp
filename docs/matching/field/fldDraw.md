@@ -172,3 +172,28 @@ Matched in the current owner `field/fldPlayer`; see the
 [current qualification](fldPlayer.md#fldplayercalc-fieldfldplayer-0x2a4).
 The prior 17-word dispatch and comparison residual is resolved without changing
 native calls, provider ABI or callback-sensitive reloads.
+
+## DrwSprite2DC (field/fldDraw, 0x168)
+
+90 of 90 words match. The draw wrapper's signed input ABI is unchanged.
+Unsigned shifts and additions preserve the native 32-bit XY/UV words before
+the signed primitive-provider arguments. This avoids signed-shift and
+overflow undefined behavior without changing clipping, coordinate packing,
+per-corner color order, texture, depth, allocation or ordering-table calls.
+The native wrapper uses SLL/ADDU/ADDIU; the signed view at the boundary is
+the EE GCC low-word conversion.
+
+The three direct native calls in ObjDispOff use the same X/U and width/UW,
+with Y/V zero and H/VH 448. The ordinary frame paths clip the slide before
+calling. This is preservation of the signed renderer ABI; it does not assert
+that the synthetic negative or overflowing coordinates occur in normal credits.
+
+The complete configured owner (53 functions, including 52 peers), plain/dump
+output and relocations are unchanged. The configured link reproduces all
+4,551,696 authorized retail bytes. Native and relinked wrappers pass 16,384
+scoped executions each (all 85 ordering-table indices, every one of 24
+primitive arguments, provider order and preserved registers). Corrected
+source also passes 65,536 optimized and sanitizer cases each against the
+actual declarations. Provider bodies and rendering hardware are not
+executed in those fixtures. This is a source-correctness cleanup with zero
+new instruction-matching credit.
