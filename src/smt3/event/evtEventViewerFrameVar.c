@@ -66,22 +66,25 @@ s32 FrameVarProcess(dds3ProcessID_t *id)
     sdfDrawTagLink(tag, EE_ADDR(sdfDevPrintf(0x71E0, 0x8580, 0xFEFFFF, 0, evtFrameNumFmt,
                                           viewerinfo->firstframe)));
     sdfPrimLinkRect(tag, 0x80009000, 0, 0x74E0, 0x85A0, 0x8B60, 0x85B8, 0xFEFFFF, NULL);
+    /* Signed division consumes a wrapped 32-bit dividend; GS X wraps separately. */
     if (viewerinfo->firstframe > 0) {
+        span = (s32)((u32)viewerinfo->firstframe * 360u) / viewerinfo->totalframe;
         sdfPrimLinkRect(tag, 0x80909090, 0, 0x74E0, 0x85A0,
-                        viewerinfo->firstframe * 360 / viewerinfo->totalframe * 16 + origin,
+                        (s32)((u32)span * 16u + (u32)origin),
                         0x85B8, 0xFEFFFF, NULL);
     }
-    if (viewerinfo->lastframe < viewerinfo->totalframe - 1) {
+    if (viewerinfo->lastframe < (s32)((u32)viewerinfo->totalframe - 1u)) {
+        span = (s32)((u32)viewerinfo->lastframe * 360u) / viewerinfo->totalframe;
         sdfPrimLinkRect(tag, 0x80909090, 0,
-                        viewerinfo->lastframe * 360 / viewerinfo->totalframe * 16 + origin,
+                        (s32)((u32)span * 16u + (u32)origin),
                         0x85A0, 0x8B60, 0x85B8, 0xFEFFFF, NULL);
     }
     cursorTag = NULL;
     color = (viewerinfo->flags & 1) ? 0x80FFFF00 : 0x8000FFFF;
-    span = viewerinfo->nowframe * 360 / viewerinfo->totalframe;
-    x = span * 16 + origin;
+    span = (s32)((u32)viewerinfo->nowframe * 360u) / viewerinfo->totalframe;
+    x = (s32)((u32)span * 16u + (u32)origin);
     sdfPrimLinkRect(tag, color, 0, x, 0x8588,
-                    ((span + 2) << 4) + origin, 0x85D8, 0xFEFFFF, NULL);
+                    (s32)((((u32)span + 2u) << 4) + (u32)origin), 0x85D8, 0xFEFFFF, NULL);
     sdfDrawTagLink(tag, EE_ADDR(sdfDevPrintf(x, 0x85E0, 0xFEFFFF,
                                           (viewerinfo->flags & 1) ? 5 : 6, evtFrameNumFmt,
                                           viewerinfo->nowframe)));
@@ -104,8 +107,8 @@ s32 FrameVarProcess(dds3ProcessID_t *id)
                 }
                 span = frame->frame * 360 / viewerinfo->totalframe;
                 i++;
-                sdfPrimLinkRect(drawTag, color, 0, origin + span * 16, top,
-                                origin + ((span + 2) << 4), bottom, 0xFEFFFF, NULL);
+                sdfPrimLinkRect(drawTag, color, 0, (s32)((u32)origin + (u32)span * 16u), top,
+                                (s32)((u32)origin + (((u32)span + 2u) << 4)), bottom, 0xFEFFFF, NULL);
                 frame = frame->next;
             } while (frame != NULL);
         }
