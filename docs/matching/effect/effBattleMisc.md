@@ -271,3 +271,12 @@ formation index. The C definition owns the exact native zero-fill range
 `0x569A20..0x569C20`. The preceding model-show flag and neighboring raw bytes remain
 outside this range, and the neighboring point-light storage keeps its
 existing C owner. No formation consumers or their declarations change.
+
+## Battle model visibility commands (effect/effBattleModelShowStorage, 32 bytes)
+
+The byte array at 0x00569A00 holds one pending show/hide command per
+formation slot. The matched initializer fills all 32 bytes with 0xFF.
+The show/hide helpers queue 1 or 0, and the runner consumes the request
+before clearing the current slot to 0xFF. This owns exactly the zero-fill
+range before the separate center-offset array at 0x00569A20 and adds no
+matching instruction bytes. The existing caller definitions are unchanged.

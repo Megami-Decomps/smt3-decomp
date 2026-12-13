@@ -1,5 +1,7 @@
 // Symbols seeded from the SLUS_209.11 IDB by tools/ida_symbols.py.
 // Hand-curated symbols go above the generated block and win over it.
+// Thirty-two queued battle visibility bytes between the field light and center vectors.
+effBTLModelShowFlag = 0x00569A00; // type:u8 size:0x20
 // Retained relocated reference to the debug-menu words and one zero word.
 D_002F5940 = 0x002F5940; // type:u32 size:0x8
 // Retained packed quad face pair; the live fldQuadFaceIndex has eight rows.
@@ -12415,7 +12417,6 @@ ParRand = 0x00569870; // size:0x10
 parLook = 0x00569880; // size:0x10
 parTrack_w = 0x00569890; // size:0x10
 effBTLFieldLightAnimAxis = 0x005699F0; // size:0x10
-effBTLModelShowFlag = 0x00569A00; // type:u8 size:0x1
 effBTLPartCenterOffset = 0x00569A20; // type:u8 size:0x200
 effBTLPointLight = 0x00569C20; // type:u32 size:0x900
 effBTLPointLightBase = 0x0056A520; // type:u32 size:0x400

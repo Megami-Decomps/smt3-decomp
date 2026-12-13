@@ -1815,7 +1815,7 @@ segments:
       - { start: 0x452B54, type: .bss, vram: 0x568E90, name: field/fldModelResourceStorage }
       - { start: 0x452B54, type: bss, vram: 0x569090, name: bss_after_field_model_slots }
       - { start: 0x452B54, type: .bss, vram: 0x569970, name: effect/effBattleFieldLightStorage }
-      - { start: 0x452B54, type: bss, vram: 0x569A00, name: bss_after_battle_field_light }
+      - { start: 0x452B54, type: .bss, vram: 0x569A00, name: effect/effBattleModelShowStorage }
       - { start: 0x452B54, type: .bss, vram: 0x569A20, name: effect/effBattlePartCenterStorage }
       - { start: 0x452B54, type: .bss, vram: 0x569C20, name: effect/effBattleLightStorage }
       - { start: 0x452B54, type: .bss, vram: 0x56A920, name: effect/effBattleDistanceLabelStorage }

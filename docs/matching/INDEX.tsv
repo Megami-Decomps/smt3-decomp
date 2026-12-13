@@ -104,6 +104,7 @@ effBTLModelLook2	effect/effBattleMisc	0x110	2 of 68 words differ	docs/matching/e
 effBTLPartPtrModelGroupGetCenterAndHeight	effect/effBattleMisc	0x248	142 of 146 words match	docs/matching/effect/effBattleMisc.md	71
 Battle-effect position dispatch				docs/matching/effect/effBattleMisc.md	250
 Formation part center offsets				docs/matching/effect/effBattleMisc.md	265
+Battle model visibility commands	effect/effBattleModelShowStorage	32 bytes		docs/matching/effect/effBattleMisc.md	275
 effBTLSys_Hansya_Draw	effect/effBattleSystem	0x2D0	112 of 180 words differ	docs/matching/effect/effBattleSystem.md	3
 func_00174DC0 and eff_174E88	effect/effBattleSystem	0xC8 and 0x1A4	50 of 50 words match	docs/matching/effect/effBattleSystem.md	85
 Shock, Bind, and Paralyze sphere parameters				docs/matching/effect/effBattleSystem.md	120
