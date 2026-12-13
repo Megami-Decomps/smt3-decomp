@@ -86,7 +86,6 @@ src/smt3/newbattle/NbNegoFlowFullMoon.c Flow2_6 3
 src/smt3/newbattle/NbNegoFlowInnen.c Flow5_18 3
 src/smt3/newbattle/NbNegoFlowInnen.c Flow5_6 3
 src/smt3/newbattle/NbNegoFlowNg.c Flow10_1 2
-src/smt3/newbattle/NbNegoFlowNg.c Flow10_21 1
 src/smt3/newbattle/NbNegoFlowQuestion.c Flow7_20 2
 src/smt3/newbattle/NbNegoFlowTwo.c Flow6_37 2
 src/smt3/newbattle/NbNegoFlowTwo.c Flow6_43 2

@@ -36,15 +36,15 @@ an RNG call when event bit eight is clear. Every other path chooses the first
 candidate for unsigned RNG values at least five, and the second otherwise.
 The chosen u32 ID is stored once, and the function returns signed zero.
 
-The final RNG branch places the slot-zero selection in its first arm. The real
-zero return has a localized binding to the ABI return register, initialized
-after the final callback on every path and consumed by the return. No call
-clobbers a live bound value, and no empty operand is needed. Removing only the
-binding emits 156 bytes with ten of the 38 covered words different. Keeping
-the binding but reversing the final arms gives 152 bytes with four words
-different: two branch displacements/polarities and the two candidate loads.
-These paired output measurements establish a target-specific compiler aid,
-not an internal pass mechanism or historical source spelling.
+The event-clear path returns the tested value from `evtBitCheck(8)`, which
+is already zero. It loads the second candidate after the call, so any callback
+update remains visible. The RNG path instead returns literal zero and puts
+slot zero in the first arm of the unsigned comparison. This reproduces the
+native return-register flow in ordinary C and removes the former fixed binding.
+
+Deleting only the binding produced 156 bytes rather than 152. The ordinary-C
+version retains all 38 words and leaves owner code, data and relocations
+unchanged. The renamed local label keeps the same address.
 
 The native unsigned halfword ID read and word candidate/destination accesses
 retain their existing types and offsets. Candidate reads remain after the last
