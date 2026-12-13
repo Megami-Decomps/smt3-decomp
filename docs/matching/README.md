@@ -34,6 +34,7 @@ both native and emitted sizes when they differ.
 | 8 | newbattle/nbCommSelProcess | [newbattle/nbCommSelProcess.md](newbattle/nbCommSelProcess.md) |
 | 7 | sdk/libgcc_signed_divmod | [sdk/libgcc_longlong.md](sdk/libgcc_longlong.md) |
 | 7 |  | [sdk/libcdvd.md](sdk/libcdvd.md) |
+| 7 | kernel/dds3KernelDraw | [kernel/dds3KernelDraw.md](kernel/dds3KernelDraw.md) |
 | 7 |  | [field/fld_Npc.md](field/fld_Npc.md) |
 | 7 | field/fldSe | [field/fldSe.md](field/fldSe.md) |
 | 7 | field/fldHit | [field/fldHit.md](field/fldHit.md) |
@@ -43,7 +44,6 @@ both native and emitted sizes when they differ.
 | 6 | newdata/datCalc | [newdata/datCalc.md](newdata/datCalc.md) |
 | 6 | newbattle/nbNegoProcess | [newbattle/nbNegoProcess.md](newbattle/nbNegoProcess.md) |
 | 6 | mc/slMain | [mc/slMain.md](mc/slMain.md) |
-| 6 | kernel/dds3KernelDraw | [kernel/dds3KernelDraw.md](kernel/dds3KernelDraw.md) |
 | 6 | interface/frFont | [interface/frFont.md](interface/frFont.md) |
 | 6 | field/fldEveHit | [field/fldEveHit.md](field/fldEveHit.md) |
 | 6 | field/fldDraw | [field/fldDraw.md](field/fldDraw.md) |

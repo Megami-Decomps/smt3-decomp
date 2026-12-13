@@ -128,3 +128,16 @@ the union in the three existing initialized filter presets.
 Only this solid-filter record moves out of the raw zero-fill segment.
 The distortion and ripple/rectangle blur records, the latter's +0x30
 view, and the next raw alignment bytes keep their exact placement.
+
+## eglLinkSprite (kernel/dds3KernelDraw, 0x168)
+
+All 90 retail words remain exact. The four XY edges and four UV edges use
+unsigned 32-bit shifts and additions, then pass the same signed coordinate
+words to the textured-quad provider. This states the native register-width
+arithmetic without shifting negative signed coordinates or overflowing
+signed addition. High-bit casts use the pinned EE compiler's word
+interpretation. Colors, corner order, texture-provider calls and the fresh
+ordering-table callback are unchanged.
+
+The complete owner and linked retail image remain byte-identical. This is
+an arithmetic source correction, not a new exact match.

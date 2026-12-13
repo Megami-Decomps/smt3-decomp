@@ -1869,25 +1869,25 @@ void eglLinkSprite(s32 x, s32 y, s32 w, s32 h,
 {
     sdfDrawTag_t *list;
     sdfGrOt_t *surface;
-    s32 left, top, right, bottom;
-    s32 uLeft, vTop, uRight, vBottom;
+    u32 left, top, right, bottom;
+    u32 uLeft, vTop, uRight, vBottom;
 
     list = dds3FontReqAllocDrawTag();
     sdf2DLinkTexPacket(list, th, 0);
-    left = (x << 4) + 0x7000;
-    top = (y << 3);
-    right = (x << 4) + (w << 4) + 0x7000;
-    bottom = top + (h << 3) + 0x7900;
-    top += 0x7900;
-    uLeft = (u << 4);
-    vTop = (v << 4);
-    uRight = uLeft + (uw << 4);
-    vBottom = vTop + (vh << 4);
+    left = ((u32)x << 4) + 0x7000u;
+    top = ((u32)y << 3);
+    right = ((u32)x << 4) + ((u32)w << 4) + 0x7000u;
+    bottom = top + ((u32)h << 3) + 0x7900u;
+    top += 0x7900u;
+    uLeft = ((u32)u << 4);
+    vTop = ((u32)v << 4);
+    uRight = uLeft + ((u32)uw << 4);
+    vBottom = vTop + ((u32)vh << 4);
     sdfPrimLinkGt4(list, 0x40,
-        left, top, uLeft, vTop, rgba0,
-        right, top, uRight, vTop, rgba1,
-        left, bottom, uLeft, vBottom, rgba3,
-        right, bottom, uRight, vBottom, rgba2,
+        (s32)left, (s32)top, (s32)uLeft, (s32)vTop, rgba0,
+        (s32)right, (s32)top, (s32)uRight, (s32)vTop, rgba1,
+        (s32)left, (s32)bottom, (s32)uLeft, (s32)vBottom, rgba3,
+        (s32)right, (s32)bottom, (s32)uRight, (s32)vBottom, rgba2,
         -1, NULL);
     surface = &sdfGrOtTable[egl_OT_Offset];
     ((void (*)(sdfGrOt_t *, sdfDrawTag_t *))surface->regFunc)(surface, list);
