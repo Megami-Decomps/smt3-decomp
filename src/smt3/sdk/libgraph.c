@@ -397,7 +397,8 @@ s32 sceGsSetDefLoadImage(sceGsLoadImage *p, s16 dbp, s16 dbw, s16 dpsm, s16 dsax
         break;
     case 0x01:
     case 0x31:
-        qwc = (rrw * rrh * 3) >> 4;
+        /* The SDK triples the pixel count in a 32-bit word before SRA. */
+        qwc = (s32)((u32)(rrw * rrh) * 3u) >> 4;
         break;
     case 0x02:
     case 0x0A:
