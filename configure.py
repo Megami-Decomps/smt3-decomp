@@ -601,6 +601,15 @@ def write_objdiff_reports(n, units: dict[str, list[dict]]) -> None:
     n.build("report", "phony", ["report.json"] + reports)
 
 
+def write_ee_cc(n, obj, src, asmcheck, *, implicit, variables):
+    # Lint must succeed even for cached objects, but policy-only edits do not
+    # change the compiler inputs. Source and compiler inputs remain normal deps.
+    n.build(str(obj), "cc", str(src), implicit=implicit,
+            order_only=[str(asmcheck)],
+            implicit_outputs=[str(obj) + ".s", str(obj) + ".proof.json"],
+            variables=variables)
+
+
 def write_ninja(versions: list[str], args: argparse.Namespace) -> dict[str, list[dict]]:
     # Imported here so --help works before `pip install -r requirements.txt`.
     import ninja_syntax
@@ -717,18 +726,15 @@ def write_ninja(versions: list[str], args: argparse.Namespace) -> dict[str, list
                 asmcheck = Path("build") / version / "asmcheck" / src.with_suffix(".stamp")
                 n.build(str(asmcheck), "asmcheck", str(src),
                         implicit=["tools/check_inline_asm.py", "config/inline_asm_allow.txt", "config/fakematch_budget.txt"])
-                n.build(str(obj), "cc", str(src),
-                        implicit=eeasm + [str(asmcheck), "include/macro.inc", *configs,
-                                          "tools/production_report.py"],
-                        implicit_outputs=[str(obj) + ".s", str(obj) + ".proof.json"],
-                        variables={"cdefs": cdefs, "cflags": flags, **tools})
+                write_ee_cc(n, obj, src, asmcheck,
+                            implicit=eeasm + ["include/macro.inc", *configs,
+                                              "tools/production_report.py"],
+                            variables={"cdefs": cdefs, "cflags": flags, **tools})
                 # objdiff base: the same unit without its INCLUDE_ASM fallbacks, so only C counts.
                 base = Path("build") / version / "base" / src.with_suffix(".o")
-                n.build(str(base), "cc", str(src),
-                        implicit=[str(asmcheck), *configs, "include/macro.inc",
-                                  "tools/production_report.py"],
-                        implicit_outputs=[str(base) + ".s", str(base) + ".proof.json"],
-                        variables={"cdefs": f"{cdefs} -DSKIP_ASM", "cflags": flags, **tools})
+                write_ee_cc(n, base, src, asmcheck,
+                            implicit=[*configs, "include/macro.inc", "tools/production_report.py"],
+                            variables={"cdefs": f"{cdefs} -DSKIP_ASM", "cflags": flags, **tools})
                 # objdiff target: splat's full disassembly of this C unit, assembled as-is.
                 full = objdiff_reference(version, src, object_sections[obj])
                 target = Path("build") / version / "target" / full.with_suffix(".o")
