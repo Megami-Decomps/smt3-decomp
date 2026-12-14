@@ -62,8 +62,8 @@ return values and callback logs across all 65,536 IDs, four event results,
 eight unsigned RNG boundary values and two callback-mutation modes. It does
 not emulate EE register binding or establish bounds for invalid caller objects.
 
-Retained-C strict implicit-declaration builds pass. Production and SKIP_ASM
-retain the same two existing Flow10_33 implicit declarations, nbCameraSetTaizi
+Retained-C strict implicit-declaration builds passed before the prototype fix.
+Production and SKIP_ASM then had two Flow10_33 implicit declarations, nbCameraSetTaizi
 and datGetAisyoFlag, with identical guarded/ordinary/candidate diagnostics.
 
 ## Flow10_1 (newbattle/NbNegoFlowNg, 0x100)
@@ -100,7 +100,7 @@ sections remain unchanged in every mode. Independently resolved final code for
 all 33 functions matches raw retail, as do the 84 owned rodata bytes; its 12-byte
 native tail is zero padding.
 
-Strict production/SKIP builds retain identical inherited Flow10_33 errors for
+The historical strict production/SKIP builds had identical Flow10_33 errors for
 nbCameraSetTaizi and datGetAisyoFlag. Retained strict builds pass. These are
 baseline-equivalent failures, not clean production strict passes. The target's
 callees are declared and their actual providers were independently reviewed.
@@ -121,3 +121,9 @@ The full linked retail image is byte-identical. Generated-source controls,
 505 tooling tests without optional skips, 818 layout assertions, frozen EE/IRX
 draft sweeps, inline-assembly policy and primary/audit report-scope checks pass.
 The complete music 27/0, recovery 391/0 and birth-mask 196/0 owners are preserved.
+
+`Flow10_33` now sees the existing provider-correct declarations in every build
+mode: the camera provider returns void and the affinity provider returns its
+unsigned flags. Both implicit-declaration errors disappear in production and
+SKIP_ASM. Same-path output is unchanged in those modes and the two retained
+draft modes, and the complete linked image still matches retail.
