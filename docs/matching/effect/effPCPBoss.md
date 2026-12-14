@@ -348,10 +348,10 @@ and feeds the early-return guard; the direct path bypasses it. Retail uses
 in `$17`. Routing later consumers through the equivalent `found` pointer is not
 needed and matches only 204 of 215 words.
 
-One explicit local `$22` binding remains on `groupIndex`, the genuine
-later outer-loop comparison and increment. Its ABI-preserved lifetime begins
-after the search. It is a target-specific reconstruction aid, not historical
-source evidence. Existing VU helpers are actual hardware handoffs.
+The later outer-loop index is now an ordinary `u32`. Removing its `$22`
+binding leaves the complete owner's stock assembly and object byte-identical.
+GCC still chooses the native saved register across the existing calls.
+No expression, VU handoff, or callback order changes.
 
 Unsigned i genuinely indexes eight marks, dies at that phase's exit, then
 reinitializes for each eight-polygon loop with the native index-6 exclusion.
@@ -365,7 +365,7 @@ scratch remain unchanged, without fabricated bounds or padding.
 Historical controls reached 197/215 with the fallback binding plus faithful
 BED order, 203/215 with the disjoint group binding, and 210/215 with genuine
 index reuse; native independent cursor increment order completed the match.
-With all later changes in place, the fallback binding alone is redundant.
+With all later changes in place, neither binding is needed.
 A broad work-pointer binding disrupted induction and was rejected. Final merged
 owner plain/dump assembly, allocated sections, relocation contracts and complete
 function inventory pass independent parity; KAGU2's body is unchanged. The

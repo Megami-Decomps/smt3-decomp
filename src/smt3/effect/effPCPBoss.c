@@ -3019,7 +3019,7 @@ void effPCPBossKAGUAttackDraw(effPCPBossKAGUAttack_t *work)
         SDF_VU0_ADDVECTOR();
         SDF_VU0_STOREVECTOR_NOMEM(&end);
         {
-            FAKEMATCH_ASM_REG(u32, groupIndex, "$22");
+            u32 groupIndex;
             groupCount = work->groupCount;
             listIndex = 0;
             for (groupIndex = 0; groupIndex < groupCount; groupIndex++) {
