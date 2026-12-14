@@ -652,6 +652,9 @@ new matches add 1376 bytes; the remaining two owner drafts stay guarded.
 
 ## nbCheckBadKaifuku (newbattle/nbCalc, 0x258)
 
-150 of 150 words match. The inactive return value remains the ordinary
-initialized local; removing its empty operand does not change any status or
-chance path. The separate existing probability operand is unchanged.
+150 of 150 words match in ordinary C. Separate early returns for a missing
+work record and an inactive one preserve the native guard order without a
+fixed-register zero. Both exits return zero before reading status; only the
+active record reaches the unchanged status masks, chance calculation and
+random call. This removes the function's one inherited compiler constraint
+without adding a newly matched function.

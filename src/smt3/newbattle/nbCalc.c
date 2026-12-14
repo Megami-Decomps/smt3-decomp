@@ -1363,11 +1363,7 @@ void nbSetBadStat(s32 formindex, s32 sw, s32 badstat)
 
 extern const char D_00544C10[];
 
-/* The shared failure exit preserves the native boolean branches. The early
- * inactive result is a real initialized return value: ordinary ee-gcc 2.96
- * CSE folds its pseudo to a zero at the exit; the localized v0 constraint
- * retains its entry definition through the two guards, before any call.
- * This is an allocation dependency, not recovered original spelling.
+/* Reject missing and inactive work records before considering status.
  *
  * The zero default of the sparse base selector is retained even though the
  * outer status switch makes that default unreachable. Retail explicitly
@@ -1381,13 +1377,17 @@ extern const char D_00544C10[];
  */
 s32 nbCheckBadKaifuku(datUnitWork_t *work, s32 type)
 {
-    FAKEMATCH_ASM_REG(s32, inactive, "v0") = 0;
     u32 status;
     f32 ratio;
     f32 base = 0.0f;
     s32 chance;
 
-    if (work == NULL || !(work->flag & 1)) return inactive;
+    if (!work) {
+        return 0;
+    }
+    if (!(work->flag & 1)) {
+        return 0;
+    }
     status = work->badstatus & 0xFFF;
     switch (type) {
     case 0:
