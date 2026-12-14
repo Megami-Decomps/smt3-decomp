@@ -120,11 +120,8 @@ extern void fmRetFontMem(FontMem_t *memory);
 void frRestoreNameImage(s8 target)
 {
     s32 index;
-    /* This initialized first-byte temporary ends at the sum, before calls.
-     * The localized binding is a reconstruction aid, not original spelling;
-     * count remains ordinary C across the font-release loop. */
-    FAKEMATCH_ASM_REG(s32, firstCount, "$6") = frNameGlobalWork->nameCounts[target][0];
-    s32 count = firstCount + frNameGlobalWork->nameCounts[target][1];
+    s32 count = frNameGlobalWork->nameCounts[target][0];
+    count += frNameGlobalWork->nameCounts[target][1];
 
     if (frNameRefCount[target] != 0) {
         if (--frNameRefCount[target] == 0) {

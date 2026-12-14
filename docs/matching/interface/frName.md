@@ -2,52 +2,33 @@
 
 ## frRestoreNameImage (interface/frName, 0xD8)
 
-54 of 54 words match at the native 216-byte size. The complete owner checks
-eight exact functions with no code or owned-data discrepancy. A single
-localized binding holds the initialized first name-count byte in `$6` until
-it is added to the second byte. The resulting `count` is an ordinary,
-unbound scalar; no fixed-register value remains live across a release call.
-The source comment identifies this as a reconstruction aid, not evidence of
-original spelling.
+54 of 54 words match at the native 216-byte size in ordinary C. The
+complete owner checks nine exact functions with no code or owned-data
+discrepancy.
+
+Initialize the signed accumulator with the first unsigned name-count byte,
+then add the second byte to the same accumulator. Both byte reads precede
+the reference-count check; their sum is at most 510. The old single
+expression without the register constraint held the first byte in a
+separate compiler temporary, which led to the wrong count and counter-pointer
+register assignment. In the split expression, the pinned compiler's
+initial RTL writes the first byte directly to the accumulator and adds the
+second byte in place. No register constraint or fictitious read is needed.
 
 `pFont` is a four-by-sixteen table of `GsFont_t *`: its 0x100-byte symbol
 extent, 0x40-byte target stride, `frSetNameData` writes and
 `frCreateNameHandle` image-provider calls establish the view. Entries release
 `font_mem` at offset 8 through the actual `fmRetFontMem` provider. The loop
-uses the sum of both unsigned name-count bytes and skips null entries. It
-runs only when a nonzero reference count is decremented to zero; a zero
-glyph count still reaches the restoration diagnostic. Counter accesses,
-byte-load widths, call order and the signed-byte input remain unchanged.
+skips null entries and runs only when a nonzero reference count is
+decremented to zero. A zero glyph count still reaches the restoration
+diagnostic. Counter accesses, byte-load widths, call order and the
+signed-byte input remain unchanged.
 
-Qualified compiler dumps isolate the allocation dependency. In the ordinary
-baseline, the first-byte value and sum occupy `$4`, while the reference-count
-pointer occupies `$6`. Binding only the short-lived first-byte value gives
-the ordinary sum a `$6` preference, the counter pointer a `$4` preference,
-and the second-byte address `$5`. The final scheduler then emits the native
-name-count address before the counter-index setup. The compiler's indexed
-`la` now has the same destination and index register, so the assembler uses
-its temporary for the counter-array address. No array-layout change or
-handwritten instruction is involved. The derived release countdown uses a
-saved register as before.
-
-Removing only the first-byte binding restores the exact-size 42-of-54
-baseline. An intermediate counter-pointer-only binding reached 47 of 54,
-but swapped the count/address roles and needed an annulled empty-count
-branch to avoid clobbering the count. Adding the first-byte binding matched;
-then both the counter binding and the named counter-pointer local were
-removed without losing the match. Neither is retained.
-
-Plain and `-da -fsched-verbose=5` builds of the final source and controls
-had identical allocated section bytes, non-file symbols, ordered relocations
-and normalized assembly within each pair. The final source also compiled
-cleanly with uninitialized-value and implicit-declaration diagnostics and
-identical output; these are not production flags.
-
-Historical ordinary controls: a separate `activeCount` local, named counter
-pointer, pre-decrement versus explicit decrement/store, and nested guards
-versus early returns all retained 12 differences. Capturing the name-count
-byte pointer instead made 30 words differ. These did not supply the
-short-lived first-byte allocation dependency.
+The ordinary and previous constrained versions produce identical complete
+assembly and raw objects in the pinned toolchain, both with and without the
+stock RTL dumps. The production link still reproduces the full retail
+executable byte for byte. This removes one inherited binding without
+changing the number of matched functions.
 
 ## frGetCNameFRQ (interface/frName, 0x158)
 

@@ -351,10 +351,10 @@ Font load-state slots				docs/matching/interface/frFont.md	119
 Font-dump packet storage				docs/matching/interface/frFont.md	125
 Font table and indexed text addresses				docs/matching/interface/frFont.md	173
 frRestoreNameImage	interface/frName	0xD8	54 of 54 words match	docs/matching/interface/frName.md	3
-frGetCNameFRQ	interface/frName	0x158	86 of 86 words match	docs/matching/interface/frName.md	52
-frSetNameData	interface/frName	0x1E8	122 of 122 words match	docs/matching/interface/frName.md	93
-frCreateNameHandle	interface/frName	0xC0	48 of 48 words match	docs/matching/interface/frName.md	154
-Name glyph storage				docs/matching/interface/frName.md	206
+frGetCNameFRQ	interface/frName	0x158	86 of 86 words match	docs/matching/interface/frName.md	33
+frSetNameData	interface/frName	0x1E8	122 of 122 words match	docs/matching/interface/frName.md	74
+frCreateNameHandle	interface/frName	0xC0	48 of 48 words match	docs/matching/interface/frName.md	135
+Name glyph storage				docs/matching/interface/frName.md	187
 DrawSelectCursor	interface/itfMesManager	0x2FC	191 of 191 words match	docs/matching/interface/itfMesManager.md	3
 itfMesMngGetVarLocalize	interface/itfMesManager	0xAC	41 of 41 words differ	docs/matching/interface/itfMesManager.md	25
 Message selection rectangle indices				docs/matching/interface/itfMesManager.md	156
