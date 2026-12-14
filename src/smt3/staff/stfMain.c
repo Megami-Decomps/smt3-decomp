@@ -123,16 +123,13 @@ s32 stfMain2(dds3ProcessID_t *id)
         goto done;
     } else {
         dds3FadeIn(0, 0, 0, 0x1E);
-        oStaff_UI->reserved00E4 = 2;
-        oStaff_UI->unk_0118 = 0;
-        oStaff_UI->scrollY = 0;
-        oStaff_UI->reserved00F4 = 0;
         {
-            /* A live pointer operand keeps this final reset store after
-             * the preceding resets, without a general memory barrier. */
             stfUiWork_t *resetWork = oStaff_UI;
-            FAKEMATCH_ASM_LIVE(resetWork);
+            resetWork->unk_0118 = 0;
+            resetWork->scrollY = 0;
+            resetWork->reserved00F4 = 0;
             resetWork->unk_0110 = 0;
+            resetWork->reserved00E4 = 2;
         }
         goto done;
     }

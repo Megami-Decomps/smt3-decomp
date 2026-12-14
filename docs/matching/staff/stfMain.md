@@ -9,7 +9,18 @@ float-coordinate draw call. The separate assignments already select the
 native register without an explicit binding. Dropping that binding changes
 no assembler output except debug source location. Fusing those assignments
 into one initializer instead swaps four words in the coordinate calculation.
-The unrelated reset-store and terminal-row aids remain unchanged.
+The earlier constrained reset path and terminal-row aid have both been
+removed.
+
+### Ordinary fade-in reset
+
+After the fade callback, take the current staff UI work pointer once and
+clear the four actual scroll/timing fields before setting state 2 in source.
+No provider call occurs between these stores. The pinned compiler schedules
+the state store first, just as retail does, followed by the original four
+word stores in their native order. The callback arguments, refreshed work
+pointer, remaining state paths and complete linked owner are unchanged.
+Removing this last compiler constraint adds no match credit.
 
 ### Ordinary terminal-row calculation
 
