@@ -424,6 +424,7 @@ CheckAction_ESCAPE	newbattle/nbActionProcess	0xE4	57 of 57 words match	docs/matc
 CheckKoketaNego	newbattle/nbActionProcess	0x1CC	115 of 115 words match	docs/matching/newbattle/nbActionProcess.md	295
 CheckInotiNego	newbattle/nbActionProcess	0x2B0	172 of 172 words match	docs/matching/newbattle/nbActionProcess.md	354
 GetKoukaList	newbattle/nbActionProcess	0x624	326 of 387 words differ	docs/matching/newbattle/nbActionProcess.md	436
+CheckSenseiNego	newbattle/nbActionProcess	0x12C	75 of 75 words match	docs/matching/newbattle/nbActionProcess.md	469
 SetKoudou	newbattle/nbAi	0x1C8	110 of 114 words match	docs/matching/newbattle/nbAi.md	3
 SetSingleTarget2	newbattle/nbAi	0x26C	155 of 155 words match	docs/matching/newbattle/nbAi.md	29
 Sel_AI	newbattle/nbAi	0x358	214 of 214 words match	docs/matching/newbattle/nbAi.md	50
@@ -489,7 +490,7 @@ nbSetPartyFormation	newbattle/nbFormation	0x418		docs/matching/newbattle/nbForma
 Formation rotation vector	newbattle/nbFormRotPoseStorage	16 bytes		docs/matching/newbattle/nbFormation.md	26
 nbCallNewBattle	newbattle/nbInit	0xA0	37 of 38 words differ	docs/matching/newbattle/nbInit.md	3
 RunNumEffectKouka	newbattle/nbKoukaProcess	0x144	81 of 81 words match	docs/matching/newbattle/nbKoukaProcess.md	3
-nbClipKoukaNum	newbattle/nbKoukaProcess	0x234	141 of 141 words match	docs/matching/newbattle/nbKoukaProcess.md	45
+nbClipKoukaNum	newbattle/nbKoukaProcess	0x234	141 of 141 words match	docs/matching/newbattle/nbKoukaProcess.md	33
 nbMainProcess1	newbattle/nbMainProcess	0x420		docs/matching/newbattle/nbMainProcess.md	3
 DebugDisp2	newbattle/nbMainProcess	0x3DC	94 of 246 words differ	docs/matching/newbattle/nbMainProcess.md	34
 nbDrawMakaNum	newbattle/nbMakaProcess	0x2B4		docs/matching/newbattle/nbMakaProcess.md	3
@@ -541,14 +542,13 @@ nbCheckBattleSkillError3	newbattle/nbSkillError	0x184	97 of 97 words match	docs/
 nbCheckBattleSkillError1	newbattle/nbSkillError	0x48	18 of 18 words match	docs/matching/newbattle/nbSkillError.md	46
 nbLoadMotionByIndex	newbattle/nbSound	0x78		docs/matching/newbattle/nbSound.md	3
 nbSetNextOrder	newbattle/nbStageProcess	0xAC	10 of 44 words match	docs/matching/newbattle/nbStageProcess.md	3
-CheckSenseiNego	newbattle/nbStageProcess	0x130	57 of 74 words differ	docs/matching/newbattle/nbStageProcess.md	18
-CheckAction_STKSEL	newbattle/nbActionProcess	0xE8	58 of 58 words match	docs/matching/newbattle/nbStageProcess.md	37
-CheckAction_ESCAPE	newbattle/nbActionProcess	0xE4	48 of 57 words match	docs/matching/newbattle/nbStageProcess.md	67
-nbDrawKoukaSprite	newbattle/nbStageProcess	0x108	24 of 66 words differ	docs/matching/newbattle/nbStageProcess.md	95
-CheckAction_TARSEL	newbattle/nbActionProcess	0x1CC	115 of 115 words	docs/matching/newbattle/nbStageProcess.md	124
-SetDamagePacket	newbattle/nbActionProcess	0x1E0	120 of 120 words	docs/matching/newbattle/nbStageProcess.md	147
-StageLoad	newbattle/nbStageProcess	0x1B4	109 of 109 words match	docs/matching/newbattle/nbStageProcess.md	166
-Battle stage state	newbattle/nbStageStateStorage	12 bytes		docs/matching/newbattle/nbStageProcess.md	236
+CheckAction_STKSEL	newbattle/nbActionProcess	0xE8	58 of 58 words match	docs/matching/newbattle/nbStageProcess.md	20
+CheckAction_ESCAPE	newbattle/nbActionProcess	0xE4	48 of 57 words match	docs/matching/newbattle/nbStageProcess.md	50
+nbDrawKoukaSprite	newbattle/nbStageProcess	0x108	24 of 66 words differ	docs/matching/newbattle/nbStageProcess.md	78
+CheckAction_TARSEL	newbattle/nbActionProcess	0x1CC	115 of 115 words	docs/matching/newbattle/nbStageProcess.md	107
+SetDamagePacket	newbattle/nbActionProcess	0x1E0	120 of 120 words	docs/matching/newbattle/nbStageProcess.md	130
+StageLoad	newbattle/nbStageProcess	0x1B4	109 of 109 words match	docs/matching/newbattle/nbStageProcess.md	149
+Battle stage state	newbattle/nbStageStateStorage	12 bytes		docs/matching/newbattle/nbStageProcess.md	219
 UpdateSelect	newbattle/nbTarSelProcess	0x174	93 of 93 words match	docs/matching/newbattle/nbTarSelProcess.md	3
 CursorSelect	newbattle/nbTarSelProcess	0x294	165 of 165 words match	docs/matching/newbattle/nbTarSelProcess.md	55
 OnOffTargetCursor	newbattle/nbTarSelProcess	132 bytes	33 of 33 words match	docs/matching/newbattle/nbTarSelProcess.md	125

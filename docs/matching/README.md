@@ -25,12 +25,12 @@ both native and emitted sizes when they differ.
 | 12 | field/fldAutoMap | [field/fldAutoMap.md](field/fldAutoMap.md) |
 | 12 | event/evtEventViewer | [event/evtEventViewer.md](event/evtEventViewer.md) |
 | 11 | pb/pbGame | [pb/pbGame.md](pb/pbGame.md) |
-| 10 | newbattle/nbActionProcess | [newbattle/nbActionProcess.md](newbattle/nbActionProcess.md) |
+| 11 | newbattle/nbActionProcess | [newbattle/nbActionProcess.md](newbattle/nbActionProcess.md) |
 | 9 |  | [rodata-fill-audit.md](rodata-fill-audit.md) |
-| 9 | newbattle/nbStageProcess | [newbattle/nbStageProcess.md](newbattle/nbStageProcess.md) |
 | 9 |  | [newbattle/nbPanelProcess.md](newbattle/nbPanelProcess.md) |
 | 9 | newbattle/nbCameraSkill | [newbattle/nbCameraSkill.md](newbattle/nbCameraSkill.md) |
 | 9 | newbattle/nbCalc | [newbattle/nbCalc.md](newbattle/nbCalc.md) |
+| 8 | newbattle/nbStageProcess | [newbattle/nbStageProcess.md](newbattle/nbStageProcess.md) |
 | 8 | newbattle/nbCommSelProcess | [newbattle/nbCommSelProcess.md](newbattle/nbCommSelProcess.md) |
 | 7 | sdk/libgcc_signed_divmod | [sdk/libgcc_longlong.md](sdk/libgcc_longlong.md) |
 | 7 |  | [sdk/libcdvd.md](sdk/libcdvd.md) |

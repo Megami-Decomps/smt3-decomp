@@ -465,3 +465,14 @@ Plain and diagnostic stock compiler output agree. Scoped native replay
 covers the real RNG and provider routes and a separate callback-mutation
 suite, with ordered output and input reads. The full action-process owner
 and all 4,551,696 linked retail bytes reproduce exactly.
+
+## CheckSenseiNego (newbattle/nbActionProcess, 0x12C)
+
+75 of 75 words match at 300 bytes in ordinary C. A roll at
+or above the rate returns zero; only a successful roll sets the negotiation
+status bit and returns one. The RNG call, earlier gates, and the status
+read and write after that call are unchanged. The early exits remove the
+fixed return-register constraint without adding another compiler aid.
+
+This was already counted as matched; no game-function or byte coverage is
+added.

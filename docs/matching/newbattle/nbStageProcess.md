@@ -15,24 +15,7 @@ Ruled out: `data->orderindex` used directly in the loop rather than an `s8`
 local; an `s32` local, which drops the `sll 24`/`sra 24` pair retail has; and
 a `do`/`while` on `data->order[data->orderindex] < 0`.
 
-## CheckSenseiNego (newbattle/nbStageProcess, 0x130)
-
-57 of 74 words differ, 296 bytes against the native 300.
-
-The guards are right: the stage-major range test folds to retail's
-`addiu -0xF0`/`sltiu 7`, the four `data->stat` bit tests come out in retail's
-order, and the age-of-moon test is `== 8` returning 0, not `!= 8`.
-
-The missing word is the empty delay slot after `jal evtGetAgeOfMoon`: retail
-leaves a `nop` there and materialises the 8 afterwards, while the draft fills
-the slot with `li $3, 8`. Retail then tests with `bnel` and annuls the
-`work = a->work` load into the branch's own slot. With one word fewer the
-draft's `a` lands in `$16` and `rate` in `$17`, where retail has them the
-other way round, which is what most of the 57 words are.
-
-Ruled out: `goto` to one trailing `return 0` (69 words, worse); both
-polarities of the `0x2000000` test; `rate` preset to 0x64 before the test; and
-an intermediate local for the `21 / enemypcnt` quotient.
+See [CheckSenseiNego in its current owner](nbActionProcess.md#checksenseinego-newbattlenbactionprocess-0x12c).
 
 ## CheckAction_STKSEL (newbattle/nbActionProcess, 0xE8)
 

@@ -613,19 +613,13 @@ extern void *memset(void *dst, s32 value, size_t size);
 
 void RunNumEffectKouka(nbKoukaProcessData_t *k, nbKoukaPacket_t *p)
 {
-    sdfVector4_t forward;
+    sdfVector4_t forward = {0.0f, 0.0f, -1.0f, 0.0f};
     sdfVector4_t rotation;
     nbMainProcessData_t *data;
     nbParty_t *party;
     nbFormation_t *form;
 
-    memset(&forward, 0, sizeof(forward));
-    forward.z = -1.0f;
     data = k->data;
-    /* SMT3 reconstruction aid: keep forward.z materialized here for the
-     * later VU load / RotationArc. The verified native schedule places its
-     * store before party lookup; this empty operand is not a memory barrier. */
-    FAKEMATCH_ASM_READ_MEM(forward.z);
     party = (nbParty_t *)(EE_ADDR_AS(u8 *, (p->partyno * 0x80)) + EE_ADDR(data->party));
     if ((u16)(party->flag & 1) != 0) {
         form = &data->form[party->formindex];

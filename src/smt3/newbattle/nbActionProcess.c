@@ -1789,10 +1789,6 @@ s32 CheckSenseiNego(nbActionProcessData_t *a)
     datUnitWork_t *work;
     s32 rate;
     s32 roll;
-    /* Keep the real 0/1 return in its ABI register. An ordinary local adds
-     * a return move and changes branch allocation in this compiler. This is
-     * a target-specific reconstruction aid; no call occurs while it is live. */
-    FAKEMATCH_ASM_REG(s32, result, "$2");
 
     if ((u16)a->data->StageMajor >= 0xF0 && (u16)a->data->StageMajor <= 0xF6) {
         return 0;
@@ -1830,14 +1826,11 @@ s32 CheckSenseiNego(nbActionProcessData_t *a)
     }
     roll = dds3GetRandIntA(NULL, 0x64);
     if (roll >= rate) {
-        result = 0;
-    } else {
-        a->data->stat |= 0x100;
-        result = 1;
+        return 0;
     }
-    return result;
+    a->data->stat |= 0x100;
+    return 1;
 }
-
 
 /* Historical behaviour check against retail: 4 PCSX2 call vectors give the same return and memory,
  * capture_006, capture_009, capture_010, capture_015, covering only the paths those calls took.
