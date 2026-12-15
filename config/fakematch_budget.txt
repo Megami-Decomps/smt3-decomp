@@ -72,7 +72,7 @@ src/smt3/field/fldTest.c fldElvDrawFloorNum 1
 src/smt3/field/fldTest.c fldRunAiCng 4
 src/smt3/field/fldTest.c fldRunDantePatr 2
 src/smt3/field/fldTest.c fldRunTamaFree 2
-src/smt3/field/fld_Npc.c fldDrawEATexQuad 3
+src/smt3/field/fld_Npc.c fldDrawEATexQuad 2
 src/smt3/field/fld_Npc.c fldNpcCalc 4
 src/smt3/field/fld_Npc.c fldSibukiStart 4
 src/smt3/interface/lstListWindow.c lstDrawListWindow 2

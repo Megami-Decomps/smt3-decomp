@@ -891,9 +891,6 @@ void fldDrawEATexQuad(s32 x, s32 y, s32 ax, s32 ay, s32 w, s32 h, s32 u, s32 v, 
     sv = (s32)((u32)v * 16);
     eu = (s32)((u32)su + (u32)uw * 16);
     ev = (s32)((u32)sv + (u32)vh * 16);
-    /* Keep the two live texture endpoints in their native saved registers;
-     * the base U/V coordinates then keep their own carriers across the calls. */
-    FAKEMATCH_ASM_LIVE_PAIR(eu, ev);
     lf = (f32)left;
     tf = (f32)top;
     rf = lf + (f32)(s32)((u32)w * 16);
