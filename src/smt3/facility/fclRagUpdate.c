@@ -57,18 +57,6 @@ typedef struct
 
 extern ragUpdateWork_t *ragUpdateWork;
 
-typedef struct
-{
-    u8 unk_00000[0xA50];
-    u8 maxstock;
-    u8 unk_00A51[3];
-    datUnitWork_t unitwork[16];
-    u8 unk_01914[0x14];
-    u8 item[0xA0];
-} ragGlobalWorkData_t;
-
-extern ragGlobalWorkData_t *ragGlobalWork FAKEMATCH_ASM_NAME("DDS3_GBWK");
-
 extern s32 fclRunPanelAnim(void *work);
 
 
@@ -143,7 +131,7 @@ void ragExit(void)
 
 s8 ragChkItemErr(u16 itemId)
 {
-    if (ragGlobalWork->item[itemId] >= 0x63) {
+    if (DDS3_GBWK->itemQuantity[itemId] >= 0x63) {
         ragUpdateWork->unk_0005 = 1;
         ragUpdateWork->unk_0008 = fclScriptStart(ragUpdateWork->script, 4,
                                                  &ragUpdateWork->scriptArg);
@@ -158,8 +146,8 @@ s8 ragChkItemErr(u16 itemId)
 
 s32 ragCheckItemUse(u16 itemId)
 {
-    if (cmbFindStockSlot((cmbUnit_t *)&ragGlobalWork->unitwork[4],
-                         ragGlobalWork->maxstock) < 0) {
+    if (cmbFindStockSlot((cmbUnit_t *)&DDS3_GBWK->unitwork[4],
+                         (u8)DDS3_GBWK->maxstock) < 0) {
         ragUpdateWork->unk_0005 = 1;
         ragUpdateWork->unk_0008 = fclScriptStart(ragUpdateWork->script, 6,
                                                  &ragUpdateWork->scriptArg);
@@ -170,7 +158,7 @@ s32 ragCheckItemUse(u16 itemId)
         return 1;
     }
 
-    if (ragUseItemOnUnit(itemId, ragGlobalWork->unitwork, 16) >= 0) {
+    if (ragUseItemOnUnit(itemId, DDS3_GBWK->unitwork, 16) >= 0) {
         ragUpdateWork->unk_0005 = 1;
         ragUpdateWork->unk_0008 = fclScriptStart(ragUpdateWork->script, 5,
                                                  &ragUpdateWork->scriptArg);
@@ -185,7 +173,7 @@ s32 ragCheckItemUse(u16 itemId)
 
 s8 ragChkDevilLevelErr(datUnitWork_t *stock)
 {
-    if (ragGlobalWork->unitwork[0].level < stock->level) {
+    if (DDS3_GBWK->unitwork[0].level < stock->level) {
         ragUpdateWork->unk_0005 = 1;
         ragUpdateWork->unk_0008 = fclScriptStart(ragUpdateWork->script, 7,
                                                  &ragUpdateWork->scriptArg);

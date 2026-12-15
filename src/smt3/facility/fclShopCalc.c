@@ -53,14 +53,7 @@ typedef struct {
     /* 0x23F4 */ s32 unk_23F4;
 } shpPaymentWork_t;
 
-typedef struct {
-    u8 reserved0000[0xA48];
-    s32 money;
-    u8 reserved0A4C[0xEDC];
-    u8 items[0xA0];
-} shpPaymentGlobal_t;
 extern shpPaymentWork_t *shopProcWork;
-extern shpPaymentGlobal_t *shopMoneyGlobal FAKEMATCH_ASM_NAME("DDS3_GBWK");
 extern s32 shpGetSellPrice(s32 index, s8 kind);
 extern u16 shpGetItemPrice(s32 index, s8 kind);
 
@@ -79,10 +72,10 @@ s8 shpCalcPayOfMoney(s32 index, s8 kind)
     if (kind == 0 && price > 0) {
         u16 item;
         s32 owned;
-        maxQuantity = shopMoneyGlobal->money / price;
+        maxQuantity = DDS3_GBWK->maka / price;
         if (maxQuantity >= 100) maxQuantity = 99;
         item = shpGetItemPrice(selected, 0);
-        owned = shopMoneyGlobal->items[item];
+        owned = DDS3_GBWK->itemQuantity[item];
         if (owned + maxQuantity >= 100) maxQuantity -= owned + maxQuantity - 99;
     }
     return maxQuantity;
@@ -106,7 +99,7 @@ s8 shpChkChoiceMax(s32 index, s8 kind, s8 preserveTotal)
         u16 item;
         shpCalcPayOfMoney(index, 1);
         item = shpGetItemPrice(shopProcWork->itemTop + shopProcWork->itemOffset, 1);
-        maxQuantity = shopMoneyGlobal->items[item];
+        maxQuantity = DDS3_GBWK->itemQuantity[item];
     }
     if (preserveTotal != 0) shopProcWork->paymentTotal = savedTotal;
     return maxQuantity;

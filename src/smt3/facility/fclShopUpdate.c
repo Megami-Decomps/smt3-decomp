@@ -167,11 +167,6 @@ void shpExit(void)
     shopUpdateWork->unk_0001 = 4;
 }
 
-typedef struct {
-    u8 reserved0000[0x1928];
-    u8 items[0xA0];
-} shopInventory_t;
-extern shopInventory_t *shopInventory FAKEMATCH_ASM_NAME("DDS3_GBWK");
 extern s32 datGetItemSlotIndex(u16 item);
 extern s32 cmbChkGetHearts(s32 id);
 extern s8 shpChkChoiceMax(s32 index, s8 kind, s8 preserveTotal);
@@ -192,7 +187,7 @@ void shpUpdateSeqBuy(void)
             (u8)shopUpdateWork->sellList.listCursor.unk_24, 0);
         s8 maxChoice = shpChkChoiceMax(-1, 0, 0);
         if (maxChoice <= 0) {
-            if (shopInventory->items[item] < 99) {
+            if (DDS3_GBWK->itemQuantity[item] < 99) {
                 button = 0x8000;
             } else {
                 shopUpdateWork->unk_0005 = button;

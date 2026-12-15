@@ -51,18 +51,6 @@ extern s32 scrGetIntPara(s32 n);
 
 extern void scrSetIntReturnValue(s32 i);
 
-
-
-
-
-typedef struct
-{
-    u8 unk_00000[0x1928];
-    u8 item[0xA0];
-} fclGlobalWorkItemInventory_t;
-
-extern fclGlobalWorkItemInventory_t *fclGlobalWorkItems FAKEMATCH_ASM_NAME("DDS3_GBWK");
-
 extern s32 datAddItem(s32 id, s32 num);
 
 extern s32 dds3KillProcess(s32 id, s32 shutdowntimer);
@@ -235,7 +223,7 @@ void fclCreateItemListEx(fclItemList_t *list, s8 which)
 
     list->count = 0;
     for (item = 1; item < 0xA0; item++) {
-        if (fclGlobalWorkItems->item[item] != 0 && cmpItemHasFlag(item, which) != 0) {
+        if (DDS3_GBWK->itemQuantity[item] != 0 && cmpItemHasFlag(item, which) != 0) {
             list->item[list->count++] = item;
         }
     }
