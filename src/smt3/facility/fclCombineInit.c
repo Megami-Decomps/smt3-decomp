@@ -5917,7 +5917,7 @@ typedef struct
 
 void func_00206308(u8 *out, u8 *src)
 {
-    FAKEMATCH_ASM_REG(u8 *, dst, "$8") = out;
+    u8 *dst = out;
     *(s32 *)(dst + 0x00) = *(s32 *)(src + 0x10);
     *(u16 *)(dst + 0x04) = *(u16 *)(src + 0x14);
     *(cmbCopy36_t *)(dst + 0x06) = *(cmbCopy36_t *)(src + 0x16);
@@ -5940,7 +5940,7 @@ void func_00206308(u8 *out, u8 *src)
 
 void func_002065C8(u8 *out, u8 *src)
 {
-    FAKEMATCH_ASM_REG(u8 *, dst, "$8") = out;
+    u8 *dst = out;
     *(s32 *)(dst + 0x10) = *(s32 *)(src + 0x00);
     *(u16 *)(dst + 0x14) = *(u16 *)(src + 0x04);
     *(cmbCopy36_t *)(dst + 0x16) = *(cmbCopy36_t *)(src + 0x06);

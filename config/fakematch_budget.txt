@@ -42,8 +42,8 @@ src/smt3/facility/fclCombineInit.c cmbDrawFullScreenPanel 4
 src/smt3/facility/fclCombineInit.c cmbDrawSequence 3
 src/smt3/facility/fclCombineInit.c cmbDrawTopText 1
 src/smt3/facility/fclCombineInit.c cmbRotateModelPanel 2
-src/smt3/facility/fclCombineInit.c func_00206308 3
-src/smt3/facility/fclCombineInit.c func_002065C8 3
+src/smt3/facility/fclCombineInit.c func_00206308 2
+src/smt3/facility/fclCombineInit.c func_002065C8 2
 src/smt3/facility/fclDraw.c trm_212CB8 1
 src/smt3/facility/fclEncyc.c DebugProcMenu_fclEncyc 2
 src/smt3/facility/fclEncyc.c DebugProcRegister 4
