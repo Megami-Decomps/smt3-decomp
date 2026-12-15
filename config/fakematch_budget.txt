@@ -6,7 +6,6 @@ src/smt3/code_0022C578.c campDhDrawHeartsGauge 1
 src/smt3/code_0022C578.c campDrawInfoText 4
 src/smt3/code_0022C578.c campDrawStatusRow2 1
 src/smt3/code_0022C578.c campDrawStockLabel2 3
-src/smt3/code_0022C578.c campDrawStockStatus 2
 src/smt3/code_0022C578.c campWaitSelMessage 2
 src/smt3/code_0022C578.c camp_calc_dh_Process 1
 src/smt3/code_0022C578.c camp_draw_Process 1
@@ -106,7 +105,6 @@ src/smt3/newbattle/nbCameraBoss.c nbCameraBoss_Ongy_BUNSIN_Run 1
 src/smt3/newbattle/nbCameraBoss.c nbCameraBoss_Sp_DOUTYO_TPFix_Set 2
 src/smt3/newbattle/nbCameraBoss.c nbCameraBoss_Sp_MURET2_Set 1
 src/smt3/newbattle/nbCameraSkill.c nbCameraShot_InvokeTargetParty_Set2 3
-src/smt3/newbattle/nbCameraSkill.c nbCameraShot_PullOne_Init 1
 src/smt3/newbattle/nbCameraSkill.c nbCameraState_SkillStart_Init 1
 src/smt3/newbattle/nbCommSelProcess.c AnimeCommandList 1
 src/smt3/newbattle/nbCommSelProcess.c DispSummonCursor 3

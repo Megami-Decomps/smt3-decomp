@@ -9071,12 +9071,7 @@ void campDrawStockStatus(s32 x, s32 y, s32 z, s32 color,
     thirdColor = fclBlendColor(thirdColor, 0, alpha);
     drawX = (s32)((u32)x + (u32)offset);
     campDrawStatusRow1(drawX, y, firstColor, unit);
-    {
-    /* Keep the native post-call mode reload in its comparison register.
-     * This local constraint carries no value across a call. */
-    FAKEMATCH_ASM_REG(s32, detail, "$3") = detailMode;
-    FAKEMATCH_ASM_LIVE(detail);
-    if (detail != 1) {
+    if (detailMode != 1) {
         colors[0] = thirdColor;
         colors[1] = thirdColor;
         colors[3] = thirdColor;
@@ -9084,7 +9079,6 @@ void campDrawStockStatus(s32 x, s32 y, s32 z, s32 color,
         campDrawStatusRow2(drawX, y, secondColor, unit);
         campDrawStatusRow3(drawX, y, thirdColor, unit);
     }
-}
 }
 
 extern void campDrawStockStatus(s32 x, s32 y, s32 z, s32 color,

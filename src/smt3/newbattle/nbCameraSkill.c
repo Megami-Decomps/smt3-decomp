@@ -946,7 +946,6 @@ void nbCameraShot_PullOne_Init(nbCamera_t *pNbCamera)
     sdfVector3_t angles;
     nbFormation_t *pForm;
     f32 fovy;
-    f32 width;
 
     effBTLModelAllHide();
     effBTLModelInvokeGroupHide();
@@ -954,14 +953,10 @@ void nbCameraShot_PullOne_Init(nbCamera_t *pNbCamera)
     pNbCamera->fovy = 0.69813163f;
     fovy = sdfAtan(0.78539807f);
     if (pForm->r > pForm->h) {
-        width = pForm->r * pForm->scl;
+        pNbCamera->distance = (pForm->r * pForm->scl) / fovy;
     } else {
-        width = pForm->h * pForm->scl;
+        pNbCamera->distance = (pForm->h * pForm->scl) / fovy;
     }
-    pNbCamera->distance = width / fovy;
-    /* Target-specific live-pointer constraint preserves the native distance
-     * store scheduling. No memory barrier or original-source claim is made. */
-    FAKEMATCH_ASM_LIVE(pNbCamera);
     angles.x = 0.0f;
     angles.z = 0.0f;
     SDF_VU0_LOADVECTOR(&pForm->rot);
