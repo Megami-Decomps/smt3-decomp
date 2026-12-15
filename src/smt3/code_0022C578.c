@@ -2716,7 +2716,6 @@ void cmpDisableInfoWindow(void)
     cmpSetInfoWindowHidden();
 }
 
-extern const char *cmpMenuStrings[] FAKEMATCH_ASM_NAME("cmpMenuTextTable");
 extern void cmpSetSkillListRows(s32 rows);
 extern void fclDrawSpriteRes(s32 x, s32 y, s32 z, s32 *colors, s32 page,
                              s32 spriteId, s32 *texList,
@@ -2736,7 +2735,7 @@ void campDrawText(s32 id, s32 *colors)
 
     cmpSetSkillListRows(0x12);
     font = frwGetSmallFontFRQ2(0, 0, 0xFFFFF, fontColor,
-                               cmpMenuStrings[index], NULL);
+                               cmpMenuTextTable[index], NULL);
     fclDrawSpriteRes(0, 0, 0, colors, 0, 0x21, D_00345D88, fclSpriteTable, 0x47);
     fclDrawSpriteRes(0, 0, 0, colors, 0, 0x22, D_00345D88, fclSpriteTable, 0x47);
     fclDrawSpriteRes(0, 0, 0, colors, 0, 0x23, D_00345D88, fclSpriteTable, 0x47);
