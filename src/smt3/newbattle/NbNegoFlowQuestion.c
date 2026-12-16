@@ -403,10 +403,10 @@ s32 Flow7_20(nbNegoProcessData_t *n)
         rate = 50;
         goto chosen;
     }
-/* Keep each complement's live byte operand distinct from the selected rate.
-     * This target-compiler constraint prevents coalescing the two complement
-     * paths and permits the rate copy in each nowselect branch delay slot.
-     * It is a reconstruction aid, not evidence of original source spelling. */
+    /* The low arm still uses a target-compiler constraint to keep its
+     * complement operand separate from the selected rate. The high arm
+     * assigns the rate in ordinary branches and needs no constraint.
+     * Neither spelling establishes the original source. */
 low:
     rate = lo;
     if (n->nowselect != 0) {
@@ -415,11 +415,8 @@ low:
     }
     goto chosen;
 high:
-    rate = hi;
-    if (n->nowselect != 0) {
-        FAKEMATCH_ASM_LIVE(hi);
-        rate = 100 - hi;
-    }
+    if (n->nowselect == 0) rate = hi;
+    else rate = 100 - hi;
 chosen:
     if ((s32)dds3GetRandIntA(0, 0x64) < rate) {
         n->nextnegoid = n->nextkouho[0];
