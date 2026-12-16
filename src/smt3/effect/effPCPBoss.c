@@ -1473,16 +1473,14 @@ void effPCPBossBUNSINDrawPoly2(void *tag, void *asset, const u128 *center, u32 c
     /* The packet builder reads four consecutive s/t pairs. */
     effPCPBossWork.uvs = texCoords;
     effPCPBossWork.primCount = primCount;
+    effPCPBossWork.colors = NULL;
+    quad.uv.st[1][0] = 1.0f;
+    quad.uv.st[2][1] = 1.0f;
+    quad.uv.st[3][0] = 1.0f;
     quad.uv.st[3][1] = 1.0f;
     effPCPBossWork.positions = quad.points;
     quad.points[0].f[1] = -height;
     quad.points[0].f[0] = -width;
-    /* VU0 reads this coordinate through the vector address below. */
-    FAKEMATCH_ASM_LIVE_MEM(quad.points[0].f[0]);
-    effPCPBossWork.colors = NULL;
-    quad.uv.st[2][1] = 1.0f;
-    quad.uv.st[3][0] = 1.0f;
-    quad.uv.st[1][0] = 1.0f;
     quad.uv.st[0][0] = 0.0f;
     quad.uv.st[0][1] = 0.0f;
     quad.uv.st[1][1] = 0.0f;

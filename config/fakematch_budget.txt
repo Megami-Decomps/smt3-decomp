@@ -18,7 +18,6 @@ src/smt3/code_0022C578.c cmpReCalcStockCursorPos 2
 src/smt3/code_0022C578.c cmpRecover 1
 src/smt3/code_0022C578.c cmpSetCursorSlot 4
 src/smt3/code_0022C578.c cmpSetStatusStartEff 1
-src/smt3/code_0022C578.c cmpStartItemMsg 2
 src/smt3/code_0022C578.c cmpUpdateCursorSlots 3
 src/smt3/code_0022C578.c cmpUpdateListSelection 1
 src/smt3/code_0022C578.c cmp_23A918 1
@@ -28,7 +27,6 @@ src/smt3/effect/effBattleMisc.c effBTLModelGroupGetSphereExp 2
 src/smt3/effect/effBattleMisc.c effBTLModelLook2 1
 src/smt3/effect/effBattleMisc.c effBTLPartPtrModelGroupGetCenterAndHeight 2
 src/smt3/effect/effEvent.c effEveBEDCutDraw 1
-src/smt3/effect/effPCPBoss.c effPCPBossBUNSINDrawPoly2 1
 src/smt3/effect/effPCPBoss.c effPCPBossKAGUInvokeDraw 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Bingo_Draw 1
 src/smt3/effect/effPCPBoss.c effPCPDANTE_ShowTime_Draw 1

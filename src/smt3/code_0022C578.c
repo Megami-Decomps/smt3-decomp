@@ -1402,17 +1402,13 @@ s32 cmpGetKugatatiMsg(void)
 s32 cmpStartItemMsg(u16 item, s32 errorFlags)
 {
     datItemEntry_t *table = datItemTable.records.items;
-    FAKEMATCH_ASM_REG(datItemEntry_t *, entry, "v0");
+    datItemEntry_t *entry;
     u16 skill;
     s32 guide;
     s32 mode;
     s32 index;
 
     entry = &table[cmpGetSelectItemID()];
-    /* Keep the real entry address in its native temporary through the skill
-     * load. This localized empty operand also retains the native comparison
-     * scheduling; the pointer dies before any subsequent call. */
-    FAKEMATCH_ASM_LIVE(entry);
     skill = entry->skill;
 
     if (item != 0x3A) {
