@@ -3,6 +3,9 @@
 #include "libsdf.h"
 #include "kernel.h"
 #include "sdk_libc.h"
+#include "newdata.h"
+
+#define FR_NAME_BITMAP(work) (*(u8 (*)[4][16][0x120])work->nameData)
 
 typedef struct
 {
@@ -95,22 +98,22 @@ void frSetNameData(s8 target, s8 type, s8 glyphCount, u8 *imageData)
 void frTransNameImage(s8 target, s8 type)
 {
     if (frNameRefCount[target] == 0) {
-        s8 firstCount = (s8)frNameGlobalWork->nameCounts[target][0];
-        u8 *images = &frNameGlobalWork->nameBitmap[(s32)target][0][0];
+        s8 firstCount = (s8)DDS3_GBWK->nameCode[target * 2];
+        u8 *images = &FR_NAME_BITMAP(DDS3_GBWK)[(s32)target][0][0];
 
         frSetNameData(target, 0, firstCount, images);
         {
-            frNameGlobalWork_t *work = frNameGlobalWork;
-            u8 *secondImages = &work->nameBitmap[(s32)target][(s32)firstCount][0];
-            s8 secondCount = (s8)work->nameCounts[target][1];
+            dds3GlobalWork_t *work = DDS3_GBWK;
+            u8 *secondImages = &FR_NAME_BITMAP(work)[(s32)target][(s32)firstCount][0];
+            s8 secondCount = (s8)work->nameCode[target * 2 + 1];
 
             frSetNameData(target, 1, secondCount, secondImages);
         }
     }
     if (type == 0) {
-        frNameRefCount[target] += frNameGlobalWork->nameCounts[target][0];
+        frNameRefCount[target] += DDS3_GBWK->nameCode[target * 2];
     } else {
-        frNameRefCount[target] += frNameGlobalWork->nameCounts[target][1];
+        frNameRefCount[target] += DDS3_GBWK->nameCode[target * 2 + 1];
     }
 }
 
@@ -120,8 +123,8 @@ extern void fmRetFontMem(FontMem_t *memory);
 void frRestoreNameImage(s8 target)
 {
     s32 index;
-    s32 count = frNameGlobalWork->nameCounts[target][0];
-    count += frNameGlobalWork->nameCounts[target][1];
+    s32 count = DDS3_GBWK->nameCode[target * 2];
+    count += DDS3_GBWK->nameCode[target * 2 + 1];
 
     if (frNameRefCount[target] != 0) {
         if (--frNameRefCount[target] == 0) {
