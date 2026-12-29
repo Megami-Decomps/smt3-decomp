@@ -1513,7 +1513,6 @@ void fldRunTamaSet(f32 x, f32 y, f32 z, f32 r)
     fldRunTamaNext = fldRunTamaNext % 3;
 }
 
-#ifdef NON_MATCHING
 void fldRunTamaSe(void)
 {
     sdfVector4_t pos;
@@ -1524,6 +1523,7 @@ void fldRunTamaSe(void)
     mdlObj_t *model;
     f32 now;
     s32 i;
+    s32 volume;
 
     memset(&pos, 0, sizeof(pos));
     pos.w = 1.0f;
@@ -1537,24 +1537,9 @@ void fldRunTamaSe(void)
     for (i = 0; i < 10; i++) {
         if (frame1.f[i] - 0.5f < now && now < frame1.f[i] + 0.5f) {
             dds3GetPosPoseSet(fldRunTama1Basic);
-            SDF_VU0_STOREVECTOR_MEMOPS(pos);
-            {
-                s32 mixed = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i];
-                s32 rounded;
-                s32 correction;
-                s32 volume;
-                rounded = mixed;
-                if (mixed < 0) {
-                    rounded = mixed + 127;
-                }
-                /* The signed /128 and /2 each round toward zero. Keep
-                 * the rounded numerator and the actual outgoing volume
-                 * in their short native register homes. */
-                volume = rounded >> 7;
-                correction = (s32)((u32)rounded >> 31);
-                correction = volume + correction;
-                p2sdPlaySE(0x6F0006, correction >> 1, 0x3F);
-            }
+            SDF_VU0_STOREVECTOR(&pos);
+            volume = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i] / 128;
+            p2sdPlaySE(0x6F0006, volume / 2, 0x3F);
             break;
         }
     }
@@ -1563,21 +1548,9 @@ void fldRunTamaSe(void)
     for (i = 0; i < 10; i++) {
         if (frame2.f[i] - 0.5f < now && now < frame2.f[i] + 0.5f) {
             dds3GetPosPoseSet(fldRunTama2Basic);
-            SDF_VU0_STOREVECTOR_MEMOPS(pos);
-            {
-                s32 mixed = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i];
-                s32 rounded;
-                s32 correction;
-                s32 volume;
-                rounded = mixed;
-                if (mixed < 0) {
-                    rounded = mixed + 127;
-                }
-                volume = rounded >> 7;
-                correction = (s32)((u32)rounded >> 31);
-                correction = volume + correction;
-                p2sdPlaySE(0x6F0006, correction >> 1, 0x3F);
-            }
+            SDF_VU0_STOREVECTOR(&pos);
+            volume = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i] / 128;
+            p2sdPlaySE(0x6F0006, volume / 2, 0x3F);
             break;
         }
     }
@@ -1586,28 +1559,13 @@ void fldRunTamaSe(void)
     for (i = 0; i < 10; i++) {
         if (frame3.f[i] - 0.5f < now && now < frame3.f[i] + 0.5f) {
             dds3GetPosPoseSet(fldRunTama3Basic);
-            SDF_VU0_STOREVECTOR_MEMOPS(pos);
-            {
-                s32 mixed = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i];
-                s32 rounded;
-                s32 correction;
-                s32 volume;
-                rounded = mixed;
-                if (mixed < 0) {
-                    rounded = mixed + 127;
-                }
-                volume = rounded >> 7;
-                correction = (s32)((u32)rounded >> 31);
-                correction = volume + correction;
-                p2sdPlaySE(0x6F0006, correction >> 1, 0x3F);
-            }
+            SDF_VU0_STOREVECTOR(&pos);
+            volume = fldRunDanteDistToTarget(pos.x, pos.y, pos.z) * vol.v[i] / 128;
+            p2sdPlaySE(0x6F0006, volume / 2, 0x3F);
             break;
         }
     }
 }
-#else
-INCLUDE_ASM(const s32, "field/fldTest", fldRunTamaSe);
-#endif
 
 const sdfVector4_t fldRunTamaAxis = {0.0f, 1.0f, 0.0f, 1.0f};
 
