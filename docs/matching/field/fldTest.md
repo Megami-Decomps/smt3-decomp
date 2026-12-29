@@ -87,36 +87,6 @@ handoff appears in the matching DDS1 and DDS2 effect texture update
 routines. The ordinary typed reconstruction needs no fixed-register
 bindings or empty compiler constraints.
 
-### Tama sound quotient reconstruction
-
-The guarded `fldRunTamaSe` draft now gives each sound block an ordinary signed
-32-bit `volume` local for the product divided by 128, before passing
-`volume / 2` to the unchanged sound call. Native code performs those two signed
-round-toward-zero divisions separately. The previous single expression let
-this compiler combine them into division by 256. The real quotient local
-restores the native 968-byte size from 920 bytes without constraints,
-volatility, extra memory accesses or a changed numeric operation.
-
-The target-active reconstruction improves from 63 matching instruction words
-(out of 230 emitted) to 162 matching instruction words out of 242 native words. It is still nonmatching:
-aggregate-copy scheduling and ordering, six quotient-allocation/order words
-per sound block, and target-active rodata ownership remain unresolved. All
-38 existing matched text functions remain exact in the qualified quotient
-context. This is not an exact owner or matching-credit promotion.
-
-The actual frame-window scans, strict comparisons, pose handoff, distance
-call, signed volume-table loads and first-match breaks are unchanged. Actual
-body callback fixtures pass 300,000 cases each at O0, O2 and UBSan, using the
-provider's bounded distance range and all three frame tables. Plain/dumped
-raw compiler assembly and objects agree in both production and SKIP contexts;
-the guarded-only source edit leaves both baseline production outputs byte
-identical. Assembly fallback remains active.
-
-The qualified first RTL dump already contains shift-by-eight lowering for the
-single expression, versus shift-by-seven and then shift-by-one for the scoped
-quotient. Thus the key distinction precedes instruction scheduling; the
-remaining allocation/order differences are separate.
-
 ## Elevator floor transition delays
 
 The retained floor-number routine copies six signed timing values
@@ -149,24 +119,38 @@ no instructions and do not assert a general memory barrier.
 
 ## fldRunTamaSe (field/fldTest, 0x3C8)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 3 of 242 words differ. The notes below describe the constrained
-version.
+242 of 242 words match in the 968-byte body. Each of the three actors
+uses its own ten frame windows. Only the first window containing the
+current frame triggers a position read. Both endpoints are excluded.
+`dds3GetPosPoseSet` returns the position in vf10, and the standard
+`SDF_VU0_STOREVECTOR(&pos)` stores it in the aligned local vector.
 
-All 242 of 242 words match in the 968-byte production body. The first
-40-byte frame copy uses the compiler's block-copy builtin; ordinary typed
-aggregate copies take care of the other two frame arrays and the 20-byte
-volume table. All four source objects and their owned data are unchanged.
-The mix of copy forms preserves the native scratch allocation and order
-without extra reads or writes.
+Use one function-local `s32 volume` for the distance-scaled table value.
+Each hit assigns it before use. The distance function returns 0 through
+127 and the ten signed halfword weights are at most 127, so the product
+fits in a signed word. Divide by 128 on assignment and by two at the call.
+This keeps both signed divisions and their round-toward-zero behavior.
 
-Each animation still picks its first matching frame window, then obtains
-that actor's position through the native VU0 handoff. The distance factor
-and signed table value form the same product, rounded toward zero at
-each of the two stages (divide by 128, then divide by two). The actual
-rounded numerator and final volume calculation use short local register
-bindings; neither value is held across a call. No empty operands remain.
+With the same table copies, combining the divisions in one expression
+produced 920 bytes. Separate block-local quotients produced 968 bytes
+with six differing words per actor. The guarded version with explicit
+shift corrections differed in the operand order of one addition per
+actor. Sharing the quotient across the three scans reproduces the native
+allocation. Only the first frame table needs the block-copy builtin.
+
+### Earlier per-block quotient experiment
+
+An earlier guarded draft used a separate quotient in each block. This
+restored the 968-byte size and improved the score from 63 matching words
+out of 230 emitted to 162 matching words out of 242. The copies, register
+allocation and rodata ownership were still unresolved. All 38 other
+matched functions at that point remained exact.
+
+The first RTL dump in that experiment already showed the distinction
+between a single shift by eight and two shifts by seven and one. The
+plain and dump builds agreed on raw assembly and objects in production
+and SKIP contexts. The earlier callback tests covered 300,000 cases each
+at O0, O2 and under UBSan. Those checks applied to the guarded draft.
 
 ## Shadow-edge position storage
 
