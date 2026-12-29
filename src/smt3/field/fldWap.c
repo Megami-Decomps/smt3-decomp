@@ -1463,16 +1463,11 @@ extern f32 EulerAngleAxisY(void);
     else (direction) = 2; \
 }
 
-#ifdef NON_MATCHING
 void fldSetupDoorScenes(void)
 {
     QWORD_ALIGNED sdfVector4_t quaternion;
     dds3Basic_t *scene;
     dds3Basic_t *matter;
-    /* Local reconstruction constraint: keep the reloaded resource in v0 until
-       its id and transform have been fetched. It is dead before the VU call;
-       removing the binding coalesces it with the id and changes 21 words. */
-    fldResHead_t *resource;
     doormovetbl_s *door;
     doormovework_s *work;
     /* These directions intentionally persist between door entries. */
@@ -1490,10 +1485,10 @@ void fldSetupDoorScenes(void)
         door = &fldDoorTable[index];
         work = &fldDoorEventTable[index];
         if (door->kind == 2) {
-            if (door->floor != fldGlobalBase.floor + 1) continue;
+            if ((u32)door->floor != (u32)fldGlobalBase.floor + 1) continue;
             for (i = 0; i < fldEveRngCount; i++) {
                 if (gEvnRng[i]->name != NULL && strcmp(gEvnRng[i]->name, door->name) == 0) {
-                    resource = gEvnRng[i];
+                    fldResHead_t *resource = gEvnRng[i];
                     LOAD_DOOR_ANGLE(resource, angle);
                     work->x1 = angle;
                 }
@@ -1506,35 +1501,38 @@ void fldSetupDoorScenes(void)
             work->x2 = 0.0f;
             work->y2 = 0.0f;
             work->z2 = 0.0f;
-        } else if (door->kind == 1 && door->floor == fldGlobalBase.floor + 1) {
-            work->matter_resid1 = -1;
-            if (door->motion != 0) {
+        } else if (door->kind == 1 && (u32)door->floor == (u32)fldGlobalBase.floor + 1) {
+            s16 motion = door->motion;
+            s32 matterID = -1;
+
+            work->matter_resid1 = matterID;
+            if (motion != 0) {
                 matter = dds3SceneBasicSearchNameAndType(scene, 6, door->motionName);
                 if (matter != NULL) {
-                    work->matter_resid1 = matter->serialID;
+                    matterID = matter->serialID;
+                    work->matter_resid1 = matterID;
                     for (i = 0; i < fldEveRngCount; i++) {
                         if (gEvnRng[i]->name != NULL && strcmp(gEvnRng[i]->name, door->name) == 0) {
-                            resource = gEvnRng[i];
+                            fldResHead_t *resource = gEvnRng[i];
                             LOAD_DOOR_ANGLE(resource, angle);
                             SET_DOOR_DIRECTION(angle, direction1);
                         }
                     }
                 }
+                /* The secondary lookup starts with no matter, even after a primary hit. */
+                matterID = -1;
             }
-            {
-                /* Keep the live missing-matter sentinel before the secondary
-                   mode read. The empty volatile constraint emits no code and
-                   preserves the native shared-entry scheduling. */
-                s32 missingID = -1;
-                work->matter_resid2 = missingID;
-            }
-            if (door->secondaryMotion != 0) {
+
+            motion = door->secondaryMotion;
+            work->matter_resid2 = matterID;
+            if (motion != 0) {
                 matter = dds3SceneBasicSearchNameAndType(scene, 6, door->otherName);
                 if (matter != NULL) {
-                    work->matter_resid2 = matter->serialID;
+                    matterID = matter->serialID;
+                    work->matter_resid2 = matterID;
                     for (i = 0; i < fldEveRngCount; i++) {
                         if (gEvnRng[i]->name != NULL && strcmp(gEvnRng[i]->name, door->name) == 0) {
-                            resource = gEvnRng[i];
+                            fldResHead_t *resource = gEvnRng[i];
                             LOAD_DOOR_ANGLE(resource, angle);
                             SET_DOOR_DIRECTION(angle, direction2);
                         }
@@ -1570,9 +1568,6 @@ void fldSetupDoorScenes(void)
         }
     }
 }
-#else
-INCLUDE_ASM(const s32, "field/fldWap", fldSetupDoorScenes);
-#endif
 #undef SET_DOOR_MOTION
 #undef LOAD_DOOR_ANGLE
 #undef SET_DOOR_DIRECTION

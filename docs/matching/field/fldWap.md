@@ -2,11 +2,6 @@
 
 ## fldSetupDoorScenes (field/fldWap, 0xBC8)
 
-Not matched: the build takes the asm. It matched only with more
-`FAKEMATCH_ASM_*` uses than the per-function limit of 4. The draft without them
-measures 24 of 754 words differ. The notes below describe the constrained
-version.
-
 754 of 754 words match at 3016 bytes, including both generated eight-entry
 mode switches and their owned tables. Modes 1/2 produce opposite horizontal
 7.5 vectors; 5/6 use 3.75; 3/4 and 7/8 produce negative/positive vertical
@@ -41,17 +36,24 @@ repeated <0 and >360 tests, without integer conversion. Inclusive direction
 ranges are tested in order: 45..135, 135..225, 225..315, otherwise 2; thus
 135 selects 1, 225 selects 0, 315 selects 3, and NaN falls through to 2.
 
-Ordinary blocks for angle/direction helpers remove 16 excess bytes of join
-padding from the do/while(0) control. One resource-pointer binding to `$2`,
-activated by an empty `+r` at each fresh resource load, feeds actual ID and
-transform reads and dies before EulerAngleAxisY. Removing that binding leaves
-21 differing words. The secondary -1 sentinel has no fixed binding: an empty
-volatile `+r` retains its native scheduling before the secondary-mode read,
-then its real matter-ID store consumes it. Direct assignment leaves three
-words different; the nonvolatile operand control leaves eleven. All operands
-are initialized truthful values, with no call-crossing clobbered lifetime,
-dummy use or claimed memory barrier. These are target-specific reconstruction
-aids, not evidence of original source spelling.
+The retained draft differed in 24 of 754 words. Giving each successful
+name comparison its own reloaded resource pointer fixes 21 of them.
+The three sites now read the ID and transform through a pointer that is
+local to that hit, even when the comparison changes the table entry.
+
+For kind 1 a single signed halfword holds the motion being tested, and
+a signed word holds the current matter ID. Both searches start with an
+ID of -1. If the primary motion is disabled that value is still available
+for the second store. Otherwise the primary search may have replaced it,
+so the primary arm resets it on exit. The secondary mode is sampled after
+the primary callbacks. Both final movement modes are read again after
+the searches. The fields are signed, and a negative nonzero motion still
+triggers a lookup.
+
+This form recovers the branch target and the order of the sentinel and
+secondary halfword load. It needs no register binding or empty operand.
+The floor comparison converts both sides to unsigned words so the
+one-based floor calculation wraps in the same way as the EE addition.
 
 The local scene-search declaration now agrees with its provider's
 `(dds3Basic_t *, s32, const char *)` contract; actual char-array names need no
@@ -59,13 +61,8 @@ u8 casts. Both new lookups and the existing camera caller agree. This scoped
 correction does **not** repair the unrelated pre-existing fldFileResolver
 const-u8 declaration, which remains a separate type-cleanup opportunity.
 
-Independent complete-owner verification gives 25 match, 0 differ, preserving
-all 24 peers, including fldDoor_WarpEx, and checking owned tables/literals.
-Integrated retail checksum, full regression, guarded EE/IRX and report gates
-passed for source commit `10238297501c18b5320709478fa951516d7120c3`.
-Exact-source CI
-[41040154047](https://github.com/Megami-Decomps/smt3-decomp/actions/runs/41040154047)
-completed successfully, including every build/deploy step and retail checksum.
+The complete owner checks 25 match, 0 differ, including both generated
+switch tables. `fldDoor_Warp` keeps its own assembly fallback.
 
 ## fldDoor_Warp (field/fldWap, 0x5B8)
 
