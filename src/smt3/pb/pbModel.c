@@ -481,49 +481,66 @@ void pbSetPrimMatrix(sdfVector4_t *rot, const sdfVector3_t *pos, void *prim) {
     sdf3DPrimLinkTm(prim, 0);
 }
 
-/* NON_MATCHING. Behaviour checked against retail: 3 PCSX2 call vectors give the same return and memory,
- * seq38, covering only the paths those calls took.
- * (sdfport 73e010f, tools/funcvec, tests/funcvec.sh). */
-#ifdef NON_MATCHING
-extern s8 pbNeighborOffsets[4][2];
+/* Incomplete array bounds keep pbNeighborOffsets on %hi/%lo rather than %gp_rel.
+ * Copying the 8-byte offset table as pbNeighborOffsetTable_t gives movstrsi
+ * a distinct alias set instead of __builtin_memcpy's alias set 0, allowing
+ * sched1 to reorder the copy against pbMapWork->map[y][x] without barriers. */
+extern s8 pbNeighborOffsets[][2];
 extern const s32 pbNeighborBitIndex[];
+typedef struct { s8 xy[4][2]; } pbNeighborOffsetTable_t;
 
+/* Computes the 8-bit valid-slot mask around (x, y) on the 20x20 map grid
+ * for placement mode 0, mode 1, or general neighbor-empty checks. */
 u8 pbFindBlockSlot(s16 x, s16 y, s32 mode)
 {
-    s8 offsets[4][2];
+    pbNeighborOffsetTable_t offsets;
     s32 bits[4];
-    pbMapWork_t *map = pbMapWork;
     u16 cell;
     u32 kind, neighborKind, i;
     s32 nx, ny, outside;
-    s16 result = 0;
-    u16 neighbor, blocked;
+    s16 result;
+    u16 neighbor;
+    s16 blocked;
 
-    __builtin_memcpy(offsets, pbNeighborOffsets, sizeof(offsets));
-    cell = map->map[y][x];
+    cell = pbMapWork->map[y][x];
+    offsets = *(const pbNeighborOffsetTable_t *)pbNeighborOffsets;
+    result = 0;
     __builtin_memcpy(bits, pbNeighborBitIndex, sizeof(bits));
     kind = cell >> 13;
+
+    /* Early-exit on center cell constraints for placement modes 0 and 1. */
     if (mode == 0) {
+        result = kind == 0;
         if (cell & 0x800) {
             return 0;
         }
-        result = kind == 0;
     } else if (mode == 1) {
         result = 1;
         if (kind == 0) {
             return 0;
         }
     }
+
     for (i = 0; i < 4; i++) {
-        ny = y + offsets[i][1];
-        nx = x + offsets[i][0];
-        outside = (u32)ny >= 20 || (u32)nx >= 20;
-        neighbor = map->map[ny][nx];
+        s32 inY, inX;
+
+        ny = y + offsets.xy[i][1];
+        nx = x + offsets.xy[i][0];
+        /* Keep negated scalar predicates separate so 15.ce lowers to sltiu + movz. */
+        inY = ((u32)ny < 20);
+        inX = ((u32)nx < 20);
+        outside = !inX;
+        if (!inY) {
+            outside = 1;
+        }
+
+        neighbor = pbMapWork->map[ny][nx];
         blocked = neighbor & 0x800;
         neighborKind = neighbor >> 13;
+
         if (mode == 0) {
             if (!outside) {
-                if (blocked) {
+                if (blocked != 0) {
                     result |= 1 << bits[i];
                 }
                 if (kind == 0 && neighborKind == 1) {
@@ -543,9 +560,6 @@ u8 pbFindBlockSlot(s16 x, s16 y, s32 mode)
     }
     return result;
 }
-#else
-INCLUDE_ASM(const s32, "pb/pbModel", pbFindBlockSlot);
-#endif
 
 /*
  * The mode-other arm selects the real updated mask only for an empty cell.

@@ -34,13 +34,13 @@ both native and emitted sizes when they differ.
 | 8 | newbattle/nbCommSelProcess | [newbattle/nbCommSelProcess.md](newbattle/nbCommSelProcess.md) |
 | 7 | sdk/libgcc_signed_divmod | [sdk/libgcc_longlong.md](sdk/libgcc_longlong.md) |
 | 7 |  | [sdk/libcdvd.md](sdk/libcdvd.md) |
+| 7 | pb/pbModel | [pb/pbModel.md](pb/pbModel.md) |
 | 7 | kernel/dds3KernelDraw | [kernel/dds3KernelDraw.md](kernel/dds3KernelDraw.md) |
 | 7 |  | [field/fld_Npc.md](field/fld_Npc.md) |
 | 7 | field/fldSe | [field/fldSe.md](field/fldSe.md) |
 | 7 | field/fldHit | [field/fldHit.md](field/fldHit.md) |
 | 7 | effect/effBattleSystem | [effect/effBattleSystem.md](effect/effBattleSystem.md) |
 | 6 | pipe/pipeSection | [pipe/pipeSection.md](pipe/pipeSection.md) |
-| 6 | pb/pbModel | [pb/pbModel.md](pb/pbModel.md) |
 | 6 | newdata/datCalc | [newdata/datCalc.md](newdata/datCalc.md) |
 | 6 | newbattle/nbNegoProcess | [newbattle/nbNegoProcess.md](newbattle/nbNegoProcess.md) |
 | 6 | mc/slMain | [mc/slMain.md](mc/slMain.md) |
