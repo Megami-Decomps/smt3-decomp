@@ -336,3 +336,32 @@ It defines no independent data or new relocation targets. In contrast,
 direct member spelling lets the compiler reuse the full-vector addresses,
 shortening the initializer by 12 bytes; a small scalar alias selects
 GP-relative references instead of the native HI16/LO16 pair.
+
+## nbCameraState_Analyze_Calc (newbattle/nbCameraSkill, 0x248)
+
+146 of 146 words match at 584 bytes in ordinary C, bringing the complete
+owner to 38 matching functions and zero differences with native owned data
+and jump table `jtbl_00534910`.
+
+The earlier 576-byte draft buffered `nbCamera_Analyze_Rate + nbCamera_Analyze_Rate_Add`
+in separate `rate` / `clampRate` / `compareRate` locals and used a conditional
+expression for the zero clamp, missing the two `mov.s` register copies
+before `c.lt.s`. Updating `nbCamera_Analyze_Rate` directly (`+=`), testing
+`nbCamera_Analyze_Rate > 0.215f`, and clamping with `if (nbCamera_Analyze_Rate < 0.0f)`
+reproduces the exact 584-byte function including the `lwc1` in the switch
+bounds delay slot and the `bc1fl` delay-slot store.
+
+The negative-distance broadcast vector `scale` requires no `volatile`:
+storing `x`, `y`, `z` in source order and reading it with
+`SDF_VU0_LOADVECTOR_B_MEMOPS(scale)` matches all three stores without
+reordering (`z/x/y` and the other tested permutations swap stores by 3 words),
+and `VU0_LERP_VF10_VF11(nbCamera_Analyze_Rate)` replaces the split
+`PS2_FLOAT_BITS` / `SDF_VU0_INTERPOLATE` sequence. Keeping `vectorLength`
+separate from `halfFovTan` (`sdfAtan(0.34906582f)`) avoids coalescing
+across the clamp/normalize branch.
+
+Negative controls tested against the owner object and retail image:
+- `rate`/`clampRate`/`compareRate` draft: 576 bytes, 28 prefix / 116 differing.
+- Direct update with `?:` ternary clamp: 584 bytes, 68 prefix / 78 differing.
+- Reusing `halfFovTan` for `SDF_VU0_GETLENGTH`: fails allocation at the atan phase.
+- Reordering `scale` stores (`x/z/y`, `y/x/z`, `y/z/x`, `z/x/y`, `z/y/x`) without `volatile`: 3 words differ at the vector element stores.

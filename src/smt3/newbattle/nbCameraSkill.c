@@ -1671,18 +1671,15 @@ void nbCameraState_Analyze_Set(nbCamera_t *pNbCamera)
 extern s32 effBTLModelGetID(nbFormation_t *pFormation);
 extern void effBTLModelInvokePartyHide(void);
 
-#ifdef NON_MATCHING
+/* Advance the analyze camera blend, update target focus/direction, and recompute distance. */
 void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
 {
     nbFormation_t *target = effBTLSkillGetTargetFormation(0);
-    volatile sdfVector4_t scale;
+    sdfVector4_t scale;
     sdfVector4_t focus;
     s32 id = effBTLModelGetID(target);
-    f32 rate;
-    f32 clampRate;
-    f32 compareRate;
     f32 distance;
-    f32 length;
+    f32 halfFovTan;
     f32 base;
     f32 want;
 
@@ -1692,43 +1689,35 @@ void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
         effBTLModelInvokePartyHide();
         return;
     }
-    rate = nbCamera_Analyze_Rate + nbCamera_Analyze_Rate_Add;
-    /* Target-specific allocation aid: keep the actual sum result separate
-     * from its lower-bound test and upper-bound/publication copies. All
-     * three values are consumed here, before any call or VU operation. */
-    clampRate = rate;
-    compareRate = clampRate;
-    if (compareRate > 0.215f) {
+    nbCamera_Analyze_Rate += nbCamera_Analyze_Rate_Add;
+    if (nbCamera_Analyze_Rate > 0.215f) {
         nbCamera_Analyze_Rate_Add *= 1.1f;
     } else {
         nbCamera_Analyze_Rate_Add *= 0.725f;
     }
-    nbCamera_Analyze_Rate = clampRate < 0.0f ? 0.0f : compareRate;
+    if (nbCamera_Analyze_Rate < 0.0f) {
+        nbCamera_Analyze_Rate = 0.0f;
+    }
     distance = -pNbCamera->distance;
-    /* VU0 consumes this scratch vector through its bare address. */
-    scale.z = distance;
+    /* x/y/z store order with MEMOPS gives the native schedule without volatile. */
     scale.x = distance;
     scale.y = distance;
+    scale.z = distance;
     SDF_VU0_LOADVECTOR(&pNbCamera->direction);
-    SDF_VU0_LOADVECTOR_B(&scale);
+    SDF_VU0_LOADVECTOR_B_MEMOPS(scale);
     SDF_VU0_MULVECTOR();
     SDF_VU0_LOADVECTOR_B(&pNbCamera->target);
     SDF_VU0_ADDVECTOR();
     SDF_VU0_STOREVECTOR(&focus);
     effBTLModelGetMarkPosition2(target, 1);
     SDF_VU0_LOADVECTOR_B(&nbCameraAnalyzeVec);
-    {
-        u32 rateBits;
-        PS2_FLOAT_BITS(rateBits, nbCamera_Analyze_Rate);
-        SDF_VU0_INTERPOLATE(rateBits);
-    }
+    VU0_LERP_VF10_VF11(nbCamera_Analyze_Rate);
     SDF_VU0_STOREVECTOR(&pNbCamera->target);
     SDF_VU0_LOADVECTOR_B(&focus);
     SDF_VU0_SUBVECTOR();
     SDF_VU0_COPYVECTOR_A_TO_C();
     {
-        /* The hardware length result has only this distance-store consumer;
-         * its fixed binding ends before the later sdfAtan call. */
+        /* Separate scalar keeps the vector length dead before the sdfAtan call. */
         f32 vectorLength;
         SDF_VU0_GETLENGTH(vectorLength);
         pNbCamera->distance = vectorLength;
@@ -1739,11 +1728,11 @@ void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
         SDF_VU0_STOREVECTOR(&pNbCamera->direction);
     }
     pNbCamera->fovy = 0.69813163f;
-    length = sdfAtan(0.34906582f);
+    halfFovTan = sdfAtan(0.34906582f);
     if (id != 0x82 && id != 0x11F) {
-        base = target->oneshotr * target->scl / length;
+        base = target->oneshotr * target->scl / halfFovTan;
     } else {
-        base = target->oneshotr * target->scl * 1.25f / length;
+        base = target->oneshotr * target->scl * 1.25f / halfFovTan;
     }
     want = base + (nbCamera_Analyze_Distance - base) * nbCamera_Analyze_Rate;
     pNbCamera->distance = want;
@@ -1752,9 +1741,6 @@ void nbCameraState_Analyze_Calc(nbCamera_t *pNbCamera)
     }
     nbCamera_Analyze_Frame++;
 }
-#else
-INCLUDE_ASM(const s32, "newbattle/nbCameraSkill", nbCameraState_Analyze_Calc);
-#endif
 
 
 void nbCameraShot_All_Set(nbCamera_t *pNbCamera)
