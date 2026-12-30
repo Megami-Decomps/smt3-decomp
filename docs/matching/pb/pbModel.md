@@ -147,3 +147,44 @@ and `0x56CB30`, each with 576 zero-fill bytes. The C owner preserves
 alignment, the existing producer and draw consumer, and the following
 raw editor state at `0x56CD70`. No instructions or initialized data
 are added by these definitions.
+
+## pbFindBlockSlot (pb/pbModel, 0x1CC)
+
+115 of 115 words match at the native 460-byte size in ordinary C. No `FAKEMATCH`
+constraint, register binding, empty asm or `volatile` qualifier is used; the
+complete owner verifies 31 matches and zero differences. Within the 20 by 20
+halfword map at work offset 0x1C, the routine loads the center cell at `(x, y)`
+(`s16` coordinates) and checks the four neighbor offsets copied from
+`pbNeighborOffsets` (`(1, 0)`, `(-1, 0)`, `(0, 1)`, `(0, -1)`) using bit indices
+copied from `pbNeighborBitIndex`, returning the 8-bit slot mask (`(u8)result`).
+Mode 0 initializes `result = (kind == 0)` and returns 0 early when `cell & 0x800`
+is nonzero; mode 1 initializes `result = 1` and returns 0 early when `kind == 0`;
+other modes scan all four in-bounds neighbors whose upper three-bit `neighborKind`
+differs from 1.
+
+The incomplete array declaration `extern s8 pbNeighborOffsets[][2]` retains the
+native `lui`/`addiu` `%hi`/`%lo` addressing (`0x0054F5B8` in `.sdata` of
+`itfTestMesManager`) instead of switching to `%gp_rel`, while keeping the true
+8-byte array unchanged at its owning unit. Copying the 8-byte offset table via a
+local `pbNeighborOffsetTable_t` struct assignment rather than `__builtin_memcpy`
+gives the emitted `movstrsi` (`ldl`/`ldr`/`sdl`/`sdr`) a non-zero alias set,
+preventing a memory anti-dependence against the preceding `lhu` load of
+`pbMapWork->map[y][x]` so `sched1` schedules the offset copy before `lhu`,
+assigns `$3` and `$4` to the two `lui` bases and keeps `pbMapWork` in `$5`
+instead of hoisting `0x0C` early or swapping prologue slots. Both scalar-bounds
+temporaries (`inY = ((u32)ny < 20)`, `inX = ((u32)nx < 20)`) with
+`outside = !inX; if (!inY) outside = 1;` retain the native `sltiu` plus `movz`
+bounds test in `15.ce`, and signed `s16 blocked = neighbor & 0x800` retains the
+`sll`/`sra` 16-bit sign extension. This records observed compiler behavior under
+the project toolchain and is not a claim about original source spelling.
+
+Using `__builtin_memcpy` for `pbNeighborOffsets` in place of struct assignment
+matches 101 of 115 words at 460 bytes with 14 prologue words differing (14 words
+differ). Writing `outside = ((u32)nx >= 20)` without a negated boolean temporary
+emits `xori` instead of `sltiu` at `+0xF0` and leaves 114 of 115 words matching
+(1 word differs). Caching `pbMapWork` in a shared local across the center lookup
+and neighbor loop shifts `pbMapWork` and hoists `+0x0C` above `lhu`, leaving
+91 of 115 words matching (24 words differ). Full owner checks (`check_unit.py`,
+`31 match, 0 differ`), `check_nonmatching.py`, `docs_index.py --check`, and the
+full retail `configure.py --force-split && ninja` build (`checksum.sha1`) all
+pass.
